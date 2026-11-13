@@ -305,6 +305,10 @@ pub enum Command {
         #[serde(default)]
         offset: LookOffset,
     },
+    LookOffset {
+        #[serde(default)]
+        offset: LookOffset,
+    },
     StopTracking,
 }
 impl Scene {
@@ -448,6 +452,19 @@ impl Scene {
             }
             Command::LookAt { target, offset } => self.look_at(target, offset),
             Command::TrackEntity { id, offset } => self.track_entity(&id, offset),
+            Command::LookOffset { mut offset } => {
+                if self.orbit.target.length() < 100. {
+                    return Ok(());
+                }
+                if offset.range <= 0. {
+                    offset.range = self.orbit.distance.clamp(10., 30000000.);
+                }
+                let orbit = offset.orbit(self.orbit.target)?;
+                self.release_camera();
+                self.orbit = orbit;
+                self.camera_control.mode = "orbit";
+                Ok(())
+            }
         }
     }
 }

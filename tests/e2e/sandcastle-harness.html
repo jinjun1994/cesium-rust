@@ -78,7 +78,7 @@ window.waitFrames = (count = 4) => new Promise(resolve => {
 
 window.waitSettled = async (maxWaitMs = 4500) => {
   const start = performance.now();
-  await window.waitFrames(2);
+  await window.waitFrames(5);
   while (performance.now() - start < maxWaitMs) {
     const d = viewer.diagnostics;
     if (d.imageryPending === 0 && d.tilePending === 0 && d.terrainPending === 0) {
@@ -143,6 +143,11 @@ window.runSandcastleCase = async (id) => {
       }
       if (camera.lookAt) {
         viewer.lookAt(camera.lookAt.targetDegrees, camera.lookAt.offset || {});
+        return;
+      }
+      if (camera.lookOffset) {
+        if (viewer.entities.length > 0 && !override?.tileset) viewer.zoomToEntities();
+        viewer.lookOffset(camera.lookOffset);
         return;
       }
       if (camera === 'zoomToEntities') {

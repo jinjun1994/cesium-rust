@@ -94,6 +94,22 @@ def extract_camera(src):
                         if val is not None:
                             cam["setView"][key] = val * 3.141592653589793 / 180.0
         return cam
+    zm = re.search(
+        r"(?:zoomTo|flyTo)\(\s*[^,]+,\s*(?:\{\s*offset\s*:\s*)?new\s+Cesium\.HeadingPitchRange\(\s*([^,]+),\s*([^,]+),\s*([^)]+)\)",
+        cam_src,
+    )
+    if zm:
+        h = eval_num(zm.group(1))
+        p = eval_num(zm.group(2))
+        r = eval_num(zm.group(3))
+        if h is not None and p is not None:
+            return {
+                "lookOffset": {
+                    "heading": h,
+                    "pitch": max(-1.5707963, min(0.0, p)),
+                    "range": r if (r is not None and r >= 10.0) else 0.0,
+                }
+            }
     return None
 
 
@@ -216,6 +232,8 @@ def main():
             scene["camera"] = cam
         elif cam and "tileset" in scene:
             scene["camera"] = cam
+        elif "entities" in scene and "trackedEntity" in src:
+            scene["camera"] = {"lookOffset": {"heading": -0.785398, "pitch": -0.32175, "range": 0.0}}
         elif (
             "tileset" not in scene
             and "entities" not in scene
