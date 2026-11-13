@@ -181,6 +181,37 @@ async function main() {
       }
 
       const context = await browser.newContext({ viewport: { width: 960, height: 540 }, deviceScaleFactor: 1 });
+      if (!opts.keepUi) {
+        await context.addInitScript(() => {
+          const inject = () => {
+            const target = document.head || document.documentElement;
+            if (!target || document.getElementById('__capture_hide_ui')) return;
+            const s = document.createElement('style');
+            s.id = '__capture_hide_ui';
+            s.textContent = `
+              [class*="ConsoleMirror"], button[aria-label*="Console"],
+              .console-mirror, footer,
+              .cesium-viewer-toolbar,
+              .cesium-viewer-animationContainer,
+              .cesium-viewer-timelineContainer,
+              .cesium-viewer-bottom,
+              .cesium-viewer-fullscreenContainer,
+              .cesium-navigationHelpButton-wrapper { display: none !important; }
+              iframe {
+                position: fixed !important;
+                inset: 0 !important;
+                width: 960px !important;
+                height: 540px !important;
+                border: 0 !important;
+                z-index: 99999 !important;
+              }
+            `;
+            target.appendChild(s);
+          };
+          inject();
+          document.addEventListener('DOMContentLoaded', inject, { once: true });
+        });
+      }
       const page = await context.newPage();
       const consoleErrors = [];
       const pageErrors = [];

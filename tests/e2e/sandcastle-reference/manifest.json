@@ -10,7 +10,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:27:44.065Z",
+      "capturedAt": "2026-11-13T10:41:41.607Z",
       "file": "box.png"
     },
     "cylinders-and-cones": {
@@ -45,7 +45,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:28:14.250Z",
+      "capturedAt": "2026-11-13T10:41:45.986Z",
       "file": "polyline.png"
     },
     "czml-box": {
@@ -749,7 +749,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:56:27.254Z",
+      "capturedAt": "2026-11-13T10:41:20.471Z",
       "file": "corridor-dev.png"
     },
     "custom-geocoder": {
@@ -929,7 +929,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:29.897Z",
+      "capturedAt": "2026-11-13T10:41:18.173Z",
       "file": "czml-point-time-dynamic.png"
     },
     "czml-polygon": {
@@ -1076,14 +1076,14 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:58:45.130Z",
+      "capturedAt": "2026-11-13T10:41:10.374Z",
       "file": "ellipse-outline-dev.png"
     },
     "ellipsoid-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:58:53.182Z",
+      "capturedAt": "2026-11-13T10:41:09.683Z",
       "file": "ellipsoid-dev.png"
     },
     "ellipsoid-outline-dev": {
@@ -1118,7 +1118,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:12.318Z",
+      "capturedAt": "2026-11-13T10:41:54.247Z",
       "file": "entity-tracking.png"
     },
     "fog-post-process": {
@@ -1525,7 +1525,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:00:52.888Z",
+      "capturedAt": "2026-11-13T10:41:36.502Z",
       "file": "labels-dev.png"
     },
     "lensflare": {
@@ -1670,7 +1670,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:07.391Z",
+      "capturedAt": "2026-11-13T10:41:35.537Z",
       "file": "parallels-and-meridians.png"
     },
     "partial-ellipsoids": {
@@ -1796,7 +1796,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:02:43.751Z",
+      "capturedAt": "2026-11-13T10:41:30.578Z",
       "file": "polyline-color-dev.png"
     },
     "polygon-outline-dev": {
@@ -1852,7 +1852,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:03:13.690Z",
+      "capturedAt": "2026-11-13T10:41:27.954Z",
       "file": "polylines-dev.png"
     },
     "polylines-on-3d-tiles": {
@@ -1901,21 +1901,21 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:03:43.731Z",
+      "capturedAt": "2026-11-13T10:41:08.600Z",
       "file": "rectangle-dev.png"
     },
     "resolution-scaling": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:08.352Z",
+      "capturedAt": "2026-11-13T10:41:22.300Z",
       "file": "resolution-scaling.png"
     },
     "rectangle-outline-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:03:43.154Z",
+      "capturedAt": "2026-11-13T10:41:08.484Z",
       "file": "rectangle-outline-dev.png"
     },
     "rotatable-2d-map": {
@@ -1978,7 +1978,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:03:46.999Z",
+      "capturedAt": "2026-11-13T10:41:18.444Z",
       "file": "simple-polyline-dev.png"
     },
     "sphere-dev": {

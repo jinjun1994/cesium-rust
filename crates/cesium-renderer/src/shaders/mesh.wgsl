@@ -189,8 +189,8 @@ fn surface_normal(v:VertexOutput,sample:vec3<f32>)->vec3<f32> {
   let dist=length(v.eye_position);
   let space_t=smoothstep(6000000.0,16000000.0,dist);
   let base_atmo=vec3<f32>(0.007,0.040,0.115)*space_t;
-  let limb_haze=vec3<f32>(0.22,0.44,0.78)*pow(fresnel,5.5)*0.32*(0.2+0.8*space_t);
-  let horizon_rim=vec3<f32>(0.35,0.62,0.98)*pow(fresnel,9.5)*0.42;
+  let limb_haze=vec3<f32>(0.22,0.44,0.78)*pow(fresnel,3.2)*0.45*space_t;
+  let horizon_rim=vec3<f32>(0.35,0.62,0.98)*pow(fresnel,8.5)*0.45;
   color=base.rgb*(1.0+0.25*space_t)+base_atmo+limb_haze+horizon_rim+emissive;
  } else {
   color=(diffuse+specular)*nl*2.0+base.rgb*0.35*ao+emissive;
