@@ -1,4 +1,7 @@
 {
+  "points": {
+    "camera": "default"
+  },
   "distance-display-conditions": {
     "entities": [
       {
@@ -34,6 +37,9 @@
   },
   "billboards": {
     "terrain": true
+  },
+  "labels": {
+    "camera": "default"
   },
   "3d-models": {
     "entities": [
@@ -136,6 +142,9 @@
       }
     ]
   },
+  "labels-dev": {
+    "camera": "default"
+  },
   "3d-models-node-explorer-dev": {
     "entities": [
       {
@@ -206,7 +215,14 @@
     "terrain": true
   },
   "billboardclamptoground-dev": {
-    "terrain": true
+    "terrain": true,
+    "camera": "default"
+  },
+  "clock": {
+    "camera": "default"
+  },
+  "datasource-ordering": {
+    "camera": "default"
   },
   "display-conditions-dev": {
     "entities": [
@@ -341,8 +357,12 @@
       }
     ]
   },
+  "pointprimitives-dev": {
+    "camera": "default"
+  },
   "cartographic-limit-rectangle": {
-    "terrain": true
+    "terrain": true,
+    "camera": "default"
   },
   "clamp-entities-to-ground": {
     "terrain": true,
@@ -351,7 +371,11 @@
     }
   },
   "billboards-instancing-dev": {
-    "terrain": true
+    "terrain": true,
+    "camera": "default"
+  },
+  "materials": {
+    "camera": "default"
   },
   "bloom": {
     "entities": [
@@ -554,6 +578,9 @@
       }
     ]
   },
+  "clustering": {
+    "camera": "default"
+  },
   "geojson-simplestyle": {
     "geojson": {
       "url": "/tests/SampleData/simplestyles.geojson"
@@ -561,6 +588,9 @@
   },
   "gpx": {
     "terrain": true
+  },
+  "kml-tours": {
+    "camera": "default"
   },
   "export-kml": {
     "entities": [
@@ -656,7 +686,8 @@
     ]
   },
   "atmosphere": {
-    "terrain": true
+    "terrain": true,
+    "camera": "default"
   },
   "fog-post-process": {
     "tileset": {
@@ -714,13 +745,46 @@
       "ionAssetId": 2464651
     }
   },
+  "blue-marble": {
+    "camera": "default"
+  },
   "camera-controllers": {
     "tileset": {
       "ionAssetId": 2464651
     }
   },
+  "camera-tutorial": {
+    "camera": "default"
+  },
+  "earth-at-night": {
+    "camera": "default"
+  },
+  "natural-earth-ii": {
+    "camera": "default"
+  },
+  "sentinel-2": {
+    "camera": "default"
+  },
+  "arcgis-mapserver": {
+    "camera": "default"
+  },
   "azure-2d-tiles": {
     "terrain": true
+  },
+  "imagery-adjustment": {
+    "camera": "default"
+  },
+  "imagery-color-to-alpha": {
+    "camera": "default"
+  },
+  "imagery-cutout": {
+    "camera": "default"
+  },
+  "imagery-layers": {
+    "camera": "default"
+  },
+  "imagery-layers-manipulation": {
+    "camera": "default"
   },
   "3d-tiles-1.1-cdb-yemen": {
     "tileset": {
@@ -978,11 +1042,15 @@
       "ionAssetId": 1415196
     }
   },
+  "arcgis-tiled-elevation-terrain": {
+    "camera": "default"
+  },
   "arcticdem": {
     "terrain": true
   },
   "cesium-inspector": {
-    "terrain": true
+    "terrain": true,
+    "camera": "default"
   },
   "cesium-osm-buildings": {
     "terrain": true,
@@ -1053,6 +1121,12 @@
     "tileset": {
       "ionAssetId": 2275207
     }
+  },
+  "custom-datasource": {
+    "camera": "default"
+  },
+  "custom-geocoder": {
+    "camera": "default"
   },
   "custom-per-feature-post-process": {
     "entities": [
@@ -1208,8 +1282,18 @@
       "ionAssetId": 75343
     }
   },
+  "geometry-and-appearances-dev": {
+    "camera": "default"
+  },
+  "globe-interior": {
+    "camera": "default"
+  },
+  "globe-materials-3d-tiles-terrain": {
+    "camera": "default"
+  },
   "globe-materials-water-mask-elevation-map": {
-    "terrain": true
+    "terrain": true,
+    "camera": "default"
   },
   "globe-translucency": {
     "terrain": true,
@@ -1355,6 +1439,9 @@
   "imagery-assets-available-from-ion": {
     "terrain": true
   },
+  "imagery-layers-split": {
+    "camera": "default"
+  },
   "imodel-mesh-export-service": {
     "terrain": true
   },
@@ -1402,6 +1489,9 @@
         ]
       }
     ]
+  },
+  "lensflare": {
+    "camera": "default"
   },
   "many-clipping-planes-dev": {
     "terrain": true,
@@ -1746,6 +1836,12 @@
       "ionAssetId": 2464651
     }
   },
+  "splitdirection": {
+    "camera": "default"
+  },
+  "star-burst": {
+    "camera": "default"
+  },
   "terrain": {
     "terrain": true
   },
@@ -1763,6 +1859,9 @@
   },
   "terrain-performance-dev": {
     "terrain": true
+  },
+  "terrain-tweaks-dev": {
+    "camera": "default"
   },
   "underground-color": {
     "entities": [
@@ -1801,5 +1900,17 @@
     "tileset": {
       "ionAssetId": 4854512
     }
+  },
+  "viewerless": {
+    "camera": "default"
+  },
+  "czml-billboard-and-label": {
+    "camera": "default"
+  },
+  "czml-reference-properties": {
+    "camera": "default"
+  },
+  "czml-polygon-interpolating-references": {
+    "camera": "default"
   }
 }

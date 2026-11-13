@@ -209,9 +209,27 @@ def main():
             scene["camera"] = cam
         elif cam and "tileset" in scene:
             scene["camera"] = cam
+        elif (
+            "tileset" not in scene
+            and "entities" not in scene
+            and "geojson" not in scene
+            and not re.search(r"(zoomTo|flyTo|setView|lookAt|trackedEntity|viewBoundingSphere|flyHome)", src)
+        ):
+            scene["camera"] = "default"
 
         if scene:
             scenes[vid] = scene
+
+    for c in recipes["cases"]:
+        cid = c["id"]
+        if cid in scenes or c.get("framing") != "zoomToEntities":
+            continue
+        main_js = os.path.join(GALLERY_DIR, cid, "main.js")
+        if not os.path.exists(main_js):
+            continue
+        src = open(main_js).read()
+        if not re.search(r"(zoomTo|flyTo|setView|lookAt|trackedEntity|viewBoundingSphere|flyHome)", src):
+            scenes[cid] = {"camera": "default"}
 
     with open(OUT_PATH, "w") as f:
         json.dump(scenes, f, indent=2)

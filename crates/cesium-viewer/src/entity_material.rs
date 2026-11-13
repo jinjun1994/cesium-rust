@@ -316,23 +316,26 @@ pub fn apply(entity: &crate::entities::Entity, p: &mut Primitive) -> Result<(), 
             let mut uv = if n.z >= n.x.max(n.y) {
                 [point.x, point.y]
             } else if n.y >= n.x {
-                [point.x, point.z]
+                [point.x, 1.0 - point.z]
             } else {
-                [point.y, point.z]
+                [point.y, 1.0 - point.z]
             };
-            if let crate::entities::Shape::Rectangle {
-                st_rotation: Some(st),
-                ..
-            } = entity.shape
-            {
-                if st.abs() > 1e-8 {
-                    let cos_st = st.cos();
-                    let sin_st = st.sin();
-                    let du = uv[0] - 0.5;
-                    let dv = uv[1] - 0.5;
-                    uv[0] = 0.5 + du * cos_st - dv * sin_st;
-                    uv[1] = 0.5 + du * sin_st + dv * cos_st;
+            if n.z >= n.x.max(n.y) {
+                if let crate::entities::Shape::Rectangle {
+                    st_rotation: Some(st),
+                    ..
+                } = entity.shape
+                {
+                    if st.abs() > 1e-8 {
+                        let cos_st = st.cos();
+                        let sin_st = st.sin();
+                        let du = uv[0] - 0.5;
+                        let dv = uv[1] - 0.5;
+                        uv[0] = 0.5 + du * cos_st + dv * sin_st;
+                        uv[1] = 0.5 - du * sin_st + dv * cos_st;
+                    }
                 }
+                uv[1] = 1.0 - uv[1];
             }
             v.uv = uv.map(|x| x as f32);
         }
