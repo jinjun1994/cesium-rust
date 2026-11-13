@@ -130,22 +130,52 @@ window.runSandcastleCase = async (id) => {
   const sandcastlePageUrl = new URL('/bindings/web/sandcastle.html', location.href);
   const dataUrl = new URL(entry.path, sandcastlePageUrl).href;
 
-  const hasSceneOverride = override && (override.terrain || override.tileset || override.entities || override.geojson || override.clock || (override.camera && override.camera !== 'default'));
-  if (hasSceneOverride) {
-    if (override.terrain) {
-      try {
-        await viewer.loadWorldTerrain(ionToken);
-      } catch (err) {
-        console.warn('Terrain fallback:', err?.message || err);
+  const applyOverrideCamera = (camera, geoId = null) => {
+    if (camera) {
+      if (camera.setView) {
+        viewer.setView(camera.setView);
+        return;
+      }
+      if (camera.lookAt) {
+        viewer.lookAt(camera.lookAt.targetDegrees, camera.lookAt.offset || {});
+        return;
+      }
+      if (camera === 'zoomToEntities') {
+        viewer.zoomToEntities();
+        return;
+      }
+      if (camera === 'default') {
+        viewer.setView({ destinationDegrees: [-82.5, 35, 25000000], heading: 0, pitch: -Math.PI / 2, roll: 0 });
+        return;
       }
     }
+    if (override?.entities && override.entities.length > 0) {
+      viewer.zoomToEntities();
+    } else if (geoId) {
+      viewer.focusGeoJson(geoId);
+    } else if (entry.framing === 'viewer-default') {
+      viewer.setView({ destinationDegrees: [-82.5, 35, 25000000], heading: 0, pitch: -Math.PI / 2, roll: 0 });
+    } else {
+      viewer.zoomToEntities();
+    }
+  };
+
+  if (override?.terrain) {
+    try {
+      await viewer.loadWorldTerrain(ionToken);
+    } catch (err) {
+      console.warn('Terrain fallback:', err?.message || err);
+    }
+  }
+
+  const replacesRecipeContent = override && (override.tileset || override.entities || override.geojson || override.czml);
+  if (replacesRecipeContent) {
     if (override.tileset) {
       if (override.tileset.ionAssetId) {
         try {
           await viewer.loadIonTileset(override.tileset.ionAssetId, ionToken);
         } catch (err) {
-          if (/missing endpoint URL|HTTP (401|403|404)/i.test(err?.message || '')) console.warn(err.message);
-          else throw err;
+          console.warn('Ion tileset fallback:', err?.message || err);
         }
       } else if (override.tileset.url) {
         await viewer.load(override.tileset.url);
@@ -164,19 +194,7 @@ window.runSandcastleCase = async (id) => {
     if (override.clock) {
       viewer.setClock({ ...override.clock, shouldAnimate: false });
     }
-    if (override.camera) {
-      if (override.camera.setView) {
-        viewer.setView(override.camera.setView);
-      } else if (override.camera.lookAt) {
-        viewer.lookAt(override.camera.lookAt.targetDegrees, override.camera.lookAt.offset || {});
-      } else if (override.camera === 'zoomToEntities') {
-        viewer.zoomToEntities();
-      }
-    } else if (override.entities && override.entities.length > 0) {
-      viewer.zoomToEntities();
-    } else if (geoId) {
-      viewer.focusGeoJson(geoId);
-    }
+    applyOverrideCamera(override.camera, geoId);
     await window.waitSettled(5500);
     return {
       id: entry.id,
@@ -223,17 +241,15 @@ window.runSandcastleCase = async (id) => {
     await viewer.loadEntities(data, { baseUrl: dataUrl });
   }
 
-  if (entry.clock) {
+  if (override?.clock) {
+    viewer.setClock({ ...override.clock, shouldAnimate: false });
+  } else if (entry.clock) {
     viewer.setClock({ ...entry.clock, shouldAnimate: false });
   } else {
     viewer.setClock({ shouldAnimate: false });
   }
 
-  if (entry.framing === 'viewer-default' || override?.camera === 'default') {
-    viewer.setView({ destinationDegrees: [-82.5, 35, 25000000], heading: 0, pitch: -Math.PI / 2, roll: 0 });
-  } else {
-    viewer.zoomToEntities();
-  }
+  applyOverrideCamera(override?.camera);
 
   await window.waitSettled(8000);
   return {

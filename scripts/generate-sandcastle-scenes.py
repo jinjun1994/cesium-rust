@@ -40,10 +40,17 @@ def extract_camera(src):
         if lon is not None and lat is not None and h is not None:
             pos_vars[vm.group(1)] = [lon, lat, h]
 
-    # Match inline setView({ destination: Cartesian3.fromDegrees(...) })
+    # If Sandcastle.addToolbarMenu is used, restrict camera search to top-level + first Sandcastle.declare block
+    cam_src = src
+    if "Sandcastle.addToolbarMenu" in src:
+        decls = list(re.finditer(r"Sandcastle\.declare\(", src))
+        if len(decls) >= 2:
+            cam_src = src[: decls[1].start()]
+
+    # Match inline setView/flyTo({ destination: Cartesian3.fromDegrees(...) })
     m = re.search(
-        r"setView\(\s*\{[\s\S]*?destination\s*:\s*(?:new\s+)?Cesium\.Cartesian3\.fromDegrees\(\s*([^,]+),\s*([^,]+)(?:,\s*([^)]+))?\)",
-        src,
+        r"(?:setView|flyTo)\(\s*\{[\s\S]*?destination\s*:\s*(?:new\s+)?Cesium\.Cartesian3\.fromDegrees\(\s*([^,]+),\s*([^,]+)(?:,\s*([^)]+))?\)",
+        cam_src,
     )
     dest = None
     search_start = 0
@@ -55,8 +62,8 @@ def extract_camera(src):
             dest = [lon, lat, h]
             search_start = m.start()
     else:
-        # Match setView({ destination: varName })
-        vm = re.search(r"setView\(\s*\{[\s\S]*?destination\s*:\s*(\w+)", src)
+        # Match setView/flyTo({ destination: varName })
+        vm = re.search(r"(?:setView|flyTo)\(\s*\{[\s\S]*?destination\s*:\s*(\w+)", cam_src)
         if vm and vm.group(1) in pos_vars:
             dest = pos_vars[vm.group(1)]
             search_start = vm.start()
@@ -64,7 +71,7 @@ def extract_camera(src):
     if dest is not None:
         dest[2] = min(max(dest[2], 15.0), 29000000.0)
         cam = {"setView": {"destinationDegrees": dest, "heading": 0.0, "pitch": -1.5707963, "roll": 0.0}}
-        om = re.search(r"orientation\s*:\s*\{([^}]+)\}", src[search_start : search_start + 500])
+        om = re.search(r"orientation\s*:\s*\{([^}]+)\}", cam_src[search_start : search_start + 500])
         if om:
             body = om.group(1)
             for key in ("heading", "pitch", "roll"):
@@ -75,7 +82,7 @@ def extract_camera(src):
                         cam["setView"][key] = val
         else:
             # Check orientation: initialOrientation where initialOrientation = HeadingPitchRoll.fromDegrees(h, p, r)
-            ovm = re.search(r"orientation\s*:\s*(\w+)", src[search_start : search_start + 500])
+            ovm = re.search(r"orientation\s*:\s*(\w+)", cam_src[search_start : search_start + 500])
             if ovm:
                 hpr_m = re.search(
                     rf"{ovm.group(1)}\s*=\s*(?:new\s+)?Cesium\.HeadingPitchRoll\.fromDegrees\(\s*([^,]+),\s*([^,]+),\s*([^)]+)\)",
@@ -213,9 +220,14 @@ def main():
             "tileset" not in scene
             and "entities" not in scene
             and "geojson" not in scene
-            and not re.search(r"(zoomTo|flyTo|setView|lookAt|trackedEntity|viewBoundingSphere|flyHome)", src)
         ):
-            scene["camera"] = "default"
+            init_src = src
+            if "Sandcastle.addToolbarMenu" in src:
+                decls = list(re.finditer(r"Sandcastle\.declare\(", src))
+                if len(decls) >= 2:
+                    init_src = src[: decls[1].start()]
+            if not re.search(r"(zoomTo|flyTo|setView|lookAt|trackedEntity|viewBoundingSphere|flyHome)", init_src):
+                scene["camera"] = "default"
 
         if scene:
             scenes[vid] = scene

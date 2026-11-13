@@ -36,7 +36,8 @@
     ]
   },
   "billboards": {
-    "terrain": true
+    "terrain": true,
+    "camera": "default"
   },
   "labels": {
     "camera": "default"
@@ -143,6 +144,9 @@
     ]
   },
   "labels-dev": {
+    "camera": "default"
+  },
+  "billboards-dev": {
     "camera": "default"
   },
   "3d-models-node-explorer-dev": {
@@ -521,12 +525,26 @@
     "camera": {
       "setView": {
         "destinationDegrees": [
-          -75.5847,
-          40.0397,
-          1000.0
+          -117.16,
+          32.71,
+          15000.0
         ],
         "heading": 0.0,
         "pitch": -1.5707963,
+        "roll": 0.0
+      }
+    }
+  },
+  "time-dependent-path-graphics": {
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -76.5,
+          17.0,
+          2500000.0
+        ],
+        "heading": 0.0,
+        "pitch": -1.5707963267948966,
         "roll": 0.0
       }
     }
@@ -738,6 +756,18 @@
     "terrain": true,
     "tileset": {
       "ionAssetId": 96188
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -122.6515,
+          45.5252,
+          525.0
+        ],
+        "heading": -2.007128639793479,
+        "pitch": -0.20943951023931953,
+        "roll": 0.0
+      }
     }
   },
   "ambient-occlusion": {
@@ -953,6 +983,18 @@
     "terrain": true,
     "tileset": {
       "ionAssetId": 5135960
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          86.859391,
+          26.907291,
+          73151.49
+        ],
+        "heading": 6.28196357670319,
+        "pitch": -0.672824426643814,
+        "roll": 6.283185307179586
+      }
     }
   },
   "3d-tiles-split-dev": {
@@ -1056,6 +1098,18 @@
     "terrain": true,
     "tileset": {
       "ionAssetId": 96188
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -74.019,
+          40.6912,
+          750.0
+        ],
+        "heading": 0.3490658503988659,
+        "pitch": -0.3490658503988659,
+        "roll": 0.0
+      }
     }
   },
   "cesium-world-terrain": {
@@ -1193,6 +1247,20 @@
         ]
       }
     ]
+  },
+  "custom-primitive-dev": {
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          0.0,
+          0.0,
+          50000.0
+        ],
+        "heading": 0.0,
+        "pitch": -1.5707963,
+        "roll": 0.0
+      }
+    }
   },
   "custom-shaders-3d-tiles": {
     "tileset": {
@@ -1355,7 +1423,8 @@
     "terrain": true
   },
   "ground-primitive-materials-dev": {
-    "terrain": true
+    "terrain": true,
+    "camera": "default"
   },
   "high-dynamic-range": {
     "terrain": true,
