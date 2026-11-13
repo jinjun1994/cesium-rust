@@ -272,6 +272,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     },
     removeGeoJson(id) {return !destroyed && viewer.removeGeoJson(id);},
     clearGeoJson() {if(!destroyed){invalidate();viewer.clearGeoJson();}},
+    focusGeoJson(id) {if(!destroyed)return viewer.focusGeoJson(id);return false;},
     focusGeoJson(id) {return !destroyed && viewer.focusGeoJson(id);},
     loadWorldImagery,
     loadTerrain,

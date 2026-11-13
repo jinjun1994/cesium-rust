@@ -166,7 +166,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:32:09.173Z",
+      "capturedAt": "2026-11-13T08:51:45.793Z",
       "file": "3d-tiles-batch-table-hierarchy.png"
     },
     "3d-tiles-1.1-s2-globe": {
@@ -201,7 +201,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:32:21.725Z",
+      "capturedAt": "2026-11-13T08:51:44.073Z",
       "file": "3d-tiles-edge-visibility.png"
     },
     "3d-tiles-clipping-planes": {
@@ -215,7 +215,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:32:25.489Z",
+      "capturedAt": "2026-11-13T08:51:55.130Z",
       "file": "3d-tiles-feature-styling.png"
     },
     "3d-tiles-formats": {
@@ -243,7 +243,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:32:53.484Z",
+      "capturedAt": "2026-11-13T09:05:07.353Z",
       "file": "3d-tiles-gaussian-splatting.png"
     },
     "3d-tiles-feature-picking": {
@@ -278,7 +278,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:33:03.858Z",
+      "capturedAt": "2026-11-13T09:04:45.346Z",
       "file": "3d-tiles-photogrammetry.png"
     },
     "3d-tiles-performance-testing-dev": {
@@ -292,14 +292,14 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:33:11.695Z",
+      "capturedAt": "2026-11-13T08:53:52.734Z",
       "file": "3d-tiles-photogrammetry-classification.png"
     },
     "3d-tiles-picking-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:33:17.449Z",
+      "capturedAt": "2026-11-13T08:53:51.988Z",
       "file": "3d-tiles-picking-dev.png"
     },
     "3d-tiles-point-cloud": {
@@ -327,7 +327,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:33:30.503Z",
+      "capturedAt": "2026-11-13T08:54:03.249Z",
       "file": "3d-tiles-point-cloud-classification.png"
     },
     "3d-tiles-nga-gpm-visualization": {
@@ -341,7 +341,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:33:33.182Z",
+      "capturedAt": "2026-11-13T08:54:47.200Z",
       "file": "3d-tiles-property-lod-river.png"
     },
     "3d-tiles-split-dev": {
@@ -355,7 +355,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:33:34.021Z",
+      "capturedAt": "2026-11-13T08:54:09.738Z",
       "file": "3d-tiles-point-cloud-styling.png"
     },
     "3d-tiles-vertical-exaggeration": {
@@ -376,7 +376,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:33:51.352Z",
+      "capturedAt": "2026-11-13T08:54:31.519Z",
       "file": "aec-elements-api-query.png"
     },
     "aec-clipping": {
@@ -441,14 +441,14 @@
         "Failed to load resource: the server responded with a status of 404 ()"
       ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:34:22.498Z",
+      "capturedAt": "2026-11-13T08:54:18.419Z",
       "file": "arcgis-mapserver.png"
     },
     "arcgis-tiled-elevation-terrain": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:34:22.704Z",
+      "capturedAt": "2026-11-13T08:54:39.848Z",
       "file": "arcgis-tiled-elevation-terrain.png"
     },
     "atmosphere": {
@@ -490,14 +490,14 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:34:49.563Z",
+      "capturedAt": "2026-11-13T08:55:09.672Z",
       "file": "billboards-dev.png"
     },
     "billboards": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:34:49.748Z",
+      "capturedAt": "2026-11-13T08:54:46.851Z",
       "file": "billboards.png"
     },
     "bing-maps-labels-only": {
@@ -518,14 +518,14 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:34:57.618Z",
+      "capturedAt": "2026-11-13T08:50:01.246Z",
       "file": "blue-marble.png"
     },
     "box-outline-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:34:58.907Z",
+      "capturedAt": "2026-11-13T08:49:52.158Z",
       "file": "box-outline-dev.png"
     },
     "bloom": {
@@ -574,7 +574,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:07.598Z",
+      "capturedAt": "2026-11-13T08:55:02.434Z",
       "file": "cartographic-limit-rectangle.png"
     },
     "cardboard": {
@@ -588,7 +588,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:09.264Z",
+      "capturedAt": "2026-11-13T08:50:06.940Z",
       "file": "cesium-osm-buildings.png"
     },
     "cesium-world-terrain": {
@@ -602,7 +602,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:13.219Z",
+      "capturedAt": "2026-11-13T08:55:02.066Z",
       "file": "circle-dev.png"
     },
     "cesium-inspector": {
@@ -623,7 +623,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:15.211Z",
+      "capturedAt": "2026-11-13T08:55:22.802Z",
       "file": "circle-outline-dev.png"
     },
     "clamp-model-to-ground": {
@@ -672,7 +672,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:27.699Z",
+      "capturedAt": "2026-11-13T08:55:24.625Z",
       "file": "client-side-snapping-dev.png"
     },
     "clipping-performance-dev": {
@@ -700,7 +700,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:37.450Z",
+      "capturedAt": "2026-11-13T08:55:44.435Z",
       "file": "clouds.png"
     },
     "clipping-regions": {
@@ -714,7 +714,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:42.768Z",
+      "capturedAt": "2026-11-13T08:55:34.913Z",
       "file": "coplanar-polygon-dev.png"
     },
     "clustering": {
@@ -735,28 +735,28 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:44.061Z",
+      "capturedAt": "2026-11-13T08:55:42.929Z",
       "file": "coplanar-polygon-outline-dev.png"
     },
     "corridor": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:47.506Z",
+      "capturedAt": "2026-11-13T08:55:54.663Z",
       "file": "corridor.png"
     },
     "corridor-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:48.930Z",
+      "capturedAt": "2026-11-13T08:56:27.254Z",
       "file": "corridor-dev.png"
     },
     "custom-geocoder": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:52.706Z",
+      "capturedAt": "2026-11-13T08:56:39.705Z",
       "file": "custom-geocoder.png"
     },
     "custom-datasource": {
@@ -803,28 +803,28 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:58.005Z",
+      "capturedAt": "2026-11-13T08:56:39.493Z",
       "file": "custom-shaders-3d-tiles.png"
     },
     "custom-shaders-property-textures": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:59.240Z",
+      "capturedAt": "2026-11-13T08:56:59.766Z",
       "file": "custom-shaders-property-textures.png"
     },
     "cylinder-outline-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:00.674Z",
+      "capturedAt": "2026-11-13T08:56:52.392Z",
       "file": "cylinder-outline-dev.png"
     },
     "cylinder-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:01.918Z",
+      "capturedAt": "2026-11-13T08:56:49.716Z",
       "file": "cylinder-dev.png"
     },
     "czml": {
@@ -838,7 +838,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:07.409Z",
+      "capturedAt": "2026-11-13T08:57:10.524Z",
       "file": "czml-3d-tiles.png"
     },
     "custom-shaders-models": {
@@ -873,7 +873,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:13.878Z",
+      "capturedAt": "2026-11-13T08:57:12.370Z",
       "file": "czml-corridor.png"
     },
     "czml-cones-and-cylinders": {
@@ -922,7 +922,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:29.240Z",
+      "capturedAt": "2026-11-13T08:57:35.396Z",
       "file": "czml-path.png"
     },
     "czml-point-time-dynamic": {
@@ -936,7 +936,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:32.227Z",
+      "capturedAt": "2026-11-13T08:57:29.544Z",
       "file": "czml-polygon.png"
     },
     "czml-polygon-interpolating-references": {
@@ -950,14 +950,14 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:36.456Z",
+      "capturedAt": "2026-11-13T08:57:27.925Z",
       "file": "czml-polyline.png"
     },
     "czml-polyline-volume": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:37.209Z",
+      "capturedAt": "2026-11-13T08:57:41.694Z",
       "file": "czml-polyline-volume.png"
     },
     "czml-polygon-intervals-availability": {
@@ -971,7 +971,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:38.572Z",
+      "capturedAt": "2026-11-13T08:57:40.255Z",
       "file": "czml-position-definitions.png"
     },
     "czml-rectangle": {
@@ -985,14 +985,14 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:43.082Z",
+      "capturedAt": "2026-11-13T08:57:56.973Z",
       "file": "czml-wall.png"
     },
     "czml-reference-properties": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:43.436Z",
+      "capturedAt": "2026-11-13T08:58:08.641Z",
       "file": "czml-reference-properties.png"
     },
     "czml-spheres-and-ellipsoids": {
@@ -1006,21 +1006,21 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:44.859Z",
+      "capturedAt": "2026-11-13T08:57:58.436Z",
       "file": "czml-zindex.png"
     },
     "datasource-ordering": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:46.200Z",
+      "capturedAt": "2026-11-13T08:58:10.071Z",
       "file": "datasource-ordering.png"
     },
     "drape-imagery-on-3d-tiles": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:51.462Z",
+      "capturedAt": "2026-11-13T08:58:41.393Z",
       "file": "drape-imagery-on-3d-tiles.png"
     },
     "depth-of-field": {
@@ -1034,7 +1034,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:53.521Z",
+      "capturedAt": "2026-11-13T08:58:13.282Z",
       "file": "distance-display-conditions.png"
     },
     "display-conditions-dev": {
@@ -1048,7 +1048,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:54.733Z",
+      "capturedAt": "2026-11-13T08:58:18.304Z",
       "file": "earth-at-night.png"
     },
     "drawing-on-terrain": {
@@ -1069,28 +1069,28 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:58.131Z",
+      "capturedAt": "2026-11-13T08:58:25.809Z",
       "file": "ellipse-dev.png"
     },
     "ellipse-outline-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:59.190Z",
+      "capturedAt": "2026-11-13T08:58:45.130Z",
       "file": "ellipse-outline-dev.png"
     },
     "ellipsoid-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:01.234Z",
+      "capturedAt": "2026-11-13T08:58:53.182Z",
       "file": "ellipsoid-dev.png"
     },
     "ellipsoid-outline-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:02.469Z",
+      "capturedAt": "2026-11-13T08:58:54.478Z",
       "file": "ellipsoid-outline-dev.png"
     },
     "ellipsoid-surface-dev": {
@@ -1167,14 +1167,14 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:25.020Z",
+      "capturedAt": "2026-11-13T08:58:58.954Z",
       "file": "geometry-and-appearances.png"
     },
     "geometry-and-appearances-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:26.481Z",
+      "capturedAt": "2026-11-13T08:59:25.264Z",
       "file": "geometry-and-appearances-dev.png"
     },
     "geometry-height-reference": {
@@ -1237,7 +1237,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:40.226Z",
+      "capturedAt": "2026-11-13T08:59:19.511Z",
       "file": "gltf-pbr-extensions.png"
     },
     "google-earth-enterprise": {
@@ -1247,14 +1247,14 @@
         "Failed to load resource: the server responded with a status of 404 (Not Found)"
       ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:46.682Z",
+      "capturedAt": "2026-11-13T08:59:32.203Z",
       "file": "google-earth-enterprise.png"
     },
     "google-2d-tiles-with-custom-styles": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:47.202Z",
+      "capturedAt": "2026-11-13T08:59:23.525Z",
       "file": "google-2d-tiles-with-custom-styles.png"
     },
     "gltf-planar-fill-dev": {
@@ -1345,14 +1345,14 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:38:13.006Z",
+      "capturedAt": "2026-11-13T08:59:52.516Z",
       "file": "i3s-feature-picking.png"
     },
     "i3s-integratedmesh-layer": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:38:14.044Z",
+      "capturedAt": "2026-11-13T08:59:56.170Z",
       "file": "i3s-integratedmesh-layer.png"
     },
     "image-based-lighting": {
@@ -1401,7 +1401,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:38:45.198Z",
+      "capturedAt": "2026-11-13T08:59:59.451Z",
       "file": "imagery-layers.png"
     },
     "imagery-cutout": {
@@ -1415,7 +1415,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:38:52.848Z",
+      "capturedAt": "2026-11-13T09:00:29.972Z",
       "file": "imodel-mesh-export-service.png"
     },
     "imagery-layers-texture-filters": {
@@ -1429,7 +1429,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:39:00.533Z",
+      "capturedAt": "2026-11-13T09:00:20.560Z",
       "file": "ion-snapping-dev.png"
     },
     "imagery-layers-manipulation": {
@@ -1469,23 +1469,28 @@
     },
     "itwin-feature-service": {
       "status": "ok",
-      "consoleErrors": [],
-      "pageErrors": [],
-      "capturedAt": "2026-11-13T03:39:07.753Z",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 400 ()",
+        "Uncaught [object Object]"
+      ],
+      "pageErrors": [
+        "RequestErrorEvent"
+      ],
+      "capturedAt": "2026-11-13T09:00:32.849Z",
       "file": "itwin-feature-service.png"
     },
     "itwin-gaussian-splats": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:39:08.770Z",
+      "capturedAt": "2026-11-13T09:00:52.120Z",
       "file": "itwin-gaussian-splats.png"
     },
     "kml-tours": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:39:18.052Z",
+      "capturedAt": "2026-11-13T09:00:42.615Z",
       "file": "kml-tours.png"
     },
     "kml": {
@@ -1513,14 +1518,14 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:39:31.575Z",
+      "capturedAt": "2026-11-13T09:00:44.329Z",
       "file": "labels.png"
     },
     "labels-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:39:32.401Z",
+      "capturedAt": "2026-11-13T09:00:52.888Z",
       "file": "labels-dev.png"
     },
     "lensflare": {
@@ -1555,7 +1560,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:39:41.604Z",
+      "capturedAt": "2026-11-13T09:01:18.830Z",
       "file": "manually-controlled-animation.png"
     },
     "map-pins": {
@@ -1569,7 +1574,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:39:45.399Z",
+      "capturedAt": "2026-11-13T09:01:21.714Z",
       "file": "mars.png"
     },
     "material-with-custom-glsl": {
@@ -1637,14 +1642,14 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:01.441Z",
+      "capturedAt": "2026-11-13T09:01:21.767Z",
       "file": "natural-earth-ii.png"
     },
     "multiple-synced-views": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:03.058Z",
+      "capturedAt": "2026-11-13T09:01:08.088Z",
       "file": "multiple-synced-views.png"
     },
     "pamap-terrain": {
@@ -1707,7 +1712,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:27.938Z",
+      "capturedAt": "2026-11-13T09:01:50.115Z",
       "file": "particle-system-tails.png"
     },
     "pbr-lighting-dev": {
@@ -1721,14 +1726,14 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:31.449Z",
+      "capturedAt": "2026-11-13T09:02:04.496Z",
       "file": "per-feature-post-processing.png"
     },
     "per-instance-color-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:32.847Z",
+      "capturedAt": "2026-11-13T09:01:39.332Z",
       "file": "per-instance-color-dev.png"
     },
     "physically-based-materials": {
@@ -1742,7 +1747,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:34.698Z",
+      "capturedAt": "2026-11-13T09:02:02.651Z",
       "file": "pick-from-ray-dev.png"
     },
     "picking": {
@@ -1756,21 +1761,21 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:36.197Z",
+      "capturedAt": "2026-11-13T09:02:15.627Z",
       "file": "plane.png"
     },
     "picking-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:36.750Z",
+      "capturedAt": "2026-11-13T09:02:01.861Z",
       "file": "picking-dev.png"
     },
     "polygon-texture-coordinates-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:40.284Z",
+      "capturedAt": "2026-11-13T09:02:17.298Z",
       "file": "polygon-texture-coordinates-dev.png"
     },
     "pointprimitives-dev": {
@@ -1784,14 +1789,14 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:42.847Z",
+      "capturedAt": "2026-11-13T09:02:17.679Z",
       "file": "polygon-dev.png"
     },
     "polyline-color-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:46.056Z",
+      "capturedAt": "2026-11-13T09:02:43.751Z",
       "file": "polyline-color-dev.png"
     },
     "polygon-outline-dev": {
@@ -1805,7 +1810,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:47.004Z",
+      "capturedAt": "2026-11-13T09:02:30.361Z",
       "file": "polyline-dash.png"
     },
     "polyline-dev": {
@@ -1819,7 +1824,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:50.907Z",
+      "capturedAt": "2026-11-13T09:02:31.477Z",
       "file": "polyline-material-dev.png"
     },
     "polyline-volume-dev": {
@@ -1847,14 +1852,14 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:55.721Z",
+      "capturedAt": "2026-11-13T09:03:13.690Z",
       "file": "polylines-dev.png"
     },
     "polylines-on-3d-tiles": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:56.229Z",
+      "capturedAt": "2026-11-13T09:03:19.434Z",
       "file": "polylines-on-3d-tiles.png"
     },
     "polylines-on-terrain-dev": {
@@ -1889,14 +1894,14 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:04.538Z",
+      "capturedAt": "2026-11-13T09:03:06.959Z",
       "file": "rectangle.png"
     },
     "rectangle-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:05.991Z",
+      "capturedAt": "2026-11-13T09:03:43.731Z",
       "file": "rectangle-dev.png"
     },
     "resolution-scaling": {
@@ -1910,7 +1915,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:08.732Z",
+      "capturedAt": "2026-11-13T09:03:43.154Z",
       "file": "rectangle-outline-dev.png"
     },
     "rotatable-2d-map": {
@@ -1973,7 +1978,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:27.169Z",
+      "capturedAt": "2026-11-13T09:03:46.999Z",
       "file": "simple-polyline-dev.png"
     },
     "sphere-dev": {
@@ -1987,7 +1992,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:30.292Z",
+      "capturedAt": "2026-11-13T09:03:50.690Z",
       "file": "sphere-outline-dev.png"
     },
     "splitdirection": {
@@ -2071,7 +2076,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:49.942Z",
+      "capturedAt": "2026-11-13T09:03:52.981Z",
       "file": "timeline.png"
     },
     "terrain-entity-batching-dev": {
@@ -2099,7 +2104,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:53.912Z",
+      "capturedAt": "2026-11-13T09:04:18.142Z",
       "file": "vector-3d-tiles.png"
     },
     "viewerless": {
@@ -2155,7 +2160,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:42:07.971Z",
+      "capturedAt": "2026-11-13T09:04:01.443Z",
       "file": "wall-outline-dev.png"
     },
     "wall-dev": {
@@ -2169,7 +2174,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:42:08.841Z",
+      "capturedAt": "2026-11-13T09:04:08.859Z",
       "file": "washington-dc-2017.png"
     },
     "web-map-tile-service-with-time": {
@@ -2190,7 +2195,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:42:18.823Z",
+      "capturedAt": "2026-11-13T09:04:13.605Z",
       "file": "z-indexing-geometry.png"
     },
     "web-map-tile-service-picking": {

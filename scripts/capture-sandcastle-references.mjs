@@ -15,8 +15,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import zlib from 'node:zlib';
 import { chromium } from 'playwright';
-import { PNG } from 'pngjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -40,15 +40,67 @@ function parseArgs(argv) {
   return opts;
 }
 
-function brightRatio(pngBuf) {
-  const png = PNG.sync.read(pngBuf);
-  let bright = 0;
-  let total = 0;
-  for (let i = 0; i < png.data.length; i += 64) {
-    if (png.data[i] + png.data[i + 1] + png.data[i + 2] > 45) bright++;
-    total++;
+function analyzePng(pngBuf) {
+  let pos = 8, width = 0, height = 0, bpp = 4;
+  const idat = [];
+  while (pos + 8 <= pngBuf.length) {
+    const len = pngBuf.readUInt32BE(pos);
+    const type = pngBuf.toString('ascii', pos + 4, pos + 8);
+    const data = pngBuf.subarray(pos + 8, pos + 8 + len);
+    if (type === 'IHDR') {
+      width = data.readUInt32BE(0);
+      height = data.readUInt32BE(4);
+      bpp = data[9] === 2 ? 3 : 4;
+    } else if (type === 'IDAT') {
+      idat.push(data);
+    } else if (type === 'IEND') break;
+    pos += 12 + len;
   }
-  return total ? bright / total : 0;
+  const raw = zlib.inflateSync(Buffer.concat(idat));
+  const stride = width * bpp;
+  const prev = new Uint8Array(stride);
+  const curr = new Uint8Array(stride);
+  let bright = 0, grayLoading = 0, total = 0, off = 0;
+  for (let y = 0; y < height; y++) {
+    const filter = raw[off++];
+    for (let x = 0; x < stride; x++) {
+      const val = raw[off++];
+      const a = x >= bpp ? curr[x - bpp] : 0;
+      const b = prev[x];
+      const c = x >= bpp ? prev[x - bpp] : 0;
+      let recon = val;
+      if (filter === 1) recon = (val + a) & 0xff;
+      else if (filter === 2) recon = (val + b) & 0xff;
+      else if (filter === 3) recon = (val + ((a + b) >> 1)) & 0xff;
+      else if (filter === 4) {
+        const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c);
+        recon = (val + (pa <= pb && pa <= pc ? a : pb <= pc ? b : c)) & 0xff;
+      }
+      curr[x] = recon;
+    }
+    if ((y & 3) === 0) {
+      for (let x = 0; x < stride; x += bpp * 4) {
+        const r = curr[x], g = curr[x + 1], b = curr[x + 2];
+        if (r + g + b > 45) bright++;
+        if (Math.max(r, g, b) - Math.min(r, g, b) <= 10 && r >= 20 && r <= 75) grayLoading++;
+        total++;
+      }
+    }
+    prev.set(curr);
+  }
+  return {
+    bright: total ? bright / total : 0,
+    grayLoading: total ? grayLoading / total : 0,
+  };
+}
+
+function brightRatio(pngBuf) {
+  return analyzePng(pngBuf).bright;
+}
+
+function needsRecapture(pngBuf) {
+  const { bright, grayLoading } = analyzePng(pngBuf);
+  return bright < 0.04 || grayLoading > 0.85;
 }
 
 async function hideUiChrome(page) {
@@ -119,8 +171,9 @@ async function main() {
       }
 
       if (opts.recheckDark && fs.existsSync(outPath)) {
-        const ratio = brightRatio(fs.readFileSync(outPath));
-        if (ratio >= 0.04) {
+        const buf = fs.readFileSync(outPath);
+        if (!needsRecapture(buf)) {
+          const ratio = brightRatio(buf);
           completed++;
           console.log(`[${completed}/${ids.length}] ok (${(ratio * 100).toFixed(1)}% bright) ${id}`);
           continue;
@@ -145,36 +198,42 @@ async function main() {
 
       let status = 'ok';
       try {
-        await page.clock.setFixedTime(new Date('2023-12-25T14:00:00Z'));
+        await page.clock.install({ time: new Date('2023-12-25T14:00:00Z') });
+        await page.clock.resume();
         await page.goto(`${BASE_URL}/Apps/Sandcastle2/standalone.html?id=${encodeURIComponent(id)}`, { timeout: 30000 });
         let idleTicks = 0;
         for (let step = 0; step < 60; step++) {
-          await page.clock.runFor(250);
-          const loaded = await page.evaluate(() => {
-            const iframe = document.querySelector('iframe');
-            const doc = iframe?.contentDocument;
-            const text = doc?.body?.innerText || '';
-            return Boolean(doc && doc.readyState === 'complete' && !text.includes('Loading...'));
-          }).catch(() => false);
+          await page.waitForTimeout(250);
+          let loaded = false;
+          for (const frame of page.frames()) {
+            const u = frame.url();
+            if (!u || u === 'about:blank' || frame === page.mainFrame()) continue;
+            loaded = await frame.evaluate(() => {
+              const text = document.body?.innerText || '';
+              const hasCanvas = Boolean(document.querySelector('canvas'));
+              return document.readyState === 'complete' && hasCanvas && !text.includes('Loading...');
+            }).catch(() => false);
+            if (loaded) break;
+          }
           if (loaded && inFlight === 0) {
             idleTicks++;
-            if (idleTicks >= 6) break;
+            if (idleTicks >= 5) break;
           } else {
             idleTicks = 0;
           }
         }
         if (!opts.keepUi) await hideUiChrome(page);
-        await page.clock.runFor(250);
+        await page.waitForTimeout(400);
         let buf = await page.screenshot();
-        if (brightRatio(buf) < 0.04) {
+        if (needsRecapture(buf)) {
           for (let extra = 0; extra < 24; extra++) {
-            await page.clock.runFor(250);
+            await page.waitForTimeout(250);
             if (inFlight === 0 && extra >= 8) {
               const b2 = await page.screenshot();
-              if (brightRatio(b2) >= 0.04) { buf = b2; break; }
+              if (!needsRecapture(b2)) { buf = b2; break; }
             }
           }
-          if (brightRatio(buf) < 0.04) buf = await page.screenshot();
+          if (needsRecapture(buf)) buf = await page.screenshot();
         }
         fs.writeFileSync(outPath, buf);
         completed++;
