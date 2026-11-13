@@ -97,10 +97,10 @@ pub enum Shape {
     },
     Billboard {
         image: String,
-        #[serde(default = "billboard_size")]
-        width: f64,
-        #[serde(default = "billboard_size")]
-        height: f64,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        width: Option<f64>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        height: Option<f64>,
         #[serde(default = "unit_scale")]
         scale: f64,
         #[serde(default, rename = "pixelOffset")]
@@ -491,9 +491,6 @@ fn label_size() -> f32 {
 }
 fn point_size() -> f64 {
     1.
-}
-fn billboard_size() -> f64 {
-    64.
 }
 fn unit_scale() -> f64 {
     1.
@@ -2081,8 +2078,8 @@ fn decode_screen_or_model_packet(
             };
             Shape::Billboard {
                 image,
-                width: g.get("width").map(number).transpose()?.unwrap_or(64.),
-                height: g.get("height").map(number).transpose()?.unwrap_or(64.),
+                width: g.get("width").map(number).transpose()?,
+                height: g.get("height").map(number).transpose()?,
                 scale: g.get("scale").map(number).transpose()?.unwrap_or(1.),
                 pixel_offset: offset,
                 size_in_meters: g.get("sizeInMeters").map(boolean).transpose()?,

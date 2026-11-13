@@ -60,13 +60,11 @@ pub fn validate(e: &Entity) -> Result<(), String> {
                     );
                 }
             }
-            if !size(*width)
-                || !size(*height)
+            if width.is_some_and(|w| !size(w) || !size(w * scale))
+                || height.is_some_and(|h| !size(h) || !size(h * scale))
                 || !scale.is_finite()
                 || *scale <= 0.
                 || *scale > 64.
-                || !size(width * scale)
-                || !size(height * scale)
                 || pixel_offset
                     .iter()
                     .any(|x| !x.is_finite() || x.abs() > 4096.)
@@ -146,9 +144,9 @@ pub fn primitive(e: &Entity) -> Result<Primitive, String> {
                 let u1 = ((sx + sw) / tex_w) as f32;
                 let v0 = (sy / tex_h) as f32;
                 let v1 = ((sy + sh) / tex_h) as f32;
-                ([u0, u1, v0, v1], *sw, *sh)
+                ([u0, u1, v0, v1], width.unwrap_or(*sw), height.unwrap_or(*sh))
             } else {
-                ([0.0, 1.0, 0.0, 1.0], *width, *height)
+                ([0.0, 1.0, 0.0, 1.0], width.unwrap_or(tex_w), height.unwrap_or(tex_h))
             };
             material.textures[0] = Some(tex);
             (w * scale, h * scale, *pixel_offset, None, uv_box)

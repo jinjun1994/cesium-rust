@@ -133,8 +133,8 @@ fn distance_scale_pixel_diameter_and_fixed_offset() {
             ..
         } = &mut e.shape
         {
-            *width = 48.;
-            *height = 48.;
+            *width = Some(48.);
+            *height = Some(48.);
             *pixel_offset = [40., 20.];
         }
         e.screen.scale_by_distance = Some([40000., 2., 160000., 0.5]);
