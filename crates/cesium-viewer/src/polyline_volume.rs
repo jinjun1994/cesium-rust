@@ -357,7 +357,7 @@ pub fn primitive(
     let mut p = Primitive {
         vertices,
         indices,
-        transform: DMat4::from_translation(origin),
+        transform: DMat4::IDENTITY,
         material: Material {
             base_color: e.color,
             alpha_blend: e.color[3] < 1.0,
@@ -440,7 +440,7 @@ pub fn outline(
     Ok(Primitive {
         vertices,
         indices,
-        transform: DMat4::from_translation(origin),
+        transform: DMat4::IDENTITY,
         material: Material {
             base_color: crate::entity_material::linear(e.outline_color),
             alpha_blend: e.outline_color[3] < 1.0,
