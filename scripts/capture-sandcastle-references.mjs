@@ -16,6 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { PNG } from 'pngjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -26,16 +27,28 @@ const CATALOG_PATH = path.join(ROOT, 'tests/sandcastle/catalog.json');
 const BASE_URL = process.env.CESIUM_JS_URL || 'http://localhost:8080';
 
 function parseArgs(argv) {
-  const opts = { ids: null, offset: 0, limit: Infinity, skipExisting: false, keepUi: false, concurrency: 4 };
+  const opts = { ids: null, offset: 0, limit: Infinity, skipExisting: false, recheckDark: false, keepUi: false, concurrency: 4 };
   for (const arg of argv) {
     if (arg.startsWith('--ids=')) opts.ids = arg.slice(6).split(',').map(s => s.trim()).filter(Boolean);
     else if (arg.startsWith('--offset=')) opts.offset = Number(arg.slice(9)) || 0;
     else if (arg.startsWith('--limit=')) opts.limit = Number(arg.slice(8)) || Infinity;
     else if (arg.startsWith('--concurrency=')) opts.concurrency = Math.max(1, Number(arg.slice(14)) || 1);
     else if (arg === '--skip-existing') opts.skipExisting = true;
+    else if (arg === '--recheck-dark') opts.recheckDark = true;
     else if (arg === '--keep-ui') opts.keepUi = true;
   }
   return opts;
+}
+
+function brightRatio(pngBuf) {
+  const png = PNG.sync.read(pngBuf);
+  let bright = 0;
+  let total = 0;
+  for (let i = 0; i < png.data.length; i += 64) {
+    if (png.data[i] + png.data[i + 1] + png.data[i + 2] > 45) bright++;
+    total++;
+  }
+  return total ? bright / total : 0;
 }
 
 async function hideUiChrome(page) {
@@ -105,10 +118,23 @@ async function main() {
         continue;
       }
 
+      if (opts.recheckDark && fs.existsSync(outPath)) {
+        const ratio = brightRatio(fs.readFileSync(outPath));
+        if (ratio >= 0.04) {
+          completed++;
+          console.log(`[${completed}/${ids.length}] ok (${(ratio * 100).toFixed(1)}% bright) ${id}`);
+          continue;
+        }
+      }
+
       const context = await browser.newContext({ viewport: { width: 960, height: 540 }, deviceScaleFactor: 1 });
       const page = await context.newPage();
       const consoleErrors = [];
       const pageErrors = [];
+      let inFlight = 0;
+      page.on('request', () => { inFlight++; });
+      page.on('requestfinished', () => { inFlight = Math.max(0, inFlight - 1); });
+      page.on('requestfailed', () => { inFlight = Math.max(0, inFlight - 1); });
       page.on('console', m => {
         if (m.type() === 'error') {
           const text = m.text();
@@ -121,19 +147,38 @@ async function main() {
       try {
         await page.clock.setFixedTime(new Date('2023-12-25T14:00:00Z'));
         await page.goto(`${BASE_URL}/Apps/Sandcastle2/standalone.html?id=${encodeURIComponent(id)}`, { timeout: 30000 });
-        for (let t = 0; t < 4; t++) await page.clock.runFor(1000);
-        await page.waitForFunction(() => {
-          const iframe = document.querySelector('iframe');
-          const text = iframe?.contentDocument?.body?.innerText || '';
-          return iframe?.contentDocument?.readyState === 'complete' && !text.includes('Loading...');
-        }, { timeout: 15000 }).catch(() => {});
-        await page.waitForLoadState('networkidle', { timeout: 20000 }).catch(() => {});
-        for (let t = 0; t < 8; t++) await page.clock.runFor(500);
+        let idleTicks = 0;
+        for (let step = 0; step < 60; step++) {
+          await page.clock.runFor(250);
+          const loaded = await page.evaluate(() => {
+            const iframe = document.querySelector('iframe');
+            const doc = iframe?.contentDocument;
+            const text = doc?.body?.innerText || '';
+            return Boolean(doc && doc.readyState === 'complete' && !text.includes('Loading...'));
+          }).catch(() => false);
+          if (loaded && inFlight === 0) {
+            idleTicks++;
+            if (idleTicks >= 6) break;
+          } else {
+            idleTicks = 0;
+          }
+        }
         if (!opts.keepUi) await hideUiChrome(page);
-        await page.waitForTimeout(300);
-        await page.screenshot({ path: outPath });
+        await page.clock.runFor(250);
+        let buf = await page.screenshot();
+        if (brightRatio(buf) < 0.04) {
+          for (let extra = 0; extra < 24; extra++) {
+            await page.clock.runFor(250);
+            if (inFlight === 0 && extra >= 8) {
+              const b2 = await page.screenshot();
+              if (brightRatio(b2) >= 0.04) { buf = b2; break; }
+            }
+          }
+          if (brightRatio(buf) < 0.04) buf = await page.screenshot();
+        }
+        fs.writeFileSync(outPath, buf);
         completed++;
-        console.log(`[${completed}/${ids.length}] captured ${id} (errors: ${consoleErrors.length + pageErrors.length})`);
+        console.log(`[${completed}/${ids.length}] captured ${id} (bright: ${(brightRatio(buf) * 100).toFixed(1)}%, errors: ${consoleErrors.length + pageErrors.length})`);
       } catch (err) {
         status = 'error';
         consoleErrors.push(err.message);

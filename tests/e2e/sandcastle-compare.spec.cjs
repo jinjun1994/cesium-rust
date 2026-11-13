@@ -26,6 +26,7 @@ function selectCases() {
 const SELECTED_CASES = selectCases();
 
 test.describe('Sandcastle same-scene screenshot comparison', () => {
+  test.describe.configure({ mode: 'parallel' });
   let page;
   let pageErrors = [];
   const results = [];
@@ -65,61 +66,17 @@ test.describe('Sandcastle same-scene screenshot comparison', () => {
 
   test.afterAll(async () => {
     if (page) await page.context().close().catch(() => {});
-
-    let merged = results;
-    if (fs.existsSync(REPORT_JSON)) {
-      try {
-        const prev = JSON.parse(fs.readFileSync(REPORT_JSON, 'utf8'));
-        if (Array.isArray(prev.cases)) {
-          const byId = new Map(prev.cases.map(c => [c.id, c]));
-          for (const r of results) byId.set(r.id, r);
-          const order = new Map(ALL_CASES.map((c, i) => [c.id, i]));
-          merged = Array.from(byId.values()).sort((a, b) => (order.get(a.id) ?? 9999) - (order.get(b.id) ?? 9999));
-        }
-      } catch (_) {}
+    const outDir = path.join(ROOT, 'target/e2e-results');
+    fs.mkdirSync(outDir, { recursive: true });
+    const workerId = test.info().parallelIndex ?? process.pid;
+    const workerFile = path.join(outDir, `sandcastle-worker-${workerId}.json`);
+    let prev = [];
+    if (fs.existsSync(workerFile)) {
+      try { prev = JSON.parse(fs.readFileSync(workerFile, 'utf8')); } catch (_) {}
     }
-
-    const summary = {
-      generatedAt: new Date().toISOString(),
-      totalSelected: merged.length,
-      rustRendered: merged.filter(r => r.rustStatus === 'passed').length,
-      rustFailed: merged.filter(r => r.rustStatus === 'failed').length,
-      withReference: merged.filter(r => r.hasReference).length,
-      refMatchedWithin2Pct: merged.filter(r => r.hasReference && r.diffPixelRatio <= 0.02).length,
-      avgDiffPixelRatio: (() => {
-        const compared = merged.filter(r => r.hasReference && typeof r.diffPixelRatio === 'number');
-        return compared.length ? compared.reduce((s, r) => s + r.diffPixelRatio, 0) / compared.length : null;
-      })(),
-      avgRmse: (() => {
-        const compared = merged.filter(r => r.hasReference && typeof r.rmse === 'number');
-        return compared.length ? compared.reduce((s, r) => s + r.rmse, 0) / compared.length : null;
-      })(),
-      cases: merged,
-    };
-
-    fs.writeFileSync(REPORT_JSON, JSON.stringify(summary, null, 2) + '\n');
-
-    const lines = [
-      '# Sandcastle 同场景视觉对照报告',
-      '',
-      `- 生成时间: ${summary.generatedAt}`,
-      `- 测试案例数: ${summary.totalSelected}`,
-      `- Rust WebGPU 渲染成功: ${summary.rustRendered} / ${summary.totalSelected}`,
-      `- 已有原版 CesiumJS 基准图: ${summary.withReference}`,
-      `- 原版视觉误差 <= 2%: ${summary.refMatchedWithin2Pct} / ${summary.withReference}`,
-      ...(summary.avgDiffPixelRatio !== null ? [`- 平均像素差异率 (threshold=0.25): ${(summary.avgDiffPixelRatio * 100).toFixed(2)}%`] : []),
-      ...(summary.avgRmse !== null ? [`- 平均 RMSE: ${summary.avgRmse.toFixed(4)}`] : []),
-      '',
-      '| 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |',
-      '| --- | --- | --- | ---: | --- | ---: | ---: | --- |',
-    ];
-    for (const r of merged) {
-      const diffPct = r.hasReference && typeof r.diffPixelRatio === 'number' ? `${(r.diffPixelRatio * 100).toFixed(2)}%` : '-';
-      const rmse = r.hasReference && typeof r.rmse === 'number' ? r.rmse.toFixed(4) : '-';
-      const diffImg = r.diffImage ? `[diff](${path.relative(path.join(ROOT, 'docs'), r.diffImage)})` : '-';
-      lines.push(`| ${r.id} | ${r.format} | ${r.rustStatus} | ${r.visiblePixels ?? 0} | ${r.hasReference ? 'yes' : 'no'} | ${diffPct} | ${rmse} | ${diffImg} |`);
-    }
-    fs.writeFileSync(REPORT_MD, lines.join('\n') + '\n');
+    const byId = new Map(prev.map(r => [r.id, r]));
+    for (const r of results) byId.set(r.id, r);
+    fs.writeFileSync(workerFile, JSON.stringify(Array.from(byId.values())));
   });
 
   for (const entry of SELECTED_CASES) {

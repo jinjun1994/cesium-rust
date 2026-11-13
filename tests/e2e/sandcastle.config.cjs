@@ -9,7 +9,9 @@ module.exports = defineConfig({
   testDir: __dirname,
   testMatch: 'sandcastle-compare.spec.cjs',
   outputDir: '../../target/e2e-results/sandcastle',
-  workers: 1,
+  workers: process.env.SANDCASTLE_WORKERS ? Number(process.env.SANDCASTLE_WORKERS) : 4,
+  fullyParallel: true,
+  globalTeardown: path.join(__dirname, 'sandcastle-teardown.cjs'),
   timeout: 120000,
   updateSnapshots: 'none',
   use: {

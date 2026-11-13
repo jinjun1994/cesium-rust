@@ -76,17 +76,17 @@ window.waitFrames = (count = 4) => new Promise(resolve => {
   requestAnimationFrame(step);
 });
 
-window.waitSettled = async (maxWaitMs = 8000) => {
+window.waitSettled = async (maxWaitMs = 4500) => {
   const start = performance.now();
-  await window.waitFrames(4);
+  await window.waitFrames(2);
   while (performance.now() - start < maxWaitMs) {
     const d = viewer.diagnostics;
     if (d.imageryPending === 0 && d.tilePending === 0 && d.terrainPending === 0) {
-      await window.waitFrames(3);
+      await window.waitFrames(2);
       const d2 = viewer.diagnostics;
       if (d2.imageryPending === 0 && d2.tilePending === 0 && d2.terrainPending === 0) break;
     }
-    await new Promise(r => setTimeout(r, 80));
+    await new Promise(r => setTimeout(r, 60));
   }
 };
 
@@ -132,7 +132,11 @@ window.runSandcastleCase = async (id) => {
 
   if (override) {
     if (override.terrain) {
-      await viewer.loadWorldTerrain(ionToken);
+      try {
+        await viewer.loadWorldTerrain(ionToken);
+      } catch (err) {
+        console.warn('Terrain fallback:', err?.message || err);
+      }
     }
     if (override.tileset) {
       if (override.tileset.ionAssetId) {
@@ -172,7 +176,7 @@ window.runSandcastleCase = async (id) => {
     } else if (geoId) {
       viewer.focusGeoJson(geoId);
     }
-    await window.waitSettled(10000);
+    await window.waitSettled(5500);
     return {
       id: entry.id,
       format: entry.format,
