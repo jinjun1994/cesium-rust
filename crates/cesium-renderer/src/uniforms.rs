@@ -11,6 +11,7 @@ pub struct GlobalUniform {
     pub projection: [[f32; 4]; 4],
     pub sun_direction_eye: [f32; 4],
     pub viewport_exposure: [f32; 4],
+    pub sky_zenith_eye: [f32; 4],
 }
 
 #[repr(C, align(16))]
@@ -37,7 +38,7 @@ pub struct MaterialUniform {
     pub pattern: [f32; 4],
 }
 
-const _: () = assert!(std::mem::size_of::<GlobalUniform>() == 96);
+const _: () = assert!(std::mem::size_of::<GlobalUniform>() == 112);
 const _: () = assert!(std::mem::size_of::<ObjectUniform>() == 144);
 const _: () = assert!(std::mem::size_of::<MaterialUniform>() == 128);
 
@@ -181,7 +182,7 @@ mod tests {
 
     #[test]
     fn uniform_sizes_and_alignments() {
-        assert_eq!(std::mem::size_of::<GlobalUniform>(), 96);
+        assert_eq!(std::mem::size_of::<GlobalUniform>(), 112);
         assert_eq!(std::mem::size_of::<ObjectUniform>(), 144);
         assert_eq!(std::mem::size_of::<MaterialUniform>(), 128);
     }

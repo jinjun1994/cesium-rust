@@ -1350,6 +1350,7 @@ pub struct Renderer {
     color_sampler: wgpu::Sampler,
     tile_sampler: wgpu::Sampler,
     pipeline_cache: PipelineCache,
+    sky_pipeline: wgpu::RenderPipeline,
     depth: wgpu::TextureView,
     pick_texture: wgpu::Texture,
     pick_view: wgpu::TextureView,
@@ -1442,7 +1443,8 @@ impl Renderer {
             return Err(RenderError("baseline requires an sRGB color target".into()));
         }
 
-        let gl = uniform_layout(&device, 96, false);
+        let global_size = std::mem::size_of::<GlobalUniform>() as u64;
+        let gl = uniform_layout(&device, global_size, false);
         let ol = uniform_layout(&device, 144, true);
         let ml = material_layout(&device);
 
@@ -1476,11 +1478,11 @@ impl Renderer {
 
         let global_buffer = device.create_buffer(&wgpu::BufferDescriptor {
             label: Some("global uniforms"),
-            size: 96,
+            size: global_size,
             usage: wgpu::BufferUsages::UNIFORM | wgpu::BufferUsages::COPY_DST,
             mapped_at_creation: false,
         });
-        let global_group = uniform_group(&device, &gl, &global_buffer, 96);
+        let global_group = uniform_group(&device, &gl, &global_buffer, global_size);
 
         // Dynamically paged uniform manager
         let paged_uniforms = PagedObjectUniforms::new(&device, &ol, DEFAULT_PAGE_CAPACITY);
@@ -1497,6 +1499,46 @@ impl Renderer {
         });
 
         let pipeline_cache = PipelineCache::build(&device, &shader, &layout, format);
+        let sky_shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
+            label: Some("sky shader"),
+            source: wgpu::ShaderSource::Wgsl(include_str!("shaders/sky.wgsl").into()),
+        });
+        let sky_layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
+            label: Some("sky layout"),
+            bind_group_layouts: &[Some(&gl)],
+            immediate_size: 0,
+        });
+        let sky_pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
+            label: Some("sky pipeline"),
+            layout: Some(&sky_layout),
+            vertex: wgpu::VertexState {
+                module: &sky_shader,
+                entry_point: Some("vs_sky"),
+                compilation_options: Default::default(),
+                buffers: &[],
+            },
+            fragment: Some(wgpu::FragmentState {
+                module: &sky_shader,
+                entry_point: Some("fs_sky"),
+                compilation_options: Default::default(),
+                targets: &[Some(wgpu::ColorTargetState {
+                    format,
+                    blend: None,
+                    write_mask: wgpu::ColorWrites::ALL,
+                })],
+            }),
+            primitive: wgpu::PrimitiveState::default(),
+            depth_stencil: Some(wgpu::DepthStencilState {
+                format: wgpu::TextureFormat::Depth32Float,
+                depth_write_enabled: Some(false),
+                depth_compare: Some(wgpu::CompareFunction::Always),
+                stencil: Default::default(),
+                bias: Default::default(),
+            }),
+            multisample: Default::default(),
+            multiview_mask: None,
+            cache: None,
+        });
 
         let dep = depth(&device, width, height);
         let pd = depth(&device, width, height);
@@ -1528,6 +1570,7 @@ impl Renderer {
             color_sampler,
             tile_sampler,
             pipeline_cache,
+            sky_pipeline,
             depth: dep,
             pick_texture: pt,
             pick_view: pv,
@@ -2015,6 +2058,10 @@ impl Renderer {
             .as_vec3()
             .extend(0.0)
             .to_array();
+        let zenith_eye = (camera.camera_to_ecef.transpose()
+            * camera.eye.try_normalize().unwrap_or(DVec3::Z))
+        .as_vec3();
+        let altitude = (camera.eye.length() - 6_378_137.0).max(0.0) as f32;
         let global = GlobalUniform {
             projection: camera
                 .projection()
@@ -2022,6 +2069,7 @@ impl Renderer {
                 .to_cols_array_2d(),
             sun_direction_eye: sun,
             viewport_exposure: [self.width as f32, self.height as f32, 1.0, 0.0],
+            sky_zenith_eye: [zenith_eye.x, zenith_eye.y, zenith_eye.z, altitude],
         };
         self.queue
             .write_buffer(&self.global_buffer, 0, bytemuck::bytes_of(&global));
@@ -2281,6 +2329,10 @@ impl Renderer {
             pass.set_scissor_rect(x, y, 1, 1);
         }
         pass.set_bind_group(0, &self.global_group, &[]);
+        if !pick {
+            pass.set_pipeline(&self.sky_pipeline);
+            pass.draw(0..3, 0..1);
+        }
         for (i, m) in draws.iter().enumerate() {
             let key = PipelineKey {
                 pick,
