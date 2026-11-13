@@ -124,7 +124,12 @@ window.runSandcastleCase = async (id) => {
     viewer.setImageryTemplate('/assets/NaturalEarthII/{z}/{x}/{reverseY}.jpg', true, 2, 'Natural Earth II');
     worldImageryActive = false;
   } else {
+    if (id === 'natural-earth-ii') {
+    viewer.setImageryTemplate('/assets/NaturalEarthII/{z}/{x}/{reverseY}.jpg', true, 2, 'Natural Earth II');
+    worldImageryActive = false;
+  } else {
     await ensureWorldImagery();
+  }
   }
 
   const sandcastlePageUrl = new URL('/bindings/web/sandcastle.html', location.href);
@@ -197,7 +202,7 @@ window.runSandcastleCase = async (id) => {
       viewer.setClock({ ...override.clock, shouldAnimate: false });
     }
     applyOverrideCamera(override.camera, geoId, !override.tileset);
-    await window.waitSettled(5500);
+    await window.waitSettled(override.tileset ? 12000 : 5500);
     return {
       id: entry.id,
       format: entry.format,
