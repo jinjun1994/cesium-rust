@@ -282,14 +282,18 @@ fn upload_entity(
     current_time: f64,
 ) -> Result<ResidentEntity, RenderError> {
     let mut prims = spec.primitives().map_err(RenderError)?;
-    let mut r_sq = 0.0f64;
+    let mut min = DVec3::splat(f64::INFINITY);
+    let mut max = DVec3::splat(f64::NEG_INFINITY);
+    let mut any = false;
     for p in &prims {
         for v in &p.vertices {
             let pt = p.transform.transform_point3(DVec3::from_array(v.position.map(f64::from)));
-            r_sq = r_sq.max(pt.length_squared());
+            min = min.min(pt);
+            max = max.max(pt);
+            any = true;
         }
     }
-    let model_radius = r_sq.sqrt();
+    let model_radius = if any { (max - min).length() * 0.5 } else { 0.0 };
     let model = spec.model(current_time);
     let base_model = model.unwrap_or(DMat4::IDENTITY);
     let first = prims.remove(0);
