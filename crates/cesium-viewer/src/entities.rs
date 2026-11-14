@@ -1246,7 +1246,7 @@ impl Shape {
     }
 }
 pub fn decode(bytes: &[u8]) -> Result<Vec<Entity>, String> {
-    if bytes.len() > 8 * 1024 * 1024 {
+    if bytes.len() > 32 * 1024 * 1024 {
         return Err("entity input limit".into());
     }
     let entities: Vec<Entity> = serde_json::from_slice(bytes).map_err(|e| e.to_string())?;
@@ -2300,7 +2300,7 @@ fn decode_screen_or_model_packet(
     })
 }
 pub fn czml(bytes: &[u8]) -> Result<(Vec<Entity>, crate::clock::Clock), String> {
-    if bytes.len() > 8 * 1024 * 1024 {
+    if bytes.len() > 32 * 1024 * 1024 {
         return Err("CZML input limit".into());
     }
     let mut packets: Vec<Value> = serde_json::from_slice(bytes).map_err(|e| e.to_string())?;

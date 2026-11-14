@@ -438,12 +438,360 @@
     },
     "entities": [
       {
-        "id": "bloom-model",
+        "id": "bloom-model-0",
         "name": "bloom",
         "positionDegrees": [
-          -123.0744619,
+          -122.99875,
           44.0503706,
-          0.0
+          100.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "bloom-model-1",
+        "name": "bloom",
+        "positionDegrees": [
+          -122.9985,
+          44.0503706,
+          100.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "bloom-model-2",
+        "name": "bloom",
+        "positionDegrees": [
+          -122.99825,
+          44.0503706,
+          100.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "bloom-model-3",
+        "name": "bloom",
+        "positionDegrees": [
+          -122.998,
+          44.0503706,
+          100.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "bloom-model-4",
+        "name": "bloom",
+        "positionDegrees": [
+          -122.99775,
+          44.0503706,
+          100.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "bloom-model-5",
+        "name": "bloom",
+        "positionDegrees": [
+          -122.9975,
+          44.0503706,
+          100.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "bloom-model-6",
+        "name": "bloom",
+        "positionDegrees": [
+          -122.99725000000001,
+          44.0503706,
+          100.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "bloom-model-7",
+        "name": "bloom",
+        "positionDegrees": [
+          -122.997,
+          44.0503706,
+          100.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "bloom-model-8",
+        "name": "bloom",
+        "positionDegrees": [
+          -122.99675,
+          44.0503706,
+          100.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "bloom-model-9",
+        "name": "bloom",
+        "positionDegrees": [
+          -122.9965,
+          44.0503706,
+          100.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "bloom-model-10",
+        "name": "bloom",
+        "positionDegrees": [
+          -122.99625,
+          44.0503706,
+          100.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "bloom-model-11",
+        "name": "bloom",
+        "positionDegrees": [
+          -122.996,
+          44.0503706,
+          100.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "bloom-model-12",
+        "name": "bloom",
+        "positionDegrees": [
+          -122.99575,
+          44.0503706,
+          100.0
         ],
         "shape": {
           "type": "model",
@@ -2030,12 +2378,360 @@
     },
     "entities": [
       {
-        "id": "depth-of-field-model",
+        "id": "depth-of-field-model-0",
         "name": "depth-of-field",
         "positionDegrees": [
-          -123.0744619,
+          -122.99875,
           44.0503706,
-          0.0
+          100.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "depth-of-field-model-1",
+        "name": "depth-of-field",
+        "positionDegrees": [
+          -122.9985,
+          44.0503706,
+          100.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "depth-of-field-model-2",
+        "name": "depth-of-field",
+        "positionDegrees": [
+          -122.99825,
+          44.0503706,
+          100.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "depth-of-field-model-3",
+        "name": "depth-of-field",
+        "positionDegrees": [
+          -122.998,
+          44.0503706,
+          100.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "depth-of-field-model-4",
+        "name": "depth-of-field",
+        "positionDegrees": [
+          -122.99775,
+          44.0503706,
+          100.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "depth-of-field-model-5",
+        "name": "depth-of-field",
+        "positionDegrees": [
+          -122.9975,
+          44.0503706,
+          100.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "depth-of-field-model-6",
+        "name": "depth-of-field",
+        "positionDegrees": [
+          -122.99725000000001,
+          44.0503706,
+          100.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "depth-of-field-model-7",
+        "name": "depth-of-field",
+        "positionDegrees": [
+          -122.997,
+          44.0503706,
+          100.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "depth-of-field-model-8",
+        "name": "depth-of-field",
+        "positionDegrees": [
+          -122.99675,
+          44.0503706,
+          100.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "depth-of-field-model-9",
+        "name": "depth-of-field",
+        "positionDegrees": [
+          -122.9965,
+          44.0503706,
+          100.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "depth-of-field-model-10",
+        "name": "depth-of-field",
+        "positionDegrees": [
+          -122.99625,
+          44.0503706,
+          100.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "depth-of-field-model-11",
+        "name": "depth-of-field",
+        "positionDegrees": [
+          -122.996,
+          44.0503706,
+          100.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "depth-of-field-model-12",
+        "name": "depth-of-field",
+        "positionDegrees": [
+          -122.99575,
+          44.0503706,
+          100.0
         ],
         "shape": {
           "type": "model",
@@ -2592,7 +3288,19 @@
           1.0
         ]
       }
-    ]
+    ],
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -75.15904376732753,
+          39.978626677215395,
+          100.00078283343464
+        ],
+        "heading": 1.5707831992704129,
+        "pitch": -0.7854138200320571,
+        "roll": 0.0
+      }
+    }
   },
   "particle-system-fireworks": {
     "particles": [

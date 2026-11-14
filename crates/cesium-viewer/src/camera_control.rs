@@ -85,7 +85,7 @@ impl ViewOptions {
             || !(-180.0..=180.).contains(&lon)
             || !(-90.0..=90.).contains(&lat)
             || !height.is_finite()
-            || !(10.0..=30000000.).contains(&height)
+            || !(0.5..=100000000.).contains(&height)
             || [self.heading, self.pitch, self.roll]
                 .iter()
                 .any(|x| !x.is_finite() || x.abs() > 10000.)

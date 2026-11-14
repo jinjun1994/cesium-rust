@@ -49,5 +49,5 @@ export async function hydrateImages(value, base, read, signal) {
   }));}catch(e){active.abort();throw e;}finally{signal?.removeEventListener('abort',abort);}
   for(const ref of refs)if(cache.has(ref.image))ref.image=cache.get(ref.image);
   for(const ref of modelRefs)if(cache.has(ref.obj[ref.key]))ref.obj[ref.key]=cache.get(ref.obj[ref.key]);
-  if(new TextEncoder().encode(JSON.stringify(copy)).byteLength>8*1024*1024)throw Error('hydrated input byte limit');return copy;
+  if(new TextEncoder().encode(JSON.stringify(copy)).byteLength>32*1024*1024)throw Error('hydrated input byte limit');return copy;
 }

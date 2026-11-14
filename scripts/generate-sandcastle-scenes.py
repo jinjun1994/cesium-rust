@@ -556,6 +556,38 @@ def main():
                     if h_val is not None and p_val is not None and r_val is not None:
                         ent["headingPitchRoll"] = [h_val, p_val, r_val]
                 scene["entities"] = [ent]
+                nb_m = re.search(r"numberOfBalloons\s*=\s*(\d+)", src)
+                il_m = re.search(r"initialLon\s*=\s*([+-]?[0-9.]+)", src)
+                li_m = re.search(r"lonIncrement\s*=\s*([+-]?[0-9.]+)", src)
+                la_m = re.search(r"\blat\s*=\s*([+-]?[0-9.]+)", src)
+                ht_m = re.search(r"\bheight\s*=\s*([+-]?[0-9.]+)", src)
+                if nb_m and il_m and li_m and la_m and ht_m:
+                    n_b = int(nb_m.group(1))
+                    lon0, dlon, lat0, h0 = float(il_m.group(1)), float(li_m.group(1)), float(la_m.group(1)), float(ht_m.group(1))
+                    scene["entities"] = [
+                        {**ent, "id": f"{vid}-model-{i}", "positionDegrees": [lon0 + i * dlon, lat0, h0]}
+                        for i in range(n_b)
+                    ]
+                if not cam:
+                    vf_m = re.search(r"viewFrom\s*:\s*new\s+Cesium\.Cartesian3\(\s*([^,]+),\s*([^,]+),\s*([^,)]+)\s*,?\s*\)", src)
+                    if vf_m:
+                        ox, oy, oz = eval_num(vf_m.group(1)), eval_num(vf_m.group(2)), eval_num(vf_m.group(3))
+                        if all(v is not None for v in (ox, oy, oz)):
+                            tx, ty, tz = degrees_to_ecef(*pos)
+                            lon_r, lat_r = math.radians(pos[0]), math.radians(pos[1])
+                            sl, cl, so, co = math.sin(lat_r), math.cos(lat_r), math.sin(lon_r), math.cos(lon_r)
+                            ex = tx + (-so * ox - sl * co * oy + cl * co * oz)
+                            ey = ty + (co * ox - sl * so * oy + cl * so * oz)
+                            ez = tz + (cl * oy + sl * oz)
+                            heading, pitch = dir_to_hp((ex, ey, ez), (tx - ex, ty - ey, tz - ez))
+                            cam = {
+                                "setView": {
+                                    "destinationDegrees": ecef_to_degrees(ex, ey, ez),
+                                    "heading": heading,
+                                    "pitch": pitch,
+                                    "roll": 0.0,
+                                }
+                            }
                 counts["model"] += 1
 
         # 3. GeoJSON (skip TopoJSON)
