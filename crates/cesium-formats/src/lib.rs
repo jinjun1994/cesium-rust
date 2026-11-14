@@ -620,7 +620,7 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
         )));
     }
     let mut instance_positions: Vec<DVec3> = Vec::new();
-    let (glb, rtc_center, metadata, batch_length, metadata_bytes) = if data.starts_with(b"i3dm") {
+    let (glb, mut rtc_center, metadata, batch_length, metadata_bytes) = if data.starts_with(b"i3dm") {
         check_input(data, limits)?;
         if data.len() < 32 || u32_at(data, 4)? != 1 {
             return Err(invalid("i3dm header"));
@@ -734,6 +734,17 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
     } else {
         parse_glb(glb, limits)?
     };
+    if rtc_center == DVec3::ZERO {
+        if let Some(center) = container
+            .json
+            .get("extensions")
+            .and_then(|e| e.get("CESIUM_RTC"))
+            .and_then(|r| r.get("center"))
+            .and_then(|v| finite_vec3(v).ok())
+        {
+            rtc_center = center;
+        }
+    }
     // Historical b3dm used BATCHID before glTF custom attributes required an
     // underscore. Normalize only that legacy semantic before glTF validation.
     let mut normalized = json_gltf;
@@ -769,7 +780,9 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
         None
     };
     let g = gltf::Gltf::from_slice(normalized_json.as_deref().unwrap_or(glb))?;
-    if g.extensions_required().next().is_some() {
+    if g.extensions_required()
+        .any(|ext| ext != "CESIUM_RTC" && ext != "KHR_materials_unlit")
+    {
         return Err(DecodeError::Unsupported("required glTF extensions".into()));
     }
     if g.buffers()

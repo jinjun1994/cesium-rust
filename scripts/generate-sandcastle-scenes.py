@@ -255,6 +255,8 @@ def extract_camera(src):
                     "range": r if (r is not None and r >= 10.0) else 0.0,
                 }
             }
+    if "camera.flyHome(" in cam_src:
+        return "default"
     return None
 
 

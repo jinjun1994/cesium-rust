@@ -1023,6 +1023,9 @@
       "url": "/tests/SampleData/simplestyles.geojson"
     }
   },
+  "kml": {
+    "camera": "default"
+  },
   "gpx": {
     "terrain": true
   },
@@ -1060,7 +1063,8 @@
           1.0
         ]
       }
-    ]
+    ],
+    "camera": "default"
   },
   "ground-polyline-material-dev": {
     "terrain": true
@@ -3881,7 +3885,8 @@
     "terrain": true,
     "tileset": {
       "ionAssetId": 40866
-    }
+    },
+    "camera": "default"
   },
   "shadows-dev": {
     "terrain": true,

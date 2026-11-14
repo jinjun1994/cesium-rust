@@ -250,13 +250,20 @@ impl Tileset {
         let mut s = self.select_node(self.root, camera, max_sse);
         s.requests.sort_unstable();
         s.requests.dedup();
+        s.requests.sort_by(|&a, &b| {
+            let da = (self.tiles[a].bounds.center.distance(camera.eye) - self.tiles[a].bounds.radius)
+                .max(0.0);
+            let db = (self.tiles[b].bounds.center.distance(camera.eye) - self.tiles[b].bounds.radius)
+                .max(0.0);
+            da.total_cmp(&db)
+        });
         s.retain.sort_unstable();
         s.retain.dedup();
         s
     }
     fn select_node(&self, id: usize, camera: Camera, max_sse: f64) -> Selection {
         let t = &self.tiles[id];
-        if !camera.visible(t.bounds) {
+        if !camera.visible(t.bounds) || !horizon_visible(t.bounds, camera) {
             return Selection::complete();
         }
         let own = t.uri.is_some();
@@ -405,6 +412,21 @@ fn parse_bounds(v: &Value, m: DMat4) -> Result<Sphere, DecodeError> {
         Ok(region_sphere(a))
     }
 }
+fn horizon_visible(b: Sphere, c: Camera) -> bool {
+    let center_len = b.center.length();
+    let eye_len = c.eye.length();
+    if center_len < 6_000_000.0 || eye_len <= cesium_math::WGS84_B || b.radius >= 2_000_000.0 {
+        return true;
+    }
+    let horizon = (cesium_math::WGS84_B / eye_len).clamp(0.0, 1.0).acos();
+    let angle = (b.radius / center_len).clamp(0.0, 1.0).asin();
+    let sep = (b.center / center_len)
+        .dot(c.eye / eye_len)
+        .clamp(-1.0, 1.0)
+        .acos();
+    sep <= horizon + angle + 0.05
+}
+
 // Interval bounds enclose every WGS84 position, including curved region interiors.
 // Region coordinates are ECEF and intentionally ignore the tile transform.
 fn region_sphere(a: [f64; 6]) -> Sphere {
