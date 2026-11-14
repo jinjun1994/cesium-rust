@@ -436,6 +436,8 @@ pub struct Entity {
     pub model_matrix: Option<[f64; 16]>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub orientation: Option<[f64; 4]>,
+    #[serde(default, rename = "headingPitchRoll", skip_serializing_if = "Option::is_none")]
+    pub heading_pitch_roll: Option<[f64; 3]>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub surface_appearance: Option<SurfaceAppearance>,
     #[serde(default)]
@@ -570,6 +572,14 @@ impl Entity {
         }
         let c = Cartographic::from_ecef(p).ok()?;
         let mut m = c.enu_to_ecef();
+        if let Some([h, pitch, r]) = self.heading_pitch_roll {
+            if h.is_finite() && pitch.is_finite() && r.is_finite() {
+                let q = DQuat::from_rotation_z(-h)
+                    * DQuat::from_rotation_y(-pitch)
+                    * DQuat::from_rotation_x(r);
+                m = m * DMat4::from_quat(q);
+            }
+        }
         m.w_axis = p.extend(1.);
         Some(m)
     }
@@ -1617,6 +1627,7 @@ fn geographic_packet(packet: &Value, key: &str) -> Result<Entity, String> {
         z_index,
         model_matrix: None,
         orientation: None,
+        heading_pitch_roll: None,
         surface_appearance: None,
         position_degrees: None,
         samples: vec![],
@@ -2235,6 +2246,7 @@ fn decode_screen_or_model_packet(
         z_index,
         model_matrix: None,
         orientation,
+        heading_pitch_roll: None,
         surface_appearance: None,
         position_degrees,
         samples,
@@ -2501,6 +2513,7 @@ mod tests {
             name: "".into(),
             model_matrix: None,
             orientation: None,
+        heading_pitch_roll: None,
             surface_appearance: None,
             position_degrees: None,
             z_index: 0,
@@ -2989,6 +3002,7 @@ mod tests {
                 std::f64::consts::FRAC_1_SQRT_2,
                 std::f64::consts::FRAC_1_SQRT_2,
             ]),
+            heading_pitch_roll: None,
             surface_appearance: None,
             samples: vec![],
             shape: Shape::Model {
@@ -3233,6 +3247,7 @@ mod tests {
             z_index: 0,
             model_matrix: None,
             orientation: Some([0.0, 0.0, 0.3826834323650898, 0.9238795325112867]),
+            heading_pitch_roll: None,
             surface_appearance: None,
             samples: vec![],
             shape: Shape::Model {

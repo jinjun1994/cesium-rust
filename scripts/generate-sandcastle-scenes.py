@@ -257,18 +257,26 @@ def main():
                 }
                 if max_scale is not None:
                     shape["maximumScale"] = max_scale
-                scene["entities"] = [
-                    {
-                        "id": f"{vid}-model",
-                        "name": vid,
-                        "positionDegrees": pos,
-                        "shape": shape,
-                        "color": [1.0, 1.0, 1.0, 1.0],
-                        "fill": True,
-                        "outline": False,
-                        "outlineColor": [0.0, 0.0, 0.0, 1.0],
-                    }
-                ]
+                ent = {
+                    "id": f"{vid}-model",
+                    "name": vid,
+                    "positionDegrees": pos,
+                    "shape": shape,
+                    "color": [1.0, 1.0, 1.0, 1.0],
+                    "fill": True,
+                    "outline": False,
+                    "outlineColor": [0.0, 0.0, 0.0, 1.0],
+                }
+                hm = re.search(r"\bheading\s*=\s*([^;\n]+)", src)
+                pm = re.search(r"\bpitch\s*=\s*([^;\n]+)", src)
+                rm = re.search(r"\broll\s*=\s*([^;\n]+)", src)
+                if hm or pm or rm:
+                    h_val = eval_num(hm.group(1)) if hm else 0.0
+                    p_val = eval_num(pm.group(1)) if pm else 0.0
+                    r_val = eval_num(rm.group(1)) if rm else 0.0
+                    if h_val is not None and p_val is not None and r_val is not None:
+                        ent["headingPitchRoll"] = [h_val, p_val, r_val]
+                scene["entities"] = [ent]
                 counts["model"] += 1
 
         # 3. GeoJSON (skip TopoJSON)
@@ -285,8 +293,6 @@ def main():
             scene["camera"] = cam
         elif cam and "tileset" in scene:
             scene["camera"] = cam
-        elif "entities" in scene and "trackedEntity" in src:
-            scene["camera"] = {"lookOffset": {"heading": -0.785398, "pitch": -0.32175, "range": 0.0}}
         elif (
             "tileset" not in scene
             and "entities" not in scene

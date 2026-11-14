@@ -31,6 +31,11 @@
           0.0,
           0.0,
           1.0
+        ],
+        "headingPitchRoll": [
+          2.356194490192345,
+          0.0,
+          0.0
         ]
       }
     ]
@@ -72,16 +77,14 @@
           0.0,
           0.0,
           1.0
+        ],
+        "headingPitchRoll": [
+          2.356194490192345,
+          0.0,
+          0.0
         ]
       }
-    ],
-    "camera": {
-      "lookOffset": {
-        "heading": -0.785398,
-        "pitch": -0.32175,
-        "range": 0.0
-      }
-    }
+    ]
   },
   "3d-models-coloring": {
     "entities": [
@@ -113,16 +116,14 @@
           0.0,
           0.0,
           1.0
+        ],
+        "headingPitchRoll": [
+          2.356194490192345,
+          0.0,
+          0.0
         ]
       }
-    ],
-    "camera": {
-      "lookOffset": {
-        "heading": -0.785398,
-        "pitch": -0.32175,
-        "range": 0.0
-      }
-    }
+    ]
   },
   "3d-models-dev": {
     "entities": [
@@ -192,6 +193,11 @@
           0.0,
           0.0,
           1.0
+        ],
+        "headingPitchRoll": [
+          4.014257279586958,
+          -0.3490658503988659,
+          0.0
         ]
       }
     ]
@@ -225,6 +231,11 @@
           0.0,
           0.0,
           1.0
+        ],
+        "headingPitchRoll": [
+          4.014257279586958,
+          -0.3490658503988659,
+          0.0
         ]
       }
     ]
@@ -347,14 +358,7 @@
           1.0
         ]
       }
-    ],
-    "camera": {
-      "lookOffset": {
-        "heading": -0.785398,
-        "pitch": -0.32175,
-        "range": 0.0
-      }
-    }
+    ]
   },
   "localtofixedframe": {
     "entities": [
@@ -385,6 +389,11 @@
           0.0,
           0.0,
           1.0
+        ],
+        "headingPitchRoll": [
+          1.5707963267948966,
+          0.0,
+          0.0
         ]
       }
     ]
@@ -472,16 +481,14 @@
           0.0,
           0.0,
           1.0
+        ],
+        "headingPitchRoll": [
+          2.356194490192345,
+          0.0,
+          0.0
         ]
       }
-    ],
-    "camera": {
-      "lookOffset": {
-        "heading": -0.785398,
-        "pitch": -0.32175,
-        "range": 0.0
-      }
-    }
+    ]
   },
   "cardboard": {
     "terrain": true,
@@ -629,14 +636,7 @@
           1.0
         ]
       }
-    ],
-    "camera": {
-      "lookOffset": {
-        "heading": -0.785398,
-        "pitch": -0.32175,
-        "range": 0.0
-      }
-    }
+    ]
   },
   "clustering": {
     "camera": "default"
@@ -683,14 +683,7 @@
           1.0
         ]
       }
-    ],
-    "camera": {
-      "lookOffset": {
-        "heading": -0.785398,
-        "pitch": -0.32175,
-        "range": 0.0
-      }
-    }
+    ]
   },
   "ground-polyline-material-dev": {
     "terrain": true
@@ -750,14 +743,7 @@
           1.0
         ]
       }
-    ],
-    "camera": {
-      "lookOffset": {
-        "heading": -0.785398,
-        "pitch": -0.32175,
-        "range": 0.0
-      }
-    }
+    ]
   },
   "atmosphere": {
     "terrain": true,
@@ -1546,14 +1532,7 @@
           1.0
         ]
       }
-    ],
-    "camera": {
-      "lookOffset": {
-        "heading": -0.785398,
-        "pitch": -0.32175,
-        "range": 0.0
-      }
-    }
+    ]
   },
   "classification": {
     "terrain": true,
@@ -1627,14 +1606,7 @@
           1.0
         ]
       }
-    ],
-    "camera": {
-      "lookOffset": {
-        "heading": -0.785398,
-        "pitch": -0.32175,
-        "range": 0.0
-      }
-    }
+    ]
   },
   "custom-post-process": {
     "entities": [
@@ -1667,14 +1639,7 @@
           1.0
         ]
       }
-    ],
-    "camera": {
-      "lookOffset": {
-        "heading": -0.785398,
-        "pitch": -0.32175,
-        "range": 0.0
-      }
-    }
+    ]
   },
   "custom-primitive-dev": {
     "camera": {
@@ -1884,6 +1849,11 @@
           0.0,
           0.0,
           1.0
+        ],
+        "headingPitchRoll": [
+          -0.2617993877991494,
+          0.0,
+          0.0
         ]
       }
     ]
@@ -1929,6 +1899,11 @@
           0.0,
           0.0,
           1.0
+        ],
+        "headingPitchRoll": [
+          4.014257279586958,
+          -0.3490658503988659,
+          0.0
         ]
       }
     ]
@@ -2050,6 +2025,11 @@
           0.0,
           0.0,
           1.0
+        ],
+        "headingPitchRoll": [
+          2.356194490192345,
+          0.0,
+          0.0
         ]
       }
     ]
@@ -2135,14 +2115,7 @@
           1.0
         ]
       }
-    ],
-    "camera": {
-      "lookOffset": {
-        "heading": -0.785398,
-        "pitch": -0.32175,
-        "range": 0.0
-      }
-    }
+    ]
   },
   "particle-system-tails": {
     "entities": [
@@ -2211,14 +2184,7 @@
           1.0
         ]
       }
-    ],
-    "camera": {
-      "lookOffset": {
-        "heading": -0.785398,
-        "pitch": -0.32175,
-        "range": 0.0
-      }
-    }
+    ]
   },
   "physically-based-materials": {
     "terrain": true,
@@ -2251,6 +2217,11 @@
           0.0,
           0.0,
           1.0
+        ],
+        "headingPitchRoll": [
+          3.141592653589793,
+          0.03490658503988659,
+          -0.10471975511965977
         ]
       }
     ]
@@ -2315,14 +2286,7 @@
           1.0
         ]
       }
-    ],
-    "camera": {
-      "lookOffset": {
-        "heading": -0.785398,
-        "pitch": -0.32175,
-        "range": 0.0
-      }
-    }
+    ]
   },
   "projection": {
     "entities": [
@@ -2356,14 +2320,7 @@
           1.0
         ]
       }
-    ],
-    "camera": {
-      "lookOffset": {
-        "heading": -0.785398,
-        "pitch": -0.32175,
-        "range": 0.0
-      }
-    }
+    ]
   },
   "sample-height-from-3d-tiles": {
     "terrain": true,
