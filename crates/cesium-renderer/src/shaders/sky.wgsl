@@ -22,20 +22,43 @@ struct SkyOut {
 }
 
 @fragment fn fs_sky(v: SkyOut) -> @location(0) vec4<f32> {
-    let alt_fade = 1.0 - smoothstep(10000.0, 250000.0, global.sky_zenith_eye.w);
-    if alt_fade <= 0.001 {
-        return vec4<f32>(0.0, 0.0, 0.0, 1.0);
-    }
     let px = max(abs(global.projection[0][0]), 0.001);
     let py = max(abs(global.projection[1][1]), 0.001);
     let ray = normalize(vec3<f32>(v.ndc.x / px, v.ndc.y / py, -1.0));
     let zenith = normalize(global.sky_zenith_eye.xyz);
-    let elev = clamp(dot(ray, zenith), -0.2, 1.0);
-    let horizon_t = pow(clamp(1.0 - max(elev, 0.0) * 1.45, 0.0, 1.0), 2.2);
-    let zenith_col = vec3<f32>(0.18, 0.43, 0.78);
-    let horizon_col = vec3<f32>(0.72, 0.85, 0.96);
     let sun_dir = normalize(global.sun_direction_eye.xyz);
-    let sun_glow = pow(max(dot(ray, sun_dir), 0.0), 20.0) * vec3<f32>(0.16, 0.14, 0.10);
-    let sky = (mix(zenith_col, horizon_col, horizon_t) + sun_glow) * alt_fade;
+    let alt = global.sky_zenith_eye.w;
+    let alt_fade = 1.0 - smoothstep(10000.0, 250000.0, alt);
+
+    var sky = vec3<f32>(0.0);
+    if alt_fade > 0.001 {
+        let elev = clamp(dot(ray, zenith), -0.2, 1.0);
+        let horizon_t = pow(clamp(1.0 - max(elev, 0.0) * 1.45, 0.0, 1.0), 2.2);
+        let zenith_col = vec3<f32>(0.18, 0.43, 0.78);
+        let horizon_col = vec3<f32>(0.72, 0.85, 0.96);
+        let sun_glow = pow(max(dot(ray, sun_dir), 0.0), 20.0) * vec3<f32>(0.16, 0.14, 0.10);
+        sky += (mix(zenith_col, horizon_col, horizon_t) + sun_glow) * alt_fade;
+    }
+
+    let space_fade = smoothstep(40000.0, 280000.0, alt);
+    if space_fade > 0.001 {
+        let earth_r = 6378137.0;
+        let c_eye = -zenith * (earth_r + alt);
+        let t_closest = dot(c_eye, ray);
+        if t_closest > 0.0 {
+            let closest_vec = ray * t_closest - c_eye;
+            let b = length(closest_vec);
+            let limb_alt = b - earth_r;
+            if limb_alt > -5000.0 && limb_alt < 160000.0 {
+                let h_pos = max(limb_alt, 0.0);
+                let limb_t = exp(-h_pos / 34000.0) * smoothstep(160000.0, 0.0, limb_alt);
+                let limb_n = closest_vec / max(b, 1.0);
+                let sun_lit = clamp(dot(limb_n, sun_dir) * 0.65 + 0.55, 0.08, 1.0);
+                let limb_col = mix(vec3<f32>(0.22, 0.54, 0.95), vec3<f32>(0.78, 0.91, 1.0), limb_t);
+                sky += limb_col * (limb_t * sun_lit * space_fade * 0.95);
+            }
+        }
+    }
+
     return vec4<f32>(sky * global.viewport_exposure.z, 1.0);
 }
