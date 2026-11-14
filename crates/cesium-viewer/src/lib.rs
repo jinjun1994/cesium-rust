@@ -28,6 +28,7 @@ mod geographic;
 mod geographic_case_tests;
 pub mod geojson;
 pub mod imagery;
+pub mod particles;
 pub mod label;
 pub mod label_appearance;
 pub mod outline;
@@ -361,6 +362,7 @@ pub struct Scene {
     next_geo_id: u32,
     terrain_focus: Option<(f64, f64)>,
     camera_control: camera_control::Control,
+    particles: particles::ParticleManager,
     request_render_mode: std::sync::atomic::AtomicBool,
     dirty: std::sync::atomic::AtomicBool,
 }
@@ -408,6 +410,7 @@ impl Scene {
             next_geo_id: 0,
             terrain_focus: None,
             camera_control: Default::default(),
+            particles: particles::ParticleManager::new(),
             request_render_mode: std::sync::atomic::AtomicBool::new(false),
             dirty: std::sync::atomic::AtomicBool::new(true),
         })
@@ -1044,6 +1047,9 @@ impl Scene {
                 meshes.extend(c.meshes.iter());
             }
         }
+        if let Some(pm) = self.particles.mesh() {
+            meshes.push(pm);
+        }
         self.dirty
             .store(false, std::sync::atomic::Ordering::Relaxed);
         renderer.render(
@@ -1055,6 +1061,49 @@ impl Scene {
     }
     pub fn request_render(&self) {
         self.dirty.store(true, std::sync::atomic::Ordering::Relaxed);
+    }
+    pub fn set_particle_systems(
+        &mut self,
+        specs: Vec<particles::ParticleSystemSpec>,
+        renderer: &mut Renderer,
+    ) -> Result<(), RenderError> {
+        let cam = self.orbit.camera(renderer.width, renderer.height);
+        let right = cam.camera_to_ecef.x_axis.normalize_or_zero();
+        let up = cam.camera_to_ecef.y_axis.normalize_or_zero();
+        self.particles.load_specs(
+            specs,
+            renderer,
+            cam.eye,
+            right,
+            up,
+            cam.fovy,
+            renderer.height.max(1) as f64,
+        )?;
+        self.request_render();
+        Ok(())
+    }
+    pub fn clear_particle_systems(&mut self) {
+        self.particles.clear();
+        self.request_render();
+    }
+    pub fn step_particles(&mut self, dt: f64, renderer: &mut Renderer) -> Result<(), RenderError> {
+        if self.particles.is_empty() {
+            return Ok(());
+        }
+        let cam = self.orbit.camera(renderer.width, renderer.height);
+        let right = cam.camera_to_ecef.x_axis.normalize_or_zero();
+        let up = cam.camera_to_ecef.y_axis.normalize_or_zero();
+        self.particles.step_and_rebuild(
+            dt,
+            renderer,
+            cam.eye,
+            right,
+            up,
+            cam.fovy,
+            renderer.height.max(1) as f64,
+        )?;
+        self.request_render();
+        Ok(())
     }
     pub fn is_dirty(&self) -> bool {
         self.dirty.load(std::sync::atomic::Ordering::Relaxed)
@@ -1362,6 +1411,7 @@ mod earth_tests {
             next_geo_id: 0,
             terrain_focus: None,
             camera_control: Default::default(),
+            particles: particles::ParticleManager::new(),
             request_render_mode: std::sync::atomic::AtomicBool::new(false),
             dirty: std::sync::atomic::AtomicBool::new(true),
         };

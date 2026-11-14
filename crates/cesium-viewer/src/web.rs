@@ -509,6 +509,26 @@ impl WebViewer {
         r.renderer.post_process = config;
         Ok(())
     }
+    #[wasm_bindgen(js_name=setParticleSystems)]
+    pub fn set_particle_systems(&mut self, specs_json: Option<String>) -> Result<(), JsValue> {
+        let r = self
+            .running
+            .as_mut()
+            .ok_or_else(|| js("viewer destroyed"))?;
+        match specs_json.as_deref() {
+            Some(text) if !text.trim().is_empty() => {
+                let specs = serde_json::from_str::<Vec<crate::particles::ParticleSystemSpec>>(text)
+                    .map_err(|e| js(&format!("invalid particle systems: {e}")))?;
+                r.scene
+                    .set_particle_systems(specs, &mut r.renderer)
+                    .map_err(js)
+            }
+            _ => {
+                r.scene.clear_particle_systems();
+                Ok(())
+            }
+        }
+    }
     #[wasm_bindgen(js_name=setPublicTerrain)]
     pub fn set_public_terrain(&mut self) -> Result<(), JsValue> {
         let r = self

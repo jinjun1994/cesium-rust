@@ -99,6 +99,7 @@ window.runSandcastleCase = async (id) => {
   viewer.clearGeoJson();
   viewer.clearTerrain();
   viewer.setPostProcess(null);
+  viewer.setParticleSystems(null);
   viewer.resolutionScale = 1;
   viewer.useBrowserRecommendedResolution = false;
   viewer.setClock({ startTime: 0, stopTime: 60, currentTime: 0, multiplier: 1, range: 'LOOP_STOP', shouldAnimate: false });
@@ -269,6 +270,9 @@ window.runSandcastleCase = async (id) => {
   }
 
   applyOverrideCamera(override?.camera);
+  if (override?.particles) {
+    viewer.setParticleSystems(override.particles);
+  }
 
   await window.waitSettled(8000);
   return {

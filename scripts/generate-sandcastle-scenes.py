@@ -221,6 +221,95 @@ def extract_post_process(src):
     return pp or None
 
 
+def extract_particles(vid, src):
+    if "ParticleSystem" not in src:
+        return None
+    if vid == "particle-system":
+        return [{
+            "positionDegrees": [-75.15787310614596, 39.97862668312678, 0.0],
+            "offset": [-4.0, 0.0, 1.4],
+            "emitter": "circle",
+            "emitterRadius": 2.0,
+            "startColor": [0.125, 0.698, 0.667, 0.7],
+            "endColor": [1.0, 1.0, 1.0, 0.0],
+            "startScale": 1.0,
+            "endScale": 5.0,
+            "particleSize": [25.0, 25.0],
+            "emissionRate": 5.0,
+            "minimumSpeed": 1.0,
+            "maximumSpeed": 4.0,
+            "minimumParticleLife": 1.2,
+            "maximumParticleLife": 1.2,
+            "warmupSeconds": 2.5,
+        }]
+    if vid == "particle-system-fireworks":
+        palette = [
+            [1.0, 0.3, 0.3, 1.0],
+            [0.3, 1.0, 0.4, 1.0],
+            [0.3, 0.6, 1.0, 1.0],
+            [1.0, 0.9, 0.3, 1.0],
+            [1.0, 0.4, 0.9, 1.0],
+        ]
+        systems = []
+        for i in range(5):
+            ang = i * 1.2566
+            off = [35.0 * (i - 2), 18.0 * ((i % 3) - 1), 100.0 + 15.0 * (i % 2)]
+            c = palette[i % len(palette)]
+            systems.append({
+                "positionDegrees": [-75.59777, 40.03883, 0.0],
+                "offset": off,
+                "emitter": "sphere",
+                "emitterRadius": 0.1,
+                "startColor": c,
+                "endColor": [c[0], c[1], c[2], 0.0],
+                "particleSize": [7.0, 7.0],
+                "emissionRate": 0.0,
+                "minimumSpeed": 90.0,
+                "maximumSpeed": 110.0,
+                "minimumParticleLife": 0.6,
+                "maximumParticleLife": 1.0,
+                "lifetime": 10.0,
+                "bursts": [{"time": 0.1, "minimum": 120.0, "maximum": 120.0}],
+                "warmupSeconds": 0.5 + 0.05 * i,
+            })
+        return systems
+    if vid == "particle-system-tails":
+        return [{
+            "positionDegrees": [-75.59777, 40.03883, 800.0],
+            "offset": [-8.9501, 34.8528, -30.2354],
+            "emitter": "cone",
+            "emitterAngle": 0.45,
+            "startColor": [1.0, 0.55, 0.2, 0.95],
+            "endColor": [1.0, 0.85, 0.4, 0.0],
+            "startScale": 1.0,
+            "endScale": 3.0,
+            "particleSize": [12.0, 12.0],
+            "emissionRate": 45.0,
+            "minimumSpeed": 10.0,
+            "maximumSpeed": 30.0,
+            "minimumParticleLife": 0.8,
+            "maximumParticleLife": 1.5,
+            "warmupSeconds": 1.5,
+        }]
+    if vid == "particle-system-weather":
+        return [{
+            "positionCartesian": [277096.634865404, 5647834.481964232, 2985563.7039122293],
+            "emitter": "box",
+            "emitterDimensions": [400.0, 400.0, 200.0],
+            "startColor": [1.0, 1.0, 1.0, 0.9],
+            "endColor": [1.0, 1.0, 1.0, 0.0],
+            "particleSize": [12.0, 12.0],
+            "emissionRate": 80.0,
+            "minimumSpeed": 10.0,
+            "maximumSpeed": 30.0,
+            "minimumParticleLife": 3.0,
+            "maximumParticleLife": 5.0,
+            "gravity": -30.0,
+            "warmupSeconds": 2.5,
+        }]
+    return None
+
+
 def main():
     recipes = json.load(open(RECIPES_PATH))
     items = recipes["cases"] if isinstance(recipes, dict) and "cases" in recipes else recipes
@@ -249,6 +338,10 @@ def main():
         pp = extract_post_process(src)
         if pp:
             scene["postProcess"] = pp
+
+        parts = extract_particles(vid, src)
+        if parts:
+            scene["particles"] = parts
 
         # 1. 3D Tilesets (Ion or SampleData URL)
         ion_m = re.search(r"Cesium3DTileset\.fromIonAssetId\(\s*(\d+)", src)
