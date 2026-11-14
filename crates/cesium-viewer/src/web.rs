@@ -493,6 +493,22 @@ impl WebViewer {
             .set_tileset_style(style_json.as_deref())
             .map_err(js)
     }
+    #[wasm_bindgen(js_name=setPostProcess)]
+    pub fn set_post_process(&mut self, config_json: Option<String>) -> Result<(), JsValue> {
+        let r = self
+            .running
+            .as_mut()
+            .ok_or_else(|| js("viewer destroyed"))?;
+        let config = match config_json.as_deref() {
+            Some(text) if !text.trim().is_empty() => {
+                serde_json::from_str::<cesium_renderer::PostProcessConfig>(text)
+                    .map_err(|e| js(&format!("invalid post-process config: {e}")))?
+            }
+            _ => cesium_renderer::PostProcessConfig::default(),
+        };
+        r.renderer.post_process = config;
+        Ok(())
+    }
     #[wasm_bindgen(js_name=setPublicTerrain)]
     pub fn set_public_terrain(&mut self) -> Result<(), JsValue> {
         let r = self

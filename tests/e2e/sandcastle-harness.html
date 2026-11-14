@@ -98,6 +98,7 @@ window.runSandcastleCase = async (id) => {
   viewer.clearTileset();
   viewer.clearGeoJson();
   viewer.clearTerrain();
+  viewer.setPostProcess(null);
   viewer.resolutionScale = 1;
   viewer.useBrowserRecommendedResolution = false;
   viewer.setClock({ startTime: 0, stopTime: 60, currentTime: 0, multiplier: 1, range: 'LOOP_STOP', shouldAnimate: false });
@@ -116,6 +117,9 @@ window.runSandcastleCase = async (id) => {
   if (!entry) throw new Error(`Unknown Sandcastle case: ${id}`);
 
   const override = sceneOverrides[id] || null;
+  if (override?.postProcess) {
+    viewer.setPostProcess(override.postProcess);
+  }
   if (override && override.imagery) {
     const im = override.imagery;
     viewer.setImageryTemplate(im.template, im.geographic !== false, im.maxLevel ?? 2, im.credit || 'Configured imagery');

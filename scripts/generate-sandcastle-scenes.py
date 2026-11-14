@@ -181,6 +181,46 @@ def extract_tileset_style(src: str):
     return None
 
 
+def extract_post_process(src):
+    pp = {}
+    if "postProcessStages.bloom" in src:
+        pp["bloom"] = True
+        pp["bloomIntensity"] = 1.0
+        pp["bloomThreshold"] = 0.72
+    if "postProcessStages.ambientOcclusion" in src or "createAmbientOcclusionStage" in src:
+        pp["ambientOcclusion"] = True
+        if re.search(r"ambientOcclusionOnly\s*:\s*true", src):
+            pp["aoOnly"] = True
+        im = re.search(r"\bintensity\s*:\s*([0-9.]+)", src)
+        if im:
+            pp["aoIntensity"] = float(im.group(1))
+    if "createDepthOfFieldStage" in src:
+        pp["depthOfField"] = True
+        fm = re.search(r"\bfocalDistance\s*:\s*([0-9.]+)", src)
+        if fm:
+            pp["focalDistance"] = float(fm.group(1))
+        dm = re.search(r"\bdelta\s*:\s*([0-9.]+)", src)
+        if dm:
+            pp["dofDelta"] = float(dm.group(1))
+    if "fogByDistance" in src:
+        pp["fog"] = True
+        pp["fogDensity"] = 0.008
+        if "Color.BLACK" in src:
+            pp["fogColor"] = [0.0, 0.0, 0.0, 1.0]
+    elif "scene.fog.enabled" in src or "scene.fog.density" in src:
+        pp["fog"] = True
+        pp["fogDensity"] = 0.0005
+    if "createBlackAndWhiteStage" in src:
+        pp["blackAndWhite"] = True
+        gm = re.search(r"\bgradations\s*:\s*([0-9.]+)", src)
+        if gm:
+            pp["bwGradations"] = float(gm.group(1))
+    if "createBrightnessStage" in src:
+        bm = re.search(r"\bbrightness\s*:\s*([+-]?[0-9.]+)", src)
+        pp["brightness"] = float(bm.group(1)) if bm else 0.5
+    return pp or None
+
+
 def main():
     recipes = json.load(open(RECIPES_PATH))
     items = recipes["cases"] if isinstance(recipes, dict) and "cases" in recipes else recipes
@@ -205,6 +245,10 @@ def main():
             counts["terrain"] += 1
 
         cam = extract_camera(src)
+
+        pp = extract_post_process(src)
+        if pp:
+            scene["postProcess"] = pp
 
         # 1. 3D Tilesets (Ion or SampleData URL)
         ion_m = re.search(r"Cesium3DTileset\.fromIonAssetId\(\s*(\d+)", src)

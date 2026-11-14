@@ -1,0 +1,122 @@
+struct PostUniform {
+    flags: vec4<u32>,
+    bloom_bw: vec4<f32>,
+    dof_ao: vec4<f32>,
+    fog_color: vec4<f32>,
+};
+
+@group(0) @binding(0) var color_tex: texture_2d<f32>;
+@group(0) @binding(1) var depth_tex: texture_depth_2d;
+@group(0) @binding(2) var post_sampler: sampler;
+@group(0) @binding(3) var<uniform> params: PostUniform;
+
+struct PostOut {
+    @builtin(position) clip: vec4<f32>,
+    @location(0) uv: vec2<f32>,
+};
+
+@vertex fn vs_post(@builtin(vertex_index) vid: u32) -> PostOut {
+    var pos = array<vec2<f32>, 3>(
+        vec2<f32>(-1.0, -1.0),
+        vec2<f32>(3.0, -1.0),
+        vec2<f32>(-1.0, 3.0),
+    );
+    let p = pos[vid];
+    let uv = vec2<f32>(p.x * 0.5 + 0.5, 0.5 - p.y * 0.5);
+    return PostOut(vec4<f32>(p, 0.0, 1.0), uv);
+}
+
+fn eye_distance(px: vec2<i32>) -> f32 {
+    let d = textureLoad(depth_tex, px, 0);
+    if d <= 0.000001 {
+        return 1e9;
+    }
+    return params.dof_ao.w / d;
+}
+
+@fragment fn fs_post(v: PostOut) -> @location(0) vec4<f32> {
+    let dims = vec2<f32>(f32(max(params.flags.y, 1u)), f32(max(params.flags.z, 1u)));
+    let texel = 1.0 / dims;
+    let px = clamp(vec2<i32>(v.uv * dims), vec2<i32>(0), vec2<i32>(dims) - vec2<i32>(1));
+    var col = textureSampleLevel(color_tex, post_sampler, v.uv, 0.0).rgb;
+    let flag = params.flags.x;
+
+    if (flag & 2u) != 0u {
+        let dist = eye_distance(px);
+        let coc = clamp(abs(dist - params.dof_ao.x) / max(params.dof_ao.x * 0.5, 1.0), 0.0, 1.0) * params.dof_ao.y;
+        if coc > 0.05 {
+            var blur = col;
+            let r = coc * 4.0 * texel;
+            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>( r.x,  0.0), 0.0).rgb;
+            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>(-r.x,  0.0), 0.0).rgb;
+            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>( 0.0,  r.y), 0.0).rgb;
+            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>( 0.0, -r.y), 0.0).rgb;
+            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>( r.x,  r.y) * 0.7, 0.0).rgb;
+            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>(-r.x,  r.y) * 0.7, 0.0).rgb;
+            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>( r.x, -r.y) * 0.7, 0.0).rgb;
+            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>(-r.x, -r.y) * 0.7, 0.0).rgb;
+            col = mix(col, blur / 9.0, clamp(coc, 0.0, 1.0));
+        }
+    }
+
+    if (flag & 4u) != 0u {
+        let center_d = textureLoad(depth_tex, px, 0);
+        var occ = 0.0;
+        if center_d > 0.000001 {
+            let max_px = vec2<i32>(dims) - vec2<i32>(1);
+            var offsets = array<vec2<i32>, 8>(
+                vec2<i32>( 3,  0), vec2<i32>(-3,  0), vec2<i32>( 0,  3), vec2<i32>( 0, -3),
+                vec2<i32>( 5,  5), vec2<i32>(-5,  5), vec2<i32>( 5, -5), vec2<i32>(-5, -5)
+            );
+            for (var i = 0u; i < 8u; i = i + 1u) {
+                let sp = clamp(px + offsets[i], vec2<i32>(0), max_px);
+                let sd = textureLoad(depth_tex, sp, 0);
+                let diff = (sd - center_d) / max(center_d, 1e-5);
+                if diff > 0.002 && diff < 0.25 {
+                    occ += clamp(diff * 12.0, 0.0, 1.0);
+                }
+            }
+            occ = clamp((occ / 8.0) * params.dof_ao.z, 0.0, 0.85);
+        }
+        let ao = 1.0 - occ;
+        if (flag & 64u) != 0u {
+            return vec4<f32>(vec3<f32>(ao), 1.0);
+        }
+        col *= ao;
+    }
+
+    if (flag & 1u) != 0u {
+        var glow = vec3<f32>(0.0);
+        let step = 3.0 * texel;
+        for (var x = -1; x <= 1; x = x + 1) {
+            for (var y = -1; y <= 1; y = y + 1) {
+                let s = textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>(f32(x), f32(y)) * step, 0.0).rgb;
+                let lum = dot(s, vec3<f32>(0.2126, 0.7152, 0.0722));
+                glow += s * smoothstep(params.bloom_bw.y, params.bloom_bw.y + 0.35, lum);
+            }
+        }
+        col += (glow / 9.0) * params.bloom_bw.x;
+    }
+
+    if (flag & 8u) != 0u {
+        let d = textureLoad(depth_tex, px, 0);
+        if d > 0.000001 {
+            let dist = params.dof_ao.w / d;
+            let f = 1.0 - exp(-pow(dist * params.fog_color.w, 2.0));
+            col = mix(col, params.fog_color.rgb, clamp(f, 0.0, 1.0));
+        }
+    }
+
+    if (flag & 16u) != 0u {
+        let lum = dot(col, vec3<f32>(0.299, 0.587, 0.114));
+        let g = max(params.bloom_bw.z, 2.0);
+        let q = floor(lum * g + 0.5) / g;
+        col = vec3<f32>(q);
+    }
+
+    if (flag & 32u) != 0u {
+        col = clamp(col + vec3<f32>(params.bloom_bw.w), vec3<f32>(0.0), vec3<f32>(1.0));
+    }
+
+    return vec4<f32>(col, 1.0);
+}

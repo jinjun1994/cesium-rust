@@ -1331,6 +1331,68 @@ struct PassOptions<'a> {
     overlays: &'a [bool],
 }
 
+#[derive(Clone, Debug, PartialEq, serde::Deserialize, serde::Serialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct PostProcessConfig {
+    pub bloom: bool,
+    pub bloom_intensity: f32,
+    pub bloom_threshold: f32,
+    pub depth_of_field: bool,
+    pub focal_distance: f32,
+    pub dof_delta: f32,
+    pub ambient_occlusion: bool,
+    pub ao_intensity: f32,
+    pub ao_only: bool,
+    pub fog: bool,
+    pub fog_density: f32,
+    pub fog_color: [f32; 4],
+    pub black_and_white: bool,
+    pub bw_gradations: f32,
+    pub brightness: Option<f32>,
+}
+
+impl Default for PostProcessConfig {
+    fn default() -> Self {
+        Self {
+            bloom: false,
+            bloom_intensity: 0.35,
+            bloom_threshold: 0.75,
+            depth_of_field: false,
+            focal_distance: 5.0,
+            dof_delta: 1.0,
+            ambient_occlusion: false,
+            ao_intensity: 3.0,
+            ao_only: false,
+            fog: false,
+            fog_density: 0.0002,
+            fog_color: [0.7, 0.78, 0.88, 1.0],
+            black_and_white: false,
+            bw_gradations: 8.0,
+            brightness: None,
+        }
+    }
+}
+
+impl PostProcessConfig {
+    pub fn enabled(&self) -> bool {
+        self.bloom
+            || self.depth_of_field
+            || self.ambient_occlusion
+            || self.fog
+            || self.black_and_white
+            || self.brightness.is_some()
+    }
+}
+
+#[repr(C)]
+#[derive(Clone, Copy, bytemuck::Pod, bytemuck::Zeroable)]
+struct PostUniform {
+    flags: [u32; 4],
+    bloom_bw: [f32; 4],
+    dof_ao: [f32; 4],
+    fog_color: [f32; 4],
+}
+
 pub struct Renderer {
     pub device: wgpu::Device,
     pub queue: wgpu::Queue,
@@ -1351,6 +1413,12 @@ pub struct Renderer {
     tile_sampler: wgpu::Sampler,
     pipeline_cache: PipelineCache,
     sky_pipeline: wgpu::RenderPipeline,
+    pub post_process: PostProcessConfig,
+    post_layout: wgpu::BindGroupLayout,
+    post_pipeline: wgpu::RenderPipeline,
+    post_uniform: wgpu::Buffer,
+    post_color: Option<(wgpu::TextureView, u32, u32)>,
+    post_group: Option<wgpu::BindGroup>,
     depth: wgpu::TextureView,
     pick_texture: wgpu::Texture,
     pick_view: wgpu::TextureView,
@@ -1424,7 +1492,7 @@ fn depth(device: &wgpu::Device, w: u32, h: u32) -> wgpu::TextureView {
         w,
         h,
         wgpu::TextureFormat::Depth32Float,
-        wgpu::TextureUsages::RENDER_ATTACHMENT,
+        wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::TEXTURE_BINDING,
     )
     .create_view(&Default::default())
 }
@@ -1540,6 +1608,88 @@ impl Renderer {
             cache: None,
         });
 
+        let post_layout = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
+            label: Some("post process layout"),
+            entries: &[
+                wgpu::BindGroupLayoutEntry {
+                    binding: 0,
+                    visibility: wgpu::ShaderStages::FRAGMENT,
+                    ty: wgpu::BindingType::Texture {
+                        sample_type: wgpu::TextureSampleType::Float { filterable: true },
+                        view_dimension: wgpu::TextureViewDimension::D2,
+                        multisampled: false,
+                    },
+                    count: None,
+                },
+                wgpu::BindGroupLayoutEntry {
+                    binding: 1,
+                    visibility: wgpu::ShaderStages::FRAGMENT,
+                    ty: wgpu::BindingType::Texture {
+                        sample_type: wgpu::TextureSampleType::Depth,
+                        view_dimension: wgpu::TextureViewDimension::D2,
+                        multisampled: false,
+                    },
+                    count: None,
+                },
+                wgpu::BindGroupLayoutEntry {
+                    binding: 2,
+                    visibility: wgpu::ShaderStages::FRAGMENT,
+                    ty: wgpu::BindingType::Sampler(wgpu::SamplerBindingType::Filtering),
+                    count: None,
+                },
+                wgpu::BindGroupLayoutEntry {
+                    binding: 3,
+                    visibility: wgpu::ShaderStages::FRAGMENT,
+                    ty: wgpu::BindingType::Buffer {
+                        ty: wgpu::BufferBindingType::Uniform,
+                        has_dynamic_offset: false,
+                        min_binding_size: NonZeroU64::new(std::mem::size_of::<PostUniform>() as u64),
+                    },
+                    count: None,
+                },
+            ],
+        });
+        let post_shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
+            label: Some("post process shader"),
+            source: wgpu::ShaderSource::Wgsl(include_str!("shaders/post_process.wgsl").into()),
+        });
+        let post_pipeline_layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
+            label: Some("post process pipeline layout"),
+            bind_group_layouts: &[Some(&post_layout)],
+            immediate_size: 0,
+        });
+        let post_pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
+            label: Some("post process pipeline"),
+            layout: Some(&post_pipeline_layout),
+            vertex: wgpu::VertexState {
+                module: &post_shader,
+                entry_point: Some("vs_post"),
+                compilation_options: Default::default(),
+                buffers: &[],
+            },
+            fragment: Some(wgpu::FragmentState {
+                module: &post_shader,
+                entry_point: Some("fs_post"),
+                compilation_options: Default::default(),
+                targets: &[Some(wgpu::ColorTargetState {
+                    format,
+                    blend: None,
+                    write_mask: wgpu::ColorWrites::ALL,
+                })],
+            }),
+            primitive: wgpu::PrimitiveState::default(),
+            depth_stencil: None,
+            multisample: Default::default(),
+            multiview_mask: None,
+            cache: None,
+        });
+        let post_uniform = device.create_buffer(&wgpu::BufferDescriptor {
+            label: Some("post process uniform"),
+            size: std::mem::size_of::<PostUniform>() as u64,
+            usage: wgpu::BufferUsages::UNIFORM | wgpu::BufferUsages::COPY_DST,
+            mapped_at_creation: false,
+        });
+
         let dep = depth(&device, width, height);
         let pd = depth(&device, width, height);
         let pt = attachment(
@@ -1571,6 +1721,12 @@ impl Renderer {
             tile_sampler,
             pipeline_cache,
             sky_pipeline,
+            post_process: PostProcessConfig::default(),
+            post_layout,
+            post_pipeline,
+            post_uniform,
+            post_color: None,
+            post_group: None,
             depth: dep,
             pick_texture: pt,
             pick_view: pv,
@@ -1641,6 +1797,8 @@ impl Renderer {
             return Ok(());
         }
         self.depth = depth(&self.device, w, h);
+        self.post_color = None;
+        self.post_group = None;
         self.pick_depth = depth(&self.device, w, h);
         self.pick_texture = attachment(
             &self.device,
@@ -2170,17 +2328,133 @@ impl Renderer {
             .create_command_encoder(&wgpu::CommandEncoderDescriptor {
                 label: Some("frame"),
             });
-        self.pass(
-            &mut encoder,
-            target,
-            &self.depth,
-            draws,
-            PassOptions {
-                pick: false,
-                scissor: None,
-                overlays: &overlays,
-            },
-        );
+        if self.post_process.enabled() {
+            let needs_alloc = self
+                .post_color
+                .as_ref()
+                .is_none_or(|(_, w, h)| *w != self.width || *h != self.height)
+                || self.post_group.is_none();
+            if needs_alloc {
+                let tex = attachment(
+                    &self.device,
+                    self.width,
+                    self.height,
+                    self.format,
+                    wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::TEXTURE_BINDING,
+                );
+                let view = tex.create_view(&Default::default());
+                let group = self.device.create_bind_group(&wgpu::BindGroupDescriptor {
+                    label: Some("post process group"),
+                    layout: &self.post_layout,
+                    entries: &[
+                        wgpu::BindGroupEntry {
+                            binding: 0,
+                            resource: wgpu::BindingResource::TextureView(&view),
+                        },
+                        wgpu::BindGroupEntry {
+                            binding: 1,
+                            resource: wgpu::BindingResource::TextureView(&self.depth),
+                        },
+                        wgpu::BindGroupEntry {
+                            binding: 2,
+                            resource: wgpu::BindingResource::Sampler(&self.color_sampler),
+                        },
+                        wgpu::BindGroupEntry {
+                            binding: 3,
+                            resource: self.post_uniform.as_entire_binding(),
+                        },
+                    ],
+                });
+                self.post_color = Some((view, self.width, self.height));
+                self.post_group = Some(group);
+            }
+            let mut flag = 0u32;
+            if self.post_process.bloom {
+                flag |= 1;
+            }
+            if self.post_process.depth_of_field {
+                flag |= 2;
+            }
+            if self.post_process.ambient_occlusion {
+                flag |= 4;
+            }
+            if self.post_process.fog {
+                flag |= 8;
+            }
+            if self.post_process.black_and_white {
+                flag |= 16;
+            }
+            if self.post_process.brightness.is_some() {
+                flag |= 32;
+            }
+            if self.post_process.ao_only {
+                flag |= 64;
+            }
+            let uniform = PostUniform {
+                flags: [flag, self.width, self.height, 0],
+                bloom_bw: [
+                    self.post_process.bloom_intensity,
+                    self.post_process.bloom_threshold,
+                    self.post_process.bw_gradations,
+                    self.post_process.brightness.unwrap_or(0.0),
+                ],
+                dof_ao: [
+                    self.post_process.focal_distance,
+                    self.post_process.dof_delta,
+                    self.post_process.ao_intensity,
+                    camera.near as f32,
+                ],
+                fog_color: [
+                    self.post_process.fog_color[0],
+                    self.post_process.fog_color[1],
+                    self.post_process.fog_color[2],
+                    self.post_process.fog_density,
+                ],
+            };
+            self.queue
+                .write_buffer(&self.post_uniform, 0, bytemuck::bytes_of(&uniform));
+            let post_view = self.post_color.as_ref().unwrap().0.clone();
+            self.pass(
+                &mut encoder,
+                &post_view,
+                &self.depth,
+                draws,
+                PassOptions {
+                    pick: false,
+                    scissor: None,
+                    overlays: &overlays,
+                },
+            );
+            let mut pp = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+                label: Some("post process pass"),
+                color_attachments: &[Some(wgpu::RenderPassColorAttachment {
+                    view: target,
+                    depth_slice: None,
+                    resolve_target: None,
+                    ops: wgpu::Operations {
+                        load: wgpu::LoadOp::Clear(wgpu::Color::BLACK),
+                        store: wgpu::StoreOp::Store,
+                    },
+                })],
+                depth_stencil_attachment: None,
+                ..Default::default()
+            });
+            pp.set_pipeline(&self.post_pipeline);
+            pp.set_bind_group(0, self.post_group.as_ref().unwrap(), &[]);
+            pp.draw(0..3, 0..1);
+        } else {
+            self.pass(
+                &mut encoder,
+                target,
+                &self.depth,
+                draws,
+                PassOptions {
+                    pick: false,
+                    scissor: None,
+                    overlays: &overlays,
+                },
+            );
+        }
         let position = pick
             .filter(|(x, y)| *x < self.width && *y < self.height)
             .filter(|_| self.pending.is_none());

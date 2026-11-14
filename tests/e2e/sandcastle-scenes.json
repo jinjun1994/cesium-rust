@@ -419,6 +419,11 @@
     "camera": "default"
   },
   "bloom": {
+    "postProcess": {
+      "bloom": true,
+      "bloomIntensity": 1.0,
+      "bloomThreshold": 0.72
+    },
     "entities": [
       {
         "id": "bloom-model",
@@ -747,9 +752,23 @@
   },
   "atmosphere": {
     "terrain": true,
+    "postProcess": {
+      "fog": true,
+      "fogDensity": 0.0005
+    },
     "camera": "default"
   },
   "fog-post-process": {
+    "postProcess": {
+      "fog": true,
+      "fogDensity": 0.008,
+      "fogColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
     "tileset": {
       "ionAssetId": 40866
     }
@@ -792,10 +811,18 @@
     ]
   },
   "fog": {
-    "terrain": true
+    "terrain": true,
+    "postProcess": {
+      "fog": true,
+      "fogDensity": 0.0005
+    }
   },
   "clouds": {
     "terrain": true,
+    "postProcess": {
+      "fog": true,
+      "fogDensity": 0.0005
+    },
     "tileset": {
       "ionAssetId": 96188
     },
@@ -813,6 +840,10 @@
     }
   },
   "ambient-occlusion": {
+    "postProcess": {
+      "ambientOcclusion": true,
+      "aoIntensity": 3.0
+    },
     "tileset": {
       "ionAssetId": 2464651
     }
@@ -846,6 +877,12 @@
   },
   "arcgis-mapserver": {
     "camera": "default"
+  },
+  "bathymetry": {
+    "postProcess": {
+      "fog": true,
+      "fogDensity": 0.0005
+    }
   },
   "azure-2d-tiles": {
     "terrain": true
@@ -1397,6 +1434,9 @@
     }
   },
   "aec-architectural-design": {
+    "postProcess": {
+      "ambientOcclusion": true
+    },
     "tileset": {
       "ionAssetId": 2275207
     },
@@ -1422,6 +1462,9 @@
     "terrain": true
   },
   "aec-isolate-by-category": {
+    "postProcess": {
+      "ambientOcclusion": true
+    },
     "tileset": {
       "ionAssetId": 2275207
     },
@@ -1439,6 +1482,9 @@
     }
   },
   "aec-metadata-styling": {
+    "postProcess": {
+      "ambientOcclusion": true
+    },
     "tileset": {
       "ionAssetId": 2275207,
       "style": {
@@ -1705,6 +1751,11 @@
     }
   },
   "depth-of-field": {
+    "postProcess": {
+      "depthOfField": true,
+      "focalDistance": 87.0,
+      "dofDelta": 1.0
+    },
     "entities": [
       {
         "id": "depth-of-field-model",
@@ -1979,8 +2030,19 @@
     }
   },
   "mars": {
+    "postProcess": {
+      "bloom": true,
+      "bloomIntensity": 1.0,
+      "bloomThreshold": 0.72
+    },
     "tileset": {
       "ionAssetId": 3644333
+    }
+  },
+  "material-with-custom-glsl": {
+    "postProcess": {
+      "fog": true,
+      "fogDensity": 0.0005
     }
   },
   "montreal-point-cloud": {
@@ -2151,9 +2213,16 @@
     ]
   },
   "particle-system-weather": {
-    "terrain": true
+    "terrain": true,
+    "postProcess": {
+      "fog": true,
+      "fogDensity": 0.0005
+    }
   },
   "per-feature-post-processing": {
+    "postProcess": {
+      "blackAndWhite": true
+    },
     "entities": [
       {
         "id": "per-feature-post-processing-model",
@@ -2256,6 +2325,10 @@
     }
   },
   "post-processing": {
+    "postProcess": {
+      "blackAndWhite": true,
+      "brightness": 0.5
+    },
     "entities": [
       {
         "id": "post-processing-model",
@@ -2359,7 +2432,11 @@
     "camera": "default"
   },
   "terrain": {
-    "terrain": true
+    "terrain": true,
+    "postProcess": {
+      "fog": true,
+      "fogDensity": 0.0005
+    }
   },
   "terrain-clipping-planes": {
     "terrain": true,

@@ -288,6 +288,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     focusLocation(longitude,latitude,height=20000){if(!destroyed)viewer.focusLocation(longitude,latitude,height);},
 
     showGlobe() { invalidate();viewer.showGlobe();setNaturalEarth();applyTerrain();if(!raf)raf=requestAnimationFrame(frame); },
+    setPostProcess(config) { if(!destroyed) viewer.setPostProcess(config ? JSON.stringify(config) : null); },
     zoom(delta) { if(!destroyed)viewer.zoom(delta); },
     resetView() { if(!destroyed)viewer.focusGlobe(); },
     get terrainCredits(){return destroyed?'':viewer.terrainCredits;},
