@@ -63,8 +63,11 @@ def dir_to_hp(pos_ecef, dir_ecef):
     return heading, pitch
 
 
-def eval_num(expr):
-    expr = expr.strip()
+def eval_num(expr, num_vars=None):
+    expr = expr.strip().rstrip(",").strip()
+    if num_vars:
+        for k, v in num_vars.items():
+            expr = re.sub(rf"\b{re.escape(k)}\b", str(v), expr)
     m = re.match(r"Cesium\.Math\.toRadians\(\s*([+-]?[0-9.]+)\s*\)", expr)
     if m:
         return float(m.group(1)) * 3.141592653589793 / 180.0
@@ -81,24 +84,28 @@ def eval_num(expr):
 
 
 def extract_camera(src):
+    num_vars = {}
+    for nm in re.finditer(r"(?:const|let|var)\s+(\w+)\s*=\s*([+-]?[0-9]+(?:\.[0-9]+)?)\s*;", src):
+        num_vars[nm.group(1)] = float(nm.group(2))
+
     # First collect any named Cartesian3.fromDegrees(...) or new Cartesian3(...) variables
     pos_vars = {}
     ecef_vars = {}
     for vm in re.finditer(
-        r"(?:const|let|var)\s+(\w+)\s*=\s*(?:new\s+)?Cesium\.Cartesian3\.fromDegrees\(\s*([^,]+),\s*([^,]+)(?:,\s*([^)]+))?\)",
+        r"(?:const|let|var)\s+(\w+)\s*=\s*(?:new\s+)?Cesium\.Cartesian3\.fromDegrees\(\s*([^,]+),\s*([^,]+)(?:,\s*([^,)]+))?\s*,?\s*\)",
         src,
     ):
-        lon = eval_num(vm.group(2))
-        lat = eval_num(vm.group(3))
-        h = eval_num(vm.group(4)) if vm.group(4) else 1000.0
+        lon = eval_num(vm.group(2), num_vars)
+        lat = eval_num(vm.group(3), num_vars)
+        h = eval_num(vm.group(4), num_vars) if vm.group(4) else 1000.0
         if lon is not None and lat is not None and h is not None:
             pos_vars[vm.group(1)] = [lon, lat, h]
             ecef_vars[vm.group(1)] = degrees_to_ecef(lon, lat, h)
     for vm in re.finditer(
-        r"(?:const|let|var)\s+(\w+)\s*=\s*new\s+Cesium\.Cartesian3\(\s*([^,]+),\s*([^,]+),\s*([^)]+)\)",
+        r"(?:const|let|var)\s+(\w+)\s*=\s*new\s+Cesium\.Cartesian3\(\s*([^,]+),\s*([^,]+),\s*([^,)]+)\s*,?\s*\)",
         src,
     ):
-        x, y, z = eval_num(vm.group(2)), eval_num(vm.group(3)), eval_num(vm.group(4))
+        x, y, z = eval_num(vm.group(2), num_vars), eval_num(vm.group(3), num_vars), eval_num(vm.group(4), num_vars)
         if x is not None and y is not None and z is not None:
             ecef_vars[vm.group(1)] = [x, y, z]
             if math.hypot(x, y, z) > 100000.0:
@@ -128,11 +135,11 @@ def extract_camera(src):
     else:
         # Match inline setView/flyTo({ destination: new Cesium.Cartesian3(x, y, z) })
         cm = re.search(
-            r"(?:setView|flyTo)\(\s*\{[\s\S]*?destination\s*:\s*new\s+Cesium\.Cartesian3\(\s*([^,]+),\s*([^,]+),\s*([^)]+)\)",
+            r"(?:setView|flyTo)\(\s*\{[\s\S]*?destination\s*:\s*new\s+Cesium\.Cartesian3\(\s*([^,]+),\s*([^,]+),\s*([^,)]+)\s*,?\s*\)",
             cam_src,
         )
         if cm:
-            x, y, z = eval_num(cm.group(1)), eval_num(cm.group(2)), eval_num(cm.group(3))
+            x, y, z = eval_num(cm.group(1), num_vars), eval_num(cm.group(2), num_vars), eval_num(cm.group(3), num_vars)
             if x is not None and y is not None and z is not None and math.hypot(x, y, z) > 100000.0:
                 dest = ecef_to_degrees(x, y, z)
                 search_start = cm.start()
@@ -180,16 +187,16 @@ def extract_camera(src):
         return cam
     # Match camera.position = new Cartesian3(...) + camera.direction = new Cartesian3(...)
     pm = re.search(
-        r"camera\.position\s*=\s*new\s+Cesium\.Cartesian3\(\s*([^,]+),\s*([^,]+),\s*([^)]+)\)",
+        r"camera\.position\s*=\s*new\s+Cesium\.Cartesian3\(\s*([^,]+),\s*([^,]+),\s*([^,)]+)\s*,?\s*\)",
         cam_src,
     )
     dm = re.search(
-        r"camera\.direction\s*=\s*new\s+Cesium\.Cartesian3\(\s*([^,]+),\s*([^,]+),\s*([^)]+)\)",
+        r"camera\.direction\s*=\s*new\s+Cesium\.Cartesian3\(\s*([^,]+),\s*([^,]+),\s*([^,)]+)\s*,?\s*\)",
         cam_src,
     )
     if pm and dm:
-        px, py, pz = eval_num(pm.group(1)), eval_num(pm.group(2)), eval_num(pm.group(3))
-        dx, dy, dz = eval_num(dm.group(1)), eval_num(dm.group(2)), eval_num(dm.group(3))
+        px, py, pz = eval_num(pm.group(1), num_vars), eval_num(pm.group(2), num_vars), eval_num(pm.group(3), num_vars)
+        dx, dy, dz = eval_num(dm.group(1), num_vars), eval_num(dm.group(2), num_vars), eval_num(dm.group(3), num_vars)
         if all(v is not None for v in (px, py, pz, dx, dy, dz)) and math.hypot(px, py, pz) > 100000.0:
             heading, pitch = dir_to_hp((px, py, pz), (dx, dy, dz))
             return {
@@ -202,14 +209,14 @@ def extract_camera(src):
             }
     # Match camera.lookAt(targetVar, offsetVar_or_Cartesian3)
     lm = re.search(
-        r"camera\.lookAt\(\s*(\w+)\s*,\s*(?:new\s+Cesium\.Cartesian3\(\s*([^,]+),\s*([^,]+),\s*([^)]+)\)|(\w+))\s*\)",
+        r"camera\.lookAt\(\s*(\w+)\s*,\s*(?:new\s+Cesium\.Cartesian3\(\s*([^,]+),\s*([^,]+),\s*([^,)]+)\s*,?\s*\)|(\w+))\s*\)",
         cam_src,
     )
     if lm and lm.group(1) in ecef_vars:
         tx, ty, tz = ecef_vars[lm.group(1)]
         off = None
         if lm.group(2) is not None:
-            ox, oy, oz = eval_num(lm.group(2)), eval_num(lm.group(3)), eval_num(lm.group(4))
+            ox, oy, oz = eval_num(lm.group(2), num_vars), eval_num(lm.group(3), num_vars), eval_num(lm.group(4), num_vars)
             if all(v is not None for v in (ox, oy, oz)):
                 off = (ox, oy, oz)
         elif lm.group(5) and lm.group(5) in ecef_vars:

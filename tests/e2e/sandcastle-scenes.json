@@ -409,6 +409,18 @@
     "terrain": true,
     "tileset": {
       "ionAssetId": 2275207
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          87.00905972979037,
+          27.975419799896272,
+          9645.830743059516
+        ],
+        "heading": -1.4458801389279,
+        "pitch": -0.37369002720264416,
+        "roll": 0.0
+      }
     }
   },
   "billboards-instancing-dev": {
@@ -454,7 +466,19 @@
           1.0
         ]
       }
-    ]
+    ],
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -122.99896229565431,
+          44.05014693054314,
+          111.85217958781868
+        ],
+        "heading": 0.9799150063650381,
+        "pitch": -0.09725152007768094,
+        "roll": 0.0
+      }
+    }
   },
   "cesium-widget": {
     "entities": [
@@ -714,7 +738,19 @@
     "terrain": true
   },
   "elevation-band-material": {
-    "terrain": true
+    "terrain": true,
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          87.04875224045448,
+          27.974852816394495,
+          8980.084042584524
+        ],
+        "heading": 4.747266966349747,
+        "pitch": -0.2206998858596192,
+        "roll": 6.280340554587955
+      }
+    }
   },
   "shadows": {
     "terrain": true,
@@ -767,10 +803,34 @@
     },
     "tileset": {
       "ionAssetId": 40866
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -75.59711038725453,
+          40.037786433058415,
+          111.40216719079763
+        ],
+        "heading": 0.08033365594766728,
+        "pitch": -0.29519015695063455,
+        "roll": 0.00027759141518046704
+      }
     }
   },
   "globe-materials": {
-    "terrain": true
+    "terrain": true,
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          86.88459838245561,
+          27.592251541354273,
+          304567.92865986936
+        ],
+        "heading": 5.988151498702285,
+        "pitch": -1.5614542839414822,
+        "roll": 0.0
+      }
+    }
   },
   "lighting": {
     "terrain": true,
@@ -804,10 +864,34 @@
           1.0
         ]
       }
-    ]
+    ],
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -122.97919844813842,
+          38.26509806682125,
+          131.75947958882898
+        ],
+        "heading": 2.2482480507178426,
+        "pitch": -0.20084951548781982,
+        "roll": 0.002593933673552762
+      }
+    }
   },
   "fog": {
-    "terrain": true
+    "terrain": true,
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -119.33861936336531,
+          37.982525976171104,
+          3639.3209027368575
+        ],
+        "heading": 4.492211521856625,
+        "pitch": -0.2687139437696304,
+        "roll": 0.0
+      }
+    }
   },
   "cloud-parameters": {
     "camera": {
@@ -848,6 +932,18 @@
     },
     "tileset": {
       "ionAssetId": 2464651
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -76.36071966254013,
+          34.95013923728923,
+          4.712633395567536
+        ],
+        "heading": -2.474238531482025,
+        "pitch": -0.32006043553812463,
+        "roll": 0.0
+      }
     }
   },
   "blue-marble": {
@@ -858,10 +954,15 @@
       "ionAssetId": 2464651
     },
     "camera": {
-      "lookOffset": {
-        "heading": 0.5,
+      "setView": {
+        "destinationDegrees": [
+          -3.835515936690741,
+          53.12347145969866,
+          15.0
+        ],
+        "heading": 2.0,
         "pitch": -0.2,
-        "range": 0.0
+        "roll": 0.0
       }
     }
   },
@@ -879,6 +980,20 @@
   },
   "arcgis-mapserver": {
     "camera": "default"
+  },
+  "bathymetry": {
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          126.98398826337993,
+          7.6891485162697615,
+          124525.21470303275
+        ],
+        "heading": 5.914830423853524,
+        "pitch": -0.7139104486007932,
+        "roll": 0.00017507632714419685
+      }
+    }
   },
   "azure-2d-tiles": {
     "terrain": true
@@ -943,6 +1058,18 @@
       "style": {
         "color": "color(${color})"
       }
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -122.39448965963896,
+          37.79412362348321,
+          45.25383322965354
+        ],
+        "heading": 0.22426651143535548,
+        "pitch": -0.2624145362506527,
+        "roll": 6.972977223185239e-06
+      }
     }
   },
   "3d-tiles-1.1-s2-globe": {
@@ -953,6 +1080,18 @@
           "LandCoverColor": "rgb(${color}[0], ${color}[1], ${color}[2])"
         },
         "color": "${LandCoverColor} === vec4(1.0) ? rgb(254, 254, 254) : ${LandCoverColor}"
+      }
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -88.46094306028584,
+          34.96091709446068,
+          28236554.153621793
+        ],
+        "heading": 0.0,
+        "pitch": -1.5707963,
+        "roll": 0.0
       }
     }
   },
@@ -1038,10 +1177,15 @@
       "ionAssetId": 4665927
     },
     "camera": {
-      "lookOffset": {
-        "heading": 0.0,
-        "pitch": -0.5,
-        "range": 0.0
+      "setView": {
+        "destinationDegrees": [
+          -95.08926624141534,
+          29.73487731868587,
+          15.0
+        ],
+        "heading": 5.6,
+        "pitch": -0.4,
+        "roll": 0.0
       }
     }
   },
@@ -1049,6 +1193,18 @@
     "terrain": true,
     "tileset": {
       "ionAssetId": 75343
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -74.01881302800248,
+          40.69114333714821,
+          753.0
+        ],
+        "heading": 0.3713850996316364,
+        "pitch": -0.37252142636179975,
+        "roll": 0.0012513171563268697
+      }
     }
   },
   "3d-tiles-feature-styling": {
@@ -1170,7 +1326,7 @@
       "lookOffset": {
         "heading": 0.0,
         "pitch": -0.2617993877991494,
-        "range": 0.0
+        "range": 200.0
       }
     }
   },
@@ -1183,7 +1339,7 @@
       "lookOffset": {
         "heading": -0.8726646259971648,
         "pitch": -0.3490658503988659,
-        "range": 0.0
+        "range": 100.0
       }
     }
   },
@@ -1204,11 +1360,35 @@
     "terrain": true,
     "tileset": {
       "ionAssetId": 75343
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -74.01881302800248,
+          40.69114333714821,
+          753.0
+        ],
+        "heading": 0.3713850996316364,
+        "pitch": -0.37252142636179975,
+        "roll": 0.0012513171563268697
+      }
     }
   },
   "3d-tiles-interior": {
     "tileset": {
       "ionAssetId": 125737
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -100.74818929995031,
+          20.91453627730195,
+          15.0
+        ],
+        "heading": 1.7453292519943295,
+        "pitch": -0.2617993877991494,
+        "roll": 0.0
+      }
     }
   },
   "3d-tiles-performance-testing-dev": {
@@ -1240,6 +1420,18 @@
     "terrain": true,
     "tileset": {
       "ionAssetId": 16421
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          2.9268571955287195,
+          46.38803048091658,
+          437.0257990611717
+        ],
+        "heading": 5.646733805039757,
+        "pitch": -0.276607153839886,
+        "roll": 6.281110875400085
+      }
     }
   },
   "3d-tiles-point-cloud-classification": {
@@ -1280,12 +1472,36 @@
           ]
         }
       }
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          2.9268571955287195,
+          46.38803048091658,
+          437.0257990611717
+        ],
+        "heading": 5.646733805039757,
+        "pitch": -0.276607153839886,
+        "roll": 6.281110875400085
+      }
     }
   },
   "3d-tiles-point-cloud-shading": {
     "terrain": true,
     "tileset": {
       "ionAssetId": 5713
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          2.9268571955287195,
+          46.38803048091658,
+          437.0257990611717
+        ],
+        "heading": 1.972151660600119,
+        "pitch": -0.37252142636179975,
+        "roll": 0.0012513171563268697
+      }
     }
   },
   "3d-tiles-point-cloud-styling": {
@@ -1427,6 +1643,18 @@
   "3d-tiles-vertical-exaggeration": {
     "tileset": {
       "ionAssetId": 2275207
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -121.86232030970534,
+          36.64326854089495,
+          13184.623677367344
+        ],
+        "heading": 5.794062761901799,
+        "pitch": -0.30293409742984756,
+        "roll": 0.0009187098191985044
+      }
     }
   },
   "aec-architectural-design": {
@@ -1510,6 +1738,18 @@
     "terrain": true,
     "tileset": {
       "ionAssetId": 1415196
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -122.39351873465557,
+          37.79423814909132,
+          15.0
+        ],
+        "heading": 5.959123393581913,
+        "pitch": -0.03131876941215883,
+        "roll": 3.3030489428043097e-06
+      }
     }
   },
   "arcgis-tiled-elevation-terrain": {
@@ -1541,7 +1781,19 @@
     }
   },
   "cesium-world-terrain": {
-    "terrain": true
+    "terrain": true,
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -119.61384322748978,
+          37.74224083998919,
+          2151.248388202861
+        ],
+        "heading": 1.630021964085651,
+        "pitch": -0.3040588956494982,
+        "roll": 0.0
+      }
+    }
   },
   "clamp-to-3d-model": {
     "entities": [
@@ -1580,6 +1832,18 @@
     "terrain": true,
     "tileset": {
       "ionAssetId": 40866
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -75.59652147739315,
+          40.03819508225787,
+          93.99249932728708
+        ],
+        "heading": 0.018509338875732695,
+        "pitch": -0.09272999615872646,
+        "roll": 0.0
+      }
     }
   },
   "classification-types": {
@@ -1700,6 +1964,18 @@
   "custom-shaders-3d-tiles": {
     "tileset": {
       "ionAssetId": 75343
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -74.01881302800248,
+          40.69114333714821,
+          753.0
+        ],
+        "heading": 0.3713850996316364,
+        "pitch": -0.37252142636179975,
+        "roll": 0.0012513171563268697
+      }
     }
   },
   "custom-shaders-models": {
@@ -1782,12 +2058,50 @@
           1.0
         ]
       }
-    ]
+    ],
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -122.99896229565431,
+          44.05014693054314,
+          111.85217958781868
+        ],
+        "heading": 0.9799150063650381,
+        "pitch": -0.09725152007768094,
+        "roll": 0.0
+      }
+    }
+  },
+  "drape-imagery-on-3d-tiles": {
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -75.1795573218024,
+          39.96246780584781,
+          487.45145110972226
+        ],
+        "heading": 6.130466027267037,
+        "pitch": -1.1315283015826818,
+        "roll": 6.2831472551984575
+      }
+    }
   },
   "fxaa": {
     "terrain": true,
     "tileset": {
       "ionAssetId": 75343
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -74.0439246207824,
+          40.68796762837349,
+          35.3071894813329
+        ],
+        "heading": 6.032455545102689,
+        "pitch": -0.056832496140112765,
+        "roll": 6.282360923090216
+      }
     }
   },
   "geometry-and-appearances-dev": {
@@ -1835,7 +2149,19 @@
           1.0
         ]
       }
-    ]
+    ],
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -3.810098964968611,
+          53.14283950176927,
+          1616.4686978105456
+        ],
+        "heading": 3.3889450556243754,
+        "pitch": -0.5276382514771969,
+        "roll": 6.282272566663295
+      }
+    }
   },
   "google-2d-tiles": {
     "terrain": true
@@ -1846,6 +2172,18 @@
   "google-photorealistic-3d-tiles": {
     "tileset": {
       "ionAssetId": 2275207
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -122.08286493802754,
+          37.422014965799825,
+          15.0
+        ],
+        "heading": 4.6550106925119925,
+        "pitch": -0.2863894863138836,
+        "roll": 0.0
+      }
     }
   },
   "google-photorealistic-3d-tiles-with-building-insert": {
@@ -1903,7 +2241,19 @@
           0.0
         ]
       }
-    ]
+    ],
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -111.81952978486005,
+          36.22243367954089,
+          1279.754331637174
+        ],
+        "heading": 6.166004548388564,
+        "pitch": -0.043242401760068994,
+        "roll": 0.002179961955988574
+      }
+    }
   },
   "hybrid-snapping-dev": {
     "terrain": true
@@ -2017,7 +2367,18 @@
     ]
   },
   "lensflare": {
-    "camera": "default"
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          54.57043208883805,
+          16.76257906539152,
+          65702009.33826064
+        ],
+        "heading": -2.866941906691083,
+        "pitch": -1.5705372700181046,
+        "roll": 0.0
+      }
+    }
   },
   "many-clipping-planes-dev": {
     "terrain": true,
@@ -2039,6 +2400,18 @@
     "terrain": true,
     "tileset": {
       "ionAssetId": 28945
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -74.18776011560756,
+          45.65485601028536,
+          33647.781295415014
+        ],
+        "heading": 0.0,
+        "pitch": -1.5707963,
+        "roll": 0.0
+      }
     }
   },
   "moon": {
@@ -2084,7 +2457,19 @@
           0.0
         ]
       }
-    ]
+    ],
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -74.0439246207824,
+          40.68796762837349,
+          35.3071894813329
+        ],
+        "heading": 6.032455545102689,
+        "pitch": -0.056832496140112765,
+        "roll": 6.282360923090216
+      }
+    }
   },
   "multifrustum-snapping-dev": {
     "terrain": true,
@@ -2545,7 +2930,19 @@
         "gravity": -30.0,
         "warmupSeconds": 2.5
       }
-    ]
+    ],
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          87.1911805783926,
+          27.992097310459116,
+          20947.522589501925
+        ],
+        "heading": 4.731089976107251,
+        "pitch": -0.32003481981370063,
+        "roll": 0.0
+      }
+    }
   },
   "per-feature-post-processing": {
     "postProcess": {
@@ -2640,16 +3037,33 @@
       "url": "/tests/SampleData/Cesium3DTiles/Tilesets/Tileset/tileset.json"
     },
     "camera": {
-      "lookOffset": {
-        "heading": 0.0,
-        "pitch": -1.5707963,
-        "range": 0.0
+      "setView": {
+        "destinationDegrees": [
+          0.00018505501159904472,
+          -0.0007576417408323802,
+          4559.763353613205
+        ],
+        "heading": 1.5721281609366584,
+        "pitch": -1.5705651686396827,
+        "roll": 0.0
       }
     }
   },
   "polylines-on-3d-tiles": {
     "tileset": {
       "ionAssetId": 2464651
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -76.36052644328679,
+          34.94991996533188,
+          24.482431387528777
+        ],
+        "heading": 5.593695742186853,
+        "pitch": -1.0786797635545216,
+        "roll": 6.27892466154778
+      }
     }
   },
   "post-processing": {
@@ -2689,6 +3103,20 @@
       }
     ]
   },
+  "procedural-terrain": {
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          86.55996930607793,
+          27.556775688419243,
+          6937.766736669466
+        ],
+        "heading": 5.473742192009368,
+        "pitch": -0.2225518333236931,
+        "roll": 6.28274245960864
+      }
+    }
+  },
   "projection": {
     "entities": [
       {
@@ -2727,6 +3155,18 @@
     "terrain": true,
     "tileset": {
       "ionAssetId": 40866
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -75.59622585558715,
+          40.03882209804909,
+          113.10168183688074
+        ],
+        "heading": 4.239925103568368,
+        "pitch": -0.4911293834802475,
+        "roll": 6.279849292088564
+      }
     }
   },
   "scene-rendering-performance": {
@@ -2760,7 +3200,19 @@
     "camera": "default"
   },
   "terrain": {
-    "terrain": true
+    "terrain": true,
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          87.00905972979037,
+          27.975419799896272,
+          9645.830743059516
+        ],
+        "heading": -1.4458801389279,
+        "pitch": -0.37369002720264416,
+        "roll": 0.0
+      }
+    }
   },
   "terrain-clipping-planes": {
     "terrain": true,
@@ -2775,10 +3227,34 @@
     "terrain": true
   },
   "terrain-exaggeration": {
-    "terrain": true
+    "terrain": true,
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          86.5997726814695,
+          27.411153198771206,
+          9710.328233632259
+        ],
+        "heading": 1.2273281382639265,
+        "pitch": -0.32239612370237514,
+        "roll": 0.0027207329018610338
+      }
+    }
   },
   "terrain-performance-dev": {
-    "terrain": true
+    "terrain": true,
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          86.92506877231196,
+          27.985659420237468,
+          12773.800837709568
+        ],
+        "heading": 0.0,
+        "pitch": -1.5707963,
+        "roll": 0.0
+      }
+    }
   },
   "terrain-tweaks-dev": {
     "camera": "default"
@@ -2823,7 +3299,19 @@
           1.0
         ]
       }
-    ]
+    ],
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -3.835515936690741,
+          53.12347145969866,
+          15.0
+        ],
+        "heading": 1.9765540737339418,
+        "pitch": -0.17352018581162754,
+        "roll": 0.0030147639151465455
+      }
+    }
   },
   "vector-3d-tiles": {
     "tileset": {
@@ -2877,6 +3365,20 @@
   },
   "viewerless": {
     "camera": "default"
+  },
+  "web-map-tile-service-picking": {
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -2.4709220467547452,
+          53.25720816612783,
+          3336347.5523040937
+        ],
+        "heading": 6.283185307179581,
+        "pitch": -1.568415877096228,
+        "roll": 0.0
+      }
+    }
   },
   "czml-billboard-and-label": {
     "camera": "default"
