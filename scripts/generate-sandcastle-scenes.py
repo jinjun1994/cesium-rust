@@ -133,6 +133,54 @@ def extract_position_degrees(src):
     return [-123.0744619, 44.0503706, 0.0]
 
 
+def extract_tileset_style(src: str):
+    m = re.search(r"new\s+Cesium\.Cesium3DTileStyle\(\s*\{", src)
+    if not m:
+        return None
+    start = m.end() - 1
+    depth = 0
+    in_str = None
+    esc = False
+    end = None
+    for i in range(start, len(src)):
+        ch = src[i]
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == in_str:
+                in_str = None
+            continue
+        if ch in ("'", '"'):
+            in_str = ch
+        elif ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                end = i + 1
+                break
+    if not end:
+        return None
+    body = src[start:end]
+    # Convert simple JS object literal to JSON (preserving double-quoted strings)
+    body = re.sub(r"//[^\n]*", "", body)
+    def norm_str(mm):
+        s = mm.group(0)
+        return s if s.startswith('"') else json.dumps(s[1:-1])
+    body = re.sub(r'"([^"\\]|\\.)*"|\'([^\'\\]|\\.)*\'', norm_str, body)
+    body = re.sub(r'([{\[,]\s*)([A-Za-z_]\w*)\s*:', r'\1"\2":', body)
+    body = re.sub(r",\s*([}\]])", r"\1", body)
+    try:
+        val = json.loads(body)
+        if isinstance(val, dict) and ("color" in val or "show" in val):
+            return val
+    except Exception:
+        return None
+    return None
+
+
 def main():
     recipes = json.load(open(RECIPES_PATH))
     items = recipes["cases"] if isinstance(recipes, dict) and "cases" in recipes else recipes
@@ -177,6 +225,11 @@ def main():
             rel = raw.replace("../../SampleData/", "/tests/SampleData/")
             scene["tileset"] = {"url": rel}
             counts["tileset_url"] += 1
+
+        if "tileset" in scene:
+            style = extract_tileset_style(src)
+            if style:
+                scene["tileset"]["style"] = style
 
         # 2. glTF Models (when not primarily a 3D Tileset)
         if "tileset" not in scene:

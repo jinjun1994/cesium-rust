@@ -192,6 +192,9 @@ window.runSandcastleCase = async (id) => {
       } else if (override.tileset.url) {
         await viewer.load(override.tileset.url);
       }
+      if (override.tileset.style) {
+        viewer.setTilesetStyle(override.tileset.style);
+      }
     }
     let geoId = null;
     if (override.geojson) {
@@ -207,7 +210,7 @@ window.runSandcastleCase = async (id) => {
       viewer.setClock({ ...override.clock, shouldAnimate: false });
     }
     applyOverrideCamera(override.camera, geoId, !override.tileset);
-    await window.waitSettled(override.tileset ? 12000 : 5500);
+    await window.waitSettled(override.tileset?.ionAssetId ? 25000 : override.tileset ? 12000 : 5500);
     return {
       id: entry.id,
       format: entry.format,

@@ -38,6 +38,7 @@ pub mod primitive_instances;
 pub mod screen;
 pub mod screen_options;
 pub mod terrain;
+pub mod tile_style;
 pub mod widgets;
 
 pub fn limits() -> DecodeLimits {
@@ -346,6 +347,7 @@ pub struct Scene {
     pub orbit: Orbit,
     pub max_sse: f64,
     point_cloud_options: PointCloudOptions,
+    tileset_style: Option<tile_style::TileStyle>,
     contents: HashMap<usize, ResidentContent>,
     cache: Residency<usize>,
     globe: Option<GpuMesh>,
@@ -392,6 +394,7 @@ impl Scene {
             orbit,
             max_sse: 16.0,
             point_cloud_options: PointCloudOptions::default(),
+            tileset_style: None,
             contents: HashMap::new(),
             cache: Residency::new(256 * 1024 * 1024),
             globe,
@@ -677,9 +680,35 @@ impl Scene {
     }
     pub fn clear_tileset(&mut self) {
         self.tileset = None;
+        self.tileset_style = None;
         self.contents.clear();
         self.draws.clear();
         self.cache = Residency::new(256 * 1024 * 1024);
+    }
+    pub fn set_tileset_style(&mut self, style_json: Option<&str>) -> Result<(), RenderError> {
+        let parsed = match style_json {
+            Some(s) if !s.trim().is_empty() && s.trim() != "null" => {
+                let v: serde_json::Value =
+                    serde_json::from_str(s).map_err(|e| RenderError(e.to_string()))?;
+                Some(tile_style::TileStyle::from_json(&v).map_err(RenderError)?)
+            }
+            _ => None,
+        };
+        self.tileset_style = parsed;
+        if !self.contents.is_empty() {
+            self.contents.clear();
+            self.draws.clear();
+            self.cache = Residency::new(256 * 1024 * 1024);
+            if let Some(t) = &mut self.tileset {
+                for tile in &mut t.tiles {
+                    if tile.state == ContentState::GpuReady {
+                        tile.state = ContentState::Unrequested;
+                    }
+                }
+            }
+        }
+        self.request_render();
+        Ok(())
     }
     pub fn imagery_credits(&self) -> &str {
         self.imagery
@@ -909,9 +938,24 @@ impl Scene {
         &mut self,
         renderer: &mut Renderer,
         id: usize,
-        content: Content,
+        mut content: Content,
         model: DMat4,
     ) -> Result<(), RenderError> {
+        if let Some(style) = &self.tileset_style {
+            for p in &mut content.primitives {
+                let mut feature_cache: HashMap<u32, (bool, Option<[f32; 4]>)> = HashMap::new();
+                for v in &mut p.vertices {
+                    let (visible, color) = *feature_cache
+                        .entry(v.feature_id)
+                        .or_insert_with(|| style.evaluate_feature(v.feature_id, &content.metadata));
+                    if !visible {
+                        v.color = [0.0, 0.0, 0.0, 0.0];
+                    } else if let Some(c) = color {
+                        v.color = [c[0], c[1], c[2], c[3]];
+                    }
+                }
+            }
+        }
         let estimate = content
             .primitives
             .iter()
@@ -1304,6 +1348,7 @@ mod earth_tests {
             orbit: Orbit::earth(),
             max_sse: 16.0,
             point_cloud_options: PointCloudOptions::default(),
+            tileset_style: None,
             contents: HashMap::new(),
             cache: Residency::new(1024),
             globe: None,

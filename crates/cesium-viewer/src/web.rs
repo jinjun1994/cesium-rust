@@ -483,6 +483,16 @@ impl WebViewer {
             self.last_pick = "null".into();
         }
     }
+    #[wasm_bindgen(js_name=setTilesetStyle)]
+    pub fn set_tileset_style(&mut self, style_json: Option<String>) -> Result<(), JsValue> {
+        let r = self
+            .running
+            .as_mut()
+            .ok_or_else(|| js("viewer destroyed"))?;
+        r.scene
+            .set_tileset_style(style_json.as_deref())
+            .map_err(js)
+    }
     #[wasm_bindgen(js_name=setPublicTerrain)]
     pub fn set_public_terrain(&mut self) -> Result<(), JsValue> {
         let r = self

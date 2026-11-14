@@ -12,7 +12,7 @@ use std::{
 use url::Url;
 
 pub const MAX_IMAGE_BYTES: usize = 4 * 1024 * 1024;
-const GPU_BUDGET: usize = 64 * 1024 * 1024;
+const GPU_BUDGET: usize = 256 * 1024 * 1024;
 const MAX_LEAVES: usize = 384;
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct Tile {
@@ -292,7 +292,7 @@ fn select(p: &Provider, c: Camera) -> Vec<Tile> {
         }
         if t.z < p.max_level
             && leaves.len() + 3 <= MAX_LEAVES
-            && c.sse(b, WGS84_A * angle / 128.0) > 1.8
+            && c.sse(b, WGS84_A * angle / 256.0) > 2.0
         {
             leaves.swap_remove(i);
             leaves.extend(t.children());
@@ -616,7 +616,11 @@ impl Imagery {
     pub fn fail(&mut self, t: Tile) {
         if let Some(s) = self.requests.get_mut(&t) {
             s.inflight = false;
-            s.retry_at = self.frame + 120 * (s.attempts as u64);
+            s.retry_at = if s.attempts >= 3 {
+                u64::MAX
+            } else {
+                self.frame + 120 * (s.attempts as u64)
+            };
             self.errors += 1;
         }
     }

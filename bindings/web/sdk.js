@@ -76,7 +76,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     pick:(x,y)=>{pick=[x,y];},reset:()=>viewer.focusGlobe(),
   }));
   function stream() {
-    for (const request of JSON.parse(viewer.takeRequests(8-active))) {
+    for (const request of JSON.parse(viewer.takeRequests(16-active))) {
       const generation=epoch; const signal=controller.signal; active++;tileRequested++;
       boundedFetch(request.url,signal,MAX_BYTES,tilesetHeaders).then(bytes => {
         if (!destroyed && generation===epoch) {viewer.submitTile(request.id,bytes);tileCompleted++;}
@@ -86,13 +86,13 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     }
   }
   function streamImagery() {
-    for (const request of JSON.parse(viewer.takeImageryRequests(4-imageryActive))) {
+    for (const request of JSON.parse(viewer.takeImageryRequests(8-imageryActive))) {
       const generation=epoch; const signal=controller.signal; imageryActive++;
       boundedFetch(request.url,signal,4*1024*1024).then(bytes => {
         if (!destroyed && generation===epoch) viewer.submitImagery(request.id,bytes);
       }).catch(error => {
-        if (!destroyed && generation===epoch && error.name!=='AbortError') {
-          viewer.failImagery(request.id); onError(`Imagery ${request.id}: request/decode failed`);
+        if (!destroyed && generation===epoch && error?.name!=='AbortError') {
+          viewer.failImagery(request.id); onError(`Imagery ${request.id}: ${error?.message || error || 'request/decode failed'}`);
         }
       }).finally(() => {if(generation===epoch)imageryActive--;});
     }
@@ -107,7 +107,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     viewer.setTerrainOptions(terrainOptions.exaggeration,terrainOptions.sse);credits();
   }
   function streamTerrain(){
-    for(const request of JSON.parse(viewer.takeTerrainRequests(4-terrainActive))){
+    for(const request of JSON.parse(viewer.takeTerrainRequests(12-terrainActive))){
       const generation=terrainEpoch,sourceGeneration=epoch,signal=terrainController.signal;terrainActive++;
       const headers={Accept:request.accept};if(request.authorization)headers.Authorization=request.authorization;
       boundedFetch(request.url,signal,8*1024*1024,headers).then(bytes=>{
@@ -229,6 +229,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     removeEntity(id) {return viewer.removeEntity(id);},
     clearEntities() {if(!destroyed){invalidateEntities();viewer.clearEntities();}},
     clearTileset() {if(!destroyed){invalidate();tilesetHeaders={};viewer.clearTileset();}},
+    setTilesetStyle(style) {if(!destroyed)viewer.setTilesetStyle(style ? JSON.stringify(style) : null);},
     async loadIonTileset(assetId, token = ionToken) {
       if (destroyed) throw Error('viewer destroyed');
       if (!token) throw Error('Cesium Ion token required');

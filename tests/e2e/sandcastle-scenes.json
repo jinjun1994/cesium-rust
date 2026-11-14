@@ -881,7 +881,37 @@
   },
   "3d-tiles-1.1-cdb-yemen": {
     "tileset": {
-      "ionAssetId": 2389063
+      "ionAssetId": 2389063,
+      "style": {
+        "color": {
+          "conditions": [
+            [
+              "${HGT} !== undefined && ${HGT} < 5",
+              "color('#f5fd2d')"
+            ],
+            [
+              "${HGT} !== undefined && ${HGT} >= 5 && ${HGT} < 10",
+              "color('#d3a34a')"
+            ],
+            [
+              "${HGT} !== undefined && ${HGT} >= 10 && ${HGT} < 15",
+              "color('#947e75')"
+            ],
+            [
+              "${HGT} !== undefined && ${HGT} >= 15 && ${HGT} < 20",
+              "color('#565a9f')"
+            ],
+            [
+              "${HGT} !== undefined && ${HGT} > 20",
+              "color('#223bc3')"
+            ],
+            [
+              "true",
+              "color('white')"
+            ]
+          ]
+        }
+      }
     }
   },
   "3d-tiles-1.1-photogrammetry": {
@@ -890,18 +920,31 @@
   "3d-tiles-1.1-photogrammetry-classification": {
     "terrain": true,
     "tileset": {
-      "ionAssetId": 2333904
+      "ionAssetId": 2333904,
+      "style": {
+        "color": "color(${color})"
+      }
     }
   },
   "3d-tiles-1.1-s2-globe": {
     "tileset": {
-      "ionAssetId": 1208297
+      "ionAssetId": 1208297,
+      "style": {
+        "defines": {
+          "LandCoverColor": "rgb(${color}[0], ${color}[1], ${color}[2])"
+        },
+        "color": "${LandCoverColor} === vec4(1.0) ? rgb(254, 254, 254) : ${LandCoverColor}"
+      }
     }
   },
   "3d-tiles-3d-native-vector": {
     "terrain": true,
     "tileset": {
-      "ionAssetId": 5135767
+      "ionAssetId": 5135767,
+      "style": {
+        "color": "color('cyan')",
+        "lineWidth": 3
+      }
     }
   },
   "3d-tiles-adjust-height": {
@@ -918,7 +961,21 @@
   },
   "3d-tiles-batch-table-hierarchy": {
     "tileset": {
-      "url": "/tests/SampleData/Cesium3DTiles/Hierarchy/BatchTableHierarchy/tileset.json"
+      "url": "/tests/SampleData/Cesium3DTiles/Hierarchy/BatchTableHierarchy/tileset.json",
+      "style": {
+        "color": {
+          "conditions": [
+            [
+              "isExactClass('door')",
+              "color('orange')"
+            ],
+            [
+              "true",
+              "color('white')"
+            ]
+          ]
+        }
+      }
     },
     "camera": {
       "lookOffset": {
@@ -978,7 +1035,48 @@
   "3d-tiles-feature-styling": {
     "terrain": true,
     "tileset": {
-      "ionAssetId": 96188
+      "ionAssetId": 96188,
+      "style": {
+        "defines": {
+          "material": "${feature['building:material']}"
+        },
+        "color": {
+          "conditions": [
+            [
+              "${material} === null",
+              "color('white')"
+            ],
+            [
+              "${material} === 'glass'",
+              "color('skyblue', 0.5)"
+            ],
+            [
+              "${material} === 'concrete'",
+              "color('grey')"
+            ],
+            [
+              "${material} === 'brick'",
+              "color('indianred')"
+            ],
+            [
+              "${material} === 'stone'",
+              "color('lightslategrey')"
+            ],
+            [
+              "${material} === 'metal'",
+              "color('lightgrey')"
+            ],
+            [
+              "${material} === 'steel'",
+              "color('lightsteelblue')"
+            ],
+            [
+              "true",
+              "color('white')"
+            ]
+          ]
+        }
+      }
     },
     "camera": {
       "setView": {
@@ -995,7 +1093,41 @@
   },
   "3d-tiles-formats": {
     "tileset": {
-      "url": "/tests/SampleData/Cesium3DTiles/Tilesets/Tileset/tileset.json"
+      "url": "/tests/SampleData/Cesium3DTiles/Tilesets/Tileset/tileset.json",
+      "style": {
+        "color": {
+          "conditions": [
+            [
+              "${Height} >= 83",
+              "color('purple', 0.5)"
+            ],
+            [
+              "${Height} >= 80",
+              "color('red')"
+            ],
+            [
+              "${Height} >= 70",
+              "color('orange')"
+            ],
+            [
+              "${Height} >= 12",
+              "color('yellow')"
+            ],
+            [
+              "${Height} >= 7",
+              "color('lime')"
+            ],
+            [
+              "${Height} >= 1",
+              "color('cyan')"
+            ],
+            [
+              "true",
+              "color('blue')"
+            ]
+          ]
+        }
+      }
     },
     "camera": {
       "lookOffset": {
@@ -1074,7 +1206,10 @@
   "3d-tiles-photogrammetry-classification": {
     "terrain": true,
     "tileset": {
-      "ionAssetId": 40866
+      "ionAssetId": 40866,
+      "style": {
+        "color": "rgba(255, 0, 0, 0.5)"
+      }
     }
   },
   "3d-tiles-picking-dev": {
@@ -1091,7 +1226,41 @@
   "3d-tiles-point-cloud-classification": {
     "terrain": true,
     "tileset": {
-      "ionAssetId": 16421
+      "ionAssetId": 16421,
+      "style": {
+        "color": {
+          "conditions": [
+            [
+              "${id} === 'roof1'",
+              "color('#004FFF', 0.5)"
+            ],
+            [
+              "${id} === 'towerBottom1'",
+              "color('#33BB66', 0.5)"
+            ],
+            [
+              "${id} === 'towerTop1'",
+              "color('#0099AA', 0.5)"
+            ],
+            [
+              "${id} === 'roof2'",
+              "color('#004FFF', 0.5)"
+            ],
+            [
+              "${id} === 'tower3'",
+              "color('#FF8833', 0.5)"
+            ],
+            [
+              "${id} === 'tower4'",
+              "color('#FFAA22', 0.5)"
+            ],
+            [
+              "true",
+              "color('#FFFF00', 0.5)"
+            ]
+          ]
+        }
+      }
     }
   },
   "3d-tiles-point-cloud-shading": {
@@ -1115,7 +1284,58 @@
   "3d-tiles-property-lod-river": {
     "terrain": true,
     "tileset": {
-      "ionAssetId": 5135960
+      "ionAssetId": 5135960,
+      "style": {
+        "color": {
+          "conditions": [
+            [
+              "Number(${ORD_FLOW}) <= 1",
+              "color('navy')"
+            ],
+            [
+              "Number(${ORD_FLOW}) <= 2",
+              "color('blue')"
+            ],
+            [
+              "Number(${ORD_FLOW}) <= 3",
+              "color('dodgerblue')"
+            ],
+            [
+              "Number(${ORD_FLOW}) <= 4",
+              "color('cyan')"
+            ],
+            [
+              "Number(${ORD_FLOW}) <= 5",
+              "color('limegreen')"
+            ],
+            [
+              "Number(${ORD_FLOW}) <= 6",
+              "color('yellow')"
+            ],
+            [
+              "Number(${ORD_FLOW}) <= 7",
+              "color('gold')"
+            ],
+            [
+              "Number(${ORD_FLOW}) <= 8",
+              "color('orange')"
+            ],
+            [
+              "Number(${ORD_FLOW}) <= 9",
+              "color('orangered')"
+            ],
+            [
+              "Number(${ORD_FLOW}) <= 10",
+              "color('red')"
+            ],
+            [
+              "true",
+              "color('gray')"
+            ]
+          ]
+        },
+        "lineWidth": "5.0 - clamp(Number(${ORD_FLOW}), 0.0, 10.0) * 0.4"
+      }
     },
     "camera": {
       "setView": {
@@ -1132,7 +1352,41 @@
   },
   "3d-tiles-split-dev": {
     "tileset": {
-      "url": "/tests/SampleData/Cesium3DTiles/Tilesets/Tileset/tileset.json"
+      "url": "/tests/SampleData/Cesium3DTiles/Tilesets/Tileset/tileset.json",
+      "style": {
+        "color": {
+          "conditions": [
+            [
+              "${Height} >= 83",
+              "color('purple', 0.5)"
+            ],
+            [
+              "${Height} >= 80",
+              "color('red')"
+            ],
+            [
+              "${Height} >= 70",
+              "color('orange')"
+            ],
+            [
+              "${Height} >= 12",
+              "color('yellow')"
+            ],
+            [
+              "${Height} >= 7",
+              "color('lime')"
+            ],
+            [
+              "${Height} >= 1",
+              "color('cyan')"
+            ],
+            [
+              "true",
+              "color('blue')"
+            ]
+          ]
+        }
+      }
     },
     "camera": {
       "lookOffset": {
@@ -1145,7 +1399,10 @@
   "3d-tiles-terrain-classification": {
     "terrain": true,
     "tileset": {
-      "ionAssetId": 5737
+      "ionAssetId": 5737,
+      "style": {
+        "color": "rgba(255, 255, 255, 0.5)"
+      }
     }
   },
   "3d-tiles-vertical-exaggeration": {
@@ -1197,7 +1454,10 @@
   },
   "aec-metadata-styling": {
     "tileset": {
-      "ionAssetId": 2275207
+      "ionAssetId": 2275207,
+      "style": {
+        "color": "color('lightblue', 0.05)"
+      }
     },
     "camera": {
       "setView": {
@@ -1997,7 +2257,13 @@
   },
   "pick-from-ray-dev": {
     "tileset": {
-      "url": "/tests/SampleData/Cesium3DTiles/Tilesets/Tileset/tileset.json"
+      "url": "/tests/SampleData/Cesium3DTiles/Tilesets/Tileset/tileset.json",
+      "style": {
+        "defines": {
+          "alpha": "${id} % 2 === 0 ? 0.5 : 1.0"
+        },
+        "color": "rgba(255, 255, 255, ${alpha})"
+      }
     }
   },
   "picking-dev": {
@@ -2141,7 +2407,10 @@
   "terrain-clipping-planes": {
     "terrain": true,
     "tileset": {
-      "ionAssetId": 5713
+      "ionAssetId": 5713,
+      "style": {
+        "color": "rgb(207, 255, 207)"
+      }
     }
   },
   "terrain-entity-batching-dev": {
@@ -2200,7 +2469,45 @@
   },
   "vector-3d-tiles": {
     "tileset": {
-      "ionAssetId": 4854512
+      "ionAssetId": 4854512,
+      "style": {
+        "color": {
+          "conditions": [
+            [
+              "Number(${cnstrct_yr}) === 0 || ${cnstrct_yr} === null",
+              "color('grey', 0.6)"
+            ],
+            [
+              "Number(${cnstrct_yr}) < 1900",
+              "color('#4b0082', 0.8)"
+            ],
+            [
+              "Number(${cnstrct_yr}) < 1940",
+              "color('#0000cd', 0.8)"
+            ],
+            [
+              "Number(${cnstrct_yr}) < 1970",
+              "color('#008080', 0.8)"
+            ],
+            [
+              "Number(${cnstrct_yr}) < 1990",
+              "color('#228b22', 0.8)"
+            ],
+            [
+              "Number(${cnstrct_yr}) < 2000",
+              "color('#ffd700', 0.8)"
+            ],
+            [
+              "Number(${cnstrct_yr}) < 2010",
+              "color('#ff8c00', 0.8)"
+            ],
+            [
+              "true",
+              "color('#ff3300', 0.8)"
+            ]
+          ]
+        }
+      }
     },
     "camera": {
       "lookOffset": {
