@@ -752,10 +752,6 @@
   },
   "atmosphere": {
     "terrain": true,
-    "postProcess": {
-      "fog": true,
-      "fogDensity": 0.0005
-    },
     "camera": "default"
   },
   "fog-post-process": {
@@ -811,18 +807,24 @@
     ]
   },
   "fog": {
-    "terrain": true,
-    "postProcess": {
-      "fog": true,
-      "fogDensity": 0.0005
+    "terrain": true
+  },
+  "cloud-parameters": {
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -123.07408754783388,
+          44.05064059254595,
+          40.000141121447086
+        ],
+        "heading": -2.3561899501012533,
+        "pitch": 0.23147071138344158,
+        "roll": 0.0
+      }
     }
   },
   "clouds": {
     "terrain": true,
-    "postProcess": {
-      "fog": true,
-      "fogDensity": 0.0005
-    },
     "tileset": {
       "ionAssetId": 96188
     },
@@ -877,12 +879,6 @@
   },
   "arcgis-mapserver": {
     "camera": "default"
-  },
-  "bathymetry": {
-    "postProcess": {
-      "fog": true,
-      "fogDensity": 0.0005
-    }
   },
   "azure-2d-tiles": {
     "terrain": true
@@ -2039,12 +2035,6 @@
       "ionAssetId": 3644333
     }
   },
-  "material-with-custom-glsl": {
-    "postProcess": {
-      "fog": true,
-      "fogDensity": 0.0005
-    }
-  },
   "montreal-point-cloud": {
     "terrain": true,
     "tileset": {
@@ -2518,10 +2508,6 @@
   },
   "particle-system-weather": {
     "terrain": true,
-    "postProcess": {
-      "fog": true,
-      "fogDensity": 0.0005
-    },
     "particles": [
       {
         "positionCartesian": [
@@ -2774,11 +2760,7 @@
     "camera": "default"
   },
   "terrain": {
-    "terrain": true,
-    "postProcess": {
-      "fog": true,
-      "fogDensity": 0.0005
-    }
+    "terrain": true
   },
   "terrain-clipping-planes": {
     "terrain": true,

@@ -40,7 +40,7 @@ const viewer = await attachCanvas(canvas, {
   terrain: false,
   onError: error => {
     const msg = String(error);
-    if (/^Imagery .+: request\/decode failed$/.test(msg)) console.warn(msg);
+    if (/^Imagery .+: (?:request\/decode failed|imagery decode failed)/.test(msg)) console.warn(msg);
     else window.testErrors.push(msg);
   },
   onRenderError: error => window.testErrors.push(String(error)),

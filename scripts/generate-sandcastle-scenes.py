@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate tests/e2e/sandcastle-scenes.json from upstream Cesium Sandcastle gallery main.js."""
 import json
+import math
 import os
 import re
 
@@ -8,6 +9,58 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RECIPES_PATH = os.path.join(ROOT, "tests", "sandcastle", "full-recipes.json")
 GALLERY_DIR = os.path.join(os.path.dirname(ROOT), "cesium", "packages", "sandcastle", "gallery")
 OUT_PATH = os.path.join(ROOT, "tests", "e2e", "sandcastle-scenes.json")
+
+
+def ecef_to_degrees(x, y, z):
+    a = 6378137.0
+    f = 1.0 / 298.257223563
+    b = a * (1.0 - f)
+    e2 = 1.0 - (b * b) / (a * a)
+    ep2 = (a * a - b * b) / (b * b)
+    p = math.hypot(x, y)
+    if p < 1e-6:
+        lat = math.copysign(math.pi / 2.0, z)
+        return [0.0, math.degrees(lat), abs(z) - b]
+    theta = math.atan2(z * a, p * b)
+    st, ct = math.sin(theta), math.cos(theta)
+    lat = math.atan2(z + ep2 * b * st * st * st, p - e2 * a * ct * ct * ct)
+    lon = math.atan2(y, x)
+    sl = math.sin(lat)
+    n = a / math.sqrt(1.0 - e2 * sl * sl)
+    h = p / math.cos(lat) - n
+    return [math.degrees(lon), math.degrees(lat), h]
+
+
+def degrees_to_ecef(lon_deg, lat_deg, h=0.0):
+    a = 6378137.0
+    f = 1.0 / 298.257223563
+    e2 = 2.0 * f - f * f
+    lon, lat = math.radians(lon_deg), math.radians(lat_deg)
+    sl, cl = math.sin(lat), math.cos(lat)
+    n = a / math.sqrt(1.0 - e2 * sl * sl)
+    return [
+        (n + h) * cl * math.cos(lon),
+        (n + h) * cl * math.sin(lon),
+        (n * (1.0 - e2) + h) * sl,
+    ]
+
+
+def dir_to_hp(pos_ecef, dir_ecef):
+    lon_deg, lat_deg, _ = ecef_to_degrees(*pos_ecef)
+    lon, lat = math.radians(lon_deg), math.radians(lat_deg)
+    sl, cl, so, co = math.sin(lat), math.cos(lat), math.sin(lon), math.cos(lon)
+    east = (-so, co, 0.0)
+    north = (-sl * co, -sl * so, cl)
+    up = (cl * co, cl * so, sl)
+    dx, dy, dz = dir_ecef
+    nrm = math.sqrt(dx * dx + dy * dy + dz * dz) or 1.0
+    dx, dy, dz = dx / nrm, dy / nrm, dz / nrm
+    e_c = dx * east[0] + dy * east[1] + dz * east[2]
+    n_c = dx * north[0] + dy * north[1] + dz * north[2]
+    u_c = dx * up[0] + dy * up[1] + dz * up[2]
+    heading = math.atan2(e_c, n_c)
+    pitch = math.asin(max(-1.0, min(1.0, u_c)))
+    return heading, pitch
 
 
 def eval_num(expr):
@@ -28,8 +81,9 @@ def eval_num(expr):
 
 
 def extract_camera(src):
-    # First collect any named Cartesian3.fromDegrees(...) variables
+    # First collect any named Cartesian3.fromDegrees(...) or new Cartesian3(...) variables
     pos_vars = {}
+    ecef_vars = {}
     for vm in re.finditer(
         r"(?:const|let|var)\s+(\w+)\s*=\s*(?:new\s+)?Cesium\.Cartesian3\.fromDegrees\(\s*([^,]+),\s*([^,]+)(?:,\s*([^)]+))?\)",
         src,
@@ -39,6 +93,16 @@ def extract_camera(src):
         h = eval_num(vm.group(4)) if vm.group(4) else 1000.0
         if lon is not None and lat is not None and h is not None:
             pos_vars[vm.group(1)] = [lon, lat, h]
+            ecef_vars[vm.group(1)] = degrees_to_ecef(lon, lat, h)
+    for vm in re.finditer(
+        r"(?:const|let|var)\s+(\w+)\s*=\s*new\s+Cesium\.Cartesian3\(\s*([^,]+),\s*([^,]+),\s*([^)]+)\)",
+        src,
+    ):
+        x, y, z = eval_num(vm.group(2)), eval_num(vm.group(3)), eval_num(vm.group(4))
+        if x is not None and y is not None and z is not None:
+            ecef_vars[vm.group(1)] = [x, y, z]
+            if math.hypot(x, y, z) > 100000.0:
+                pos_vars[vm.group(1)] = ecef_to_degrees(x, y, z)
 
     # If Sandcastle.addToolbarMenu is used, restrict camera search to top-level + first Sandcastle.declare block
     cam_src = src
@@ -62,16 +126,31 @@ def extract_camera(src):
             dest = [lon, lat, h]
             search_start = m.start()
     else:
-        # Match setView/flyTo({ destination: varName })
-        vm = re.search(r"(?:setView|flyTo)\(\s*\{[\s\S]*?destination\s*:\s*(\w+)", cam_src)
-        if vm and vm.group(1) in pos_vars:
-            dest = pos_vars[vm.group(1)]
-            search_start = vm.start()
+        # Match inline setView/flyTo({ destination: new Cesium.Cartesian3(x, y, z) })
+        cm = re.search(
+            r"(?:setView|flyTo)\(\s*\{[\s\S]*?destination\s*:\s*new\s+Cesium\.Cartesian3\(\s*([^,]+),\s*([^,]+),\s*([^)]+)\)",
+            cam_src,
+        )
+        if cm:
+            x, y, z = eval_num(cm.group(1)), eval_num(cm.group(2)), eval_num(cm.group(3))
+            if x is not None and y is not None and z is not None and math.hypot(x, y, z) > 100000.0:
+                dest = ecef_to_degrees(x, y, z)
+                search_start = cm.start()
+        if dest is None:
+            # Match setView/flyTo({ destination: varName })
+            vm = re.search(r"(?:setView|flyTo)\(\s*\{[\s\S]*?destination\s*:\s*(\w+)", cam_src)
+            if vm and vm.group(1) in pos_vars:
+                dest = pos_vars[vm.group(1)]
+                search_start = vm.start()
 
     if dest is not None:
         dest[2] = min(max(dest[2], 15.0), 29000000.0)
         cam = {"setView": {"destinationDegrees": dest, "heading": 0.0, "pitch": -1.5707963, "roll": 0.0}}
         om = re.search(r"orientation\s*:\s*\{([^}]+)\}", cam_src[search_start : search_start + 500])
+        hpr_inline = re.search(
+            r"orientation\s*:\s*(?:new\s+)?Cesium\.HeadingPitchRoll\(\s*([^,]+),\s*([^,]+),\s*([^)]+)\)",
+            cam_src[search_start : search_start + 500],
+        )
         if om:
             body = om.group(1)
             for key in ("heading", "pitch", "roll"):
@@ -80,6 +159,11 @@ def extract_camera(src):
                     val = eval_num(km.group(1))
                     if val is not None:
                         cam["setView"][key] = val
+        elif hpr_inline:
+            for key, idx in (("heading", 1), ("pitch", 2), ("roll", 3)):
+                val = eval_num(hpr_inline.group(idx))
+                if val is not None:
+                    cam["setView"][key] = val
         else:
             # Check orientation: initialOrientation where initialOrientation = HeadingPitchRoll.fromDegrees(h, p, r)
             ovm = re.search(r"orientation\s*:\s*(\w+)", cam_src[search_start : search_start + 500])
@@ -94,6 +178,60 @@ def extract_camera(src):
                         if val is not None:
                             cam["setView"][key] = val * 3.141592653589793 / 180.0
         return cam
+    # Match camera.position = new Cartesian3(...) + camera.direction = new Cartesian3(...)
+    pm = re.search(
+        r"camera\.position\s*=\s*new\s+Cesium\.Cartesian3\(\s*([^,]+),\s*([^,]+),\s*([^)]+)\)",
+        cam_src,
+    )
+    dm = re.search(
+        r"camera\.direction\s*=\s*new\s+Cesium\.Cartesian3\(\s*([^,]+),\s*([^,]+),\s*([^)]+)\)",
+        cam_src,
+    )
+    if pm and dm:
+        px, py, pz = eval_num(pm.group(1)), eval_num(pm.group(2)), eval_num(pm.group(3))
+        dx, dy, dz = eval_num(dm.group(1)), eval_num(dm.group(2)), eval_num(dm.group(3))
+        if all(v is not None for v in (px, py, pz, dx, dy, dz)) and math.hypot(px, py, pz) > 100000.0:
+            heading, pitch = dir_to_hp((px, py, pz), (dx, dy, dz))
+            return {
+                "setView": {
+                    "destinationDegrees": ecef_to_degrees(px, py, pz),
+                    "heading": heading,
+                    "pitch": pitch,
+                    "roll": 0.0,
+                }
+            }
+    # Match camera.lookAt(targetVar, offsetVar_or_Cartesian3)
+    lm = re.search(
+        r"camera\.lookAt\(\s*(\w+)\s*,\s*(?:new\s+Cesium\.Cartesian3\(\s*([^,]+),\s*([^,]+),\s*([^)]+)\)|(\w+))\s*\)",
+        cam_src,
+    )
+    if lm and lm.group(1) in ecef_vars:
+        tx, ty, tz = ecef_vars[lm.group(1)]
+        off = None
+        if lm.group(2) is not None:
+            ox, oy, oz = eval_num(lm.group(2)), eval_num(lm.group(3)), eval_num(lm.group(4))
+            if all(v is not None for v in (ox, oy, oz)):
+                off = (ox, oy, oz)
+        elif lm.group(5) and lm.group(5) in ecef_vars:
+            off = tuple(ecef_vars[lm.group(5)])
+        if off is not None:
+            # lookAt offset in CesiumJS default (FIXED) is in ENU at target
+            lon_deg, lat_deg, _ = ecef_to_degrees(tx, ty, tz)
+            lon, lat = math.radians(lon_deg), math.radians(lat_deg)
+            sl, cl, so, co = math.sin(lat), math.cos(lat), math.sin(lon), math.cos(lon)
+            ox, oy, oz = off
+            ex = tx + (-so * ox - sl * co * oy + cl * co * oz)
+            ey = ty + (co * ox - sl * so * oy + cl * so * oz)
+            ez = tz + (cl * oy + sl * oz)
+            heading, pitch = dir_to_hp((ex, ey, ez), (tx - ex, ty - ey, tz - ez))
+            return {
+                "setView": {
+                    "destinationDegrees": ecef_to_degrees(ex, ey, ez),
+                    "heading": heading,
+                    "pitch": pitch,
+                    "roll": 0.0,
+                }
+            }
     zm = re.search(
         r"(?:zoomTo|flyTo)\(\s*[^,]+,\s*(?:\{\s*offset\s*:\s*)?new\s+Cesium\.HeadingPitchRange\(\s*([^,]+),\s*([^,]+),\s*([^)]+)\)",
         cam_src,
@@ -207,9 +345,6 @@ def extract_post_process(src):
         pp["fogDensity"] = 0.008
         if "Color.BLACK" in src:
             pp["fogColor"] = [0.0, 0.0, 0.0, 1.0]
-    elif "scene.fog.enabled" in src or "scene.fog.density" in src:
-        pp["fog"] = True
-        pp["fogDensity"] = 0.0005
     if "createBlackAndWhiteStage" in src:
         pp["blackAndWhite"] = True
         gm = re.search(r"\bgradations\s*:\s*([0-9.]+)", src)
