@@ -2290,7 +2290,7 @@ impl Renderer {
                 .unwrap_or([0.0, 0.0, 0.0, -1.0]),
             globe_base_color: self.globe_render.globe_base_color,
             globe_translucency: [tr_en, tr_near, tr_near_a, tr_far],
-            globe_translucency2: [tr_far_a, 0.0, 0.0, 0.0],
+            globe_translucency2: [tr_far_a, self.globe_render.front_face_alpha, 0.0, 0.0],
         };
         self.queue
             .write_buffer(&self.global_buffer, 0, bytemuck::bytes_of(&global));

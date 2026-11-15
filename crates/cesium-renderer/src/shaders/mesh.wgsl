@@ -221,7 +221,7 @@ fn surface_normal(v:VertexOutput,sample:vec3<f32>)->vec3<f32> {
    let far_d = global.globe_translucency.w;
    let far_a = global.globe_translucency2.x;
    let t = clamp((dist - near_d) / max(far_d - near_d, 1.0), 0.0, 1.0);
-   out_alpha = mix(near_a, far_a, t);
+   out_alpha = mix(near_a, far_a, t) * global.globe_translucency2.y;
   }
  } else {
   color=(diffuse+specular)*nl*2.0+base.rgb*0.35*ao+emissive;

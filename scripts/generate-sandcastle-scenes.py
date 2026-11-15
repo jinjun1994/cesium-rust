@@ -661,6 +661,10 @@ def main():
                 globe_cfg["frontFaceAlphaByDistance"] = vals
         elif re.search(r"translucency\.enabled\s*=\s*true", src):
             globe_cfg["translucencyEnabled"] = True
+        if globe_cfg.get("translucencyEnabled"):
+            al_m = re.search(r"const\s+viewModel\s*=\s*\{[^}]*\balpha\s*:\s*([0-9.]+)", src, re.S)
+            if al_m:
+                globe_cfg["frontFaceAlpha"] = float(al_m.group(1))
         if globe_cfg:
             scene["globe"] = globe_cfg
 

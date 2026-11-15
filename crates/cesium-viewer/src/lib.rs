@@ -80,11 +80,11 @@ impl Orbit {
     }
     pub fn earth() -> Self {
         let mut orbit = Self::new(DVec3::ZERO, cesium_math::WGS84_A);
-        orbit.distance = cesium_math::WGS84_A * 2.65;
+        orbit.distance = cesium_math::WGS84_A * 2.02;
         orbit.globe_mode = true;
         orbit.minimum_distance = 10.0; // Minimum radial height above the local WGS84 surface.
-        orbit.yaw = 110.0f64.to_radians();
-        orbit.pitch = 25.0f64.to_radians();
+        orbit.yaw = 96.0f64.to_radians();
+        orbit.pitch = 26.0f64.to_radians();
         orbit
     }
     fn direction(&self) -> DVec3 {

@@ -779,10 +779,26 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
     } else {
         None
     };
-    let g = gltf::Gltf::from_slice(normalized_json.as_deref().unwrap_or(glb))?;
-    if g.extensions_required()
-        .any(|ext| ext != "CESIUM_RTC" && ext != "KHR_materials_unlit")
-    {
+    let has_draco = container
+        .json
+        .get("extensionsRequired")
+        .or_else(|| container.json.get("extensionsUsed"))
+        .and_then(Value::as_array)
+        .is_some_and(|arr| {
+            arr.iter()
+                .any(|v| v.as_str() == Some("KHR_draco_mesh_compression"))
+        });
+    let slice = normalized_json.as_deref().unwrap_or(glb);
+    let g = if has_draco {
+        gltf::Gltf::from_slice_without_validation(slice)?
+    } else {
+        gltf::Gltf::from_slice(slice)?
+    };
+    if g.extensions_required().any(|ext| {
+        ext != "CESIUM_RTC"
+            && ext != "KHR_materials_unlit"
+            && ext != "KHR_draco_mesh_compression"
+    }) {
         return Err(DecodeError::Unsupported("required glTF extensions".into()));
     }
     if g.buffers()
@@ -790,7 +806,7 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
     {
         return Err(DecodeError::Unsupported("external/data URI buffers".into()));
     }
-    validate_accessors(&g, container.binary, limits)?;
+    validate_accessors(&g, container.binary, limits, has_draco)?;
     let mut image_limits = limits.clone();
     image_limits.max_decoded_bytes = limits
         .max_decoded_bytes
@@ -871,33 +887,191 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                 if decoded_bytes > limits.max_decoded_bytes {
                     return Err(DecodeError::Limit("decoded bytes"));
                 }
-                let reader = primitive.reader(|b| match b.source() {
-                    gltf::buffer::Source::Bin => container.binary,
-                    _ => None,
-                });
-                let positions: Vec<_> = reader
-                    .read_positions()
-                    .ok_or_else(|| invalid("POSITION buffer"))?
-                    .collect();
-                if positions.len() != accessor.count()
-                    || positions.iter().flatten().any(|v| !v.is_finite())
-                {
+                let draco_ext = container
+                    .json
+                    .get("meshes")
+                    .and_then(|m| m.get(mesh.index()))
+                    .and_then(|m| m.get("primitives"))
+                    .and_then(|p| p.get(primitive.index()))
+                    .and_then(|p| p.get("extensions"))
+                    .and_then(|e| e.get("KHR_draco_mesh_compression"))
+                    .cloned();
+                let (positions, indices, normals, uvs, ids, uv1, colors, tangents) = if let Some(ext) = draco_ext {
+                    let bv_idx = ext
+                        .get("bufferView")
+                        .and_then(Value::as_u64)
+                        .and_then(|v| usize::try_from(v).ok())
+                        .ok_or_else(|| invalid("Draco bufferView"))?;
+                    let bv = container
+                        .json
+                        .get("bufferViews")
+                        .and_then(|b| b.get(bv_idx))
+                        .ok_or_else(|| invalid("Draco missing bufferView"))?;
+                    let byte_offset = bv
+                        .get("byteOffset")
+                        .and_then(Value::as_u64)
+                        .and_then(|v| usize::try_from(v).ok())
+                        .unwrap_or(0);
+                    let byte_length = bv
+                        .get("byteLength")
+                        .and_then(Value::as_u64)
+                        .and_then(|v| usize::try_from(v).ok())
+                        .ok_or_else(|| invalid("Draco bufferView byteLength"))?;
+                    let bin = container
+                        .binary
+                        .ok_or_else(|| invalid("Draco missing binary buffer"))?;
+                    let stream = checked_range(bin, byte_offset, byte_length)?;
+                    let decoder_limits = draco_core::DecodeLimits::default()
+                        .with_max_points(limits.max_vertices as u64)
+                        .with_max_decoded_bytes(limits.max_decoded_bytes as u64);
+                    let mut buffer = draco_core::DecoderBuffer::new(stream).with_limits(decoder_limits);
+                    let mut draco_mesh = draco_core::Mesh::new();
+                    draco_core::MeshDecoder::new()
+                        .decode(&mut buffer, &mut draco_mesh)
+                        .map_err(|e| invalid(&format!("Draco mesh decode: {e:?}")))?;
+                    let n_pts = draco_mesh.num_points();
+                    if n_pts == 0 || n_pts > limits.max_vertices {
+                        return Err(DecodeError::Limit("Draco vertex count"));
+                    }
+                    let attrs = ext.get("attributes").and_then(Value::as_object);
+                    let find_attr = |semantic: &str| -> Option<&draco_core::PointAttribute> {
+                        let id = attrs?.get(semantic)?.as_u64()? as u32;
+                        (0..draco_mesh.num_attributes())
+                            .map(|i| draco_mesh.attribute(i))
+                            .find(|a| a.unique_id() == id)
+                    };
+                    let pos_attr = find_attr("POSITION")
+                        .ok_or_else(|| invalid("Draco missing POSITION"))?;
+                    let positions: Vec<[f32; 3]> = pos_attr
+                        .read_f32s(n_pts, 3)
+                        .chunks_exact(3)
+                        .map(|c| [c[0], c[1], c[2]])
+                        .collect();
+                    let mut indices = Vec::with_capacity(draco_mesh.num_faces() * 3);
+                    for f in 0..draco_mesh.num_faces() {
+                        let [a, b, c] = draco_mesh.face(draco_core::FaceIndex(f as u32));
+                        indices.push(a.0);
+                        indices.push(b.0);
+                        indices.push(c.0);
+                    }
+                    let normals: Vec<[f32; 3]> = find_attr("NORMAL")
+                        .map(|a| {
+                            a.read_f32s(n_pts, 3)
+                                .chunks_exact(3)
+                                .map(|c| [c[0], c[1], c[2]])
+                                .collect()
+                        })
+                        .unwrap_or_default();
+                    let uvs: Vec<[f32; 2]> = find_attr("TEXCOORD_0")
+                        .map(|a| {
+                            a.read_f32s(n_pts, 2)
+                                .chunks_exact(2)
+                                .map(|c| [c[0], c[1]])
+                                .collect()
+                        })
+                        .unwrap_or_else(|| vec![[0.0; 2]; positions.len()]);
+                    let ids: Vec<u32> = find_attr("_BATCHID")
+                        .or_else(|| find_attr("BATCHID"))
+                        .map(|a| a.read_f32s(n_pts, 1).into_iter().map(|v| v as u32).collect())
+                        .unwrap_or_else(|| vec![0; positions.len()]);
+                    let uv1: Vec<[f32; 2]> = find_attr("TEXCOORD_1")
+                        .map(|a| {
+                            a.read_f32s(n_pts, 2)
+                                .chunks_exact(2)
+                                .map(|c| [c[0], c[1]])
+                                .collect()
+                        })
+                        .unwrap_or_else(|| vec![[0.0; 2]; positions.len()]);
+                    let colors: Vec<[f32; 4]> = find_attr("COLOR_0")
+                        .map(|a| {
+                            let nc = a.num_components() as usize;
+                            if nc == 3 {
+                                a.read_f32s(n_pts, 3)
+                                    .chunks_exact(3)
+                                    .map(|c| [c[0], c[1], c[2], 1.0])
+                                    .collect()
+                            } else {
+                                a.read_f32s(n_pts, 4)
+                                    .chunks_exact(4)
+                                    .map(|c| [c[0], c[1], c[2], c[3]])
+                                    .collect()
+                            }
+                        })
+                        .unwrap_or_else(|| vec![[1.0; 4]; positions.len()]);
+                    let tangents: Vec<[f32; 4]> = find_attr("TANGENT")
+                        .map(|a| {
+                            a.read_f32s(n_pts, 4)
+                                .chunks_exact(4)
+                                .map(|c| [c[0], c[1], c[2], c[3]])
+                                .collect()
+                        })
+                        .unwrap_or_else(|| vec![[0.0; 4]; positions.len()]);
+                    (positions, indices, normals, uvs, ids, uv1, colors, tangents)
+                } else {
+                    let reader = primitive.reader(|b| match b.source() {
+                        gltf::buffer::Source::Bin => container.binary,
+                        _ => None,
+                    });
+                    let positions: Vec<_> = reader
+                        .read_positions()
+                        .ok_or_else(|| invalid("POSITION buffer"))?
+                        .collect();
+                    if positions.len() != accessor.count()
+                        || positions.iter().flatten().any(|v| !v.is_finite())
+                    {
+                        return Err(invalid("positions"));
+                    }
+                    let indices: Vec<u32> = match reader.read_indices() {
+                        Some(i) => i.into_u32().collect(),
+                        None => (0..positions.len() as u32).collect(),
+                    };
+                    if indices.len() != index_count
+                        || !indices.len().is_multiple_of(3)
+                        || indices.iter().any(|i| *i as usize >= positions.len())
+                    {
+                        return Err(invalid("triangle indices"));
+                    }
+                    let normals: Vec<[f32; 3]> = reader
+                        .read_normals()
+                        .map(|n| n.collect())
+                        .unwrap_or_default();
+                    let uvs: Vec<_> = reader
+                        .read_tex_coords(0)
+                        .map(|v| v.into_f32().collect())
+                        .unwrap_or_else(|| vec![[0.0; 2]; positions.len()]);
+                    let ids = if let Some(a) = primitive.get(&gltf::Semantic::Extras("BATCHID".into()))
+                    {
+                        read_batch_ids(a, container.binary, positions.len(), batch_length)?
+                    } else {
+                        if batch_length.is_some_and(|n| n > 1) {
+                            return Err(invalid("missing _BATCHID for batched content"));
+                        }
+                        vec![0; positions.len()]
+                    };
+                    let uv1: Vec<_> = reader
+                        .read_tex_coords(1)
+                        .map(|v| v.into_f32().collect())
+                        .unwrap_or_else(|| vec![[0.0; 2]; positions.len()]);
+                    let colors: Vec<_> = reader
+                        .read_colors(0)
+                        .map(|v| v.into_rgba_f32().collect())
+                        .unwrap_or_else(|| vec![[1.0; 4]; positions.len()]);
+                    let tangents: Vec<_> = reader
+                        .read_tangents()
+                        .map(|v| v.collect())
+                        .unwrap_or_else(|| vec![[0.0; 4]; positions.len()]);
+                    (positions, indices, normals, uvs, ids, uv1, colors, tangents)
+                };
+                if positions.iter().flatten().any(|v| !v.is_finite()) {
                     return Err(invalid("positions"));
                 }
-                let indices: Vec<u32> = match reader.read_indices() {
-                    Some(i) => i.into_u32().collect(),
-                    None => (0..positions.len() as u32).collect(),
-                };
-                if indices.len() != index_count
+                if indices.is_empty()
                     || !indices.len().is_multiple_of(3)
                     || indices.iter().any(|i| *i as usize >= positions.len())
                 {
                     return Err(invalid("triangle indices"));
                 }
-                let mut normals: Vec<[f32; 3]> = reader
-                    .read_normals()
-                    .map(|n| n.collect())
-                    .unwrap_or_default();
+                let mut normals = normals;
                 if normals.is_empty() {
                     let mut generated = vec![Vec3::ZERO; positions.len()];
                     for t in indices.as_chunks::<3>().0 {
@@ -918,22 +1092,9 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                 {
                     return Err(invalid("normals"));
                 }
-                let uvs: Vec<_> = reader
-                    .read_tex_coords(0)
-                    .map(|v| v.into_f32().collect())
-                    .unwrap_or_else(|| vec![[0.0; 2]; positions.len()]);
                 if uvs.len() != positions.len() || uvs.iter().flatten().any(|v| !v.is_finite()) {
                     return Err(invalid("UV count"));
                 }
-                let ids = if let Some(a) = primitive.get(&gltf::Semantic::Extras("BATCHID".into()))
-                {
-                    read_batch_ids(a, container.binary, positions.len(), batch_length)?
-                } else {
-                    if batch_length.is_some_and(|n| n > 1) {
-                        return Err(invalid("missing _BATCHID for batched content"));
-                    }
-                    vec![0; positions.len()]
-                };
                 let mat = primitive.material();
                 let pbr = mat.pbr_metallic_roughness();
                 let mut textures: [Option<Texture>; 5] = std::array::from_fn(|_| None);
@@ -963,18 +1124,6 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                         return Err(invalid("texture coordinate attribute missing"));
                     }
                 }
-                let uv1: Vec<_> = reader
-                    .read_tex_coords(1)
-                    .map(|v| v.into_f32().collect())
-                    .unwrap_or_else(|| vec![[0.0; 2]; positions.len()]);
-                let colors: Vec<_> = reader
-                    .read_colors(0)
-                    .map(|v| v.into_rgba_f32().collect())
-                    .unwrap_or_else(|| vec![[1.0; 4]; positions.len()]);
-                let tangents: Vec<_> = reader
-                    .read_tangents()
-                    .map(|v| v.collect())
-                    .unwrap_or_else(|| vec![[0.0; 4]; positions.len()]);
                 if uv1.len() != positions.len()
                     || colors.len() != positions.len()
                     || tangents.len() != positions.len()
@@ -1061,6 +1210,7 @@ fn validate_accessors(
     g: &gltf::Gltf,
     bin: Option<&[u8]>,
     limits: &DecodeLimits,
+    allow_draco: bool,
 ) -> Result<(), DecodeError> {
     let bin = bin.unwrap_or(&[]);
     for buffer in g.buffers() {
@@ -1103,7 +1253,7 @@ fn validate_accessors(
         };
         if let Some(view) = accessor.view() {
             check(view, accessor.offset(), count, size)?;
-        } else if accessor.sparse().is_none() {
+        } else if accessor.sparse().is_none() && !allow_draco {
             return Err(invalid("accessor has no storage"));
         }
         if let Some(sparse) = accessor.sparse() {
@@ -1604,5 +1754,12 @@ mod tests {
     fn axis_rotation() {
         let q = gltf_y_up_to_z_up().transform_vector3(DVec3::Y);
         assert!(q.distance(DVec3::Z) < 1e-14);
+    }
+    #[test]
+    fn draco_glb_decodes() {
+        let data = include_bytes!("../../../tests/SampleData/models/ParcLeadMine/ParcLeadMine.glb");
+        let content = decode_content(data, &DecodeLimits::default()).unwrap();
+        assert!(!content.primitives.is_empty());
+        assert!(!content.primitives[0].vertices.is_empty());
     }
 }

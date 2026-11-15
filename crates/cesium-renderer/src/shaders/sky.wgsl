@@ -45,7 +45,8 @@ struct SkyOut {
         let zenith_col = vec3<f32>(0.18, 0.43, 0.78);
         let horizon_col = vec3<f32>(0.72, 0.85, 0.96);
         let sun_glow = pow(max(dot(ray, sun_dir), 0.0), 20.0) * vec3<f32>(0.16, 0.14, 0.10);
-        sky += (mix(zenith_col, horizon_col, horizon_t) + sun_glow) * alt_fade;
+        let above_horizon = smoothstep(-0.08, 0.02, dot(ray, zenith));
+        sky += (mix(zenith_col, horizon_col, horizon_t) + sun_glow) * alt_fade * above_horizon;
     }
 
     let space_fade = smoothstep(40000.0, 280000.0, alt);
