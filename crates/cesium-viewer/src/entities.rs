@@ -730,9 +730,10 @@ impl Entity {
                 slices,
                 ..
             } => {
-                radii.into_iter().all(positive)
+                let positive_ellipsoid = |x: f64| x.is_finite() && (0.0..=1e7).contains(&x) && x > 0.;
+                radii.into_iter().all(positive_ellipsoid)
                     && inner_radii.as_ref().is_none_or(|in_r| {
-                        in_r.iter().copied().all(positive)
+                        in_r.iter().copied().all(positive_ellipsoid)
                             && in_r[0] < radii[0]
                             && in_r[1] < radii[1]
                             && in_r[2] < radii[2]

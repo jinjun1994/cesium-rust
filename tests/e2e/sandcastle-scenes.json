@@ -2818,7 +2818,13 @@
         0.059,
         0.2
       ],
-      "translucencyEnabled": true
+      "translucencyEnabled": true,
+      "globeBaseColor": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
     },
     "camera": "default"
   },

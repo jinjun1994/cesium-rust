@@ -201,6 +201,7 @@ fn surface_normal(v:VertexOutput,sample:vec3<f32>)->vec3<f32> {
    let diff = abs(srgb - global.globe_color_to_alpha.rgb);
    let thresh = global.globe_color_to_alpha.w;
    if diff.r < thresh && diff.g < thresh && diff.b < thresh {
+    if global.globe_base_color.a < 0.004 { discard; }
     globe_rgb = global.globe_base_color.rgb;
    }
   }

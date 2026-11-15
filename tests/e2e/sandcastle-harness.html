@@ -164,7 +164,7 @@ window.runSandcastleCase = async (id) => {
         return;
       }
       if (camera === 'default') {
-        viewer.setView({ destinationDegrees: [-82.5, 35, 25000000], heading: 0, pitch: -Math.PI / 2, roll: 0 });
+        viewer.setView({ destinationDegrees: [-82.5, 35.1626, 23212982], heading: 0, pitch: -Math.PI / 2, roll: 0 });
         return;
       }
     }
@@ -175,7 +175,7 @@ window.runSandcastleCase = async (id) => {
     } else if (!zoomFallback) {
       return;
     } else if (entry.framing === 'viewer-default') {
-      viewer.setView({ destinationDegrees: [-82.5, 35, 25000000], heading: 0, pitch: -Math.PI / 2, roll: 0 });
+      viewer.setView({ destinationDegrees: [-82.5, 35.1626, 23212982], heading: 0, pitch: -Math.PI / 2, roll: 0 });
     } else if (viewer.entities.length > 0) {
       viewer.zoomToEntities();
     }
