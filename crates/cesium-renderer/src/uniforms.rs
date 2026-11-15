@@ -12,6 +12,14 @@ pub struct GlobalUniform {
     pub sun_direction_eye: [f32; 4],
     pub viewport_exposure: [f32; 4],
     pub sky_zenith_eye: [f32; 4],
+    pub eye_to_ecef_x: [f32; 4],
+    pub eye_to_ecef_y: [f32; 4],
+    pub eye_to_ecef_z: [f32; 4],
+    pub globe_limit_rect: [f32; 4],
+    pub globe_color_to_alpha: [f32; 4],
+    pub globe_base_color: [f32; 4],
+    pub globe_translucency: [f32; 4],
+    pub globe_translucency2: [f32; 4],
 }
 
 #[repr(C, align(16))]
@@ -38,7 +46,7 @@ pub struct MaterialUniform {
     pub pattern: [f32; 4],
 }
 
-const _: () = assert!(std::mem::size_of::<GlobalUniform>() == 112);
+const _: () = assert!(std::mem::size_of::<GlobalUniform>() == 240);
 const _: () = assert!(std::mem::size_of::<ObjectUniform>() == 144);
 const _: () = assert!(std::mem::size_of::<MaterialUniform>() == 128);
 
@@ -182,7 +190,7 @@ mod tests {
 
     #[test]
     fn uniform_sizes_and_alignments() {
-        assert_eq!(std::mem::size_of::<GlobalUniform>(), 112);
+        assert_eq!(std::mem::size_of::<GlobalUniform>(), 240);
         assert_eq!(std::mem::size_of::<ObjectUniform>(), 144);
         assert_eq!(std::mem::size_of::<MaterialUniform>(), 128);
     }

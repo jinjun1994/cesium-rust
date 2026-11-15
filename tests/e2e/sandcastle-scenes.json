@@ -135,7 +135,7 @@
         "positionDegrees": [
           -123.0744619,
           44.0503706,
-          0.0
+          5000.0
         ],
         "shape": {
           "type": "model",
@@ -176,7 +176,7 @@
         "positionDegrees": [
           -123.0744619,
           44.0503706,
-          0.0
+          250000.0
         ],
         "shape": {
           "type": "model",
@@ -407,6 +407,16 @@
   },
   "cartographic-limit-rectangle": {
     "terrain": true,
+    "globe": {
+      "cartographicLimitRect": [
+        -3.141592653589793,
+        -0.4090505478618834,
+        3.141592653589793,
+        0.4090505478618834
+      ],
+      "backFaceCulling": false,
+      "skyAtmosphereShow": false
+    },
     "camera": "default"
   },
   "clamp-entities-to-ground": {
@@ -1336,6 +1346,14 @@
     "camera": "default"
   },
   "imagery-color-to-alpha": {
+    "globe": {
+      "colorToAlpha": [
+        0.0,
+        0.016,
+        0.059,
+        0.2
+      ]
+    },
     "camera": "default"
   },
   "imagery-cutout": {
@@ -2017,7 +2035,10 @@
     }
   },
   "aec-elements-api-query": {
-    "terrain": true
+    "terrain": true,
+    "globe": {
+      "translucencyEnabled": true
+    }
   },
   "aec-isolate-by-category": {
     "postProcess": {
@@ -2790,6 +2811,15 @@
     "camera": "default"
   },
   "globe-interior": {
+    "globe": {
+      "colorToAlpha": [
+        0.0,
+        0.016,
+        0.059,
+        0.2
+      ],
+      "translucencyEnabled": true
+    },
     "camera": "default"
   },
   "globe-materials-3d-tiles-terrain": {
@@ -2806,9 +2836,9 @@
         "id": "globe-translucency-model",
         "name": "globe-translucency",
         "positionDegrees": [
-          -123.0744619,
-          44.0503706,
-          0.0
+          -3.82518,
+          53.11728,
+          72.8
         ],
         "shape": {
           "type": "model",
@@ -2832,6 +2862,15 @@
         ]
       }
     ],
+    "globe": {
+      "translucencyEnabled": true,
+      "frontFaceAlphaByDistance": [
+        400.0,
+        0.0,
+        800.0,
+        1.0
+      ]
+    },
     "camera": {
       "setView": {
         "destinationDegrees": [
@@ -3916,6 +3955,9 @@
       "style": {
         "color": "rgb(207, 255, 207)"
       }
+    },
+    "globe": {
+      "backFaceCulling": false
     }
   },
   "terrain-entity-batching-dev": {
@@ -3969,9 +4011,9 @@
         "id": "underground-color-model",
         "name": "underground-color",
         "positionDegrees": [
-          -123.0744619,
-          44.0503706,
-          0.0
+          -3.82518,
+          53.11728,
+          -500.0
         ],
         "shape": {
           "type": "model",

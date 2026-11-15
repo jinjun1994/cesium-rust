@@ -1,4 +1,4 @@
-struct GlobalUniform { projection:mat4x4<f32>, sun_direction_eye:vec4<f32>, viewport_exposure:vec4<f32>, sky_zenith_eye:vec4<f32> };
+struct GlobalUniform { projection:mat4x4<f32>, sun_direction_eye:vec4<f32>, viewport_exposure:vec4<f32>, sky_zenith_eye:vec4<f32>, eye_to_ecef_x:vec4<f32>, eye_to_ecef_y:vec4<f32>, eye_to_ecef_z:vec4<f32>, globe_limit_rect:vec4<f32>, globe_color_to_alpha:vec4<f32>, globe_base_color:vec4<f32>, globe_translucency:vec4<f32>, globe_translucency2:vec4<f32> };
 struct ObjectUniform { model_view_relative:mat4x4<f32>, normal_col0:vec4<f32>, normal_col1:vec4<f32>, normal_col2:vec4<f32>, feature_params:vec4<u32>, screen_params:vec4<f32> };
 struct MaterialUniform {base_color:vec4<f32>,factors:vec4<f32>,emissive_normal:vec4<f32>,params:vec4<f32>,uv_sets:vec4<u32>,extras:vec4<u32>,secondary:vec4<f32>,pattern:vec4<f32>};
 @group(0) @binding(0) var<uniform> global:GlobalUniform;
@@ -184,19 +184,50 @@ fn surface_normal(v:VertexOutput,sample:vec3<f32>)->vec3<f32> {
  let diffuse=(vec3<f32>(1.0)-fresnel)*(1.0-metal)*base.rgb/3.14159265;
  let ao=mix(1.0,occ,material.params.x);
  var color: vec3<f32>;
+ var out_alpha = select(1.0,base.a,material.factors.z>=0.0 || material.factors.z== -2.0);
  if material.factors.w>0.5 {
+  if global.globe_limit_rect.z > global.globe_limit_rect.x {
+   let cam_ecef = vec3<f32>(global.eye_to_ecef_x.w, global.eye_to_ecef_y.w, global.eye_to_ecef_z.w);
+   let world_ecef = cam_ecef + global.eye_to_ecef_x.xyz * v.eye_position.x + global.eye_to_ecef_y.xyz * v.eye_position.y + global.eye_to_ecef_z.xyz * v.eye_position.z;
+   let lon = atan2(world_ecef.y, world_ecef.x);
+   let lat = atan2(world_ecef.z * 1.0067395, length(world_ecef.xy));
+   if lon < global.globe_limit_rect.x || lon > global.globe_limit_rect.z || lat < global.globe_limit_rect.y || lat > global.globe_limit_rect.w {
+    discard;
+   }
+  }
+  var globe_rgb = base.rgb;
+  if global.globe_color_to_alpha.w > 0.0 {
+   let srgb = pow(max(globe_rgb, vec3<f32>(0.0)), vec3<f32>(1.0 / 2.2));
+   let diff = abs(srgb - global.globe_color_to_alpha.rgb);
+   let thresh = global.globe_color_to_alpha.w;
+   if diff.r < thresh && diff.g < thresh && diff.b < thresh {
+    globe_rgb = global.globe_base_color.rgb;
+   }
+  }
   let fresnel=1.0-nv;
   let dist=length(v.eye_position);
   let space_t=smoothstep(6000000.0,16000000.0,dist);
-  let base_atmo=vec3<f32>(0.007,0.040,0.115)*space_t;
-  let limb_haze=vec3<f32>(0.22,0.44,0.78)*pow(fresnel,3.2)*0.45*space_t;
-  let horizon_rim=vec3<f32>(0.35,0.62,0.98)*pow(fresnel,8.5)*0.45;
-  color=base.rgb*(1.0+0.25*space_t)+base_atmo+limb_haze+horizon_rim+emissive;
+  if global.viewport_exposure.w >= 0.0 {
+   let base_atmo=vec3<f32>(0.007,0.040,0.115)*space_t;
+   let limb_haze=vec3<f32>(0.22,0.44,0.78)*pow(fresnel,3.2)*0.45*space_t;
+   let horizon_rim=vec3<f32>(0.35,0.62,0.98)*pow(fresnel,8.5)*0.45;
+   color=globe_rgb*(1.0+0.25*space_t)+base_atmo+limb_haze+horizon_rim+emissive;
+  } else {
+   color=globe_rgb+emissive;
+  }
+  if global.globe_translucency.x > 0.5 {
+   let near_d = global.globe_translucency.y;
+   let near_a = global.globe_translucency.z;
+   let far_d = global.globe_translucency.w;
+   let far_a = global.globe_translucency2.x;
+   let t = clamp((dist - near_d) / max(far_d - near_d, 1.0), 0.0, 1.0);
+   out_alpha = mix(near_a, far_a, t);
+  }
  } else {
   color=(diffuse+specular)*nl*2.0+base.rgb*0.35*ao+emissive;
  }
  if object.feature_params.y==v.feature_id {color=mix(color,vec3<f32>(1.0,0.7,0.05),0.7);}
- return vec4<f32>(color*global.viewport_exposure.z,select(1.0,base.a,material.factors.z>=0.0 || material.factors.z== -2.0));
+ return vec4<f32>(color*global.viewport_exposure.z,out_alpha);
 }
 @fragment fn fs_pick(v:VertexOutput)->@location(0) u32 {
  let base=base_color(v);if (object.feature_params.w==2u || object.feature_params.w==3u) && base.a<0.0039215686 {discard;}if material.factors.z== -2.0 && base.a<=0.0 {discard;}if material.factors.z>=0.0 && base.a<material.factors.z {discard;}

@@ -264,22 +264,27 @@ def extract_camera(src):
 
 
 def extract_position_degrees(src):
+    def resolve_arg(tok):
+        tok = tok.strip()
+        try:
+            return float(tok)
+        except ValueError:
+            vm = re.search(rf"\b(?:const|let|var)\s+{re.escape(tok)}\s*=\s*([+-]?[0-9.]+)", src)
+            return float(vm.group(1)) if vm else None
+
     m = re.search(
-        r"Cesium\.Cartesian3\.fromDegrees\(\s*([+-]?[0-9.]+)\s*,\s*([+-]?[0-9.]+)(?:\s*,\s*([+-]?[0-9.]+|height))?",
+        r"Cesium\.Cartesian3\.fromDegrees\(\s*([^,)]+)\s*,\s*([^,)]+)(?:\s*,\s*([^,)]+))?",
         src,
     )
     if m:
-        lon = float(m.group(1))
-        lat = float(m.group(2))
-        h = 0.0
-        if m.group(3) and m.group(3) != "height":
-            h = float(m.group(3))
-        else:
-            # Check createModel("...", height) first call
-            cm = re.search(r"createModel\([^,]+,\s*([+-]?[0-9.]+)\s*\)", src)
-            if cm:
-                h = float(cm.group(1))
-        return [lon, lat, h]
+        lon = resolve_arg(m.group(1))
+        lat = resolve_arg(m.group(2))
+        if lon is not None and lat is not None:
+            h = resolve_arg(m.group(3)) if m.group(3) else None
+            if h is None:
+                cm = re.search(r"createModel\([^,]+,\s*([+-]?[0-9.]+)\s*\)", src)
+                h = float(cm.group(1)) if cm else 0.0
+            return [lon, lat, h]
     return [-123.0744619, 44.0503706, 0.0]
 
 
@@ -624,6 +629,40 @@ def main():
         if geo_m and "tileset" not in scene and "entities" not in scene:
             scene["geojson"] = {"url": geo_m.group(1).replace("../../SampleData/", "/tests/SampleData/")}
             counts["geojson"] += 1
+
+        globe_cfg = {}
+        clr_m = re.search(r"cartographicLimitRectangle\s*=\s*([A-Za-z_]\w*|Cesium\.Rectangle\.fromDegrees\([^)]+\))", src)
+        if clr_m:
+            expr = clr_m.group(1)
+            if expr.startswith("Cesium.Rectangle.fromDegrees"):
+                deg_m = re.search(r"fromDegrees\(\s*([^,]+),\s*([^,]+),\s*([^,]+),\s*([^,)]+)", expr)
+            else:
+                deg_m = re.search(rf"{re.escape(expr)}\s*=\s*Cesium\.Rectangle\.fromDegrees\(\s*([^,]+),\s*([^,]+),\s*([^,]+),\s*([^,)]+)", src)
+            if deg_m:
+                vals = [eval_num(deg_m.group(i)) for i in range(1, 5)]
+                if all(v is not None for v in vals):
+                    globe_cfg["cartographicLimitRect"] = [math.radians(v) for v in vals]
+        if re.search(r"backFaceCulling\s*=\s*false", src):
+            globe_cfg["backFaceCulling"] = False
+        if re.search(r"skyAtmosphere\.show\s*=\s*false", src):
+            globe_cfg["skyAtmosphereShow"] = False
+        cta_m = re.search(r"baseLayer\.colorToAlpha\s*=\s*new\s+Cesium\.Color\(\s*([^,]+),\s*([^,]+),\s*([^,)]+)", src)
+        if cta_m:
+            r_v, g_v, b_v = eval_num(cta_m.group(1)), eval_num(cta_m.group(2)), eval_num(cta_m.group(3))
+            th_m = re.search(r"baseLayer\.colorToAlphaThreshold\s*=\s*([0-9.]+)", src)
+            th_v = float(th_m.group(1)) if th_m else 0.004
+            if all(v is not None for v in (r_v, g_v, b_v)):
+                globe_cfg["colorToAlpha"] = [r_v, g_v, b_v, th_v]
+        ff_m = re.search(r"frontFaceAlphaByDistance\s*=\s*new\s+Cesium\.NearFarScalar\(\s*([^,]+),\s*([^,]+),\s*([^,]+),\s*([^,)]+)", src)
+        if ff_m:
+            vals = [eval_num(ff_m.group(i)) for i in range(1, 5)]
+            if all(v is not None for v in vals):
+                globe_cfg["translucencyEnabled"] = True
+                globe_cfg["frontFaceAlphaByDistance"] = vals
+        elif re.search(r"translucency\.enabled\s*=\s*true", src):
+            globe_cfg["translucencyEnabled"] = True
+        if globe_cfg:
+            scene["globe"] = globe_cfg
 
         if vid == "voxels-in-3d-tiles":
             scene.pop("tileset", None)

@@ -509,6 +509,23 @@ impl WebViewer {
         r.renderer.post_process = config;
         Ok(())
     }
+    #[wasm_bindgen(js_name=setGlobeRender)]
+    pub fn set_globe_render(&mut self, config_json: Option<String>) -> Result<(), JsValue> {
+        let r = self
+            .running
+            .as_mut()
+            .ok_or_else(|| js("viewer destroyed"))?;
+        let config = match config_json.as_deref() {
+            Some(text) if !text.trim().is_empty() => {
+                serde_json::from_str::<cesium_renderer::GlobeRenderConfig>(text)
+                    .map_err(|e| js(&format!("invalid globe render config: {e}")))?
+            }
+            _ => cesium_renderer::GlobeRenderConfig::default(),
+        };
+        r.renderer.globe_render = config;
+        r.renderer.render_dirty = true;
+        Ok(())
+    }
     #[wasm_bindgen(js_name=setParticleSystems)]
     pub fn set_particle_systems(&mut self, specs_json: Option<String>) -> Result<(), JsValue> {
         let r = self

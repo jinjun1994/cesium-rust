@@ -1315,6 +1315,7 @@ pub struct GpuMesh {
     screen_rotation: f32,
     center: DVec3,
     feature_count: u32,
+    pub earth: bool,
     pub z_index: i32,
 }
 
@@ -1393,6 +1394,34 @@ struct PostUniform {
     fog_color: [f32; 4],
 }
 
+#[derive(Clone, Copy, Debug, serde::Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct GlobeRenderConfig {
+    pub cartographic_limit_rect: Option<[f32; 4]>,
+    pub back_face_culling: bool,
+    pub sky_atmosphere_show: bool,
+    pub color_to_alpha: Option<[f32; 4]>,
+    pub globe_base_color: [f32; 4],
+    pub translucency_enabled: bool,
+    pub front_face_alpha_by_distance: Option<[f32; 4]>,
+    pub front_face_alpha: f32,
+}
+
+impl Default for GlobeRenderConfig {
+    fn default() -> Self {
+        Self {
+            cartographic_limit_rect: None,
+            back_face_culling: true,
+            sky_atmosphere_show: true,
+            color_to_alpha: None,
+            globe_base_color: [0.0, 0.0, 1.0, 1.0],
+            translucency_enabled: false,
+            front_face_alpha_by_distance: None,
+            front_face_alpha: 1.0,
+        }
+    }
+}
+
 pub struct Renderer {
     pub device: wgpu::Device,
     pub queue: wgpu::Queue,
@@ -1414,6 +1443,7 @@ pub struct Renderer {
     pipeline_cache: PipelineCache,
     sky_pipeline: wgpu::RenderPipeline,
     pub post_process: PostProcessConfig,
+    pub globe_render: GlobeRenderConfig,
     post_layout: wgpu::BindGroupLayout,
     post_pipeline: wgpu::RenderPipeline,
     post_uniform: wgpu::Buffer,
@@ -1722,6 +1752,7 @@ impl Renderer {
             pipeline_cache,
             sky_pipeline,
             post_process: PostProcessConfig::default(),
+            globe_render: GlobeRenderConfig::default(),
             post_layout,
             post_pipeline,
             post_uniform,
@@ -2153,6 +2184,7 @@ impl Renderer {
                 (min + max) * 0.5
             },
             feature_count,
+            earth,
             z_index: 0,
         })
     }
@@ -2182,14 +2214,15 @@ impl Renderer {
                 && m.screen_distance
                     .overlay(m.model.transform_point3(DVec3::ZERO).distance(camera.eye))
         };
+        let is_blend = |m: &GpuMesh| m.alpha_blend || (m.earth && self.globe_render.translucency_enabled);
         let mut ordered = draws.to_vec();
         ordered.sort_by(|a, b| {
             overlay(a)
                 .cmp(&overlay(b))
-                .then_with(|| a.alpha_blend.cmp(&b.alpha_blend))
+                .then_with(|| is_blend(a).cmp(&is_blend(b)))
                 .then_with(|| a.z_index.cmp(&b.z_index))
                 .then_with(|| {
-                    if a.alpha_blend {
+                    if is_blend(a) {
                         let depth = |m: &GpuMesh| {
                             -(camera.camera_to_ecef.transpose()
                                 * (m.model.transform_point3(m.center) - camera.eye))
@@ -2220,14 +2253,44 @@ impl Renderer {
             * camera.eye.try_normalize().unwrap_or(DVec3::Z))
         .as_vec3();
         let altitude = (camera.eye.length() - 6_378_137.0).max(0.0) as f32;
+        let c2e = camera.camera_to_ecef;
+        let eye_pos = camera.eye.as_vec3();
+        let (tr_en, tr_near, tr_near_a, tr_far, tr_far_a) = if self.globe_render.translucency_enabled {
+            if let Some([n, na, f, fa]) = self.globe_render.front_face_alpha_by_distance {
+                (1.0, n, na, f, fa)
+            } else {
+                (1.0, 0.0, self.globe_render.front_face_alpha, 1.0, self.globe_render.front_face_alpha)
+            }
+        } else {
+            (0.0, 0.0, 1.0, 1.0, 1.0)
+        };
         let global = GlobalUniform {
             projection: camera
                 .projection()
                 .map_err(|e| RenderError(e.to_string()))?
                 .to_cols_array_2d(),
             sun_direction_eye: sun,
-            viewport_exposure: [self.width as f32, self.height as f32, 1.0, 0.0],
+            viewport_exposure: [
+                self.width as f32,
+                self.height as f32,
+                1.0,
+                if self.globe_render.sky_atmosphere_show { 1.0 } else { -1.0 },
+            ],
             sky_zenith_eye: [zenith_eye.x, zenith_eye.y, zenith_eye.z, altitude],
+            eye_to_ecef_x: [c2e.x_axis.x as f32, c2e.x_axis.y as f32, c2e.x_axis.z as f32, eye_pos.x],
+            eye_to_ecef_y: [c2e.y_axis.x as f32, c2e.y_axis.y as f32, c2e.y_axis.z as f32, eye_pos.y],
+            eye_to_ecef_z: [c2e.z_axis.x as f32, c2e.z_axis.y as f32, c2e.z_axis.z as f32, eye_pos.z],
+            globe_limit_rect: self
+                .globe_render
+                .cartographic_limit_rect
+                .unwrap_or([1.0, 1.0, -1.0, -1.0]),
+            globe_color_to_alpha: self
+                .globe_render
+                .color_to_alpha
+                .unwrap_or([0.0, 0.0, 0.0, -1.0]),
+            globe_base_color: self.globe_render.globe_base_color,
+            globe_translucency: [tr_en, tr_near, tr_near_a, tr_far],
+            globe_translucency2: [tr_far_a, 0.0, 0.0, 0.0],
         };
         self.queue
             .write_buffer(&self.global_buffer, 0, bytemuck::bytes_of(&global));
@@ -2610,10 +2673,10 @@ impl Renderer {
         for (i, m) in draws.iter().enumerate() {
             let key = PipelineKey {
                 pick,
-                blend: m.alpha_blend,
+                blend: m.alpha_blend || (m.earth && self.globe_render.translucency_enabled),
                 line: m.line,
                 point: m.point,
-                variant: m.variant,
+                variant: if m.earth && !self.globe_render.back_face_culling { 0 } else { m.variant },
                 overlay: overlays[i],
             };
             if let Some(pipeline) = self.pipeline_cache.get(&key) {

@@ -3,6 +3,14 @@ struct GlobalUniform {
     sun_direction_eye: vec4<f32>,
     viewport_exposure: vec4<f32>,
     sky_zenith_eye: vec4<f32>,
+    eye_to_ecef_x: vec4<f32>,
+    eye_to_ecef_y: vec4<f32>,
+    eye_to_ecef_z: vec4<f32>,
+    globe_limit_rect: vec4<f32>,
+    globe_color_to_alpha: vec4<f32>,
+    globe_base_color: vec4<f32>,
+    globe_translucency: vec4<f32>,
+    globe_translucency2: vec4<f32>,
 };
 @group(0) @binding(0) var<uniform> global: GlobalUniform;
 
@@ -41,7 +49,7 @@ struct SkyOut {
     }
 
     let space_fade = smoothstep(40000.0, 280000.0, alt);
-    if space_fade > 0.001 {
+    if space_fade > 0.001 && global.viewport_exposure.w >= 0.0 {
         let earth_r = 6378137.0;
         let c_eye = -zenith * (earth_r + alt);
         let t_closest = dot(c_eye, ray);

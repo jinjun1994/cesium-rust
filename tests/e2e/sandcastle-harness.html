@@ -99,6 +99,7 @@ window.runSandcastleCase = async (id) => {
   viewer.clearGeoJson();
   viewer.clearTerrain();
   viewer.setPostProcess(null);
+  viewer.setGlobeRender(null);
   viewer.setParticleSystems(null);
   viewer.resolutionScale = 1;
   viewer.useBrowserRecommendedResolution = false;
@@ -120,6 +121,9 @@ window.runSandcastleCase = async (id) => {
   const override = sceneOverrides[id] || null;
   if (override?.postProcess) {
     viewer.setPostProcess(override.postProcess);
+  }
+  if (override?.globe) {
+    viewer.setGlobeRender(override.globe);
   }
   if (override && override.imagery) {
     const im = override.imagery;
