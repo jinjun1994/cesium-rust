@@ -101,12 +101,14 @@
           "uri": "/tests/SampleData/models/CesiumAir/Cesium_Air.glb",
           "scale": 1.0,
           "minimumPixelSize": 128.0,
-          "maximumScale": 20000.0
+          "maximumScale": 20000.0,
+          "colorBlendMode": "highlight",
+          "colorBlendAmount": 0.5
         },
         "color": [
           1.0,
-          1.0,
-          1.0,
+          0.0,
+          0.0,
           1.0
         ],
         "fill": true,
@@ -139,7 +141,9 @@
           "type": "model",
           "uri": "/tests/SampleData/models/CesiumAir/Cesium_Air.glb",
           "scale": 1.0,
-          "minimumPixelSize": 128.0
+          "minimumPixelSize": 128.0,
+          "colorBlendMode": "highlight",
+          "colorBlendAmount": 0.5
         },
         "color": [
           1.0,
@@ -955,32 +959,10 @@
     }
   },
   "time-dependent-path-graphics": {
-    "camera": {
-      "setView": {
-        "destinationDegrees": [
-          -76.5,
-          17.0,
-          2500000.0
-        ],
-        "heading": 0.0,
-        "pitch": -1.5707963267948966,
-        "roll": 0.0
-      }
-    }
+    "camera": "default"
   },
   "czml": {
-    "camera": {
-      "setView": {
-        "destinationDegrees": [
-          -116.52,
-          35.02,
-          95000.0
-        ],
-        "heading": 6.0,
-        "pitch": -1.5707963,
-        "roll": 0.0
-      }
-    }
+    "camera": "default"
   },
   "time-dynamic-wheels": {
     "entities": [

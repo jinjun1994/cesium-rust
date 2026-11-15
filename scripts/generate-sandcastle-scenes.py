@@ -151,6 +151,9 @@ def extract_camera(src):
                 search_start = vm.start()
 
     if dest is not None:
+        fly_pos = cam_src.find("camera.flyHome(")
+        if fly_pos != -1 and fly_pos < search_start:
+            return "default"
         dest[2] = min(max(dest[2], 15.0), 29000000.0)
         cam = {"setView": {"destinationDegrees": dest, "heading": 0.0, "pitch": -1.5707963, "roll": 0.0}}
         om = re.search(r"orientation\s*:\s*\{([^}]+)\}", cam_src[search_start : search_start + 500])
@@ -538,12 +541,36 @@ def main():
                 }
                 if max_scale is not None:
                     shape["maximumScale"] = max_scale
+                model_color = [1.0, 1.0, 1.0, 1.0]
+                vm_m = re.search(r"const\s+viewModel\s*=\s*\{(.*?)\};", src, re.S)
+                if vm_m:
+                    vm_body = vm_m.group(1)
+                    cm = re.search(r"\bcolor\s*:\s*['\"]([A-Za-z]+)['\"]", vm_body)
+                    am = re.search(r"\balpha\s*:\s*([0-9.]+)", vm_body)
+                    cbm = re.search(r"\bcolorBlendMode\s*:\s*['\"]([A-Za-z]+)['\"]", vm_body)
+                    cbam = re.search(r"\bcolorBlendAmount\s*:\s*([0-9.]+)", vm_body)
+                    named = {
+                        "white": [1.0, 1.0, 1.0],
+                        "red": [1.0, 0.0, 0.0],
+                        "green": [0.0, 0.5019608, 0.0],
+                        "blue": [0.0, 0.0, 1.0],
+                        "yellow": [1.0, 1.0, 0.0],
+                        "gray": [0.5019608, 0.5019608, 0.5019608],
+                    }
+                    if cm and cm.group(1).lower() in named:
+                        rgb = named[cm.group(1).lower()]
+                        alpha = float(am.group(1)) if am else 1.0
+                        model_color = [rgb[0], rgb[1], rgb[2], alpha]
+                    if cbm:
+                        shape["colorBlendMode"] = cbm.group(1).lower()
+                    if cbam:
+                        shape["colorBlendAmount"] = float(cbam.group(1))
                 ent = {
                     "id": f"{vid}-model",
                     "name": vid,
                     "positionDegrees": pos,
                     "shape": shape,
-                    "color": [1.0, 1.0, 1.0, 1.0],
+                    "color": model_color,
                     "fill": True,
                     "outline": False,
                     "outlineColor": [0.0, 0.0, 0.0, 1.0],

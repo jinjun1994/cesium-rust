@@ -827,7 +827,14 @@ impl Entity {
     /// Returns all renderable primitives for this entity (multiple for glTF/GLB models).
     pub fn primitives(&self) -> Result<Vec<Primitive>, String> {
         self.validate()?;
-        if let Shape::Model { uri, scale, .. } = &self.shape {
+        if let Shape::Model {
+            uri,
+            scale,
+            color_blend_mode,
+            color_blend_amount,
+            ..
+        } = &self.shape
+        {
             if let Some(b64) = uri.strip_prefix("data:").and_then(|s| s.split_once(";base64,")).map(|(_, b)| b) {
                 use base64::Engine;
                 if let Ok(bytes) = base64::engine::general_purpose::STANDARD.decode(b64.trim()) {
@@ -837,8 +844,45 @@ impl Entity {
                                 * DMat4::from_translation(content.rtc_center)
                                 * DMat4::from_rotation_z(std::f64::consts::FRAC_PI_2)
                                 * cesium_formats::gltf_y_up_to_z_up();
+                            let c = self.color;
+                            let mode = color_blend_mode
+                                .as_deref()
+                                .map(|s| s.to_ascii_lowercase())
+                                .unwrap_or_else(|| "highlight".to_string());
+                            let mix_t = color_blend_amount.unwrap_or(0.5).clamp(0.0, 1.0) as f32;
+                            let tint_active = c != [1.0, 1.0, 1.0, 1.0] || mode == "replace";
                             for p in &mut content.primitives {
                                 p.transform = base_xform * p.transform;
+                                if tint_active {
+                                    match mode.as_str() {
+                                        "replace" => {
+                                            p.material = Default::default();
+                                            for v in &mut p.vertices {
+                                                v.color = c;
+                                            }
+                                        }
+                                        "mix" => {
+                                            for v in &mut p.vertices {
+                                                v.color = [
+                                                    v.color[0] * (1.0 - mix_t) + c[0] * mix_t,
+                                                    v.color[1] * (1.0 - mix_t) + c[1] * mix_t,
+                                                    v.color[2] * (1.0 - mix_t) + c[2] * mix_t,
+                                                    v.color[3] * (1.0 - mix_t) + c[3] * mix_t,
+                                                ];
+                                            }
+                                        }
+                                        _ => {
+                                            for v in &mut p.vertices {
+                                                v.color = [
+                                                    v.color[0] * c[0],
+                                                    v.color[1] * c[1],
+                                                    v.color[2] * c[2],
+                                                    v.color[3] * c[3],
+                                                ];
+                                            }
+                                        }
+                                    }
+                                }
                             }
                             return Ok(content.primitives);
                         }

@@ -129,6 +129,15 @@ fn eval_expr(raw: &str, feature_id: usize, metadata: &Value) -> EvalVal {
     if s == "false" {
         return EvalVal::Bool(false);
     }
+    if let Some((cond, rest)) = split_top_level(s, "?") {
+        if let Some((when_true, when_false)) = split_top_level(rest, ":") {
+            return if as_bool(&eval_expr(cond, feature_id, metadata)) {
+                eval_expr(when_true, feature_id, metadata)
+            } else {
+                eval_expr(when_false, feature_id, metadata)
+            };
+        }
+    }
     if let Some((lhs, rhs)) = split_top_level(s, "||") {
         return EvalVal::Bool(
             as_bool(&eval_expr(lhs, feature_id, metadata))
@@ -160,7 +169,8 @@ fn eval_expr(raw: &str, feature_id: usize, metadata: &Value) -> EvalVal {
         return EvalVal::Str(s[1..s.len() - 1].to_string());
     }
     if let Some(inner) = s.strip_prefix("${").and_then(|v| v.strip_suffix('}')) {
-        return lookup_property(inner.trim(), feature_id, metadata);
+        let prop = normalize_feature_prop(inner.trim());
+        return lookup_property(prop, feature_id, metadata);
     }
     if let Ok(n) = s.parse::<f64>() {
         return EvalVal::Num(n);
@@ -306,6 +316,23 @@ fn compare_vals(op: &str, l: &EvalVal, r: &EvalVal) -> bool {
         },
         _ => false,
     }
+}
+
+fn normalize_feature_prop(raw: &str) -> &str {
+    let t = raw.trim();
+    if let Some(rest) = t.strip_prefix("feature.") {
+        return rest.trim();
+    }
+    if let Some(inner) = t.strip_prefix("feature[").and_then(|v| v.strip_suffix(']')) {
+        let inner = inner.trim();
+        if (inner.starts_with('\'') && inner.ends_with('\''))
+            || (inner.starts_with('"') && inner.ends_with('"'))
+        {
+            return &inner[1..inner.len() - 1];
+        }
+        return inner;
+    }
+    t
 }
 
 fn json_to_eval(v: &Value) -> EvalVal {
@@ -530,6 +557,31 @@ fn srgb_to_linear(c: f32) -> f32 {
 
 fn parse_css_color(spec: &str) -> Option<[f32; 4]> {
     let s = spec.trim().to_ascii_lowercase();
+    if let Some(inner) = s
+        .strip_prefix("rgb(")
+        .and_then(|v| v.strip_suffix(')'))
+        .or_else(|| s.strip_prefix("rgba(").and_then(|v| v.strip_suffix(')')))
+    {
+        let parts: Vec<&str> = inner.split(',').map(str::trim).collect();
+        if parts.len() >= 3 {
+            let parse_ch = |p: &str| -> Option<f32> {
+                if let Some(pct) = p.strip_suffix('%') {
+                    Some((pct.trim().parse::<f32>().ok()? / 100.0).clamp(0.0, 1.0))
+                } else {
+                    Some((p.parse::<f32>().ok()? / 255.0).clamp(0.0, 1.0))
+                }
+            };
+            let r = parse_ch(parts[0])?;
+            let g = parse_ch(parts[1])?;
+            let b = parse_ch(parts[2])?;
+            let a = if parts.len() >= 4 {
+                parts[3].parse::<f32>().ok()?.clamp(0.0, 1.0)
+            } else {
+                1.0
+            };
+            return Some([srgb_to_linear(r), srgb_to_linear(g), srgb_to_linear(b), a]);
+        }
+    }
     if let Some(hex) = s.strip_prefix('#') {
         let (r, g, b, a) = match hex.len() {
             3 => (
@@ -588,6 +640,44 @@ fn parse_css_color(spec: &str) -> Option<[f32; 4]> {
         "darkblue" => (0, 0, 139, 255),
         "darkred" => (139, 0, 0, 255),
         "skyblue" => (135, 206, 235, 255),
+        "tan" => (210, 180, 140, 255),
+        "beige" => (245, 245, 220, 255),
+        "wheat" => (245, 222, 179, 255),
+        "burlywood" => (222, 184, 135, 255),
+        "chocolate" => (210, 105, 30, 255),
+        "sienna" => (160, 82, 45, 255),
+        "saddlebrown" => (139, 69, 19, 255),
+        "sandybrown" => (244, 164, 96, 255),
+        "peru" => (205, 133, 63, 255),
+        "rosybrown" => (188, 143, 143, 255),
+        "goldenrod" => (218, 165, 32, 255),
+        "khaki" => (240, 230, 140, 255),
+        "linen" => (250, 240, 230, 255),
+        "ivory" => (255, 255, 240, 255),
+        "cornsilk" => (255, 248, 220, 255),
+        "aliceblue" => (240, 248, 255, 255),
+        "whitesmoke" => (245, 245, 245, 255),
+        "snow" => (255, 250, 250, 255),
+        "gainsboro" => (220, 220, 220, 255),
+        "dimgray" | "dimgrey" => (105, 105, 105, 255),
+        "slategray" | "slategrey" => (112, 128, 144, 255),
+        "lightslategray" | "lightslategrey" => (119, 136, 153, 255),
+        "darkslategray" | "darkslategrey" => (47, 79, 79, 255),
+        "lightsteelblue" => (176, 196, 222, 255),
+        "steelblue" => (70, 130, 180, 255),
+        "cadetblue" => (95, 158, 160, 255),
+        "cornflowerblue" => (100, 149, 237, 255),
+        "lightskyblue" => (135, 206, 250, 255),
+        "dodgerblue" => (30, 144, 255, 255),
+        "royalblue" => (65, 105, 225, 255),
+        "midnightblue" => (25, 25, 112, 255),
+        "seagreen" => (46, 139, 87, 255),
+        "darkolivegreen" => (85, 107, 47, 255),
+        "darkseagreen" => (143, 188, 143, 255),
+        "firebrick" => (178, 34, 34, 255),
+        "indianred" => (205, 92, 92, 255),
+        "tomato" => (255, 99, 71, 255),
+        "salmon" => (250, 128, 114, 255),
         "transparent" => (0, 0, 0, 0),
         _ => return None,
     };
@@ -644,5 +734,19 @@ mod tests {
         let (v2, c2) = style.evaluate_feature(2, &meta);
         assert!(v2);
         assert_eq!(c2, parse_css_color("purple")); // building0!
+    }
+
+    #[test]
+    fn evaluates_osm_buildings_default_style() {
+        let meta = json!({
+            "cesium#color": ["#aabbcc", "tan", null]
+        });
+        let style = TileStyle::from_json(&json!({
+            "color": "Boolean(${feature['cesium#color']}) ? color(${feature['cesium#color']}) : color('#ffffff')"
+        }))
+        .unwrap();
+        assert_eq!(style.evaluate_feature(0, &meta).1, parse_css_color("#aabbcc"));
+        assert_eq!(style.evaluate_feature(1, &meta).1, parse_css_color("tan"));
+        assert_eq!(style.evaluate_feature(2, &meta).1, parse_css_color("#ffffff"));
     }
 }
