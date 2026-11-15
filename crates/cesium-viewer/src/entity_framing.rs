@@ -78,7 +78,7 @@ impl Scene {
         } else {
             16.
         };
-        let range = (b.radius.max(1.5) / vertical.min(horizontal).sin())
+        let range = (b.radius.max(1.5) * 0.92 / vertical.min(horizontal).sin())
             .max(clearance_range)
             .min(29_000_000.);
         let orbit = LookOffset {

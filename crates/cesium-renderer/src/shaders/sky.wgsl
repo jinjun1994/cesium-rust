@@ -49,13 +49,13 @@ struct SkyOut {
             let closest_vec = ray * t_closest - c_eye;
             let b = length(closest_vec);
             let limb_alt = b - earth_r;
-            if limb_alt > -5000.0 && limb_alt < 160000.0 {
-                let h_pos = max(limb_alt, 0.0);
-                let limb_t = exp(-h_pos / 34000.0) * smoothstep(160000.0, 0.0, limb_alt);
+            if limb_alt > -24000.0 && limb_alt < 90000.0 {
+                let h_pos = max(limb_alt + 8000.0, 0.0);
+                let limb_t = exp(-h_pos / 16000.0) * smoothstep(90000.0, 0.0, limb_alt);
                 let limb_n = closest_vec / max(b, 1.0);
-                let sun_lit = clamp(dot(limb_n, sun_dir) * 0.65 + 0.55, 0.08, 1.0);
-                let limb_col = mix(vec3<f32>(0.22, 0.54, 0.95), vec3<f32>(0.78, 0.91, 1.0), limb_t);
-                sky += limb_col * (limb_t * sun_lit * space_fade * 0.95);
+                let sun_lit = clamp(dot(limb_n, sun_dir) * 0.65 + 0.65, 0.12, 1.0);
+                let limb_col = mix(vec3<f32>(0.28, 0.62, 0.98), vec3<f32>(0.86, 0.94, 1.0), limb_t);
+                sky += limb_col * (limb_t * sun_lit * space_fade * 1.25);
             }
         }
     }
