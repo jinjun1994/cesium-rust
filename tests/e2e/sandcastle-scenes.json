@@ -1343,7 +1343,15 @@
     "terrain": true
   },
   "imagery-adjustment": {
-    "camera": "default"
+    "camera": "default",
+    "globe": {
+      "imageryAdjustment": [
+        1.0,
+        1.0,
+        0.0,
+        3.0
+      ]
+    }
   },
   "imagery-color-to-alpha": {
     "globe": {

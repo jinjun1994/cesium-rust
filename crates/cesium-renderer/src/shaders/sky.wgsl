@@ -11,6 +11,8 @@ struct GlobalUniform {
     globe_base_color: vec4<f32>,
     globe_translucency: vec4<f32>,
     globe_translucency2: vec4<f32>,
+    globe_imagery_adj: vec4<f32>,
+    globe_imagery_adj2: vec4<f32>,
 };
 @group(0) @binding(0) var<uniform> global: GlobalUniform;
 

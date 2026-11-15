@@ -83,7 +83,7 @@ impl Scene {
             .min(29_000_000.);
         let orbit = LookOffset {
             heading: 0.,
-            pitch: -std::f64::consts::FRAC_PI_4,
+            pitch: -0.74,
             range,
         }
         .orbit(target)?;

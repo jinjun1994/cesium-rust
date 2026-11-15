@@ -1405,6 +1405,8 @@ pub struct GlobeRenderConfig {
     pub translucency_enabled: bool,
     pub front_face_alpha_by_distance: Option<[f32; 4]>,
     pub front_face_alpha: f32,
+    pub imagery_adjustment: [f32; 4],
+    pub imagery_gamma: f32,
 }
 
 impl Default for GlobeRenderConfig {
@@ -1418,6 +1420,8 @@ impl Default for GlobeRenderConfig {
             translucency_enabled: false,
             front_face_alpha_by_distance: None,
             front_face_alpha: 1.0,
+            imagery_adjustment: [1.0, 1.0, 0.0, 1.0],
+            imagery_gamma: 1.0,
         }
     }
 }
@@ -2291,6 +2295,8 @@ impl Renderer {
             globe_base_color: self.globe_render.globe_base_color,
             globe_translucency: [tr_en, tr_near, tr_near_a, tr_far],
             globe_translucency2: [tr_far_a, self.globe_render.front_face_alpha, 0.0, 0.0],
+            globe_imagery_adj: self.globe_render.imagery_adjustment,
+            globe_imagery_adj2: [self.globe_render.imagery_gamma, 0.0, 0.0, 0.0],
         };
         self.queue
             .write_buffer(&self.global_buffer, 0, bytemuck::bytes_of(&global));

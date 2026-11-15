@@ -1,4 +1,4 @@
-struct GlobalUniform { projection:mat4x4<f32>, sun_direction_eye:vec4<f32>, viewport_exposure:vec4<f32>, sky_zenith_eye:vec4<f32>, eye_to_ecef_x:vec4<f32>, eye_to_ecef_y:vec4<f32>, eye_to_ecef_z:vec4<f32>, globe_limit_rect:vec4<f32>, globe_color_to_alpha:vec4<f32>, globe_base_color:vec4<f32>, globe_translucency:vec4<f32>, globe_translucency2:vec4<f32> };
+struct GlobalUniform { projection:mat4x4<f32>, sun_direction_eye:vec4<f32>, viewport_exposure:vec4<f32>, sky_zenith_eye:vec4<f32>, eye_to_ecef_x:vec4<f32>, eye_to_ecef_y:vec4<f32>, eye_to_ecef_z:vec4<f32>, globe_limit_rect:vec4<f32>, globe_color_to_alpha:vec4<f32>, globe_base_color:vec4<f32>, globe_translucency:vec4<f32>, globe_translucency2:vec4<f32>, globe_imagery_adj:vec4<f32>, globe_imagery_adj2:vec4<f32> };
 struct ObjectUniform { model_view_relative:mat4x4<f32>, normal_col0:vec4<f32>, normal_col1:vec4<f32>, normal_col2:vec4<f32>, feature_params:vec4<u32>, screen_params:vec4<f32> };
 struct MaterialUniform {base_color:vec4<f32>,factors:vec4<f32>,emissive_normal:vec4<f32>,params:vec4<f32>,uv_sets:vec4<u32>,extras:vec4<u32>,secondary:vec4<f32>,pattern:vec4<f32>};
 @group(0) @binding(0) var<uniform> global:GlobalUniform;
@@ -204,6 +204,22 @@ fn surface_normal(v:VertexOutput,sample:vec3<f32>)->vec3<f32> {
     if global.globe_base_color.a < 0.004 { discard; }
     globe_rgb = global.globe_base_color.rgb;
    }
+  }
+  let adj = global.globe_imagery_adj;
+  let gamma_v = max(global.globe_imagery_adj2.x, 0.01);
+  if abs(adj.x - 1.0) > 1e-4 || abs(adj.y - 1.0) > 1e-4 || abs(adj.z) > 1e-4 || abs(adj.w - 1.0) > 1e-4 || abs(gamma_v - 1.0) > 1e-4 {
+   var srgb = pow(max(globe_rgb, vec3<f32>(0.0)), vec3<f32>(1.0 / 2.2));
+   srgb = srgb * adj.x;
+   srgb = (srgb - vec3<f32>(0.5)) * adj.y + vec3<f32>(0.5);
+   let luma = dot(srgb, vec3<f32>(0.2126, 0.7152, 0.0722));
+   srgb = mix(vec3<f32>(luma), srgb, adj.w);
+   if abs(adj.z) > 1e-4 {
+    let k = vec3<f32>(0.57735027);
+    let cos_a = cos(adj.z);
+    srgb = srgb * cos_a + cross(k, srgb) * sin(adj.z) + k * dot(k, srgb) * (1.0 - cos_a);
+   }
+   srgb = pow(clamp(srgb, vec3<f32>(0.0), vec3<f32>(1.0)), vec3<f32>(1.0 / gamma_v));
+   globe_rgb = pow(clamp(srgb, vec3<f32>(0.0), vec3<f32>(1.0)), vec3<f32>(2.2));
   }
   let fresnel=1.0-nv;
   let dist=length(v.eye_position);
