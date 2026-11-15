@@ -676,8 +676,13 @@ impl Scene {
     }
     pub fn set_tileset(&mut self, t: Tileset) {
         let (target, radius) = (t.tiles[t.root].bounds.center, t.tiles[t.root].bounds.radius);
+        let default_style = t
+            .default_style
+            .as_ref()
+            .and_then(|v| tile_style::TileStyle::from_json(v).ok());
         self.clear_tileset();
         self.tileset = Some(t);
+        self.tileset_style = default_style;
         self.release_camera();
         self.orbit = Orbit::new(target, radius);
     }

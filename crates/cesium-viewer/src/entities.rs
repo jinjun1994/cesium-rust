@@ -835,6 +835,7 @@ impl Entity {
                         if !content.primitives.is_empty() {
                             let base_xform = DMat4::from_scale(DVec3::splat(*scale))
                                 * DMat4::from_translation(content.rtc_center)
+                                * DMat4::from_rotation_z(std::f64::consts::FRAC_PI_2)
                                 * cesium_formats::gltf_y_up_to_z_up();
                             for p in &mut content.primitives {
                                 p.transform = base_xform * p.transform;

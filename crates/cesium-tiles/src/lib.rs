@@ -38,6 +38,7 @@ pub struct Tileset {
     pub tiles: Vec<Tile>,
     pub root: usize,
     pub source: Url,
+    pub default_style: Option<Value>,
 }
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -47,10 +48,14 @@ struct RawSet {
     root: RawTile,
     #[serde(default)]
     extensions_required: Vec<String>,
+    #[serde(default)]
+    extras: Option<Value>,
 }
 #[derive(Deserialize)]
 struct Asset {
     version: String,
+    #[serde(default)]
+    extras: Option<Value>,
 }
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -105,10 +110,24 @@ impl Tileset {
         if !raw.geometric_error.is_finite() || raw.geometric_error < 0.0 {
             return Err(bad("tileset geometricError"));
         }
+        let default_style = raw
+            .asset
+            .extras
+            .as_ref()
+            .and_then(|e| e.get("ion"))
+            .and_then(|i| i.get("defaultStyle"))
+            .or_else(|| {
+                raw.extras
+                    .as_ref()
+                    .and_then(|e| e.get("ion"))
+                    .and_then(|i| i.get("defaultStyle"))
+            })
+            .cloned();
         let mut set = Self {
             tiles: Vec::new(),
             root: 0,
             source,
+            default_style,
         };
         let mut stack = vec![(raw.root, None, transform, refine, depth)];
         while let Some((r, parent, parent_transform, inherited, depth)) = stack.pop() {
@@ -550,6 +569,7 @@ mod tests {
             ],
             root: 0,
             source: Url::parse("https://example.com/tileset.json").unwrap(),
+            default_style: None,
         }
     }
     fn camera() -> Camera {
