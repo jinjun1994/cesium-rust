@@ -15,6 +15,16 @@ function selectCases() {
   if (process.env.SANDCASTLE_IDS) {
     const wanted = new Set(process.env.SANDCASTLE_IDS.split(',').map(s => s.trim()).filter(Boolean));
     cases = cases.filter(c => wanted.has(c.id));
+  } else if (process.env.SANDCASTLE_MIN_DIFF || process.env.SANDCASTLE_MAX_DIFF) {
+    const minDiff = process.env.SANDCASTLE_MIN_DIFF ? Number(process.env.SANDCASTLE_MIN_DIFF) : 0;
+    const maxDiff = process.env.SANDCASTLE_MAX_DIFF ? Number(process.env.SANDCASTLE_MAX_DIFF) : 1;
+    const prev = fs.existsSync(REPORT_JSON) ? JSON.parse(fs.readFileSync(REPORT_JSON, 'utf8')) : { cases: [] };
+    const prevMap = new Map((prev.cases || []).map(c => [c.id, c]));
+    cases = cases.filter(c => {
+      const r = prevMap.get(c.id);
+      if (!r || !r.hasReference || typeof r.diffPixelRatio !== 'number') return true;
+      return r.diffPixelRatio > minDiff && r.diffPixelRatio <= maxDiff;
+    });
   } else {
     const offset = Number(process.env.SANDCASTLE_OFFSET || 0);
     const limit = process.env.SANDCASTLE_LIMIT ? Number(process.env.SANDCASTLE_LIMIT) : cases.length;

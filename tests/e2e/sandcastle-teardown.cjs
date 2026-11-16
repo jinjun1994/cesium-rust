@@ -13,7 +13,7 @@ module.exports = async function globalTeardown() {
   if (!workerFiles.length) return;
 
   const byId = new Map();
-  if (fs.existsSync(REPORT_JSON) && process.env.SANDCASTLE_IDS) {
+  if (fs.existsSync(REPORT_JSON) && (process.env.SANDCASTLE_IDS || process.env.SANDCASTLE_MIN_DIFF || process.env.SANDCASTLE_MAX_DIFF)) {
     try {
       const prev = JSON.parse(fs.readFileSync(REPORT_JSON, 'utf8'));
       if (Array.isArray(prev.cases)) {

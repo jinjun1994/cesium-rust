@@ -348,14 +348,14 @@ pub fn primitive(e: &Entity) -> Result<Option<Primitive>, String> {
             let y_far = far * tan_fov;
             let x_far = y_far * aspect_ratio;
             let v = [
-                DVec3::new(-x_near, -y_near, -near),
-                DVec3::new(x_near, -y_near, -near),
-                DVec3::new(x_near, y_near, -near),
-                DVec3::new(-x_near, y_near, -near),
-                DVec3::new(-x_far, -y_far, -far),
-                DVec3::new(x_far, -y_far, -far),
-                DVec3::new(x_far, y_far, -far),
-                DVec3::new(-x_far, y_far, -far),
+                DVec3::new(-x_near, -y_near, *near),
+                DVec3::new(x_near, -y_near, *near),
+                DVec3::new(x_near, y_near, *near),
+                DVec3::new(-x_near, y_near, *near),
+                DVec3::new(-x_far, -y_far, *far),
+                DVec3::new(x_far, -y_far, *far),
+                DVec3::new(x_far, y_far, *far),
+                DVec3::new(-x_far, y_far, *far),
             ];
             for [a, b] in [
                 [0, 1],
