@@ -1170,9 +1170,9 @@
         "id": "lighting-model",
         "name": "lighting",
         "positionDegrees": [
-          -123.0744619,
-          44.0503706,
-          0.0
+          -122.97587045774794,
+          38.26189059372138,
+          32.18991401746337
         ],
         "shape": {
           "type": "model",
@@ -3004,14 +3004,14 @@
         "id": "high-dynamic-range-model",
         "name": "high-dynamic-range",
         "positionDegrees": [
-          -123.0744619,
-          44.0503706,
-          0.0
+          -111.82087424029889,
+          36.22466701453939,
+          1239.0006814631095
         ],
         "shape": {
           "type": "model",
           "uri": "/tests/SampleData/models/DracoCompressed/CesiumMilkTruck.gltf",
-          "scale": 1.0,
+          "scale": 10.0,
           "minimumPixelSize": 128.0
         },
         "color": [

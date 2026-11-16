@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-16T09:57:18.201Z
+- 生成时间: 2026-11-16T10:02:03.062Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 71 / 309
 - 原版视觉误差 <= 10%: 142 / 309
-- 平均像素差异率 (threshold=0.25): 28.36%
-- 平均 RMSE: 0.2061
+- 平均像素差异率 (threshold=0.25): 28.34%
+- 平均 RMSE: 0.2060
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -150,7 +150,7 @@
 | atmosphere | variants | passed | 107933 | yes | 12.70% | 0.1756 | [diff](../target/e2e-results/sandcastle-diff/atmosphere.png) |
 | fog-post-process | variants | passed | 49603 | yes | 45.25% | 0.3227 | [diff](../target/e2e-results/sandcastle-diff/fog-post-process.png) |
 | globe-materials | variants | passed | 517632 | yes | 91.02% | 0.3777 | [diff](../target/e2e-results/sandcastle-diff/globe-materials.png) |
-| lighting | variants | passed | 518329 | yes | 49.40% | 0.2870 | [diff](../target/e2e-results/sandcastle-diff/lighting.png) |
+| lighting | variants | passed | 518381 | yes | 48.65% | 0.2798 | [diff](../target/e2e-results/sandcastle-diff/lighting.png) |
 | fog | variants | passed | 518100 | yes | 36.78% | 0.2805 | [diff](../target/e2e-results/sandcastle-diff/fog.png) |
 | cloud-parameters | variants | passed | 518400 | yes | 63.73% | 0.3723 | [diff](../target/e2e-results/sandcastle-diff/cloud-parameters.png) |
 | clouds | variants | passed | 518376 | yes | 33.83% | 0.2342 | [diff](../target/e2e-results/sandcastle-diff/clouds.png) |
@@ -251,7 +251,7 @@
 | google-streetview-panorama | variants | passed | 516969 | yes | 74.98% | 0.3987 | [diff](../target/e2e-results/sandcastle-diff/google-streetview-panorama.png) |
 | ground-primitive-dev | variants | passed | 518208 | yes | 44.17% | 0.2432 | [diff](../target/e2e-results/sandcastle-diff/ground-primitive-dev.png) |
 | ground-primitive-materials-dev | variants | passed | 107933 | yes | 9.51% | 0.1714 | [diff](../target/e2e-results/sandcastle-diff/ground-primitive-materials-dev.png) |
-| high-dynamic-range | variants | passed | 518400 | yes | 52.50% | 0.3541 | [diff](../target/e2e-results/sandcastle-diff/high-dynamic-range.png) |
+| high-dynamic-range | variants | passed | 518400 | yes | 45.67% | 0.3393 | [diff](../target/e2e-results/sandcastle-diff/high-dynamic-range.png) |
 | hybrid-snapping-dev | variants | passed | 518383 | yes | 56.60% | 0.2678 | [diff](../target/e2e-results/sandcastle-diff/hybrid-snapping-dev.png) |
 | i3s-3d-object-layer | variants | passed | 518021 | yes | 40.20% | 0.2434 | [diff](../target/e2e-results/sandcastle-diff/i3s-3d-object-layer.png) |
 | i3s-building-scene-layer | variants | passed | 516862 | yes | 51.20% | 0.3059 | [diff](../target/e2e-results/sandcastle-diff/i3s-building-scene-layer.png) |
