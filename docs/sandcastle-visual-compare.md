@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-16T07:12:46.080Z
+- 生成时间: 2026-11-16T07:18:03.925Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 62 / 309
-- 原版视觉误差 <= 10%: 115 / 309
-- 平均像素差异率 (threshold=0.25): 29.97%
-- 平均 RMSE: 0.2154
+- 原版视觉误差 <= 10%: 117 / 309
+- 平均像素差异率 (threshold=0.25): 29.87%
+- 平均 RMSE: 0.2151
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -231,7 +231,7 @@
 | custom-shaders-3d-tiles | variants | passed | 518282 | yes | 38.16% | 0.2729 | [diff](../target/e2e-results/sandcastle-diff/custom-shaders-3d-tiles.png) |
 | custom-shaders-models | variants | passed | 518400 | yes | 27.90% | 0.1870 | [diff](../target/e2e-results/sandcastle-diff/custom-shaders-models.png) |
 | custom-shaders-property-textures | variants | passed | 518400 | yes | 18.44% | 0.1990 | [diff](../target/e2e-results/sandcastle-diff/custom-shaders-property-textures.png) |
-| czml-3d-tiles | variants | passed | 518321 | yes | 26.60% | 0.1536 | [diff](../target/e2e-results/sandcastle-diff/czml-3d-tiles.png) |
+| czml-3d-tiles | variants | passed | 518307 | yes | 8.71% | 0.0953 | [diff](../target/e2e-results/sandcastle-diff/czml-3d-tiles.png) |
 | depth-of-field | variants | passed | 518367 | yes | 23.51% | 0.1537 | [diff](../target/e2e-results/sandcastle-diff/depth-of-field.png) |
 | drape-imagery-on-3d-tiles | variants | passed | 518382 | yes | 41.64% | 0.2467 | [diff](../target/e2e-results/sandcastle-diff/drape-imagery-on-3d-tiles.png) |
 | edge-visibility-dev | variants | passed | 518268 | yes | 9.82% | 0.1349 | [diff](../target/e2e-results/sandcastle-diff/edge-visibility-dev.png) |
@@ -298,7 +298,7 @@
 | shared-context | variants | passed | 518288 | yes | 40.59% | 0.2779 | [diff](../target/e2e-results/sandcastle-diff/shared-context.png) |
 | splitdirection | variants | passed | 108033 | yes | 2.00% | 0.0932 | [diff](../target/e2e-results/sandcastle-diff/splitdirection.png) |
 | star-burst | variants | passed | 108093 | yes | 1.43% | 0.0771 | [diff](../target/e2e-results/sandcastle-diff/star-burst.png) |
-| styled-gltf-lines-dev | variants | passed | 449529 | yes | 21.40% | 0.1644 | [diff](../target/e2e-results/sandcastle-diff/styled-gltf-lines-dev.png) |
+| styled-gltf-lines-dev | variants | passed | 518399 | yes | 9.59% | 0.1270 | [diff](../target/e2e-results/sandcastle-diff/styled-gltf-lines-dev.png) |
 | styled-gltf-points-dev | variants | passed | 518260 | yes | 8.76% | 0.1592 | [diff](../target/e2e-results/sandcastle-diff/styled-gltf-points-dev.png) |
 | terrain | variants | passed | 518363 | yes | 88.68% | 0.4803 | [diff](../target/e2e-results/sandcastle-diff/terrain.png) |
 | terrain-clipping-planes | variants | passed | 516553 | yes | 89.08% | 0.6134 | [diff](../target/e2e-results/sandcastle-diff/terrain-clipping-planes.png) |

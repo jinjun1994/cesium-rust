@@ -2368,6 +2368,13 @@
   "czml-3d-tiles": {
     "tileset": {
       "url": "/tests/SampleData/Cesium3DTiles/Batched/BatchedColors/tileset.json"
+    },
+    "camera": {
+      "lookOffset": {
+        "heading": 0.0,
+        "pitch": -0.7853981633974483,
+        "range": 380.0
+      }
     }
   },
   "depth-of-field": {
@@ -4267,6 +4274,52 @@
           "heading": 4.014257279586958,
           "pitch": -0.3490658503988659,
           "range": 55.0
+        }
+      }
+    }
+  },
+  "styled-gltf-lines-dev": {
+    "entities": [
+      {
+        "id": "styled-gltf-lines-model",
+        "name": "styled-gltf-lines-dev",
+        "positionDegrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/e2e/models/StyledLines/BENTLEY_materials_line_style.gltf",
+          "scale": 1.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "offset": {
+          "heading": 4.014257279586958,
+          "pitch": -0.3490658503988659,
+          "range": 100.0
         }
       }
     }
