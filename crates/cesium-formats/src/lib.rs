@@ -457,6 +457,13 @@ pub struct Pattern {
     pub thickness: [f32; 2],
     pub cell_alpha: f32,
 }
+#[derive(Copy, Clone, Debug, Default, PartialEq, Eq)]
+pub enum PrimitiveTopology {
+    #[default]
+    Triangles,
+    Lines,
+    Points,
+}
 #[derive(Clone, Debug)]
 pub struct Material {
     pub alpha_blend: bool,
@@ -473,6 +480,7 @@ pub struct Material {
     pub normal_scale: f32,
     pub occlusion_strength: f32,
     pub unlit: bool,
+    pub topology: PrimitiveTopology,
     pub textures: [Option<Texture>; 5], // baseColor, metallicRoughness, normal, occlusion, emissive
 }
 impl Default for Material {
@@ -492,6 +500,7 @@ impl Default for Material {
             normal_scale: 1.0,
             occlusion_strength: 1.0,
             unlit: false,
+            topology: PrimitiveTopology::Triangles,
             textures: std::array::from_fn(|_| None),
         }
     }
@@ -788,8 +797,17 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
             arr.iter()
                 .any(|v| v.as_str() == Some("KHR_draco_mesh_compression"))
         });
+    let has_primitive_restart = container
+        .json
+        .get("extensionsRequired")
+        .or_else(|| container.json.get("extensionsUsed"))
+        .and_then(Value::as_array)
+        .is_some_and(|arr| {
+            arr.iter()
+                .any(|v| v.as_str() == Some("KHR_mesh_primitive_restart"))
+        });
     let slice = normalized_json.as_deref().unwrap_or(glb);
-    let g = if has_draco {
+    let g = if has_draco || has_primitive_restart {
         gltf::Gltf::from_slice_without_validation(slice)?
     } else {
         gltf::Gltf::from_slice(slice)?
@@ -798,6 +816,7 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
         ext != "CESIUM_RTC"
             && ext != "KHR_materials_unlit"
             && ext != "KHR_draco_mesh_compression"
+            && ext != "KHR_mesh_primitive_restart"
     }) {
         return Err(DecodeError::Unsupported("required glTF extensions".into()));
     }
@@ -859,9 +878,7 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
         }
         if let Some(mesh) = node.mesh() {
             for primitive in mesh.primitives() {
-                if primitive.mode() != gltf::mesh::Mode::Triangles {
-                    return Err(DecodeError::Unsupported("non-triangle primitive".into()));
-                }
+                let prim_mode = primitive.mode();
                 if primitive.morph_targets().next().is_some() {
                     return Err(DecodeError::Unsupported("morph targets".into()));
                 }
@@ -1021,16 +1038,21 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                     {
                         return Err(invalid("positions"));
                     }
-                    let indices: Vec<u32> = match reader.read_indices() {
+                    let raw_indices: Vec<u32> = match reader.read_indices() {
                         Some(i) => i.into_u32().collect(),
                         None => (0..positions.len() as u32).collect(),
                     };
-                    if indices.len() != index_count
-                        || !indices.len().is_multiple_of(3)
-                        || indices.iter().any(|i| *i as usize >= positions.len())
-                    {
-                        return Err(invalid("triangle indices"));
+                    if raw_indices.len() != index_count {
+                        return Err(invalid("primitive indices"));
                     }
+                    let restart = primitive.indices().and_then(|a| match a.data_type() {
+                        gltf::accessor::DataType::U8 => Some(u8::MAX as u32),
+                        gltf::accessor::DataType::U16 => Some(u16::MAX as u32),
+                        gltf::accessor::DataType::U32 => Some(u32::MAX),
+                        _ => None,
+                    });
+                    let (_, indices) =
+                        expand_primitive_indices(prim_mode, &raw_indices, restart, positions.len())?;
                     let normals: Vec<[f32; 3]> = reader
                         .read_normals()
                         .map(|n| n.collect())
@@ -1062,30 +1084,44 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                         .unwrap_or_else(|| vec![[0.0; 4]; positions.len()]);
                     (positions, indices, normals, uvs, ids, uv1, colors, tangents)
                 };
+                let topology = match prim_mode {
+                    gltf::mesh::Mode::Points => PrimitiveTopology::Points,
+                    gltf::mesh::Mode::Lines
+                    | gltf::mesh::Mode::LineLoop
+                    | gltf::mesh::Mode::LineStrip => PrimitiveTopology::Lines,
+                    gltf::mesh::Mode::Triangles
+                    | gltf::mesh::Mode::TriangleStrip
+                    | gltf::mesh::Mode::TriangleFan => PrimitiveTopology::Triangles,
+                };
                 if positions.iter().flatten().any(|v| !v.is_finite()) {
                     return Err(invalid("positions"));
                 }
                 if indices.is_empty()
-                    || !indices.len().is_multiple_of(3)
+                    || (topology == PrimitiveTopology::Triangles && !indices.len().is_multiple_of(3))
+                    || (topology == PrimitiveTopology::Lines && !indices.len().is_multiple_of(2))
                     || indices.iter().any(|i| *i as usize >= positions.len())
                 {
-                    return Err(invalid("triangle indices"));
+                    return Err(invalid("primitive indices"));
                 }
                 let mut normals = normals;
                 if normals.is_empty() {
-                    let mut generated = vec![Vec3::ZERO; positions.len()];
-                    for t in indices.as_chunks::<3>().0 {
-                        let [a, b, c] = [t[0] as usize, t[1] as usize, t[2] as usize];
-                        let n = (Vec3::from(positions[b]) - Vec3::from(positions[a]))
-                            .cross(Vec3::from(positions[c]) - Vec3::from(positions[a]));
-                        for i in [a, b, c] {
-                            generated[i] += n;
+                    if topology == PrimitiveTopology::Triangles {
+                        let mut generated = vec![Vec3::ZERO; positions.len()];
+                        for t in indices.as_chunks::<3>().0 {
+                            let [a, b, c] = [t[0] as usize, t[1] as usize, t[2] as usize];
+                            let n = (Vec3::from(positions[b]) - Vec3::from(positions[a]))
+                                .cross(Vec3::from(positions[c]) - Vec3::from(positions[a]));
+                            for i in [a, b, c] {
+                                generated[i] += n;
+                            }
                         }
+                        normals = generated
+                            .into_iter()
+                            .map(|n| n.try_normalize().unwrap_or(Vec3::Z).to_array())
+                            .collect();
+                    } else {
+                        normals = vec![[0.0, 0.0, 1.0]; positions.len()];
                     }
-                    normals = generated
-                        .into_iter()
-                        .map(|n| n.try_normalize().unwrap_or(Vec3::Z).to_array())
-                        .collect();
                 }
                 if normals.len() != positions.len()
                     || normals.iter().flatten().any(|v| !v.is_finite())
@@ -1150,7 +1186,8 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                     normal_scale: mat.normal_texture().map_or(1.0, |i| i.scale()),
                     occlusion_strength: mat.occlusion_texture().map_or(1.0, |i| i.strength()),
                     textures,
-                    unlit: false,
+                    unlit: topology != PrimitiveTopology::Triangles,
+                    topology,
                     alpha_mask: (mat.alpha_mode() == gltf::material::AlphaMode::Mask)
                         .then(|| mat.alpha_cutoff().unwrap_or(0.5)),
                 };
@@ -1205,6 +1242,90 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
         metadata,
         decoded_bytes,
     })
+}
+fn expand_primitive_indices(
+    mode: gltf::mesh::Mode,
+    raw: &[u32],
+    restart: Option<u32>,
+    vertex_count: usize,
+) -> Result<(PrimitiveTopology, Vec<u32>), DecodeError> {
+    let is_restart = |idx: u32| restart == Some(idx) && (idx as usize) >= vertex_count;
+    let mut out = Vec::new();
+    let topology = match mode {
+        gltf::mesh::Mode::Points => {
+            for &idx in raw {
+                if !is_restart(idx) {
+                    out.push(idx);
+                }
+            }
+            PrimitiveTopology::Points
+        }
+        gltf::mesh::Mode::Lines => {
+            for sub in raw.split(|&idx| is_restart(idx)) {
+                for pair in sub.chunks_exact(2) {
+                    out.extend_from_slice(pair);
+                }
+            }
+            PrimitiveTopology::Lines
+        }
+        gltf::mesh::Mode::LineStrip => {
+            for sub in raw.split(|&idx| is_restart(idx)) {
+                for w in sub.windows(2) {
+                    out.push(w[0]);
+                    out.push(w[1]);
+                }
+            }
+            PrimitiveTopology::Lines
+        }
+        gltf::mesh::Mode::LineLoop => {
+            for sub in raw.split(|&idx| is_restart(idx)) {
+                if sub.len() >= 2 {
+                    for w in sub.windows(2) {
+                        out.push(w[0]);
+                        out.push(w[1]);
+                    }
+                    out.push(*sub.last().unwrap());
+                    out.push(sub[0]);
+                }
+            }
+            PrimitiveTopology::Lines
+        }
+        gltf::mesh::Mode::Triangles => {
+            for sub in raw.split(|&idx| is_restart(idx)) {
+                for tri in sub.chunks_exact(3) {
+                    out.extend_from_slice(tri);
+                }
+            }
+            PrimitiveTopology::Triangles
+        }
+        gltf::mesh::Mode::TriangleStrip => {
+            for sub in raw.split(|&idx| is_restart(idx)) {
+                for (i, w) in sub.windows(3).enumerate() {
+                    if i % 2 == 0 {
+                        out.extend_from_slice(&[w[0], w[1], w[2]]);
+                    } else {
+                        out.extend_from_slice(&[w[1], w[0], w[2]]);
+                    }
+                }
+            }
+            PrimitiveTopology::Triangles
+        }
+        gltf::mesh::Mode::TriangleFan => {
+            for sub in raw.split(|&idx| is_restart(idx)) {
+                if sub.len() >= 3 {
+                    let first = sub[0];
+                    for w in sub[1..].windows(2) {
+                        out.extend_from_slice(&[first, w[0], w[1]]);
+                    }
+                }
+            }
+            PrimitiveTopology::Triangles
+        }
+    };
+    if out.iter().any(|&i| i as usize >= vertex_count) {
+        return Err(invalid("primitive index out of range"));
+    }
+    Ok((topology, out))
 }
 fn validate_accessors(
     g: &gltf::Gltf,
@@ -1392,6 +1513,7 @@ pub fn globe_mesh(longitudes: u32, latitudes: u32) -> Primitive {
             roughness: 0.85,
             double_sided: true,
             alpha_mask: None,
+            topology: PrimitiveTopology::Triangles,
             ..Default::default()
         },
     }
@@ -1761,5 +1883,18 @@ mod tests {
         let content = decode_content(data, &DecodeLimits::default()).unwrap();
         assert!(!content.primitives.is_empty());
         assert!(!content.primitives[0].vertices.is_empty());
+    }
+    #[test]
+    fn primitive_restart_line_strip_decodes() {
+        let data = include_bytes!(
+            "../../../tests/SampleData/models/PrimitiveRestart/PrimitiveRestartLineStrip.glb"
+        );
+        let content = decode_content(data, &DecodeLimits::default()).unwrap();
+        assert_eq!(content.primitives.len(), 1);
+        assert_eq!(
+            content.primitives[0].material.topology,
+            PrimitiveTopology::Lines
+        );
+        assert!(!content.primitives[0].indices.is_empty());
     }
 }

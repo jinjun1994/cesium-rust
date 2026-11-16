@@ -1852,7 +1852,23 @@ impl Renderer {
         model: DMat4,
         pickable: bool,
     ) -> Result<GpuMesh, RenderError> {
-        self.upload_material(p, model, pickable, None, UploadMode::Triangles)
+        match p.material.topology {
+            cesium_formats::PrimitiveTopology::Triangles => {
+                self.upload_material(p, model, pickable, None, UploadMode::Triangles)
+            }
+            cesium_formats::PrimitiveTopology::Lines => self.upload_lines(p, model, pickable),
+            cesium_formats::PrimitiveTopology::Points => {
+                let mut mesh = self.upload_points(p, model, pickable)?;
+                let _ = Self::configure_points(
+                    &mut mesh,
+                    PointStyle {
+                        size: 3.0,
+                        ..Default::default()
+                    },
+                );
+                Ok(mesh)
+            }
+        }
     }
 
     /// Polyline strips with previous/next ECEF positions and framebuffer-pixel widths.

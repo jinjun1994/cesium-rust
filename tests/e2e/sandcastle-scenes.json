@@ -3141,7 +3141,7 @@
         "positionDegrees": [
           -75.152408,
           39.946975,
-          50.0
+          100.0
         ],
         "shape": {
           "type": "model",
@@ -3164,7 +3164,22 @@
           1.0
         ]
       }
-    ]
+    ],
+    "globe": {
+      "skyAtmosphereShow": false
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -75.152408,
+          39.946708,
+          70.3
+        ],
+        "heading": 0.0,
+        "pitch": 0.7853981633974483,
+        "roll": 0.0
+      }
+    }
   },
   "lensflare": {
     "camera": {

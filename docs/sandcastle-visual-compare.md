@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-16T08:29:09.372Z
+- 生成时间: 2026-11-16T08:52:51.534Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 63 / 309
-- 原版视觉误差 <= 10%: 120 / 309
-- 平均像素差异率 (threshold=0.25): 29.37%
-- 平均 RMSE: 0.2132
+- 原版视觉误差 <= 10%: 121 / 309
+- 平均像素差异率 (threshold=0.25): 29.28%
+- 平均 RMSE: 0.2120
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -266,7 +266,7 @@
 | itwin-feature-service | variants | passed | 517883 | yes | 95.35% | 0.5410 | [diff](../target/e2e-results/sandcastle-diff/itwin-feature-service.png) |
 | itwin-gaussian-splats | variants | passed | 518400 | yes | 98.80% | 0.4851 | [diff](../target/e2e-results/sandcastle-diff/itwin-gaussian-splats.png) |
 | japan-buildings | variants | passed | 518217 | yes | 55.15% | 0.3586 | [diff](../target/e2e-results/sandcastle-diff/japan-buildings.png) |
-| khr-mesh-primitive-restart-dev | variants | passed | 518391 | yes | 33.40% | 0.4683 | [diff](../target/e2e-results/sandcastle-diff/khr-mesh-primitive-restart-dev.png) |
+| khr-mesh-primitive-restart-dev | variants | passed | 17096 | yes | 7.77% | 0.1572 | [diff](../target/e2e-results/sandcastle-diff/khr-mesh-primitive-restart-dev.png) |
 | lensflare | variants | passed | 17580 | yes | 4.12% | 0.1114 | [diff](../target/e2e-results/sandcastle-diff/lensflare.png) |
 | many-clipping-planes-dev | variants | passed | 518400 | yes | 51.48% | 0.2361 | [diff](../target/e2e-results/sandcastle-diff/many-clipping-planes-dev.png) |
 | mars | variants | passed | 518317 | yes | 63.85% | 0.3248 | [diff](../target/e2e-results/sandcastle-diff/mars.png) |
@@ -299,7 +299,7 @@
 | splitdirection | variants | passed | 108033 | yes | 2.00% | 0.0932 | [diff](../target/e2e-results/sandcastle-diff/splitdirection.png) |
 | star-burst | variants | passed | 108093 | yes | 1.43% | 0.0771 | [diff](../target/e2e-results/sandcastle-diff/star-burst.png) |
 | styled-gltf-lines-dev | variants | passed | 518399 | yes | 9.59% | 0.1270 | [diff](../target/e2e-results/sandcastle-diff/styled-gltf-lines-dev.png) |
-| styled-gltf-points-dev | variants | passed | 518260 | yes | 8.76% | 0.1592 | [diff](../target/e2e-results/sandcastle-diff/styled-gltf-points-dev.png) |
+| styled-gltf-points-dev | variants | passed | 518260 | yes | 4.57% | 0.1002 | [diff](../target/e2e-results/sandcastle-diff/styled-gltf-points-dev.png) |
 | terrain | variants | passed | 518363 | yes | 88.68% | 0.4803 | [diff](../target/e2e-results/sandcastle-diff/terrain.png) |
 | terrain-clipping-planes | variants | passed | 516553 | yes | 89.08% | 0.6134 | [diff](../target/e2e-results/sandcastle-diff/terrain-clipping-planes.png) |
 | terrain-entity-batching-dev | variants | passed | 517524 | yes | 28.88% | 0.2118 | [diff](../target/e2e-results/sandcastle-diff/terrain-entity-batching-dev.png) |
