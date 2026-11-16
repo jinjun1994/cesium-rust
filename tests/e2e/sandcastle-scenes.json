@@ -4112,10 +4112,6 @@
     }
   },
   "post-processing": {
-    "postProcess": {
-      "blackAndWhite": true,
-      "brightness": 0.5
-    },
     "entities": [
       {
         "id": "post-processing-model",
@@ -4123,7 +4119,7 @@
         "positionDegrees": [
           -123.0744619,
           44.0503706,
-          0.0
+          3.0
         ],
         "shape": {
           "type": "model",
@@ -4146,7 +4142,22 @@
           1.0
         ]
       }
-    ]
+    ],
+    "globe": {
+      "skyAtmosphereShow": false
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -123.07449,
+          44.050345,
+          2.8
+        ],
+        "heading": 0.7,
+        "pitch": 0.3,
+        "roll": 0.0
+      }
+    }
   },
   "procedural-terrain": {
     "camera": {
