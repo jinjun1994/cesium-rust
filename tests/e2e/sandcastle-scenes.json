@@ -985,7 +985,7 @@
       "setView": {
         "destinationDegrees": [
           -123.07462,
-          44.05030,
+          44.0503,
           2.0
         ],
         "heading": 1.12,
@@ -4504,6 +4504,21 @@
           "pitch": -0.3490658503988659,
           "range": 45.0
         }
+      }
+    }
+  },
+  "bing-maps-labels-only": {
+    "entities": [],
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -76.98,
+          38.88,
+          35000.0
+        ],
+        "heading": 0.0,
+        "pitch": -1.5707963267948966,
+        "roll": 0.0
       }
     }
   }

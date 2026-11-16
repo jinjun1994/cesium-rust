@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-16T09:52:35.667Z
+- 生成时间: 2026-11-16T09:57:18.201Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 71 / 309
 - 原版视觉误差 <= 10%: 142 / 309
-- 平均像素差异率 (threshold=0.25): 28.41%
-- 平均 RMSE: 0.2062
+- 平均像素差异率 (threshold=0.25): 28.36%
+- 平均 RMSE: 0.2061
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -153,7 +153,7 @@
 | lighting | variants | passed | 518329 | yes | 49.40% | 0.2870 | [diff](../target/e2e-results/sandcastle-diff/lighting.png) |
 | fog | variants | passed | 518100 | yes | 36.78% | 0.2805 | [diff](../target/e2e-results/sandcastle-diff/fog.png) |
 | cloud-parameters | variants | passed | 518400 | yes | 63.73% | 0.3723 | [diff](../target/e2e-results/sandcastle-diff/cloud-parameters.png) |
-| clouds | variants | passed | 518376 | yes | 33.26% | 0.2386 | [diff](../target/e2e-results/sandcastle-diff/clouds.png) |
+| clouds | variants | passed | 518376 | yes | 33.83% | 0.2342 | [diff](../target/e2e-results/sandcastle-diff/clouds.png) |
 | ambient-occlusion | variants | passed | 512246 | yes | 30.17% | 0.2043 | [diff](../target/e2e-results/sandcastle-diff/ambient-occlusion.png) |
 | blue-marble | variants | passed | 108093 | yes | 0.91% | 0.0558 | [diff](../target/e2e-results/sandcastle-diff/blue-marble.png) |
 | camera-controllers | variants | passed | 518292 | yes | 17.91% | 0.2559 | [diff](../target/e2e-results/sandcastle-diff/camera-controllers.png) |
@@ -163,7 +163,7 @@
 | sentinel-2 | variants | passed | 108093 | yes | 2.38% | 0.0679 | [diff](../target/e2e-results/sandcastle-diff/sentinel-2.png) |
 | arcgis-mapserver | variants | passed | 108093 | yes | 1.46% | 0.0696 | [diff](../target/e2e-results/sandcastle-diff/arcgis-mapserver.png) |
 | bathymetry | variants | passed | 297462 | yes | 67.75% | 0.4065 | [diff](../target/e2e-results/sandcastle-diff/bathymetry.png) |
-| bing-maps-labels-only | variants | passed | 518400 | yes | 40.04% | 0.2338 | [diff](../target/e2e-results/sandcastle-diff/bing-maps-labels-only.png) |
+| bing-maps-labels-only | variants | passed | 518101 | yes | 23.67% | 0.2034 | [diff](../target/e2e-results/sandcastle-diff/bing-maps-labels-only.png) |
 | azure-2d-tiles | variants | passed | 518385 | yes | 97.39% | 0.5141 | [diff](../target/e2e-results/sandcastle-diff/azure-2d-tiles.png) |
 | imagery-adjustment | variants | passed | 108093 | yes | 3.74% | 0.1136 | [diff](../target/e2e-results/sandcastle-diff/imagery-adjustment.png) |
 | imagery-color-to-alpha | variants | passed | 108093 | yes | 2.12% | 0.0744 | [diff](../target/e2e-results/sandcastle-diff/imagery-color-to-alpha.png) |
