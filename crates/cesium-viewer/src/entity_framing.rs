@@ -30,7 +30,7 @@ impl Scene {
         if ids.iter().any(|id| !self.entities.contains_key(id)) {
             return Err(RenderError("entity framing unknown id".into()));
         }
-        let mut points = Vec::new();
+        let mut spheres = Vec::new();
         for (id, e) in &self.entities {
             if !self.entity_group_visible(id) {
                 continue;
@@ -42,18 +42,33 @@ impl Scene {
                 continue;
             };
             let prims = e.spec.primitives().map_err(RenderError)?;
+            let mut entity_points = Vec::new();
             if e.spec.shape.screen() {
-                points.push(model.transform_point3(DVec3::ZERO));
+                entity_points.push(model.transform_point3(DVec3::ZERO));
             } else {
                 for p in &prims {
                     let xform = model * p.transform;
                     for v in &p.vertices {
-                        points.push(xform.transform_point3(DVec3::from_array(v.position.map(f64::from))));
+                        entity_points.push(
+                            xform.transform_point3(DVec3::from_array(v.position.map(f64::from))),
+                        );
                     }
                 }
             }
+            if let Ok(bs) = cesium_math::BoundingSphere::from_points(&entity_points) {
+                spheres.push(bs);
+            }
         }
-        let b = bounds(&points).ok_or_else(|| RenderError("no visible entity bounds".into()))?;
+        let b = if spheres.is_empty() {
+            return Err(RenderError("no visible entity bounds".into()));
+        } else {
+            cesium_math::BoundingSphere::from_bounding_spheres(&spheres)
+                .map(|bs| Bounds {
+                    center: bs.center,
+                    radius: bs.radius,
+                })
+                .map_err(|_| RenderError("no visible entity bounds".into()))?
+        };
         let vertical = cesium_math::Camera::cesium_fovy(width, height) * 0.5;
         let horizontal = (vertical.tan() * width as f64 / height as f64).atan();
         let (center, target) = if b.center.length() < 100.0 {
