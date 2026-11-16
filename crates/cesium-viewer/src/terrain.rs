@@ -15,7 +15,7 @@ pub const MAX_TILE_BYTES: usize = 8 * 1024 * 1024;
 const MAX_VERTICES: usize = 262_144;
 const MAX_INDICES: usize = 1_500_000;
 const CACHE_BUDGET: usize = 128 * 1024 * 1024;
-const MAX_DRAWS: usize = 128;
+const MAX_DRAWS: usize = 256;
 const ACCEPT: &str = "application/vnd.quantized-mesh,application/octet-stream;q=0.9";
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Format {
@@ -844,7 +844,7 @@ impl Terrain {
             frame: 0,
             revision: 0,
             exaggeration: 1.0,
-            max_sse: 8.0,
+            max_sse: 2.5,
             errors: 0,
         };
         let flat = grid_data(64, |_, _| 0.0).map_err(RenderError)?;
@@ -963,6 +963,13 @@ impl Terrain {
                 }
             }
             if all && !children.is_empty() {
+                let mut children = children;
+                children.sort_by(|&a, &b_tile| {
+                    let (ba, aa) = self.bounds(a);
+                    let (bb, ab) = self.bounds(b_tile);
+                    c.sse(bb, WGS84_A * ab / 128.0)
+                        .total_cmp(&c.sse(ba, WGS84_A * aa / 128.0))
+                });
                 for child in children {
                     self.select(child, c);
                 }
