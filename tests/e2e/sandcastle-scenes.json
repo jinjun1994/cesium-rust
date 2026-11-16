@@ -1077,18 +1077,8 @@
     }
   },
   "camera": {
-    "camera": {
-      "setView": {
-        "destinationDegrees": [
-          -117.16,
-          32.71,
-          15000.0
-        ],
-        "heading": 0.0,
-        "pitch": -1.5707963,
-        "roll": 0.0
-      }
-    }
+    "entities": [],
+    "camera": "default"
   },
   "time-dependent-path-graphics": {
     "camera": "default"
@@ -4268,6 +4258,9 @@
         "pitch": -0.37369002720264416,
         "roll": 0.0
       }
+    },
+    "globe": {
+      "enableLighting": true
     }
   },
   "terrain-clipping-planes": {
