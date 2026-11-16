@@ -977,7 +977,22 @@
           1.0
         ]
       }
-    ]
+    ],
+    "globe": {
+      "skyAtmosphereShow": false
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -123.07458,
+          44.05031,
+          1.0
+        ],
+        "heading": 1.05,
+        "pitch": 0.14,
+        "roll": 0.0
+      }
+    }
   },
   "clustering": {
     "camera": "default"
@@ -3613,7 +3628,22 @@
         ],
         "warmupSeconds": 0.7
       }
-    ]
+    ],
+    "globe": {
+      "skyAtmosphereShow": false
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -75.601289,
+          40.03883,
+          10.0
+        ],
+        "heading": 1.5707963267948966,
+        "pitch": 0.3217505543966422,
+        "roll": 0.0
+      }
+    }
   },
   "particle-system-tails": {
     "particles": [

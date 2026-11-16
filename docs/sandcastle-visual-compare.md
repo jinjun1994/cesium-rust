@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-16T07:57:35.661Z
+- 生成时间: 2026-11-16T08:22:17.562Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 63 / 309
 - 原版视觉误差 <= 10%: 118 / 309
-- 平均像素差异率 (threshold=0.25): 29.72%
-- 平均 RMSE: 0.2143
+- 平均像素差异率 (threshold=0.25): 29.53%
+- 平均 RMSE: 0.2139
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -133,7 +133,7 @@
 | czml | variants | passed | 108219 | yes | 4.14% | 0.1071 | [diff](../target/e2e-results/sandcastle-diff/czml.png) |
 | multi-part-czml | variants | passed | 518397 | yes | 97.06% | 0.5506 | [diff](../target/e2e-results/sandcastle-diff/multi-part-czml.png) |
 | relative-paths | variants | passed | 4453 | yes | 2.70% | 0.1142 | [diff](../target/e2e-results/sandcastle-diff/relative-paths.png) |
-| time-dynamic-wheels | variants | passed | 505651 | yes | 49.38% | 0.2333 | [diff](../target/e2e-results/sandcastle-diff/time-dynamic-wheels.png) |
+| time-dynamic-wheels | variants | passed | 186545 | yes | 27.85% | 0.2049 | [diff](../target/e2e-results/sandcastle-diff/time-dynamic-wheels.png) |
 | clustering | variants | passed | 109600 | yes | 6.05% | 0.1521 | [diff](../target/e2e-results/sandcastle-diff/clustering.png) |
 | geojson-simplestyle | variants | passed | 108093 | yes | 31.47% | 0.3362 | [diff](../target/e2e-results/sandcastle-diff/geojson-simplestyle.png) |
 | geojson-and-topojson | variants | passed | 278081 | yes | 1.64% | 0.0693 | [diff](../target/e2e-results/sandcastle-diff/geojson-and-topojson.png) |
@@ -280,7 +280,7 @@
 | pamap-terrain | variants | passed | 518371 | yes | 33.31% | 0.2328 | [diff](../target/e2e-results/sandcastle-diff/pamap-terrain.png) |
 | panorama | variants | passed | 518011 | yes | 96.53% | 0.6436 | [diff](../target/e2e-results/sandcastle-diff/panorama.png) |
 | particle-system | variants | passed | 518294 | yes | 65.19% | 0.4769 | [diff](../target/e2e-results/sandcastle-diff/particle-system.png) |
-| particle-system-fireworks | variants | passed | 518387 | yes | 51.06% | 0.3137 | [diff](../target/e2e-results/sandcastle-diff/particle-system-fireworks.png) |
+| particle-system-fireworks | variants | passed | 53039 | yes | 12.45% | 0.2098 | [diff](../target/e2e-results/sandcastle-diff/particle-system-fireworks.png) |
 | particle-system-tails | variants | passed | 517930 | yes | 20.78% | 0.1799 | [diff](../target/e2e-results/sandcastle-diff/particle-system-tails.png) |
 | particle-system-weather | variants | passed | 514934 | yes | 90.07% | 0.5372 | [diff](../target/e2e-results/sandcastle-diff/particle-system-weather.png) |
 | pbr-lighting-dev | variants | passed | 518399 | yes | 62.53% | 0.2832 | [diff](../target/e2e-results/sandcastle-diff/pbr-lighting-dev.png) |

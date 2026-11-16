@@ -41,7 +41,7 @@ struct SkyOut {
     let alt_fade = 1.0 - smoothstep(10000.0, 250000.0, alt);
 
     var sky = vec3<f32>(0.0);
-    if alt_fade > 0.001 {
+    if alt_fade > 0.001 && global.viewport_exposure.w >= 0.0 {
         let elev = clamp(dot(ray, zenith), -0.2, 1.0);
         let horizon_t = pow(clamp(1.0 - max(elev, 0.0) * 1.45, 0.0, 1.0), 2.2);
         let zenith_col = vec3<f32>(0.18, 0.43, 0.78);
