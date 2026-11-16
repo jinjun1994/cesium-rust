@@ -201,14 +201,23 @@
           0.0,
           0.0,
           1.0
-        ],
-        "headingPitchRoll": [
-          4.014257279586958,
-          -0.3490658503988659,
-          0.0
         ]
       }
-    ]
+    ],
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          -123.0744619,
+          44.0503706,
+          5000.0
+        ],
+        "offset": {
+          "heading": 4.014257279586958,
+          "pitch": -0.3490658503988659,
+          "range": 1350.0
+        }
+      }
+    }
   },
   "entity-tracking": {
     "terrain": true
@@ -2994,14 +3003,21 @@
           0.0,
           0.0,
           1.0
-        ],
-        "headingPitchRoll": [
-          4.014257279586958,
-          -0.3490658503988659,
-          0.0
         ]
       }
-    ]
+    ],
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -123.0744124,
+          44.0504005,
+          2.43
+        ],
+        "heading": 4.014257279586958,
+        "pitch": -0.3490658503988659,
+        "roll": 0.0
+      }
+    }
   },
   "imagery-assets-available-from-ion": {
     "terrain": true
