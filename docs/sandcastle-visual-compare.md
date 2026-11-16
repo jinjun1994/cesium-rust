@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-16T09:42:51.327Z
+- 生成时间: 2026-11-16T09:46:03.475Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 71 / 309
-- 原版视觉误差 <= 10%: 140 / 309
-- 平均像素差异率 (threshold=0.25): 28.55%
-- 平均 RMSE: 0.2066
+- 原版视觉误差 <= 10%: 141 / 309
+- 平均像素差异率 (threshold=0.25): 28.50%
+- 平均 RMSE: 0.2067
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -232,7 +232,7 @@
 | custom-shaders-models | variants | passed | 510826 | yes | 11.69% | 0.1691 | [diff](../target/e2e-results/sandcastle-diff/custom-shaders-models.png) |
 | custom-shaders-property-textures | variants | passed | 518400 | yes | 18.44% | 0.1990 | [diff](../target/e2e-results/sandcastle-diff/custom-shaders-property-textures.png) |
 | czml-3d-tiles | variants | passed | 518307 | yes | 8.71% | 0.0953 | [diff](../target/e2e-results/sandcastle-diff/czml-3d-tiles.png) |
-| depth-of-field | variants | passed | 518367 | yes | 23.51% | 0.1537 | [diff](../target/e2e-results/sandcastle-diff/depth-of-field.png) |
+| depth-of-field | variants | passed | 518361 | yes | 7.08% | 0.1689 | [diff](../target/e2e-results/sandcastle-diff/depth-of-field.png) |
 | drape-imagery-on-3d-tiles | variants | passed | 518382 | yes | 41.64% | 0.2467 | [diff](../target/e2e-results/sandcastle-diff/drape-imagery-on-3d-tiles.png) |
 | edge-visibility-dev | variants | passed | 518268 | yes | 9.82% | 0.1349 | [diff](../target/e2e-results/sandcastle-diff/edge-visibility-dev.png) |
 | fxaa | variants | passed | 517873 | yes | 24.76% | 0.2730 | [diff](../target/e2e-results/sandcastle-diff/fxaa.png) |
@@ -273,7 +273,7 @@
 | material-with-custom-glsl | variants | passed | 518373 | yes | 83.04% | 0.3811 | [diff](../target/e2e-results/sandcastle-diff/material-with-custom-glsl.png) |
 | montreal-point-cloud | variants | passed | 518192 | yes | 45.52% | 0.2717 | [diff](../target/e2e-results/sandcastle-diff/montreal-point-cloud.png) |
 | moon | variants | passed | 517917 | yes | 82.20% | 0.3846 | [diff](../target/e2e-results/sandcastle-diff/moon.png) |
-| msaa | variants | passed | 518318 | yes | 29.07% | 0.2385 | [diff](../target/e2e-results/sandcastle-diff/msaa.png) |
+| msaa | variants | passed | 518257 | yes | 28.98% | 0.2309 | [diff](../target/e2e-results/sandcastle-diff/msaa.png) |
 | multifrustum-snapping-dev | variants | passed | 518399 | yes | 76.04% | 0.4250 | [diff](../target/e2e-results/sandcastle-diff/multifrustum-snapping-dev.png) |
 | multiple-shadows-dev | variants | passed | 518345 | yes | 68.81% | 0.4029 | [diff](../target/e2e-results/sandcastle-diff/multiple-shadows-dev.png) |
 | multiple-synced-views | variants | passed | 518376 | yes | 60.90% | 0.3451 | [diff](../target/e2e-results/sandcastle-diff/multiple-synced-views.png) |
@@ -284,7 +284,7 @@
 | particle-system-tails | variants | passed | 517930 | yes | 20.78% | 0.1799 | [diff](../target/e2e-results/sandcastle-diff/particle-system-tails.png) |
 | particle-system-weather | variants | passed | 514934 | yes | 90.07% | 0.5372 | [diff](../target/e2e-results/sandcastle-diff/particle-system-weather.png) |
 | pbr-lighting-dev | variants | passed | 518399 | yes | 62.53% | 0.2832 | [diff](../target/e2e-results/sandcastle-diff/pbr-lighting-dev.png) |
-| per-feature-post-processing | variants | passed | 361983 | yes | 28.69% | 0.2191 | [diff](../target/e2e-results/sandcastle-diff/per-feature-post-processing.png) |
+| per-feature-post-processing | variants | passed | 361760 | yes | 28.68% | 0.2191 | [diff](../target/e2e-results/sandcastle-diff/per-feature-post-processing.png) |
 | physically-based-materials | variants | passed | 518352 | yes | 39.89% | 0.2189 | [diff](../target/e2e-results/sandcastle-diff/physically-based-materials.png) |
 | pick-from-ray-dev | variants | passed | 518349 | yes | 70.86% | 0.3644 | [diff](../target/e2e-results/sandcastle-diff/pick-from-ray-dev.png) |
 | picking-dev | variants | passed | 108093 | yes | 3.01% | 0.0919 | [diff](../target/e2e-results/sandcastle-diff/picking-dev.png) |
