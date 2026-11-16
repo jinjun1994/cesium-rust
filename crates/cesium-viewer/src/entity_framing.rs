@@ -7,19 +7,13 @@ pub struct Bounds {
     pub radius: f64,
 }
 pub fn bounds(points: &[DVec3]) -> Option<Bounds> {
-    let first = *points.first()?;
-    let (mut min, mut max) = (first, first);
-    for &p in points {
-        if !p.is_finite() {
-            return None;
-        }
-        min = min.min(p);
-        max = max.max(p);
+    if points.is_empty() {
+        return None;
     }
-    let center = (min + max) * 0.5;
+    let bs = cesium_math::BoundingSphere::from_points(points).ok()?;
     Some(Bounds {
-        center,
-        radius: points.iter().map(|p| p.distance(center)).fold(0., f64::max),
+        center: bs.center,
+        radius: bs.radius,
     })
 }
 impl Scene {
@@ -76,9 +70,10 @@ impl Scene {
         let clearance_range = if center.height < 0. {
             (100. - center.height) * std::f64::consts::SQRT_2
         } else {
-            16.
+            ((10.5 - center.height).max(0.0) * std::f64::consts::SQRT_2).max(10.0)
         };
-        let range = (b.radius.max(1.5) / vertical.min(horizontal).tan())
+        let radius = if b.radius <= 0.01 { 1.5 } else { b.radius };
+        let range = (radius / vertical.min(horizontal).tan())
             .max(clearance_range)
             .min(29_000_000.);
         let orbit = LookOffset {

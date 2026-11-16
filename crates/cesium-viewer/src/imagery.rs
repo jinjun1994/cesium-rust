@@ -526,7 +526,7 @@ impl Imagery {
         order.sort_unstable();
         let mut out = Vec::new();
         for t in order {
-            if out.len() >= max.min(4) {
+            if out.len() >= max.min(12) {
                 break;
             }
             if self.resident.contains_key(&t) {
