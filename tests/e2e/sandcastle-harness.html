@@ -218,6 +218,9 @@ window.runSandcastleCase = async (id) => {
     if (override.clock) {
       viewer.setClock({ ...override.clock, shouldAnimate: false });
     }
+    if (override.particles) {
+      viewer.setParticleSystems(override.particles);
+    }
     applyOverrideCamera(override.camera, geoId, !override.tileset);
     await window.waitSettled(override.tileset?.ionAssetId ? 25000 : override.tileset ? 12000 : 5500);
     return {

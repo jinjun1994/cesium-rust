@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-16T09:02:57.852Z
+- 生成时间: 2026-11-16T09:16:24.617Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 70 / 309
 - 原版视觉误差 <= 10%: 135 / 309
-- 平均像素差异率 (threshold=0.25): 28.47%
-- 平均 RMSE: 0.2066
+- 平均像素差异率 (threshold=0.25): 28.55%
+- 平均 RMSE: 0.2067
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -285,7 +285,7 @@
 | particle-system-weather | variants | passed | 514934 | yes | 90.07% | 0.5372 | [diff](../target/e2e-results/sandcastle-diff/particle-system-weather.png) |
 | pbr-lighting-dev | variants | passed | 518399 | yes | 62.53% | 0.2832 | [diff](../target/e2e-results/sandcastle-diff/pbr-lighting-dev.png) |
 | per-feature-post-processing | variants | passed | 361983 | yes | 28.69% | 0.2191 | [diff](../target/e2e-results/sandcastle-diff/per-feature-post-processing.png) |
-| physically-based-materials | variants | passed | 518276 | yes | 12.19% | 0.1831 | [diff](../target/e2e-results/sandcastle-diff/physically-based-materials.png) |
+| physically-based-materials | variants | passed | 518352 | yes | 39.89% | 0.2189 | [diff](../target/e2e-results/sandcastle-diff/physically-based-materials.png) |
 | pick-from-ray-dev | variants | passed | 518349 | yes | 70.86% | 0.3644 | [diff](../target/e2e-results/sandcastle-diff/pick-from-ray-dev.png) |
 | picking-dev | variants | passed | 108093 | yes | 3.01% | 0.0919 | [diff](../target/e2e-results/sandcastle-diff/picking-dev.png) |
 | polylines-on-3d-tiles | variants | passed | 518400 | yes | 46.57% | 0.1961 | [diff](../target/e2e-results/sandcastle-diff/polylines-on-3d-tiles.png) |
@@ -316,7 +316,7 @@
 | voxel-picking | variants | passed | 516164 | yes | 89.67% | 0.3665 | [diff](../target/e2e-results/sandcastle-diff/voxel-picking.png) |
 | voxels | variants | passed | 508297 | yes | 83.62% | 0.3375 | [diff](../target/e2e-results/sandcastle-diff/voxels.png) |
 | voxels-in-3d-tiles | variants | passed | 517576 | yes | 85.49% | 0.4044 | [diff](../target/e2e-results/sandcastle-diff/voxels-in-3d-tiles.png) |
-| washington-dc-2017 | variants | passed | 518177 | yes | 14.75% | 0.1565 | [diff](../target/e2e-results/sandcastle-diff/washington-dc-2017.png) |
+| washington-dc-2017 | variants | passed | 518154 | yes | 12.86% | 0.1504 | [diff](../target/e2e-results/sandcastle-diff/washington-dc-2017.png) |
 | web-map-service-wms | variants | passed | 495144 | yes | 97.93% | 0.3290 | [diff](../target/e2e-results/sandcastle-diff/web-map-service-wms.png) |
 | web-map-tile-service-picking | variants | passed | 487072 | yes | 23.68% | 0.3753 | [diff](../target/e2e-results/sandcastle-diff/web-map-tile-service-picking.png) |
 | web-map-tile-service-with-time | variants | passed | 509939 | yes | 92.32% | 0.3986 | [diff](../target/e2e-results/sandcastle-diff/web-map-tile-service-with-time.png) |
