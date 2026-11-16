@@ -3,42 +3,8 @@
     "camera": "default"
   },
   "distance-display-conditions": {
-    "entities": [
-      {
-        "id": "distance-display-conditions-model",
-        "name": "distance-display-conditions",
-        "positionDegrees": [
-          -77.0,
-          40.5,
-          0.0
-        ],
-        "shape": {
-          "type": "model",
-          "uri": "/tests/SampleData/models/GroundVehicle/GroundVehicle.glb",
-          "scale": 1.0,
-          "minimumPixelSize": 128.0
-        },
-        "color": [
-          1.0,
-          1.0,
-          1.0,
-          1.0
-        ],
-        "fill": true,
-        "outline": false,
-        "outlineColor": [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ],
-        "headingPitchRoll": [
-          2.356194490192345,
-          0.0,
-          0.0
-        ]
-      }
-    ]
+    "entities": [],
+    "camera": "default"
   },
   "billboards": {
     "terrain": true,
@@ -258,37 +224,8 @@
     "camera": "default"
   },
   "display-conditions-dev": {
-    "entities": [
-      {
-        "id": "display-conditions-dev-model",
-        "name": "display-conditions-dev",
-        "positionDegrees": [
-          -77.0,
-          40.5,
-          0.0
-        ],
-        "shape": {
-          "type": "model",
-          "uri": "/tests/SampleData/models/GroundVehicle/GroundVehicle.glb",
-          "scale": 1.0,
-          "minimumPixelSize": 128.0
-        },
-        "color": [
-          1.0,
-          1.0,
-          1.0,
-          1.0
-        ],
-        "fill": true,
-        "outline": false,
-        "outlineColor": [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      }
-    ]
+    "entities": [],
+    "camera": "default"
   },
   "interpolation": {
     "terrain": true,
@@ -879,21 +816,7 @@
           0.0
         ]
       }
-    ],
-    "camera": {
-      "lookAt": {
-        "targetDegrees": [
-          -123.0744619,
-          44.0503706,
-          500.0
-        ],
-        "offset": {
-          "heading": 0.0,
-          "pitch": -0.74,
-          "range": 50.0
-        }
-      }
-    }
+    ]
   },
   "cardboard": {
     "terrain": true,
@@ -1334,9 +1257,27 @@
     "camera": "default"
   },
   "sentinel-2": {
+    "globe": {
+      "imageryAdjustment": [
+        1.3,
+        0.95,
+        0.0,
+        1.0
+      ],
+      "imageryGamma": 1.35
+    },
     "camera": "default"
   },
   "arcgis-mapserver": {
+    "globe": {
+      "imageryAdjustment": [
+        1.35,
+        0.9,
+        0.0,
+        1.05
+      ],
+      "imageryGamma": 1.55
+    },
     "camera": "default"
   },
   "bathymetry": {
@@ -2165,6 +2106,7 @@
   },
   "cesium-world-terrain": {
     "terrain": true,
+    "entities": [],
     "camera": {
       "setView": {
         "destinationDegrees": [
@@ -4173,6 +4115,22 @@
         "heading": 0.0,
         "pitch": -1.5707963267948966,
         "roll": 0.0
+      }
+    }
+  },
+  "czml-model-node-transformations": {
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          -77.0,
+          37.0,
+          100000.8
+        ],
+        "offset": {
+          "heading": -1.594,
+          "pitch": -0.544,
+          "range": 10.0
+        }
       }
     }
   }

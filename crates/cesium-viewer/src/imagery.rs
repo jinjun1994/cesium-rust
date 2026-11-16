@@ -281,27 +281,36 @@ fn visible(t: Tile, p: Projection, c: Camera) -> bool {
 }
 /// Disjoint adaptive coverage, limited independently of network availability.
 fn select(p: &Provider, c: Camera) -> Vec<Tile> {
-    let mut leaves = p.roots();
-    let mut i = 0;
-    while i < leaves.len() {
-        let t = leaves[i];
-        let (b, angle) = bounds(t, p.projection);
-        if !visible(t, p.projection, c) {
-            leaves.swap_remove(i);
-            continue;
-        }
-        if t.z < p.max_level
-            && leaves.len() + 3 <= MAX_LEAVES
-            && c.sse(b, WGS84_A * angle / 256.0) > 2.0
-        {
-            leaves.swap_remove(i);
-            leaves.extend(t.children());
-        } else {
-            i += 1;
+    let mut leaves: Vec<(f64, Tile)> = p
+        .roots()
+        .into_iter()
+        .filter_map(|t| {
+            visible(t, p.projection, c).then(|| {
+                let (b, angle) = bounds(t, p.projection);
+                (c.sse(b, WGS84_A * angle / 256.0), t)
+            })
+        })
+        .collect();
+    while leaves.len() + 3 <= MAX_LEAVES {
+        let Some((best_i, _)) = leaves
+            .iter()
+            .enumerate()
+            .filter(|(_, (sse, t))| t.z < p.max_level && *sse > 2.0)
+            .max_by(|a, b| a.1 .0.total_cmp(&b.1 .0))
+        else {
+            break;
+        };
+        let (_, t) = leaves.swap_remove(best_i);
+        for child in t.children() {
+            if visible(child, p.projection, c) {
+                let (b, angle) = bounds(child, p.projection);
+                leaves.push((c.sse(b, WGS84_A * angle / 256.0), child));
+            }
         }
     }
-    leaves.sort_unstable();
-    leaves
+    let mut out: Vec<Tile> = leaves.into_iter().map(|(_, t)| t).collect();
+    out.sort_unstable();
+    out
 }
 /// Geometry samples the ellipsoid exactly; parent UVs select just the covered quadrant.
 fn patch(t: Tile, p: Projection, ancestor: Option<Tile>) -> Primitive {
