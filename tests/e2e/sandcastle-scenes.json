@@ -327,7 +327,7 @@
   "localtofixedframe": {
     "entities": [
       {
-        "id": "localtofixedframe-model",
+        "id": "localtofixedframe-model-0",
         "name": "localtofixedframe",
         "positionDegrees": [
           -123.075,
@@ -359,8 +359,158 @@
           0.0,
           0.0
         ]
+      },
+      {
+        "id": "localtofixedframe-model-1",
+        "name": "localtofixedframe",
+        "positionDegrees": [
+          -123.075,
+          44.05,
+          5500.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumAir/Cesium_Air.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "headingPitchRoll": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "localtofixedframe-model-2",
+        "name": "localtofixedframe",
+        "positionDegrees": [
+          -123.075,
+          44.04,
+          4500.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumAir/Cesium_Air.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "headingPitchRoll": [
+          3.141592653589793,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "localtofixedframe-model-3",
+        "name": "localtofixedframe",
+        "positionDegrees": [
+          -123.075,
+          44.05,
+          4500.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumAir/Cesium_Air.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "headingPitchRoll": [
+          0.0,
+          1.5707963267948966,
+          0.0
+        ]
+      },
+      {
+        "id": "localtofixedframe-model-4",
+        "name": "localtofixedframe",
+        "positionDegrees": [
+          -123.075,
+          44.04,
+          5500.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumAir/Cesium_Air.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "headingPitchRoll": [
+          0.0,
+          -1.5707963267948966,
+          0.0
+        ]
       }
-    ]
+    ],
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          -123.075,
+          44.045,
+          5000.0
+        ],
+        "offset": {
+          "heading": 1.5707963267948966,
+          "pitch": -0.001,
+          "range": 2520.0
+        }
+      }
+    }
   },
   "pointprimitives-dev": {
     "camera": "default"
