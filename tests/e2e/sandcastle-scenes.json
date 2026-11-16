@@ -4133,5 +4133,21 @@
         }
       }
     }
+  },
+  "relative-paths": {
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          -60.0,
+          20.0,
+          500000.0
+        ],
+        "offset": {
+          "heading": -1.52,
+          "pitch": -0.01,
+          "range": 40100.0
+        }
+      }
+    }
   }
 }
