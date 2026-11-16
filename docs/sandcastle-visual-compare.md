@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-16T07:18:03.925Z
+- 生成时间: 2026-11-16T07:51:42.367Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
-- 原版视觉误差 <= 2%: 62 / 309
-- 原版视觉误差 <= 10%: 117 / 309
-- 平均像素差异率 (threshold=0.25): 29.87%
-- 平均 RMSE: 0.2151
+- 原版视觉误差 <= 2%: 63 / 309
+- 原版视觉误差 <= 10%: 118 / 309
+- 平均像素差异率 (threshold=0.25): 29.77%
+- 平均 RMSE: 0.2145
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -127,7 +127,7 @@
 | cesium-widget | variants | passed | 517625 | yes | 9.04% | 0.1489 | [diff](../target/e2e-results/sandcastle-diff/cesium-widget.png) |
 | cardboard | variants | passed | 518372 | yes | 44.21% | 0.2703 | [diff](../target/e2e-results/sandcastle-diff/cardboard.png) |
 | picking | variants | passed | 518214 | yes | 58.46% | 0.3667 | [diff](../target/e2e-results/sandcastle-diff/picking.png) |
-| clamp-model-to-ground | variants | passed | 518400 | yes | 27.23% | 0.2367 | [diff](../target/e2e-results/sandcastle-diff/clamp-model-to-ground.png) |
+| clamp-model-to-ground | variants | passed | 518400 | yes | 22.99% | 0.2008 | [diff](../target/e2e-results/sandcastle-diff/clamp-model-to-ground.png) |
 | camera | variants | passed | 474903 | yes | 68.48% | 0.3407 | [diff](../target/e2e-results/sandcastle-diff/camera.png) |
 | time-dependent-path-graphics | variants | passed | 108093 | yes | 4.92% | 0.1525 | [diff](../target/e2e-results/sandcastle-diff/time-dependent-path-graphics.png) |
 | czml | variants | passed | 108219 | yes | 4.14% | 0.1071 | [diff](../target/e2e-results/sandcastle-diff/czml.png) |
@@ -136,7 +136,7 @@
 | time-dynamic-wheels | variants | passed | 505651 | yes | 49.38% | 0.2333 | [diff](../target/e2e-results/sandcastle-diff/time-dynamic-wheels.png) |
 | clustering | variants | passed | 109600 | yes | 6.05% | 0.1521 | [diff](../target/e2e-results/sandcastle-diff/clustering.png) |
 | geojson-simplestyle | variants | passed | 108093 | yes | 31.47% | 0.3362 | [diff](../target/e2e-results/sandcastle-diff/geojson-simplestyle.png) |
-| geojson-and-topojson | variants | passed | 325123 | yes | 27.03% | 0.2111 | [diff](../target/e2e-results/sandcastle-diff/geojson-and-topojson.png) |
+| geojson-and-topojson | variants | passed | 278081 | yes | 1.64% | 0.0693 | [diff](../target/e2e-results/sandcastle-diff/geojson-and-topojson.png) |
 | kml | variants | passed | 108284 | yes | 3.22% | 0.0965 | [diff](../target/e2e-results/sandcastle-diff/kml.png) |
 | gpx | variants | passed | 518400 | yes | 17.55% | 0.1763 | [diff](../target/e2e-results/sandcastle-diff/gpx.png) |
 | kml-tours | variants | passed | 108282 | yes | 1.39% | 0.0814 | [diff](../target/e2e-results/sandcastle-diff/kml-tours.png) |

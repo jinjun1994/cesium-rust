@@ -36,9 +36,8 @@ impl Style {
             if color
                 .iter()
                 .any(|v| !v.is_finite() || !(0.0..=1.0).contains(v))
-                || color[3] != 1.0
             {
-                return Err("GeoJSON colors must be finite opaque RGBA in 0..1".into());
+                return Err("GeoJSON colors must be finite RGBA in 0..1".into());
             }
         }
         if !self.point_radius.is_finite()
@@ -163,6 +162,7 @@ struct Builder<'a> {
     positions: usize,
     checks: usize,
     origin: Option<DVec3>,
+    allow_self_intersection: bool,
 }
 impl<'a> Builder<'a> {
     fn budget(&self, vertices: usize, indices: usize) -> Result<(), String> {
@@ -398,7 +398,7 @@ impl<'a> Builder<'a> {
         if self.checks > self.limits.max_intersection_checks {
             return Err("GeoJSON polygon validation work limit".into());
         }
-        if intersect(a, b, c, d) {
+        if !self.allow_self_intersection && intersect(a, b, c, d) {
             return Err("self-intersecting or overlapping GeoJSON rings".into());
         }
         Ok(())
@@ -572,6 +572,130 @@ impl<'a> Builder<'a> {
         )
     }
 }
+fn topojson_decode_arcs(root: &Value) -> Result<Vec<Vec<[f64; 2]>>, String> {
+    let num = |v: &Value| v.as_f64().ok_or_else(|| "TopoJSON number required".to_string());
+    let raw_arcs = array(&root["arcs"])?;
+    let transform = root.get("transform").and_then(|t| t.as_object());
+    let (scale, translate) = if let Some(t) = transform {
+        let s = array(t.get("scale").ok_or("TopoJSON transform.scale required")?)?;
+        let tr = array(t.get("translate").ok_or("TopoJSON transform.translate required")?)?;
+        (
+            [num(&s[0])?, num(&s[1])?],
+            [num(&tr[0])?, num(&tr[1])?],
+        )
+    } else {
+        ([1.0, 1.0], [0.0, 0.0])
+    };
+    let mut decoded = Vec::with_capacity(raw_arcs.len());
+    for arc in raw_arcs {
+        let pts = array(arc)?;
+        let mut out = Vec::with_capacity(pts.len());
+        let (mut x, mut y) = (0.0, 0.0);
+        for pt in pts {
+            let a = array(pt)?;
+            if a.len() < 2 {
+                return Err("TopoJSON arc coordinate requires [x, y]".into());
+            }
+            let dx = num(&a[0])?;
+            let dy = num(&a[1])?;
+            if transform.is_some() {
+                x += dx;
+                y += dy;
+                out.push([x * scale[0] + translate[0], y * scale[1] + translate[1]]);
+            } else {
+                out.push([dx, dy]);
+            }
+        }
+        decoded.push(out);
+    }
+    Ok(decoded)
+}
+
+fn topojson_ring(arcs: &[Vec<[f64; 2]>], indices: &[Value]) -> Result<Vec<[f64; 2]>, String> {
+    let mut ring = Vec::new();
+    for idx_val in indices {
+        let raw = idx_val.as_i64().ok_or("TopoJSON arc index must be integer")?;
+        let (rev, idx) = if raw < 0 {
+            (true, (!raw) as usize)
+        } else {
+            (false, raw as usize)
+        };
+        let arc = arcs.get(idx).ok_or("TopoJSON arc index out of bounds")?;
+        if rev {
+            for &p in arc.iter().rev() {
+                if ring.last() != Some(&p) {
+                    ring.push(p);
+                }
+            }
+        } else {
+            for &p in arc.iter() {
+                if ring.last() != Some(&p) {
+                    ring.push(p);
+                }
+            }
+        }
+    }
+    if ring.len() >= 3 && ring.first() != ring.last() {
+        ring.push(ring[0]);
+    }
+    Ok(ring)
+}
+
+fn topojson_geom(arcs: &[Vec<[f64; 2]>], obj: &Value) -> Result<Option<Value>, String> {
+    let ty = obj["type"].as_str().unwrap_or("");
+    let coords = |pts: &[[f64; 2]]| Value::Array(pts.iter().map(|p| json!([p[0], p[1]])).collect());
+    match ty {
+        "Polygon" => {
+            let mut rings = Vec::new();
+            for r in array(&obj["arcs"])? {
+                rings.push(coords(&topojson_ring(arcs, array(r)?)?));
+            }
+            Ok(Some(json!({"type": "Polygon", "coordinates": rings})))
+        }
+        "MultiPolygon" => {
+            let mut polys = Vec::new();
+            for poly in array(&obj["arcs"])? {
+                let mut rings = Vec::new();
+                for r in array(poly)? {
+                    rings.push(coords(&topojson_ring(arcs, array(r)?)?));
+                }
+                polys.push(Value::Array(rings));
+            }
+            Ok(Some(json!({"type": "MultiPolygon", "coordinates": polys})))
+        }
+        "LineString" => {
+            let pts = topojson_ring(arcs, array(&obj["arcs"])?)?;
+            Ok(Some(json!({"type": "LineString", "coordinates": coords(&pts)})))
+        }
+        "MultiLineString" => {
+            let mut lines = Vec::new();
+            for l in array(&obj["arcs"])? {
+                lines.push(coords(&topojson_ring(arcs, array(l)?)?));
+            }
+            Ok(Some(json!({"type": "MultiLineString", "coordinates": lines})))
+        }
+        _ => Ok(None),
+    }
+}
+
+fn topojson_features(root: &Value) -> Result<Vec<Value>, String> {
+    let arcs = topojson_decode_arcs(root)?;
+    let objects = root["objects"].as_object().ok_or("TopoJSON objects required")?;
+    let mut out = Vec::new();
+    for obj in objects.values() {
+        if obj["type"].as_str() == Some("GeometryCollection") {
+            for g in array(&obj["geometries"])? {
+                if let Some(geom) = topojson_geom(&arcs, g)? {
+                    out.push(json!({"type": "Feature", "properties": g.get("properties").cloned().unwrap_or_else(|| json!({})), "geometry": geom}));
+                }
+            }
+        } else if let Some(geom) = topojson_geom(&arcs, obj)? {
+            out.push(json!({"type": "Feature", "properties": obj.get("properties").cloned().unwrap_or_else(|| json!({})), "geometry": geom}));
+        }
+    }
+    Ok(out)
+}
+
 pub fn decode(bytes: &[u8], style: &Style, limits: &Limits) -> Result<Data, String> {
     style.validate()?;
     if bytes.len() > limits.max_input_bytes {
@@ -593,6 +717,7 @@ pub fn decode(bytes: &[u8], style: &Style, limits: &Limits) -> Result<Data, Stri
                 metallic: 0.0,
                 roughness: 1.0,
                 double_sided: true,
+                alpha_blend: color[3] < 0.999,
                 ..Default::default()
             },
         }
@@ -605,11 +730,18 @@ pub fn decode(bytes: &[u8], style: &Style, limits: &Limits) -> Result<Data, Stri
         positions: 0,
         checks: 0,
         origin: None,
+        allow_self_intersection: false,
     };
     match root["type"].as_str().ok_or("GeoJSON type required")? {
         "FeatureCollection" => {
             for f in array(&root["features"])? {
                 b.feature(f)?;
+            }
+        }
+        "Topology" => {
+            b.allow_self_intersection = true;
+            for f in topojson_features(&root)? {
+                b.feature(&f)?;
             }
         }
         "Feature" => b.feature(&root)?,
