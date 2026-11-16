@@ -2677,13 +2677,20 @@ impl Renderer {
             pass.draw(0..3, 0..1);
         }
         for (i, m) in draws.iter().enumerate() {
+            let blend = m.alpha_blend || (m.earth && self.globe_render.translucency_enabled);
             let key = PipelineKey {
                 pick,
-                blend: m.alpha_blend || (m.earth && self.globe_render.translucency_enabled),
+                blend,
                 line: m.line,
                 point: m.point,
                 variant: if m.earth && !self.globe_render.back_face_culling { 0 } else { m.variant },
                 overlay: overlays[i],
+                no_depth_write: m.z_index != 0
+                    && !pick
+                    && !blend
+                    && !overlays[i]
+                    && !m.line
+                    && !m.point,
             };
             if let Some(pipeline) = self.pipeline_cache.get(&key) {
                 pass.set_pipeline(pipeline);
@@ -2702,6 +2709,7 @@ impl Renderer {
                     point: false,
                     variant: if m.variant == 2 { 4 } else { 3 },
                     overlay: overlays[i],
+                    no_depth_write: false,
                 };
                 if let Some(p2) = self.pipeline_cache.get(&two_pass_key) {
                     pass.set_pipeline(p2);

@@ -11,6 +11,7 @@ pub struct PipelineKey {
     pub point: bool,
     pub variant: u8,
     pub overlay: bool,
+    pub no_depth_write: bool,
 }
 
 pub struct PipelineCache {
@@ -33,6 +34,13 @@ impl PipelineCache {
                             continue;
                         }
                         for overlay in [false, true] {
+                            let depth_write_variants: &[bool] =
+                                if !pick && !blend && !overlay && !line && !point {
+                                    &[false, true]
+                                } else {
+                                    &[false]
+                                };
+                            for &no_depth_write in depth_write_variants {
                             let key = PipelineKey {
                                 pick,
                                 variant,
@@ -40,6 +48,7 @@ impl PipelineCache {
                                 line,
                                 point,
                                 overlay,
+                                no_depth_write,
                             };
                             let target = if pick {
                                 wgpu::TextureFormat::R32Uint
@@ -101,7 +110,9 @@ impl PipelineCache {
                                     },
                                     depth_stencil: Some(wgpu::DepthStencilState {
                                         format: wgpu::TextureFormat::Depth32Float,
-                                        depth_write_enabled: Some(!overlay && (pick || !blend)),
+                                        depth_write_enabled: Some(
+                                            !overlay && (pick || (!blend && !no_depth_write)),
+                                        ),
                                         depth_compare: Some(if overlay {
                                             wgpu::CompareFunction::Always
                                         } else {
@@ -133,6 +144,7 @@ impl PipelineCache {
                                     cache: None,
                                 });
                             pipelines.insert(key, pipeline);
+                            }
                         }
                     }
                 }

@@ -1457,7 +1457,7 @@
       "lookOffset": {
         "heading": 0.0,
         "pitch": -0.5,
-        "range": 800.0
+        "range": 580.0
       }
     }
   },
@@ -1652,7 +1652,7 @@
       "lookOffset": {
         "heading": 0.0,
         "pitch": -1.5707963,
-        "range": 800.0
+        "range": 920.0
       }
     }
   },
@@ -1971,7 +1971,7 @@
       "lookOffset": {
         "heading": 0.0,
         "pitch": -1.5707963,
-        "range": 800.0
+        "range": 920.0
       }
     }
   },
@@ -2842,8 +2842,7 @@
         "shape": {
           "type": "model",
           "uri": "/tests/SampleData/models/ParcLeadMine/ParcLeadMine.glb",
-          "scale": 1.0,
-          "minimumPixelSize": 128.0
+          "scale": 1.0
         },
         "color": [
           1.0,
@@ -2865,7 +2864,7 @@
       "translucencyEnabled": true,
       "frontFaceAlphaByDistance": [
         400.0,
-        0.0,
+        0.5,
         800.0,
         1.0
       ],
@@ -2874,13 +2873,13 @@
     "camera": {
       "setView": {
         "destinationDegrees": [
-          -3.810098964968611,
-          53.14283950176927,
-          1616.4686978105456
+          -3.813654704213736,
+          53.124852735497406,
+          317.1979691553861
         ],
-        "heading": 3.3889450556243754,
-        "pitch": -0.5276382514771969,
-        "roll": 6.282272566663295
+        "heading": 3.2624281242239963,
+        "pitch": -0.22213535190506972,
+        "roll": 6.282786783842843
       }
     }
   },
@@ -4044,8 +4043,7 @@
         "shape": {
           "type": "model",
           "uri": "/tests/SampleData/models/ParcLeadMine/ParcLeadMine.glb",
-          "scale": 1.0,
-          "minimumPixelSize": 128.0
+          "scale": 1.0
         },
         "color": [
           1.0,
