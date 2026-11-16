@@ -1,12 +1,12 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-16T09:32:57.433Z
+- 生成时间: 2026-11-16T09:42:51.327Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 71 / 309
 - 原版视觉误差 <= 10%: 140 / 309
-- 平均像素差异率 (threshold=0.25): 28.51%
+- 平均像素差异率 (threshold=0.25): 28.55%
 - 平均 RMSE: 0.2066
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
@@ -73,7 +73,7 @@
 | polyline-volume | entities | passed | 485133 | yes | 70.31% | 0.3142 | [diff](../target/e2e-results/sandcastle-diff/polyline-volume.png) |
 | polyline-volume-dev | primitives | passed | 108093 | yes | 1.28% | 0.0758 | [diff](../target/e2e-results/sandcastle-diff/polyline-volume-dev.png) |
 | polyline-volume-outline-dev | primitives | passed | 108093 | yes | 1.24% | 0.0757 | [diff](../target/e2e-results/sandcastle-diff/polyline-volume-outline-dev.png) |
-| czml-polyline-volume | czml | passed | 505338 | yes | 10.48% | 0.1482 | [diff](../target/e2e-results/sandcastle-diff/czml-polyline-volume.png) |
+| czml-polyline-volume | czml | passed | 505338 | yes | 12.47% | 0.1518 | [diff](../target/e2e-results/sandcastle-diff/czml-polyline-volume.png) |
 | rectangle | entities | passed | 280641 | yes | 3.20% | 0.1052 | [diff](../target/e2e-results/sandcastle-diff/rectangle.png) |
 | z-indexing-geometry | entities | passed | 276275 | yes | 1.90% | 0.0853 | [diff](../target/e2e-results/sandcastle-diff/z-indexing-geometry.png) |
 | czml-zindex | czml | passed | 412782 | yes | 10.45% | 0.1494 | [diff](../target/e2e-results/sandcastle-diff/czml-zindex.png) |
@@ -138,7 +138,7 @@
 | geojson-simplestyle | variants | passed | 108093 | yes | 31.47% | 0.3362 | [diff](../target/e2e-results/sandcastle-diff/geojson-simplestyle.png) |
 | geojson-and-topojson | variants | passed | 278081 | yes | 1.64% | 0.0693 | [diff](../target/e2e-results/sandcastle-diff/geojson-and-topojson.png) |
 | kml | variants | passed | 108284 | yes | 3.22% | 0.0965 | [diff](../target/e2e-results/sandcastle-diff/kml.png) |
-| gpx | variants | passed | 518400 | yes | 17.55% | 0.1763 | [diff](../target/e2e-results/sandcastle-diff/gpx.png) |
+| gpx | variants | passed | 518394 | yes | 26.82% | 0.1862 | [diff](../target/e2e-results/sandcastle-diff/gpx.png) |
 | kml-tours | variants | passed | 108282 | yes | 1.39% | 0.0814 | [diff](../target/e2e-results/sandcastle-diff/kml-tours.png) |
 | export-kml | variants | passed | 108353 | yes | 4.46% | 0.1073 | [diff](../target/e2e-results/sandcastle-diff/export-kml.png) |
 | ground-polyline-material-dev | variants | passed | 515488 | yes | 52.21% | 0.2778 | [diff](../target/e2e-results/sandcastle-diff/ground-polyline-material-dev.png) |
