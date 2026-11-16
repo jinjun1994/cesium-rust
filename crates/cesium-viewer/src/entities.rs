@@ -1262,6 +1262,9 @@ impl Entity {
             }
         }
         crate::entity_material::apply(self, &mut p)?;
+        if !p.material.unlit {
+            p.material.lambert = true;
+        }
         self.apply_surface_appearance(&mut p);
         Ok(p)
     }

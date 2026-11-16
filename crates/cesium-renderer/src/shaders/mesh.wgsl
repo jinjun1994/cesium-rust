@@ -156,7 +156,7 @@ fn surface_normal(v:VertexOutput,sample:vec3<f32>)->vec3<f32> {
   if material.factors.z>=0.0 && base.a<material.factors.z {discard;}
   var color=base.rgb;
   if (material.extras.y & 8u)!=0u && (u32(object.screen_params.w) & 1u)!=0u {
-   color*=0.55+0.45*max(dot(normalize(v.normal),normalize(global.sun_direction_eye.xyz)),0.0);
+   color*=0.65+0.35*max(dot(normalize(v.normal),normalize(global.sun_direction_eye.xyz)),0.0);
   }
   if object.feature_params.y==v.feature_id {color=mix(color,vec3<f32>(1.0,0.7,0.05),0.7);}
   return vec4<f32>(color*global.viewport_exposure.z,select(1.0,base.a,material.factors.z>=0.0 || material.factors.z== -2.0));
@@ -168,7 +168,7 @@ fn surface_normal(v:VertexOutput,sample:vec3<f32>)->vec3<f32> {
  let n=surface_normal(v,norm)*select(1.0,select(-1.0,1.0,front),(material.extras.y & 2u)!=0u);
  if (material.extras.y & 4u)!=0u {
   let diffuse=max(dot(n,normalize(global.sun_direction_eye.xyz)),0.0);
-  var color=base.rgb*(0.55+0.45*diffuse);
+  var color=base.rgb*(0.65+0.35*diffuse);
   if object.feature_params.y==v.feature_id {color=mix(color,vec3<f32>(1.0,0.7,0.05),0.7);}
   return vec4<f32>(color*global.viewport_exposure.z,select(1.0,base.a,material.factors.z== -2.0));
  }
