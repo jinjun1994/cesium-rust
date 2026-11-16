@@ -3839,7 +3839,19 @@
           1.0
         ]
       }
-    ]
+    ],
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -123.07449,
+          44.050345,
+          3.5
+        ],
+        "heading": 0.7,
+        "pitch": -0.7853981633974483,
+        "roll": 0.0
+      }
+    }
   },
   "physically-based-materials": {
     "terrain": true,
