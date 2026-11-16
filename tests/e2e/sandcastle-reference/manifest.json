@@ -10,119 +10,131 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T10:41:41.607Z",
+      "capturedAt": "2026-11-14T23:11:16.000Z",
       "file": "box.png"
     },
     "cylinders-and-cones": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:27:50.390Z",
+      "capturedAt": "2026-11-14T23:16:53.217Z",
       "file": "cylinders-and-cones.png"
     },
     "spheres-and-ellipsoids": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:27:57.286Z",
+      "capturedAt": "2026-11-14T23:30:06.611Z",
       "file": "spheres-and-ellipsoids.png"
     },
     "wall": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:28:01.247Z",
+      "capturedAt": "2026-11-15T18:33:23.152Z",
       "file": "wall.png"
     },
     "polygon": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:28:07.667Z",
+      "capturedAt": "2026-11-15T18:57:22.976Z",
       "file": "polygon.png"
     },
     "polyline": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T10:41:45.986Z",
+      "capturedAt": "2026-11-15T18:30:58.608Z",
       "file": "polyline.png"
     },
     "czml-box": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:28:22.303Z",
+      "capturedAt": "2026-11-14T23:17:06.518Z",
       "file": "czml-box.png"
     },
     "czml-point": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:28:30.773Z",
+      "capturedAt": "2026-11-14T23:17:55.837Z",
       "file": "czml-point.png"
     },
     "box-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:28:35.761Z",
+      "capturedAt": "2026-11-14T23:11:25.637Z",
       "file": "box-dev.png"
     },
     "show-or-hide-entities": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:28:44.634Z",
+      "capturedAt": "2026-11-14T23:29:50.721Z",
       "file": "show-or-hide-entities.png"
     },
     "offline": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:28:46.504Z",
+      "capturedAt": "2026-11-14T23:26:23.232Z",
       "file": "offline.png"
     },
     "html-overlays": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:28:52.861Z",
+      "capturedAt": "2026-11-15T18:21:25.638Z",
       "file": "html-overlays.png"
     },
     "hello-world": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:28:57.471Z",
+      "capturedAt": "2026-11-14T23:22:41.742Z",
       "file": "hello-world.png"
     },
     "points": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:29:02.558Z",
+      "capturedAt": "2026-11-15T18:30:39.730Z",
       "file": "points.png"
     },
     "3d-models-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:31:46.634Z",
+      "capturedAt": "2026-11-14T22:51:07.147Z",
       "file": "3d-models-dev.png"
     },
     "3d-models-coloring": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:31:49.628Z",
+      "capturedAt": "2026-11-14T22:51:07.428Z",
       "file": "3d-models-coloring.png"
     },
     "3d-models": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:31:50.829Z",
+      "capturedAt": "2026-11-14T22:51:00.904Z",
       "file": "3d-models.png"
     },
     "3d-models-node-explorer-dev": {
@@ -131,308 +143,310 @@
         "An error occurred while rendering.  Rendering has stopped.\nTypeError: Cannot read properties of undefined (reading 'onselect')\nTypeError: Cannot read properties of undefined (reading 'onselect')\n    at <anonymous>:140:16\n    at Event.raiseEvent (http://localhost:8081/packages/core/Build/Unminified/index.js:23803:16)\n    at Array.<anonymous> (http://localhost:8081/packages/engine/Build/Unminified/index.js:113400:24)\n    at callAfterRenderFunctions (http://localhost:8081/packages/engine/Build/Unminified/index.js:194353:48)\n    at Scene4.render (http://localhost:8081/packages/engine/Build/Unminified/index.js:194702:3)\n    at CesiumWidget.render (http://localhost:8081/packages/engine/Build/Unminified/index.js:198189:17)\n    at render2 (http://localhost:8081/packages/engine/Build/Unminified/index.js:197435:18)\n    at ClockController._callFirstTimer (<anonymous>:285:20)\n    at ClockController._runTo (<anonymous>:120:33)\n    at <anonymous>:168:38"
       ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:31:52.731Z",
+      "capturedAt": "2026-11-14T22:51:18.415Z",
       "file": "3d-models-node-explorer-dev.png"
     },
     "3d-models-articulations-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:31:52.821Z",
+      "capturedAt": "2026-11-14T22:51:12.403Z",
       "file": "3d-models-articulations-dev.png"
     },
     "3d-tiles-1.1-cdb-yemen": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:31:53.357Z",
+      "capturedAt": "2026-11-14T22:51:32.171Z",
       "file": "3d-tiles-1.1-cdb-yemen.png"
     },
     "3d-tiles-1.1-photogrammetry": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:31:53.987Z",
+      "capturedAt": "2026-11-14T22:51:34.379Z",
       "file": "3d-tiles-1.1-photogrammetry.png"
     },
     "3d-tiles-adjust-height": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:32:02.219Z",
+      "capturedAt": "2026-11-14T22:51:57.386Z",
       "file": "3d-tiles-adjust-height.png"
     },
     "3d-tiles-batch-table-hierarchy": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:51:45.793Z",
+      "capturedAt": "2026-11-14T22:52:05.382Z",
       "file": "3d-tiles-batch-table-hierarchy.png"
     },
     "3d-tiles-1.1-s2-globe": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:32:18.493Z",
+      "capturedAt": "2026-11-14T22:51:49.060Z",
       "file": "3d-tiles-1.1-s2-globe.png"
     },
     "3d-tiles-1.1-photogrammetry-classification": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:32:18.823Z",
+      "capturedAt": "2026-11-14T22:51:40.690Z",
       "file": "3d-tiles-1.1-photogrammetry-classification.png"
     },
     "3d-tiles-bim": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:32:19.416Z",
+      "capturedAt": "2026-11-14T22:52:22.367Z",
       "file": "3d-tiles-bim.png"
     },
     "3d-tiles-3d-native-vector": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:32:21.227Z",
+      "capturedAt": "2026-11-14T22:53:44.091Z",
       "file": "3d-tiles-3d-native-vector.png"
     },
     "3d-tiles-edge-visibility": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:51:44.073Z",
+      "capturedAt": "2026-11-14T22:52:54.513Z",
       "file": "3d-tiles-edge-visibility.png"
     },
     "3d-tiles-clipping-planes": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:32:24.482Z",
+      "capturedAt": "2026-11-14T22:52:40.050Z",
       "file": "3d-tiles-clipping-planes.png"
     },
     "3d-tiles-feature-styling": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:51:55.130Z",
+      "capturedAt": "2026-11-14T22:53:43.722Z",
       "file": "3d-tiles-feature-styling.png"
     },
     "3d-tiles-formats": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:32:29.626Z",
+      "capturedAt": "2026-11-14T22:53:47.070Z",
       "file": "3d-tiles-formats.png"
     },
     "3d-tiles-compare": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:32:46.216Z",
+      "capturedAt": "2026-11-14T22:52:47.948Z",
       "file": "3d-tiles-compare.png"
     },
     "3d-tiles-gaussian-splats-with-lod": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:32:53.339Z",
+      "capturedAt": "2026-11-14T22:55:21.199Z",
       "file": "3d-tiles-gaussian-splats-with-lod.png"
     },
     "3d-tiles-gaussian-splatting": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:05:07.353Z",
+      "capturedAt": "2026-11-14T22:58:45.298Z",
       "file": "3d-tiles-gaussian-splatting.png"
     },
     "3d-tiles-feature-picking": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:32:55.852Z",
+      "capturedAt": "2026-11-14T22:53:29.741Z",
       "file": "3d-tiles-feature-picking.png"
     },
     "3d-tiles-interactivity": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:32:57.529Z",
+      "capturedAt": "2026-11-14T22:59:52.419Z",
       "file": "3d-tiles-interactivity.png"
     },
     "3d-tiles-inspector": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:32:57.711Z",
+      "capturedAt": "2026-11-14T22:55:46.558Z",
       "file": "3d-tiles-inspector.png"
     },
     "3d-tiles-gaussian-splatting-comparison": {
-      "status": "ok",
-      "consoleErrors": [],
+      "status": "error",
+      "consoleErrors": [
+        "page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:32:58.036Z",
+      "capturedAt": "2026-11-14T22:56:06.962Z",
       "file": "3d-tiles-gaussian-splatting-comparison.png"
     },
     "3d-tiles-photogrammetry": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:04:45.346Z",
+      "capturedAt": "2026-11-14T23:00:31.219Z",
       "file": "3d-tiles-photogrammetry.png"
     },
     "3d-tiles-performance-testing-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:33:07.893Z",
+      "capturedAt": "2026-11-14T22:59:13.538Z",
       "file": "3d-tiles-performance-testing-dev.png"
     },
     "3d-tiles-photogrammetry-classification": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:53:52.734Z",
+      "capturedAt": "2026-11-14T23:01:12.257Z",
       "file": "3d-tiles-photogrammetry-classification.png"
     },
     "3d-tiles-picking-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:53:51.988Z",
+      "capturedAt": "2026-11-14T23:00:51.720Z",
       "file": "3d-tiles-picking-dev.png"
     },
     "3d-tiles-point-cloud": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:33:20.124Z",
+      "capturedAt": "2026-11-15T18:21:01.790Z",
       "file": "3d-tiles-point-cloud.png"
     },
     "3d-tiles-interior": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:33:30.316Z",
+      "capturedAt": "2026-11-14T23:01:05.448Z",
       "file": "3d-tiles-interior.png"
     },
     "3d-tiles-point-cloud-shading": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:33:30.413Z",
+      "capturedAt": "2026-11-14T23:01:29.304Z",
       "file": "3d-tiles-point-cloud-shading.png"
     },
     "3d-tiles-point-cloud-classification": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:54:03.249Z",
+      "capturedAt": "2026-11-14T23:01:33.774Z",
       "file": "3d-tiles-point-cloud-classification.png"
     },
     "3d-tiles-nga-gpm-visualization": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:33:32.056Z",
+      "capturedAt": "2026-11-14T22:59:57.091Z",
       "file": "3d-tiles-nga-gpm-visualization.png"
     },
     "3d-tiles-property-lod-river": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:54:47.200Z",
+      "capturedAt": "2026-11-14T23:07:16.999Z",
       "file": "3d-tiles-property-lod-river.png"
     },
     "3d-tiles-split-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:33:33.651Z",
+      "capturedAt": "2026-11-14T23:01:54.974Z",
       "file": "3d-tiles-split-dev.png"
     },
     "3d-tiles-point-cloud-styling": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:54:09.738Z",
+      "capturedAt": "2026-11-14T23:01:37.680Z",
       "file": "3d-tiles-point-cloud-styling.png"
     },
     "3d-tiles-vertical-exaggeration": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:33:37.638Z",
+      "capturedAt": "2026-11-14T23:02:10.527Z",
       "file": "3d-tiles-vertical-exaggeration.png"
     },
     "3d-tiles-terrain-classification": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:33:49.332Z",
+      "capturedAt": "2026-11-14T23:02:00.083Z",
       "file": "3d-tiles-terrain-classification.png"
     },
     "aec-elements-api-query": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:54:31.519Z",
+      "capturedAt": "2026-11-14T23:03:13.194Z",
       "file": "aec-elements-api-query.png"
     },
     "aec-clipping": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:33:54.410Z",
+      "capturedAt": "2026-11-14T23:03:09.895Z",
       "file": "aec-clipping.png"
     },
     "aec-metadata-styling": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:34:09.415Z",
+      "capturedAt": "2026-11-14T23:07:14.384Z",
       "file": "aec-metadata-styling.png"
     },
     "aec-isolate-by-category": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:34:11.527Z",
+      "capturedAt": "2026-11-14T23:06:38.881Z",
       "file": "aec-isolate-by-category.png"
     },
     "aec-snapping": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:34:12.994Z",
+      "capturedAt": "2026-11-14T23:08:12.430Z",
       "file": "aec-snapping.png"
     },
     "aec-architectural-design": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:34:18.991Z",
+      "capturedAt": "2026-11-14T23:04:25.026Z",
       "file": "aec-architectural-design.png"
     },
     "aerometrex-san-francisco": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:34:20.264Z",
+      "capturedAt": "2026-11-14T23:08:07.823Z",
       "file": "aerometrex-san-francisco.png"
     },
     "aec-tileset-metadata-filtering": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:34:21.296Z",
+      "capturedAt": "2026-11-14T23:07:39.109Z",
       "file": "aec-tileset-metadata-filtering.png"
     },
     "ambient-occlusion": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:34:21.643Z",
+      "capturedAt": "2026-11-14T23:08:29.844Z",
       "file": "ambient-occlusion.png"
     },
     "arcgis-mapserver": {
@@ -441,343 +455,345 @@
         "Failed to load resource: the server responded with a status of 404 ()"
       ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:54:18.419Z",
+      "capturedAt": "2026-11-14T23:08:17.066Z",
       "file": "arcgis-mapserver.png"
     },
     "arcgis-tiled-elevation-terrain": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:54:39.848Z",
+      "capturedAt": "2026-11-14T23:08:34.550Z",
       "file": "arcgis-tiled-elevation-terrain.png"
     },
     "atmosphere": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:34:23.826Z",
+      "capturedAt": "2026-11-14T23:08:43.498Z",
       "file": "atmosphere.png"
     },
     "bathymetry": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:34:35.906Z",
+      "capturedAt": "2026-11-14T23:09:09.557Z",
       "file": "bathymetry.png"
     },
     "billboardclamptoground-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:34:40.815Z",
+      "capturedAt": "2026-11-14T23:09:03.642Z",
       "file": "billboardclamptoground-dev.png"
     },
     "azure-2d-tiles": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:34:47.826Z",
+      "capturedAt": "2026-11-14T23:08:56.258Z",
       "file": "azure-2d-tiles.png"
     },
     "arcticdem": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:34:48.170Z",
+      "capturedAt": "2026-11-14T23:08:46.155Z",
       "file": "arcticdem.png"
     },
     "billboards-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:55:09.672Z",
+      "capturedAt": "2026-11-14T23:09:38.311Z",
       "file": "billboards-dev.png"
     },
     "billboards": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:54:46.851Z",
+      "capturedAt": "2026-11-14T23:09:10.351Z",
       "file": "billboards.png"
     },
     "bing-maps-labels-only": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:34:53.190Z",
+      "capturedAt": "2026-11-14T23:11:05.039Z",
       "file": "bing-maps-labels-only.png"
     },
     "billboards-instancing-dev": {
-      "status": "ok",
-      "consoleErrors": [],
+      "status": "error",
+      "consoleErrors": [
+        "page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:34:56.777Z",
+      "capturedAt": "2026-11-14T23:10:50.880Z",
       "file": "billboards-instancing-dev.png"
     },
     "blue-marble": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:50:01.246Z",
+      "capturedAt": "2026-11-14T23:11:12.050Z",
       "file": "blue-marble.png"
     },
     "box-outline-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:49:52.158Z",
+      "capturedAt": "2026-11-14T23:11:28.906Z",
       "file": "box-outline-dev.png"
     },
     "bloom": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:34:59.624Z",
+      "capturedAt": "2026-11-14T23:11:18.987Z",
       "file": "bloom.png"
     },
     "callback-property": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:01.672Z",
+      "capturedAt": "2026-11-14T23:12:12.937Z",
       "file": "callback-property.png"
     },
     "callback-position-property": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:01.992Z",
+      "capturedAt": "2026-11-14T23:12:11.983Z",
       "file": "callback-position-property.png"
     },
     "camera-controllers": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:03.501Z",
+      "capturedAt": "2026-11-14T23:12:15.162Z",
       "file": "camera-controllers.png"
     },
     "camera-tutorial": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:04.351Z",
+      "capturedAt": "2026-11-14T23:12:01.324Z",
       "file": "camera-tutorial.png"
     },
     "camera": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:05.595Z",
+      "capturedAt": "2026-11-14T23:11:37.795Z",
       "file": "camera.png"
     },
     "cartographic-limit-rectangle": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:55:02.434Z",
+      "capturedAt": "2026-11-14T23:12:27.076Z",
       "file": "cartographic-limit-rectangle.png"
     },
     "cardboard": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:07.956Z",
+      "capturedAt": "2026-11-14T23:13:02.926Z",
       "file": "cardboard.png"
     },
     "cesium-osm-buildings": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:50:06.940Z",
+      "capturedAt": "2026-11-14T23:12:45.710Z",
       "file": "cesium-osm-buildings.png"
     },
     "cesium-world-terrain": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:11.762Z",
+      "capturedAt": "2026-11-14T23:13:05.642Z",
       "file": "cesium-world-terrain.png"
     },
     "circle-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:55:02.066Z",
+      "capturedAt": "2026-11-14T23:13:11.825Z",
       "file": "circle-dev.png"
     },
     "cesium-inspector": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:13.241Z",
+      "capturedAt": "2026-11-14T23:12:24.787Z",
       "file": "cesium-inspector.png"
     },
     "cesium-widget": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:14.220Z",
+      "capturedAt": "2026-11-14T23:12:58.065Z",
       "file": "cesium-widget.png"
     },
     "circle-outline-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:55:22.802Z",
+      "capturedAt": "2026-11-14T23:13:16.254Z",
       "file": "circle-outline-dev.png"
     },
     "clamp-model-to-ground": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:18.926Z",
+      "capturedAt": "2026-11-14T23:14:03.621Z",
       "file": "clamp-model-to-ground.png"
     },
     "circles-and-ellipses": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:22.640Z",
+      "capturedAt": "2026-11-14T23:13:18.396Z",
       "file": "circles-and-ellipses.png"
     },
     "clamp-entities-to-ground": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:24.847Z",
+      "capturedAt": "2026-11-14T23:13:52.840Z",
       "file": "clamp-entities-to-ground.png"
     },
     "classification": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:26.547Z",
+      "capturedAt": "2026-11-14T23:13:56.711Z",
       "file": "classification.png"
     },
     "clamp-to-3d-model": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:26.904Z",
+      "capturedAt": "2026-11-14T23:13:58.216Z",
       "file": "clamp-to-3d-model.png"
     },
     "classification-types": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:26.941Z",
+      "capturedAt": "2026-11-14T23:14:11.548Z",
       "file": "classification-types.png"
     },
     "client-side-snapping-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:55:24.625Z",
+      "capturedAt": "2026-11-14T23:14:19.152Z",
       "file": "client-side-snapping-dev.png"
     },
     "clipping-performance-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:33.644Z",
+      "capturedAt": "2026-11-14T23:14:18.093Z",
       "file": "clipping-performance-dev.png"
     },
     "cloud-parameters": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:34.219Z",
+      "capturedAt": "2026-11-14T23:14:42.436Z",
       "file": "cloud-parameters.png"
     },
     "clock": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:36.402Z",
+      "capturedAt": "2026-11-14T23:14:27.201Z",
       "file": "clock.png"
     },
     "clouds": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:55:44.435Z",
+      "capturedAt": "2026-11-14T23:15:06.600Z",
       "file": "clouds.png"
     },
     "clipping-regions": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:37.614Z",
+      "capturedAt": "2026-11-14T23:14:40.913Z",
       "file": "clipping-regions.png"
     },
     "coplanar-polygon-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:55:34.913Z",
+      "capturedAt": "2026-11-14T23:15:10.758Z",
       "file": "coplanar-polygon-dev.png"
     },
     "clustering": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:43.506Z",
+      "capturedAt": "2026-11-14T23:15:01.540Z",
       "file": "clustering.png"
     },
     "constant-lod-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:43.658Z",
+      "capturedAt": "2026-11-14T23:15:17.439Z",
       "file": "constant-lod-dev.png"
     },
     "coplanar-polygon-outline-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:55:42.929Z",
+      "capturedAt": "2026-11-14T23:15:19.193Z",
       "file": "coplanar-polygon-outline-dev.png"
     },
     "corridor": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:55:54.663Z",
+      "capturedAt": "2026-11-14T23:15:22.631Z",
       "file": "corridor.png"
     },
     "corridor-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T10:41:20.471Z",
+      "capturedAt": "2026-11-14T23:15:25.563Z",
       "file": "corridor-dev.png"
     },
     "custom-geocoder": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:56:39.705Z",
+      "capturedAt": "2026-11-14T23:16:00.279Z",
       "file": "custom-geocoder.png"
     },
     "custom-datasource": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:53.001Z",
+      "capturedAt": "2026-11-14T23:15:38.214Z",
       "file": "custom-datasource.png"
     },
     "corridor-outline-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:54.092Z",
+      "capturedAt": "2026-11-14T23:15:32.310Z",
       "file": "corridor-outline-dev.png"
     },
     "custom-per-feature-post-process": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:56.320Z",
+      "capturedAt": "2026-11-14T23:16:01.042Z",
       "file": "custom-per-feature-post-process.png"
     },
     "custom-primitive-dev": {
@@ -789,455 +805,592 @@
       "pageErrors": [
         "primitive.isDestroyed is not a function"
       ],
-      "capturedAt": "2026-11-13T03:35:57.068Z",
+      "capturedAt": "2026-11-14T23:16:04.189Z",
       "file": "custom-primitive-dev.png"
     },
     "custom-post-process": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:35:57.853Z",
+      "capturedAt": "2026-11-14T23:15:59.964Z",
       "file": "custom-post-process.png"
     },
     "custom-shaders-3d-tiles": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:56:39.493Z",
+      "capturedAt": "2026-11-14T23:16:35.790Z",
       "file": "custom-shaders-3d-tiles.png"
     },
     "custom-shaders-property-textures": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:56:59.766Z",
+      "capturedAt": "2026-11-14T23:16:36.480Z",
       "file": "custom-shaders-property-textures.png"
     },
     "cylinder-outline-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:56:52.392Z",
+      "capturedAt": "2026-11-14T23:16:45.305Z",
       "file": "cylinder-outline-dev.png"
     },
     "cylinder-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:56:49.716Z",
+      "capturedAt": "2026-11-14T23:16:34.858Z",
       "file": "cylinder-dev.png"
     },
     "czml": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:04.858Z",
+      "capturedAt": "2026-11-14T23:16:51.891Z",
       "file": "czml.png"
     },
     "czml-3d-tiles": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:57:10.524Z",
+      "capturedAt": "2026-11-14T23:16:57.747Z",
       "file": "czml-3d-tiles.png"
     },
     "custom-shaders-models": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:08.483Z",
+      "capturedAt": "2026-11-14T23:16:17.184Z",
       "file": "custom-shaders-models.png"
     },
     "czml-billboard-and-label": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:08.813Z",
+      "capturedAt": "2026-11-14T23:17:00.455Z",
       "file": "czml-billboard-and-label.png"
     },
     "czml-circles-and-ellipses": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:10.430Z",
+      "capturedAt": "2026-11-14T23:17:05.172Z",
       "file": "czml-circles-and-ellipses.png"
     },
     "czml-colors": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:10.691Z",
+      "capturedAt": "2026-11-14T23:17:12.746Z",
       "file": "czml-colors.png"
     },
     "czml-corridor": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:57:12.370Z",
+      "capturedAt": "2026-11-14T23:17:23.164Z",
       "file": "czml-corridor.png"
     },
     "czml-cones-and-cylinders": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:20.103Z",
+      "capturedAt": "2026-11-14T23:17:15.507Z",
       "file": "czml-cones-and-cylinders.png"
     },
     "czml-custom-properties": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:20.344Z",
+      "capturedAt": "2026-11-14T23:17:20.910Z",
       "file": "czml-custom-properties.png"
     },
     "czml-model-articulations": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:22.055Z",
+      "capturedAt": "2026-11-14T23:17:40.615Z",
       "file": "czml-model-articulations.png"
     },
     "czml-model": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:25.737Z",
+      "capturedAt": "2026-11-14T23:17:35.784Z",
       "file": "czml-model.png"
     },
     "czml-model-data-url": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:27.340Z",
+      "capturedAt": "2026-11-14T23:17:43.548Z",
       "file": "czml-model-data-url.png"
     },
     "czml-model-node-transformations": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:28.868Z",
+      "capturedAt": "2026-11-14T23:17:40.959Z",
       "file": "czml-model-node-transformations.png"
     },
     "czml-path": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:57:35.396Z",
+      "capturedAt": "2026-11-14T23:18:11.047Z",
       "file": "czml-path.png"
     },
     "czml-point-time-dynamic": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T10:41:18.173Z",
+      "capturedAt": "2026-11-14T23:17:50.982Z",
       "file": "czml-point-time-dynamic.png"
     },
     "czml-polygon": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:57:29.544Z",
+      "capturedAt": "2026-11-14T23:18:00.062Z",
       "file": "czml-polygon.png"
     },
     "czml-polygon-interpolating-references": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:34.530Z",
+      "capturedAt": "2026-11-14T23:18:04.152Z",
       "file": "czml-polygon-interpolating-references.png"
     },
     "czml-polyline": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:57:27.925Z",
+      "capturedAt": "2026-11-14T23:18:15.572Z",
       "file": "czml-polyline.png"
     },
     "czml-polyline-volume": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:57:41.694Z",
+      "capturedAt": "2026-11-14T23:18:19.347Z",
       "file": "czml-polyline-volume.png"
     },
     "czml-polygon-intervals-availability": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:37.400Z",
+      "capturedAt": "2026-11-14T23:18:09.466Z",
       "file": "czml-polygon-intervals-availability.png"
     },
     "czml-position-definitions": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:57:40.255Z",
+      "capturedAt": "2026-11-14T23:18:20.758Z",
       "file": "czml-position-definitions.png"
     },
     "czml-rectangle": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:40.226Z",
+      "capturedAt": "2026-11-14T23:18:26.139Z",
       "file": "czml-rectangle.png"
     },
     "czml-wall": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:57:56.973Z",
+      "capturedAt": "2026-11-14T23:18:34.707Z",
       "file": "czml-wall.png"
     },
     "czml-reference-properties": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:58:08.641Z",
+      "capturedAt": "2026-11-14T23:18:29.110Z",
       "file": "czml-reference-properties.png"
     },
     "czml-spheres-and-ellipsoids": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:44.475Z",
+      "capturedAt": "2026-11-14T23:18:34.937Z",
       "file": "czml-spheres-and-ellipsoids.png"
     },
     "czml-zindex": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:57:58.436Z",
+      "capturedAt": "2026-11-14T23:18:44.791Z",
       "file": "czml-zindex.png"
     },
     "datasource-ordering": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:58:10.071Z",
+      "capturedAt": "2026-11-14T23:18:43.178Z",
       "file": "datasource-ordering.png"
     },
     "drape-imagery-on-3d-tiles": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:58:41.393Z",
+      "capturedAt": "2026-11-14T23:19:13.997Z",
       "file": "drape-imagery-on-3d-tiles.png"
     },
     "depth-of-field": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:52.956Z",
+      "capturedAt": "2026-11-14T23:18:49.834Z",
       "file": "depth-of-field.png"
     },
     "distance-display-conditions": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:58:13.282Z",
+      "capturedAt": "2026-11-14T23:18:57.940Z",
       "file": "distance-display-conditions.png"
     },
     "display-conditions-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:53.834Z",
+      "capturedAt": "2026-11-14T23:18:49.953Z",
       "file": "display-conditions-dev.png"
     },
     "earth-at-night": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:58:18.304Z",
+      "capturedAt": "2026-11-14T23:19:00.592Z",
       "file": "earth-at-night.png"
     },
     "drawing-on-terrain": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:55.397Z",
+      "capturedAt": "2026-11-14T23:19:05.606Z",
       "file": "drawing-on-terrain.png"
     },
     "elevation-band-material": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:36:57.277Z",
+      "capturedAt": "2026-11-14T23:19:25.610Z",
       "file": "elevation-band-material.png"
     },
     "ellipse-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:58:25.809Z",
+      "capturedAt": "2026-11-14T23:19:23.798Z",
       "file": "ellipse-dev.png"
     },
     "ellipse-outline-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T10:41:10.374Z",
+      "capturedAt": "2026-11-14T23:19:33.511Z",
       "file": "ellipse-outline-dev.png"
     },
     "ellipsoid-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T10:41:09.683Z",
+      "capturedAt": "2026-11-14T23:19:35.335Z",
       "file": "ellipsoid-dev.png"
     },
     "ellipsoid-outline-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:58:54.478Z",
+      "capturedAt": "2026-11-14T23:19:36.159Z",
       "file": "ellipsoid-outline-dev.png"
     },
     "ellipsoid-surface-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:08.193Z",
+      "capturedAt": "2026-11-14T23:19:42.118Z",
       "file": "ellipsoid-surface-dev.png"
     },
     "edge-visibility-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:10.997Z",
+      "capturedAt": "2026-11-14T23:19:27.066Z",
       "file": "edge-visibility-dev.png"
     },
     "export-kml": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:12.124Z",
+      "capturedAt": "2026-11-14T23:19:48.366Z",
       "file": "export-kml.png"
     },
     "entity-tracking": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T10:41:54.247Z",
+      "capturedAt": "2026-11-14T23:20:14.417Z",
       "file": "entity-tracking.png"
     },
     "fog-post-process": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:13.135Z",
+      "capturedAt": "2026-11-14T23:20:22.479Z",
       "file": "fog-post-process.png"
     },
     "fog": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:13.506Z",
+      "capturedAt": "2026-11-14T23:20:07.322Z",
       "file": "fog.png"
     },
     "frustum-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:18.389Z",
+      "capturedAt": "2026-11-14T23:20:17.788Z",
       "file": "frustum-dev.png"
     },
     "geojson-simplestyle": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:20.304Z",
+      "capturedAt": "2026-11-14T23:20:35.350Z",
       "file": "geojson-simplestyle.png"
     },
     "fxaa": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:23.342Z",
+      "capturedAt": "2026-11-14T23:20:41.455Z",
       "file": "fxaa.png"
     },
     "geojson-and-topojson": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:23.572Z",
+      "capturedAt": "2026-11-14T23:20:34.059Z",
       "file": "geojson-and-topojson.png"
     },
     "geometry-and-appearances": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:58:58.954Z",
+      "capturedAt": "2026-11-14T23:20:45.446Z",
       "file": "geometry-and-appearances.png"
     },
     "geometry-and-appearances-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:59:25.264Z",
+      "capturedAt": "2026-11-14T23:20:53.876Z",
       "file": "geometry-and-appearances-dev.png"
     },
     "geometry-height-reference": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:27.975Z",
+      "capturedAt": "2026-11-14T23:20:56.408Z",
       "file": "geometry-height-reference.png"
     },
     "geometry-offset-attribute-box-cylinder-ellipsoid-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:28.076Z",
+      "capturedAt": "2026-11-14T23:20:55.473Z",
       "file": "geometry-offset-attribute-box-cylinder-ellipsoid-dev.png"
     },
     "geometry-offset-attribute-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:28.681Z",
+      "capturedAt": "2026-11-14T23:21:01.902Z",
       "file": "geometry-offset-attribute-dev.png"
     },
     "globe-interior": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:32.878Z",
+      "capturedAt": "2026-11-14T23:21:04.320Z",
       "file": "globe-interior.png"
     },
     "globe-materials-water-mask-elevation-map": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:36.821Z",
+      "capturedAt": "2026-11-14T23:21:18.328Z",
       "file": "globe-materials-water-mask-elevation-map.png"
     },
     "globe-materials-3d-tiles-terrain": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:38.878Z",
+      "capturedAt": "2026-11-14T23:21:11.838Z",
       "file": "globe-materials-3d-tiles-terrain.png"
     },
     "globe-translucency": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:39.199Z",
+      "capturedAt": "2026-11-14T23:21:41.907Z",
       "file": "globe-translucency.png"
     },
     "globe-materials": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:39.477Z",
+      "capturedAt": "2026-11-14T23:21:05.901Z",
       "file": "globe-materials.png"
     },
     "gltf-pbr-extensions": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:59:19.511Z",
+      "capturedAt": "2026-11-14T23:21:42.701Z",
       "file": "gltf-pbr-extensions.png"
     },
     "google-earth-enterprise": {
@@ -1247,224 +1400,262 @@
         "Failed to load resource: the server responded with a status of 404 (Not Found)"
       ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:59:32.203Z",
+      "capturedAt": "2026-11-15T18:21:09.052Z",
       "file": "google-earth-enterprise.png"
     },
     "google-2d-tiles-with-custom-styles": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:59:23.525Z",
+      "capturedAt": "2026-11-15T18:21:16.359Z",
       "file": "google-2d-tiles-with-custom-styles.png"
     },
     "gltf-planar-fill-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:47.714Z",
+      "capturedAt": "2026-11-14T23:21:50.127Z",
       "file": "gltf-planar-fill-dev.png"
     },
     "google-2d-tiles": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:48.218Z",
+      "capturedAt": "2026-11-15T18:20:57.928Z",
       "file": "google-2d-tiles.png"
     },
     "google-photorealistic-3d-tiles-with-building-insert": {
       "status": "ok",
-      "consoleErrors": [],
-      "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:51.856Z",
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Uncaught [object Object]",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
+      "pageErrors": [
+        "DeveloperError"
+      ],
+      "capturedAt": "2026-11-14T23:22:27.795Z",
       "file": "google-photorealistic-3d-tiles-with-building-insert.png"
     },
     "gpx": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:53.392Z",
+      "capturedAt": "2026-11-14T23:22:10.332Z",
       "file": "gpx.png"
     },
     "ground-polyline-material-dev": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:55.774Z",
+      "capturedAt": "2026-11-14T23:22:16.249Z",
       "file": "ground-polyline-material-dev.png"
     },
     "ground-primitive-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:37:59.016Z",
+      "capturedAt": "2026-11-16T02:03:51.142Z",
       "file": "ground-primitive-dev.png"
     },
     "ground-primitive-materials-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:38:00.906Z",
+      "capturedAt": "2026-11-15T20:01:23.357Z",
       "file": "ground-primitive-materials-dev.png"
     },
     "headingpitchroll": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:38:04.472Z",
+      "capturedAt": "2026-11-16T02:02:37.455Z",
       "file": "headingpitchroll.png"
     },
     "high-dynamic-range": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:38:10.071Z",
+      "capturedAt": "2026-11-16T02:04:38.099Z",
       "file": "high-dynamic-range.png"
     },
     "google-photorealistic-3d-tiles": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:38:10.621Z",
+      "capturedAt": "2026-11-14T23:22:02.985Z",
       "file": "google-photorealistic-3d-tiles.png"
     },
     "hybrid-snapping-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:38:10.994Z",
+      "capturedAt": "2026-11-15T18:21:50.807Z",
       "file": "hybrid-snapping-dev.png"
     },
     "google-streetview-panorama": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:38:12.145Z",
+      "capturedAt": "2026-11-15T18:21:29.036Z",
       "file": "google-streetview-panorama.png"
     },
     "i3s-feature-picking": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:59:52.516Z",
+      "capturedAt": "2026-11-15T18:25:15.133Z",
       "file": "i3s-feature-picking.png"
     },
     "i3s-integratedmesh-layer": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:59:56.170Z",
+      "capturedAt": "2026-11-14T23:23:24.721Z",
       "file": "i3s-integratedmesh-layer.png"
     },
     "image-based-lighting": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:38:18.303Z",
+      "capturedAt": "2026-11-14T23:23:15.860Z",
       "file": "image-based-lighting.png"
     },
     "imagery-adjustment": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:38:20.752Z",
+      "capturedAt": "2026-11-14T23:23:07.470Z",
       "file": "imagery-adjustment.png"
     },
     "i3s-3d-object-layer": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:38:32.705Z",
+      "capturedAt": "2026-11-15T18:21:59.666Z",
       "file": "i3s-3d-object-layer.png"
     },
     "imagery-color-to-alpha": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:38:37.264Z",
+      "capturedAt": "2026-11-14T23:23:25.326Z",
       "file": "imagery-color-to-alpha.png"
     },
     "i3s-building-scene-layer": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:38:42.573Z",
+      "capturedAt": "2026-11-15T18:25:11.771Z",
       "file": "i3s-building-scene-layer.png"
     },
     "imagery-assets-available-from-ion": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:38:42.698Z",
+      "capturedAt": "2026-11-15T18:25:33.387Z",
       "file": "imagery-assets-available-from-ion.png"
     },
     "imagery-layers": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T08:59:59.451Z",
+      "capturedAt": "2026-11-14T23:23:53.973Z",
       "file": "imagery-layers.png"
     },
     "imagery-cutout": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_QUIC_PROTOCOL_ERROR",
+        "Failed to load resource: net::ERR_QUIC_PROTOCOL_ERROR",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:38:46.577Z",
+      "capturedAt": "2026-11-14T23:23:48.039Z",
       "file": "imagery-cutout.png"
     },
     "imodel-mesh-export-service": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:00:29.972Z",
+      "capturedAt": "2026-11-15T18:26:48.610Z",
       "file": "imodel-mesh-export-service.png"
     },
     "imagery-layers-texture-filters": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:38:53.350Z",
+      "capturedAt": "2026-11-14T23:24:00.650Z",
       "file": "imagery-layers-texture-filters.png"
     },
     "ion-snapping-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:00:20.560Z",
+      "capturedAt": "2026-11-15T18:26:45.577Z",
       "file": "ion-snapping-dev.png"
     },
     "imagery-layers-manipulation": {
       "status": "ok",
       "consoleErrors": [
-        "Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID",
-        "Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID",
-        "Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID",
-        "Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID",
-        "Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID",
-        "Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID",
-        "Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID",
-        "Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID",
-        "Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID",
-        "Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID",
-        "Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID",
-        "Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID",
-        "Failed to load resource: net::ERR_CERT_COMMON_NAME_INVALID"
+        "There was an error while creating ArcGIS World Street Maps. RuntimeError: An error occurred while accessing https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/\nError\n    at new RuntimeError (http://localhost:8081/packages/core/Build/Unminified/index.js:8495:11)\n    at metadataFailure (http://localhost:8081/packages/engine/Build/Unminified/index.js:96054:9)\n    at requestMetadata (http://localhost:8081/packages/engine/Build/Unminified/index.js:96066:5)\n    at async ArcGisMapServerImageryProvider.fromUrl (http://localhost:8081/packages/engine/Build/Unminified/index.js:96382:5)\n    at async addBaseLayerOption (<anonymous>:158:29)",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
       ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:39:05.204Z",
+      "capturedAt": "2026-11-14T23:23:50.583Z",
       "file": "imagery-layers-manipulation.png"
     },
     "imagery-layers-split": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "RuntimeError",
+        "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:39:05.776Z",
+      "capturedAt": "2026-11-15T18:57:40.848Z",
       "file": "imagery-layers-split.png"
     },
     "interpolation": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:39:06.835Z",
+      "capturedAt": "2026-11-15T19:46:22.447Z",
       "file": "interpolation.png"
     },
     "itwin-feature-service": {
@@ -1476,733 +1667,1028 @@
       "pageErrors": [
         "RequestErrorEvent"
       ],
-      "capturedAt": "2026-11-13T09:00:32.849Z",
+      "capturedAt": "2026-11-15T18:27:20.989Z",
       "file": "itwin-feature-service.png"
     },
     "itwin-gaussian-splats": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:00:52.120Z",
+      "capturedAt": "2026-11-15T18:27:19.057Z",
       "file": "itwin-gaussian-splats.png"
     },
     "kml-tours": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:00:42.615Z",
+      "capturedAt": "2026-11-15T18:28:23.331Z",
       "file": "kml-tours.png"
     },
     "kml": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:39:26.985Z",
+      "capturedAt": "2026-11-15T18:27:59.335Z",
       "file": "kml.png"
     },
     "khr-mesh-primitive-restart-dev": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:39:28.517Z",
+      "capturedAt": "2026-11-14T23:24:33.400Z",
       "file": "khr-mesh-primitive-restart-dev.png"
     },
     "japan-buildings": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:39:30.584Z",
+      "capturedAt": "2026-11-15T18:28:19.933Z",
       "file": "japan-buildings.png"
     },
     "labels": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:00:44.329Z",
+      "capturedAt": "2026-11-15T18:28:31.570Z",
       "file": "labels.png"
     },
     "labels-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T10:41:36.502Z",
+      "capturedAt": "2026-11-15T18:28:34.147Z",
       "file": "labels-dev.png"
     },
     "lensflare": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:39:33.529Z",
+      "capturedAt": "2026-11-14T23:25:21.459Z",
       "file": "lensflare.png"
     },
     "lighting": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:39:35.317Z",
+      "capturedAt": "2026-11-16T02:04:22.382Z",
       "file": "lighting.png"
     },
     "localtofixedframe": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:39:39.927Z",
+      "capturedAt": "2026-11-16T02:02:57.837Z",
       "file": "localtofixedframe.png"
     },
     "many-clipping-planes-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:39:40.737Z",
+      "capturedAt": "2026-11-16T02:03:25.480Z",
       "file": "many-clipping-planes-dev.png"
     },
     "manually-controlled-animation": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:01:18.830Z",
+      "capturedAt": "2026-11-15T18:29:11.020Z",
       "file": "manually-controlled-animation.png"
     },
     "map-pins": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:39:41.971Z",
+      "capturedAt": "2026-11-15T18:28:59.794Z",
       "file": "map-pins.png"
     },
     "mars": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_NETWORK_CHANGED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:01:21.714Z",
+      "capturedAt": "2026-11-14T23:25:49.559Z",
       "file": "mars.png"
     },
     "material-with-custom-glsl": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:39:46.369Z",
+      "capturedAt": "2026-11-14T23:25:55.135Z",
       "file": "material-with-custom-glsl.png"
     },
     "material-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:39:51.479Z",
+      "capturedAt": "2026-11-15T18:29:11.229Z",
       "file": "material-dev.png"
     },
     "materials": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:39:51.541Z",
+      "capturedAt": "2026-11-16T02:02:22.788Z",
       "file": "materials.png"
     },
     "moon": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:39:52.677Z",
+      "capturedAt": "2026-11-15T18:29:55.846Z",
       "file": "moon.png"
     },
     "montreal-point-cloud": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:39:53.430Z",
+      "capturedAt": "2026-11-16T02:04:03.067Z",
       "file": "montreal-point-cloud.png"
     },
     "msaa": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:39:55.084Z",
+      "capturedAt": "2026-11-15T20:10:36.994Z",
       "file": "msaa.png"
     },
     "multiple-shadows-dev": {
       "status": "ok",
       "consoleErrors": [
         "Uncaught TypeError: primitive.isDestroyed is not a function",
-        "An error occurred while rendering.  Rendering has stopped.\nTypeError: primitive.isDestroyed is not a function\nTypeError: primitive.isDestroyed is not a function\n    at createPrimitiveEventListener (http://localhost:8081/packages/engine/Build/Unminified/index.js:194450:36)\n    at Scene4.updateHeight (http://localhost:8081/packages/engine/Build/Unminified/index.js:194464:7)\n    at Scene4.initializeFrame (http://localhost:8081/packages/engine/Build/Unminified/index.js:194522:45)\n    at CesiumWidget.render (http://localhost:8081/packages/engine/Build/Unminified/index.js:198187:17)\n    at render2 (http://localhost:8081/packages/engine/Build/Unminified/index.js:197435:18)\n    at ClockController._callFirstTimer (<anonymous>:285:20)\n    at ClockController._runTo (<anonymous>:120:33)\n    at <anonymous>:168:38"
+        "An error occurred while rendering.  Rendering has stopped.\nTypeError: primitive.isDestroyed is not a function\nTypeError: primitive.isDestroyed is not a function\n    at createPrimitiveEventListener (http://localhost:8081/packages/engine/Build/Unminified/index.js:194450:36)\n    at Scene4.updateHeight (http://localhost:8081/packages/engine/Build/Unminified/index.js:194464:7)\n    at Scene4.initializeFrame (http://localhost:8081/packages/engine/Build/Unminified/index.js:194522:45)\n    at CesiumWidget.render (http://localhost:8081/packages/engine/Build/Unminified/index.js:198187:17)\n    at render2 (http://localhost:8081/packages/engine/Build/Unminified/index.js:197435:18)\n    at ClockController._callFirstTimer (<anonymous>:285:20)\n    at ClockController._runTo (<anonymous>:120:33)\n    at <anonymous>:168:38",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
       ],
       "pageErrors": [
         "primitive.isDestroyed is not a function"
       ],
-      "capturedAt": "2026-11-13T03:39:56.412Z",
+      "capturedAt": "2026-11-14T23:26:19.859Z",
       "file": "multiple-shadows-dev.png"
     },
     "multi-part-czml": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:39:57.987Z",
+      "capturedAt": "2026-11-14T23:26:02.880Z",
       "file": "multi-part-czml.png"
     },
     "natural-earth-ii": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:01:21.767Z",
+      "capturedAt": "2026-11-15T18:30:07.259Z",
       "file": "natural-earth-ii.png"
     },
     "multiple-synced-views": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:01:08.088Z",
+      "capturedAt": "2026-11-16T02:03:33.085Z",
       "file": "multiple-synced-views.png"
     },
     "pamap-terrain": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:04.098Z",
+      "capturedAt": "2026-11-15T20:10:43.985Z",
       "file": "pamap-terrain.png"
     },
     "panorama": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:07.062Z",
+      "capturedAt": "2026-11-14T23:26:27.447Z",
       "file": "panorama.png"
     },
     "parallels-and-meridians": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T10:41:35.537Z",
+      "capturedAt": "2026-11-15T20:06:13.327Z",
       "file": "parallels-and-meridians.png"
     },
     "partial-ellipsoids": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:13.109Z",
+      "capturedAt": "2026-11-15T19:34:03.620Z",
       "file": "partial-ellipsoids.png"
     },
     "multifrustum-snapping-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:17.334Z",
+      "capturedAt": "2026-11-15T18:29:56.939Z",
       "file": "multifrustum-snapping-dev.png"
     },
     "particle-system": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:18.967Z",
+      "capturedAt": "2026-11-14T23:26:40.293Z",
       "file": "particle-system.png"
     },
     "particle-system-fireworks": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:21.585Z",
+      "capturedAt": "2026-11-14T23:27:03.400Z",
       "file": "particle-system-fireworks.png"
     },
     "particle-system-weather": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:27.799Z",
+      "capturedAt": "2026-11-14T23:27:03.994Z",
       "file": "particle-system-weather.png"
     },
     "particle-system-tails": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:01:50.115Z",
+      "capturedAt": "2026-11-15T18:30:28.161Z",
       "file": "particle-system-tails.png"
     },
     "pbr-lighting-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:27.947Z",
+      "capturedAt": "2026-11-16T02:03:06.505Z",
       "file": "pbr-lighting-dev.png"
     },
     "per-feature-post-processing": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:02:04.496Z",
+      "capturedAt": "2026-11-14T23:27:46.217Z",
       "file": "per-feature-post-processing.png"
     },
     "per-instance-color-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:01:39.332Z",
+      "capturedAt": "2026-11-14T23:27:37.865Z",
       "file": "per-instance-color-dev.png"
     },
     "physically-based-materials": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:33.547Z",
+      "capturedAt": "2026-11-14T23:27:46.896Z",
       "file": "physically-based-materials.png"
     },
     "pick-from-ray-dev": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:02:02.651Z",
+      "capturedAt": "2026-11-14T23:27:47.327Z",
       "file": "pick-from-ray-dev.png"
     },
     "picking": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:34.891Z",
+      "capturedAt": "2026-11-16T02:03:03.136Z",
       "file": "picking.png"
     },
     "plane": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:02:15.627Z",
+      "capturedAt": "2026-11-15T18:30:31.235Z",
       "file": "plane.png"
     },
     "picking-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:02:01.861Z",
+      "capturedAt": "2026-11-15T18:30:17.348Z",
       "file": "picking-dev.png"
     },
     "polygon-texture-coordinates-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:02:17.298Z",
+      "capturedAt": "2026-11-15T18:30:54.117Z",
       "file": "polygon-texture-coordinates-dev.png"
     },
     "pointprimitives-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:42.023Z",
+      "capturedAt": "2026-11-15T18:30:36.722Z",
       "file": "pointprimitives-dev.png"
     },
     "polygon-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:02:17.679Z",
+      "capturedAt": "2026-11-15T18:30:45.421Z",
       "file": "polygon-dev.png"
     },
     "polyline-color-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T10:41:30.578Z",
+      "capturedAt": "2026-11-15T18:31:02.585Z",
       "file": "polyline-color-dev.png"
     },
     "polygon-outline-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:46.937Z",
+      "capturedAt": "2026-11-15T18:30:47.992Z",
       "file": "polygon-outline-dev.png"
     },
     "polyline-dash": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:02:30.361Z",
+      "capturedAt": "2026-11-15T19:34:02.047Z",
       "file": "polyline-dash.png"
     },
     "polyline-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:49.372Z",
+      "capturedAt": "2026-11-15T18:31:06.613Z",
       "file": "polyline-dev.png"
     },
     "polyline-material-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:02:31.477Z",
+      "capturedAt": "2026-11-15T18:31:11.802Z",
       "file": "polyline-material-dev.png"
     },
     "polyline-volume-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:53.575Z",
+      "capturedAt": "2026-11-15T18:31:15.329Z",
       "file": "polyline-volume-dev.png"
     },
     "polyline-volume-outline-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:54.647Z",
+      "capturedAt": "2026-11-15T18:31:19.820Z",
       "file": "polyline-volume-outline-dev.png"
     },
     "polyline-volume": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_NETWORK_CHANGED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:55.442Z",
+      "capturedAt": "2026-11-14T23:28:44.714Z",
       "file": "polyline-volume.png"
     },
     "polylines-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T10:41:27.954Z",
+      "capturedAt": "2026-11-15T18:31:24.914Z",
       "file": "polylines-dev.png"
     },
     "polylines-on-3d-tiles": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:03:19.434Z",
+      "capturedAt": "2026-11-15T18:32:03.889Z",
       "file": "polylines-on-3d-tiles.png"
     },
     "polylines-on-terrain-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:40:57.410Z",
+      "capturedAt": "2026-11-15T19:46:24.150Z",
       "file": "polylines-on-terrain-dev.png"
     },
     "projection": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:01.029Z",
+      "capturedAt": "2026-11-14T23:29:14.292Z",
       "file": "projection.png"
     },
     "post-processing": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:03.034Z",
+      "capturedAt": "2026-11-14T23:29:12.705Z",
       "file": "post-processing.png"
     },
     "procedural-terrain": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:04.337Z",
+      "capturedAt": "2026-11-15T20:10:44.783Z",
       "file": "procedural-terrain.png"
     },
     "rectangle": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:03:06.959Z",
+      "capturedAt": "2026-11-15T18:31:37.865Z",
       "file": "rectangle.png"
     },
     "rectangle-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T10:41:08.600Z",
+      "capturedAt": "2026-11-15T18:32:02.897Z",
       "file": "rectangle-dev.png"
     },
     "resolution-scaling": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T10:41:22.300Z",
+      "capturedAt": "2026-11-15T20:10:16.494Z",
       "file": "resolution-scaling.png"
     },
     "rectangle-outline-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T10:41:08.484Z",
+      "capturedAt": "2026-11-15T18:32:11.239Z",
       "file": "rectangle-outline-dev.png"
     },
     "rotatable-2d-map": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:09.681Z",
+      "capturedAt": "2026-11-15T18:32:10.414Z",
       "file": "rotatable-2d-map.png"
     },
     "relative-paths": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:10.461Z",
+      "capturedAt": "2026-11-14T23:29:21.541Z",
       "file": "relative-paths.png"
     },
     "sample-height-from-3d-tiles": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "An error occurred while rendering.  Rendering has stopped.\nDeveloperError: Expected value to be typeof object, actual typeof was undefined\nError\n    at new DeveloperError (http://localhost:8081/packages/core/Build/Unminified/index.js:2665:11)\n    at Check.typeOf.object (http://localhost:8081/packages/core/Build/Unminified/index.js:2857:11)\n    at _Cartesian3.pack (http://localhost:8081/packages/core/Build/Unminified/index.js:3926:26)\n    at PolylineGeometry.pack (http://localhost:8081/packages/core/Build/Unminified/index.js:40329:24)\n    at loadAsynchronous (http://localhost:8081/packages/engine/Build/Unminified/index.js:30299:34)\n    at Primitive.update (http://localhost:8081/packages/engine/Build/Unminified/index.js:31009:7)\n    at PrimitiveCollection.update (http://localhost:8081/packages/engine/Build/Unminified/index.js:34510:19)\n    at PrimitiveCollection.update (http://localhost:8081/packages/engine/Build/Unminified/index.js:34510:19)\n    at PrimitiveCollection.update (http://localhost:8081/packages/engine/Build/Unminified/index.js:34510:19)\n    at updateAndRenderPrimitives (http://localhost:8081/packages/engine/Build/Unminified/index.js:194163:21)"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:10.874Z",
+      "capturedAt": "2026-11-14T23:29:35.581Z",
       "file": "sample-height-from-3d-tiles.png"
     },
     "scene-rendering-performance": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:11.088Z",
+      "capturedAt": "2026-11-16T02:02:27.331Z",
       "file": "scene-rendering-performance.png"
     },
     "sentinel-2": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:18.526Z",
+      "capturedAt": "2026-11-15T18:32:17.156Z",
       "file": "sentinel-2.png"
     },
     "shadows": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:24.357Z",
+      "capturedAt": "2026-11-14T23:29:44.574Z",
       "file": "shadows.png"
     },
     "shadows-dev": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:26.016Z",
+      "capturedAt": "2026-11-14T23:29:46.301Z",
       "file": "shadows-dev.png"
     },
     "shared-context": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:27.143Z",
+      "capturedAt": "2026-11-15T18:32:39.968Z",
       "file": "shared-context.png"
     },
     "simple-polyline-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T10:41:18.444Z",
+      "capturedAt": "2026-11-15T18:32:29.799Z",
       "file": "simple-polyline-dev.png"
     },
     "sphere-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:29.603Z",
+      "capturedAt": "2026-11-15T18:32:41.673Z",
       "file": "sphere-dev.png"
     },
     "sphere-outline-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:03:50.690Z",
+      "capturedAt": "2026-11-15T18:32:46.370Z",
       "file": "sphere-outline-dev.png"
     },
     "splitdirection": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:36.227Z",
+      "capturedAt": "2026-11-15T18:32:51.757Z",
       "file": "splitdirection.png"
     },
     "star-burst": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:36.520Z",
+      "capturedAt": "2026-11-15T18:32:58.010Z",
       "file": "star-burst.png"
     },
     "styled-gltf-lines-dev": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:38.136Z",
+      "capturedAt": "2026-11-14T23:30:20.732Z",
       "file": "styled-gltf-lines-dev.png"
     },
     "styled-gltf-points-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:38.792Z",
+      "capturedAt": "2026-11-15T20:10:54.578Z",
       "file": "styled-gltf-points-dev.png"
     },
     "terrain": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:39.445Z",
+      "capturedAt": "2026-11-16T02:04:25.528Z",
       "file": "terrain.png"
     },
     "terrain-clipping-planes": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:41.804Z",
+      "capturedAt": "2026-11-14T23:30:31.514Z",
       "file": "terrain-clipping-planes.png"
     },
     "terrain-exaggeration": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:42.997Z",
+      "capturedAt": "2026-11-16T02:03:37.607Z",
       "file": "terrain-exaggeration.png"
     },
     "terrain-performance-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:43.183Z",
+      "capturedAt": "2026-11-16T02:03:48.211Z",
       "file": "terrain-performance-dev.png"
     },
     "terrain-tweaks-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:45.130Z",
+      "capturedAt": "2026-11-15T20:06:14.340Z",
       "file": "terrain-tweaks-dev.png"
     },
     "time-dependent-path-graphics": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:48.486Z",
+      "capturedAt": "2026-11-16T02:02:27.592Z",
       "file": "time-dependent-path-graphics.png"
     },
     "time-dynamic-point-cloud": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:49.908Z",
+      "capturedAt": "2026-11-15T20:11:00.259Z",
       "file": "time-dynamic-point-cloud.png"
     },
     "timeline": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:03:52.981Z",
+      "capturedAt": "2026-11-16T02:03:15.291Z",
       "file": "timeline.png"
     },
     "terrain-entity-batching-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:51.479Z",
+      "capturedAt": "2026-11-15T18:33:03.835Z",
       "file": "terrain-entity-batching-dev.png"
     },
     "time-dynamic-wheels": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:53.504Z",
+      "capturedAt": "2026-11-14T23:30:44.669Z",
       "file": "time-dynamic-wheels.png"
     },
     "underground-color": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:53.768Z",
+      "capturedAt": "2026-11-16T02:03:04.581Z",
       "file": "underground-color.png"
     },
     "vector-3d-tiles": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:04:18.142Z",
+      "capturedAt": "2026-11-15T18:33:28.658Z",
       "file": "vector-3d-tiles.png"
     },
     "viewerless": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:55.121Z",
+      "capturedAt": "2026-11-14T23:31:02.928Z",
       "file": "viewerless.png"
     },
     "video": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:56.420Z",
+      "capturedAt": "2026-11-14T23:30:49.115Z",
       "file": "video.png"
     },
     "volumecloud": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:41:57.710Z",
+      "capturedAt": "2026-11-14T23:30:51.350Z",
       "file": "volumecloud.png"
     },
     "volumes-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:42:02.557Z",
+      "capturedAt": "2026-11-15T18:33:14.372Z",
       "file": "volumes-dev.png"
     },
     "voxel-picking": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:42:02.843Z",
+      "capturedAt": "2026-11-14T23:30:58.222Z",
       "file": "voxel-picking.png"
     },
     "voxels": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:42:05.805Z",
+      "capturedAt": "2026-11-14T23:31:03.878Z",
       "file": "voxels.png"
     },
     "voxels-in-3d-tiles": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:42:06.413Z",
+      "capturedAt": "2026-11-14T23:31:08.416Z",
       "file": "voxels-in-3d-tiles.png"
     },
     "wall-outline-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:04:01.443Z",
+      "capturedAt": "2026-11-15T18:33:36.274Z",
       "file": "wall-outline-dev.png"
     },
     "wall-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:42:08.320Z",
+      "capturedAt": "2026-11-15T18:33:30.296Z",
       "file": "wall-dev.png"
     },
     "washington-dc-2017": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:04:08.859Z",
+      "capturedAt": "2026-11-15T18:33:40.601Z",
       "file": "washington-dc-2017.png"
     },
     "web-map-tile-service-with-time": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:42:16.591Z",
+      "capturedAt": "2026-11-14T23:31:31.926Z",
       "file": "web-map-tile-service-with-time.png"
     },
     "web-map-service-wms": {
       "status": "ok",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "RequestErrorEvent",
+        "RequestErrorEvent",
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:42:18.635Z",
+      "capturedAt": "2026-11-14T23:31:30.311Z",
       "file": "web-map-service-wms.png"
     },
     "z-indexing-geometry": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T09:04:13.605Z",
+      "capturedAt": "2026-11-15T18:33:44.979Z",
       "file": "z-indexing-geometry.png"
     },
     "web-map-tile-service-picking": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-13T03:42:20.005Z",
+      "capturedAt": "2026-11-15T20:11:01.353Z",
       "file": "web-map-tile-service-picking.png"
     }
   }

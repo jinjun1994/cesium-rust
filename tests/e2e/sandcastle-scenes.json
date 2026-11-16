@@ -879,7 +879,21 @@
           0.0
         ]
       }
-    ]
+    ],
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          -123.0744619,
+          44.0503706,
+          500.0
+        ],
+        "offset": {
+          "heading": 0.0,
+          "pitch": -0.74,
+          "range": 50.0
+        }
+      }
+    }
   },
   "cardboard": {
     "terrain": true,
@@ -1360,6 +1374,12 @@
         0.016,
         0.059,
         0.2
+      ],
+      "globeBaseColor": [
+        0.008,
+        0.035,
+        0.52,
+        1.0
       ]
     },
     "camera": "default"
@@ -4140,5 +4160,20 @@
   },
   "czml-polygon-interpolating-references": {
     "camera": "default"
+  },
+  "google-earth-enterprise": {
+    "entities": [],
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -122.35,
+          37.5,
+          515000.0
+        ],
+        "heading": 0.0,
+        "pitch": -1.5707963267948966,
+        "roll": 0.0
+      }
+    }
   }
 }
