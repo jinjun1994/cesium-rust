@@ -1457,7 +1457,7 @@
       "lookOffset": {
         "heading": 0.0,
         "pitch": -0.5,
-        "range": 0.0
+        "range": 800.0
       }
     }
   },
@@ -1652,7 +1652,7 @@
       "lookOffset": {
         "heading": 0.0,
         "pitch": -1.5707963,
-        "range": 0.0
+        "range": 800.0
       }
     }
   },
@@ -1971,7 +1971,7 @@
       "lookOffset": {
         "heading": 0.0,
         "pitch": -1.5707963,
-        "range": 0.0
+        "range": 800.0
       }
     }
   },
@@ -3627,9 +3627,28 @@
           0.0,
           0.0,
           1.0
+        ],
+        "headingPitchRoll": [
+          0.0,
+          1.5707963267948966,
+          0.0
         ]
       }
-    ]
+    ],
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          -75.59777,
+          40.03883,
+          800.0
+        ],
+        "offset": {
+          "heading": 1.645486,
+          "pitch": -0.478355,
+          "range": 576.63
+        }
+      }
+    }
   },
   "particle-system-weather": {
     "terrain": true,
