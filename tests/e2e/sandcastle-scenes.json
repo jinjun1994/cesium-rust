@@ -2350,10 +2350,15 @@
         ],
         "shape": {
           "type": "model",
-          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
+          "uri": "/tests/SampleData/models/GroundVehicle/GroundVehicle.glb",
           "scale": 1.0,
           "minimumPixelSize": 128.0
         },
+        "headingPitchRoll": [
+          -1.5707963267948966,
+          0.0,
+          0.0
+        ],
         "color": [
           1.0,
           1.0,

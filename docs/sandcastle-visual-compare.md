@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-16T07:51:42.367Z
+- 生成时间: 2026-11-16T07:57:35.661Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 63 / 309
 - 原版视觉误差 <= 10%: 118 / 309
-- 平均像素差异率 (threshold=0.25): 29.77%
-- 平均 RMSE: 0.2145
+- 平均像素差异率 (threshold=0.25): 29.72%
+- 平均 RMSE: 0.2143
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -229,7 +229,7 @@
 | custom-post-process | variants | passed | 518400 | yes | 3.47% | 0.0814 | [diff](../target/e2e-results/sandcastle-diff/custom-post-process.png) |
 | custom-primitive-dev | variants | passed | 424069 | yes | 22.44% | 0.3568 | [diff](../target/e2e-results/sandcastle-diff/custom-primitive-dev.png) |
 | custom-shaders-3d-tiles | variants | passed | 518282 | yes | 38.16% | 0.2729 | [diff](../target/e2e-results/sandcastle-diff/custom-shaders-3d-tiles.png) |
-| custom-shaders-models | variants | passed | 518400 | yes | 27.90% | 0.1870 | [diff](../target/e2e-results/sandcastle-diff/custom-shaders-models.png) |
+| custom-shaders-models | variants | passed | 515656 | yes | 11.54% | 0.1393 | [diff](../target/e2e-results/sandcastle-diff/custom-shaders-models.png) |
 | custom-shaders-property-textures | variants | passed | 518400 | yes | 18.44% | 0.1990 | [diff](../target/e2e-results/sandcastle-diff/custom-shaders-property-textures.png) |
 | czml-3d-tiles | variants | passed | 518307 | yes | 8.71% | 0.0953 | [diff](../target/e2e-results/sandcastle-diff/czml-3d-tiles.png) |
 | depth-of-field | variants | passed | 518367 | yes | 23.51% | 0.1537 | [diff](../target/e2e-results/sandcastle-diff/depth-of-field.png) |
