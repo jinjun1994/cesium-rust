@@ -241,7 +241,7 @@ fn surface_normal(v:VertexOutput,sample:vec3<f32>)->vec3<f32> {
    out_alpha = mix(near_a, far_a, t) * global.globe_translucency2.y;
   }
  } else {
-  color=(diffuse+specular)*nl*2.0+base.rgb*0.35*ao+emissive;
+  color=(diffuse+specular)*nl*2.0+base.rgb*vec3<f32>(0.09,0.10,0.13)*ao+emissive;
  }
  if object.feature_params.y==v.feature_id {color=mix(color,vec3<f32>(1.0,0.7,0.05),0.7);}
  return vec4<f32>(color*global.viewport_exposure.z,out_alpha);

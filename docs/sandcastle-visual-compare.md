@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-16T09:16:24.617Z
+- 生成时间: 2026-11-16T09:22:23.617Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
-- 原版视觉误差 <= 2%: 70 / 309
-- 原版视觉误差 <= 10%: 135 / 309
-- 平均像素差异率 (threshold=0.25): 28.55%
-- 平均 RMSE: 0.2067
+- 原版视觉误差 <= 2%: 71 / 309
+- 原版视觉误差 <= 10%: 138 / 309
+- 平均像素差异率 (threshold=0.25): 28.45%
+- 平均 RMSE: 0.2062
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -95,14 +95,14 @@
 | callback-property | entities | passed | 491495 | yes | 19.99% | 0.1766 | [diff](../target/e2e-results/sandcastle-diff/callback-property.png) |
 | map-pins | entities | passed | 518149 | yes | 1.85% | 0.0715 | [diff](../target/e2e-results/sandcastle-diff/map-pins.png) |
 | billboards | variants | passed | 107933 | yes | 3.24% | 0.0981 | [diff](../target/e2e-results/sandcastle-diff/billboards.png) |
-| czml-model | czml | passed | 518391 | yes | 9.01% | 0.1331 | [diff](../target/e2e-results/sandcastle-diff/czml-model.png) |
-| czml-model-data-url | czml | passed | 518400 | yes | 17.03% | 0.1229 | [diff](../target/e2e-results/sandcastle-diff/czml-model-data-url.png) |
+| czml-model | czml | passed | 518359 | yes | 5.98% | 0.1013 | [diff](../target/e2e-results/sandcastle-diff/czml-model.png) |
+| czml-model-data-url | czml | passed | 518400 | yes | 1.41% | 0.0654 | [diff](../target/e2e-results/sandcastle-diff/czml-model-data-url.png) |
 | callback-position-property | entities | passed | 518400 | yes | 55.08% | 0.2656 | [diff](../target/e2e-results/sandcastle-diff/callback-position-property.png) |
 | labels | variants | passed | 108093 | yes | 1.75% | 0.0883 | [diff](../target/e2e-results/sandcastle-diff/labels.png) |
-| 3d-models | variants | passed | 517886 | yes | 7.23% | 0.1077 | [diff](../target/e2e-results/sandcastle-diff/3d-models.png) |
+| 3d-models | variants | passed | 517765 | yes | 2.17% | 0.0729 | [diff](../target/e2e-results/sandcastle-diff/3d-models.png) |
 | czml-model-node-transformations | czml | passed | 518343 | yes | 2.19% | 0.0721 | [diff](../target/e2e-results/sandcastle-diff/czml-model-node-transformations.png) |
 | czml-model-articulations | czml | passed | 518400 | yes | 9.14% | 0.1184 | [diff](../target/e2e-results/sandcastle-diff/czml-model-articulations.png) |
-| 3d-models-coloring | variants | passed | 517783 | yes | 11.68% | 0.1229 | [diff](../target/e2e-results/sandcastle-diff/3d-models-coloring.png) |
+| 3d-models-coloring | variants | passed | 517491 | yes | 8.20% | 0.1139 | [diff](../target/e2e-results/sandcastle-diff/3d-models-coloring.png) |
 | 3d-models-dev | variants | passed | 518179 | yes | 15.26% | 0.1545 | [diff](../target/e2e-results/sandcastle-diff/3d-models-dev.png) |
 | labels-dev | variants | passed | 108093 | yes | 1.86% | 0.0917 | [diff](../target/e2e-results/sandcastle-diff/labels-dev.png) |
 | billboards-dev | variants | passed | 108093 | yes | 1.74% | 0.0868 | [diff](../target/e2e-results/sandcastle-diff/billboards-dev.png) |
@@ -133,7 +133,7 @@
 | czml | variants | passed | 108219 | yes | 4.14% | 0.1071 | [diff](../target/e2e-results/sandcastle-diff/czml.png) |
 | multi-part-czml | variants | passed | 518397 | yes | 97.06% | 0.5506 | [diff](../target/e2e-results/sandcastle-diff/multi-part-czml.png) |
 | relative-paths | variants | passed | 4453 | yes | 2.70% | 0.1142 | [diff](../target/e2e-results/sandcastle-diff/relative-paths.png) |
-| time-dynamic-wheels | variants | passed | 35019 | yes | 4.18% | 0.0981 | [diff](../target/e2e-results/sandcastle-diff/time-dynamic-wheels.png) |
+| time-dynamic-wheels | variants | passed | 29189 | yes | 3.86% | 0.0977 | [diff](../target/e2e-results/sandcastle-diff/time-dynamic-wheels.png) |
 | clustering | variants | passed | 109600 | yes | 6.05% | 0.1521 | [diff](../target/e2e-results/sandcastle-diff/clustering.png) |
 | geojson-simplestyle | variants | passed | 108093 | yes | 31.47% | 0.3362 | [diff](../target/e2e-results/sandcastle-diff/geojson-simplestyle.png) |
 | geojson-and-topojson | variants | passed | 278081 | yes | 1.64% | 0.0693 | [diff](../target/e2e-results/sandcastle-diff/geojson-and-topojson.png) |
@@ -214,7 +214,7 @@
 | arcgis-tiled-elevation-terrain | variants | passed | 108093 | yes | 1.23% | 0.0781 | [diff](../target/e2e-results/sandcastle-diff/arcgis-tiled-elevation-terrain.png) |
 | arcticdem | variants | passed | 518396 | yes | 46.63% | 0.2948 | [diff](../target/e2e-results/sandcastle-diff/arcticdem.png) |
 | cesium-inspector | variants | passed | 107933 | yes | 2.42% | 0.1149 | [diff](../target/e2e-results/sandcastle-diff/cesium-inspector.png) |
-| cesium-osm-buildings | variants | passed | 518304 | yes | 10.40% | 0.1442 | [diff](../target/e2e-results/sandcastle-diff/cesium-osm-buildings.png) |
+| cesium-osm-buildings | variants | passed | 518326 | yes | 6.67% | 0.1113 | [diff](../target/e2e-results/sandcastle-diff/cesium-osm-buildings.png) |
 | cesium-world-terrain | variants | passed | 499003 | yes | 20.66% | 0.1819 | [diff](../target/e2e-results/sandcastle-diff/cesium-world-terrain.png) |
 | clamp-to-3d-model | variants | passed | 505651 | yes | 1.34% | 0.0876 | [diff](../target/e2e-results/sandcastle-diff/clamp-to-3d-model.png) |
 | classification | variants | passed | 518400 | yes | 63.26% | 0.4264 | [diff](../target/e2e-results/sandcastle-diff/classification.png) |
@@ -229,7 +229,7 @@
 | custom-post-process | variants | passed | 518400 | yes | 3.47% | 0.0814 | [diff](../target/e2e-results/sandcastle-diff/custom-post-process.png) |
 | custom-primitive-dev | variants | passed | 424069 | yes | 22.44% | 0.3568 | [diff](../target/e2e-results/sandcastle-diff/custom-primitive-dev.png) |
 | custom-shaders-3d-tiles | variants | passed | 518282 | yes | 38.16% | 0.2729 | [diff](../target/e2e-results/sandcastle-diff/custom-shaders-3d-tiles.png) |
-| custom-shaders-models | variants | passed | 515656 | yes | 11.54% | 0.1393 | [diff](../target/e2e-results/sandcastle-diff/custom-shaders-models.png) |
+| custom-shaders-models | variants | passed | 510826 | yes | 11.69% | 0.1691 | [diff](../target/e2e-results/sandcastle-diff/custom-shaders-models.png) |
 | custom-shaders-property-textures | variants | passed | 518400 | yes | 18.44% | 0.1990 | [diff](../target/e2e-results/sandcastle-diff/custom-shaders-property-textures.png) |
 | czml-3d-tiles | variants | passed | 518307 | yes | 8.71% | 0.0953 | [diff](../target/e2e-results/sandcastle-diff/czml-3d-tiles.png) |
 | depth-of-field | variants | passed | 518367 | yes | 23.51% | 0.1537 | [diff](../target/e2e-results/sandcastle-diff/depth-of-field.png) |
