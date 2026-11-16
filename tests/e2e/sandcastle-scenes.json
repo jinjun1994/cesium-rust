@@ -1269,6 +1269,9 @@
   },
   "atmosphere": {
     "terrain": true,
+    "globe": {
+      "enableLighting": true
+    },
     "camera": "default"
   },
   "fog-post-process": {

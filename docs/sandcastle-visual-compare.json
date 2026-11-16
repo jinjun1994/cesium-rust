@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-16T10:06:41.157Z",
+  "generatedAt": "2026-11-16T10:16:28.972Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
   "refMatchedWithin2Pct": 71,
-  "refMatchedWithin10Pct": 142,
-  "avgDiffPixelRatio": 0.2828309535938314,
-  "avgRmse": 0.20587551462659998,
+  "refMatchedWithin10Pct": 143,
+  "avgDiffPixelRatio": 0.2827429307003878,
+  "avgRmse": 0.2058595756821543,
   "cases": [
     {
       "id": "box",
@@ -1784,9 +1784,9 @@
       "rustStatus": "passed",
       "hasReference": true,
       "visiblePixels": 107933,
-      "diffPixelRatio": 0.12699074074074074,
-      "mae": 0.09125482631308159,
-      "rmse": 0.17563739134737058,
+      "diffPixelRatio": 0.09979166666666667,
+      "mae": 0.08413996812708209,
+      "rmse": 0.1707122575136527,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/atmosphere.png",
       "error": null
     },

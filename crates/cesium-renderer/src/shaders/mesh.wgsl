@@ -221,6 +221,11 @@ fn surface_normal(v:VertexOutput,sample:vec3<f32>)->vec3<f32> {
    srgb = pow(clamp(srgb, vec3<f32>(0.0), vec3<f32>(1.0)), vec3<f32>(1.0 / gamma_v));
    globe_rgb = pow(clamp(srgb, vec3<f32>(0.0), vec3<f32>(1.0)), vec3<f32>(2.2));
   }
+  if global.globe_imagery_adj2.y > 0.5 {
+   let sun_dot = dot(normalize(n), normalize(global.sun_direction_eye.xyz));
+   let light = smoothstep(-0.08, 0.25, sun_dot);
+   globe_rgb = globe_rgb * mix(0.03, 1.25, light) + vec3<f32>(0.02, 0.06, 0.14) * light;
+  }
   let fresnel=1.0-nv;
   let dist=length(v.eye_position);
   let space_t=smoothstep(6000000.0,16000000.0,dist);
