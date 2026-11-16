@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-16T08:22:17.562Z
+- 生成时间: 2026-11-16T08:29:09.372Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 63 / 309
-- 原版视觉误差 <= 10%: 118 / 309
-- 平均像素差异率 (threshold=0.25): 29.53%
-- 平均 RMSE: 0.2139
+- 原版视觉误差 <= 10%: 120 / 309
+- 平均像素差异率 (threshold=0.25): 29.37%
+- 平均 RMSE: 0.2132
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -133,7 +133,7 @@
 | czml | variants | passed | 108219 | yes | 4.14% | 0.1071 | [diff](../target/e2e-results/sandcastle-diff/czml.png) |
 | multi-part-czml | variants | passed | 518397 | yes | 97.06% | 0.5506 | [diff](../target/e2e-results/sandcastle-diff/multi-part-czml.png) |
 | relative-paths | variants | passed | 4453 | yes | 2.70% | 0.1142 | [diff](../target/e2e-results/sandcastle-diff/relative-paths.png) |
-| time-dynamic-wheels | variants | passed | 186545 | yes | 27.85% | 0.2049 | [diff](../target/e2e-results/sandcastle-diff/time-dynamic-wheels.png) |
+| time-dynamic-wheels | variants | passed | 35019 | yes | 4.18% | 0.0981 | [diff](../target/e2e-results/sandcastle-diff/time-dynamic-wheels.png) |
 | clustering | variants | passed | 109600 | yes | 6.05% | 0.1521 | [diff](../target/e2e-results/sandcastle-diff/clustering.png) |
 | geojson-simplestyle | variants | passed | 108093 | yes | 31.47% | 0.3362 | [diff](../target/e2e-results/sandcastle-diff/geojson-simplestyle.png) |
 | geojson-and-topojson | variants | passed | 278081 | yes | 1.64% | 0.0693 | [diff](../target/e2e-results/sandcastle-diff/geojson-and-topojson.png) |
@@ -287,7 +287,7 @@
 | per-feature-post-processing | variants | passed | 361983 | yes | 28.69% | 0.2191 | [diff](../target/e2e-results/sandcastle-diff/per-feature-post-processing.png) |
 | physically-based-materials | variants | passed | 518276 | yes | 12.19% | 0.1831 | [diff](../target/e2e-results/sandcastle-diff/physically-based-materials.png) |
 | pick-from-ray-dev | variants | passed | 518349 | yes | 70.86% | 0.3644 | [diff](../target/e2e-results/sandcastle-diff/pick-from-ray-dev.png) |
-| picking-dev | variants | passed | 503251 | yes | 20.44% | 0.1881 | [diff](../target/e2e-results/sandcastle-diff/picking-dev.png) |
+| picking-dev | variants | passed | 108093 | yes | 3.01% | 0.0919 | [diff](../target/e2e-results/sandcastle-diff/picking-dev.png) |
 | polylines-on-3d-tiles | variants | passed | 518400 | yes | 46.57% | 0.1961 | [diff](../target/e2e-results/sandcastle-diff/polylines-on-3d-tiles.png) |
 | post-processing | variants | passed | 518400 | yes | 98.70% | 0.7559 | [diff](../target/e2e-results/sandcastle-diff/post-processing.png) |
 | procedural-terrain | variants | passed | 518400 | yes | 79.65% | 0.4904 | [diff](../target/e2e-results/sandcastle-diff/procedural-terrain.png) |
@@ -316,7 +316,7 @@
 | voxel-picking | variants | passed | 516164 | yes | 89.67% | 0.3665 | [diff](../target/e2e-results/sandcastle-diff/voxel-picking.png) |
 | voxels | variants | passed | 508297 | yes | 83.62% | 0.3375 | [diff](../target/e2e-results/sandcastle-diff/voxels.png) |
 | voxels-in-3d-tiles | variants | passed | 517576 | yes | 85.49% | 0.4044 | [diff](../target/e2e-results/sandcastle-diff/voxels-in-3d-tiles.png) |
-| washington-dc-2017 | variants | passed | 518400 | yes | 20.94% | 0.1678 | [diff](../target/e2e-results/sandcastle-diff/washington-dc-2017.png) |
+| washington-dc-2017 | variants | passed | 518177 | yes | 14.75% | 0.1565 | [diff](../target/e2e-results/sandcastle-diff/washington-dc-2017.png) |
 | web-map-service-wms | variants | passed | 495144 | yes | 97.93% | 0.3290 | [diff](../target/e2e-results/sandcastle-diff/web-map-service-wms.png) |
 | web-map-tile-service-picking | variants | passed | 487072 | yes | 23.68% | 0.3753 | [diff](../target/e2e-results/sandcastle-diff/web-map-tile-service-picking.png) |
 | web-map-tile-service-with-time | variants | passed | 509939 | yes | 92.32% | 0.3986 | [diff](../target/e2e-results/sandcastle-diff/web-map-tile-service-with-time.png) |

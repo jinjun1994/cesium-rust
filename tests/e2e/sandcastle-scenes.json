@@ -954,7 +954,7 @@
         "positionDegrees": [
           -123.0744619,
           44.0503706,
-          0.0
+          5.5
         ],
         "shape": {
           "type": "model",
@@ -984,12 +984,12 @@
     "camera": {
       "setView": {
         "destinationDegrees": [
-          -123.07458,
-          44.05031,
-          1.0
+          -123.07462,
+          44.05030,
+          2.0
         ],
-        "heading": 1.05,
-        "pitch": 0.14,
+        "heading": 1.12,
+        "pitch": 0.32,
         "roll": 0.0
       }
     }
@@ -3878,19 +3878,48 @@
     }
   },
   "picking-dev": {
-    "terrain": true,
-    "tileset": {
-      "url": "/tests/SampleData/Cesium3DTiles/Tilesets/Tileset/tileset.json"
-    },
+    "entities": [
+      {
+        "id": "picking-dev-billboard",
+        "name": "picking-dev",
+        "positionDegrees": [
+          -75.59777,
+          40.03883,
+          0.0
+        ],
+        "shape": {
+          "type": "billboard",
+          "image": "/tests/sandcastle/full/Cesium_Logo_overlay.png"
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "camera": "default"
+  },
+  "washington-dc-2017": {
+    "entities": [],
     "camera": {
       "setView": {
         "destinationDegrees": [
-          0.00018505501159904472,
-          -0.0007576417408323802,
-          4559.763353613205
+          -77.0365,
+          38.8977,
+          28000.0
         ],
-        "heading": 1.5721281609366584,
-        "pitch": -1.5705651686396827,
+        "heading": 0.0,
+        "pitch": -1.5707963267948966,
         "roll": 0.0
       }
     }
