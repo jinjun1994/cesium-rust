@@ -1,19 +1,19 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-17T07:54:51.758Z
+- 生成时间: 2026-11-17T08:05:01.109Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 77 / 309
 - 原版视觉误差 <= 10%: 162 / 309
-- 平均像素差异率 (threshold=0.25): 23.96%
+- 平均像素差异率 (threshold=0.25): 23.94%
 - 平均 RMSE: 0.1890
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
-| box | entities | passed | 404727 | yes | 1.66% | 0.0474 | [diff](../target/e2e-results/sandcastle-diff/box.png) |
+| box | entities | passed | 405109 | yes | 1.68% | 0.0557 | [diff](../target/e2e-results/sandcastle-diff/box.png) |
 | cylinders-and-cones | entities | passed | 500982 | yes | 9.68% | 0.1361 | [diff](../target/e2e-results/sandcastle-diff/cylinders-and-cones.png) |
-| plane | entities | passed | 426858 | yes | 20.92% | 0.1941 | [diff](../target/e2e-results/sandcastle-diff/plane.png) |
+| plane | entities | passed | 426907 | yes | 20.57% | 0.1927 | [diff](../target/e2e-results/sandcastle-diff/plane.png) |
 | spheres-and-ellipsoids | entities | passed | 430895 | yes | 63.83% | 0.3214 | [diff](../target/e2e-results/sandcastle-diff/spheres-and-ellipsoids.png) |
 | czml-spheres-and-ellipsoids | czml | passed | 415520 | yes | 2.31% | 0.0548 | [diff](../target/e2e-results/sandcastle-diff/czml-spheres-and-ellipsoids.png) |
 | czml-cones-and-cylinders | czml | passed | 499199 | yes | 6.55% | 0.1127 | [diff](../target/e2e-results/sandcastle-diff/czml-cones-and-cylinders.png) |
@@ -149,7 +149,7 @@
 | shadows | variants | passed | 518382 | yes | 55.96% | 0.3496 | [diff](../target/e2e-results/sandcastle-diff/shadows.png) |
 | atmosphere | variants | passed | 107933 | yes | 9.98% | 0.1707 | [diff](../target/e2e-results/sandcastle-diff/atmosphere.png) |
 | fog-post-process | variants | passed | 49603 | yes | 45.25% | 0.3227 | [diff](../target/e2e-results/sandcastle-diff/fog-post-process.png) |
-| globe-materials | variants | passed | 518400 | yes | 15.50% | 0.1739 | [diff](../target/e2e-results/sandcastle-diff/globe-materials.png) |
+| globe-materials | variants | passed | 518400 | yes | 11.84% | 0.1652 | [diff](../target/e2e-results/sandcastle-diff/globe-materials.png) |
 | lighting | variants | passed | 518381 | yes | 48.65% | 0.2798 | [diff](../target/e2e-results/sandcastle-diff/lighting.png) |
 | fog | variants | passed | 518390 | yes | 44.71% | 0.2888 | [diff](../target/e2e-results/sandcastle-diff/fog.png) |
 | cloud-parameters | variants | passed | 518398 | yes | 36.14% | 0.2970 | [diff](../target/e2e-results/sandcastle-diff/cloud-parameters.png) |

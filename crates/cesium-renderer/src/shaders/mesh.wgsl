@@ -230,7 +230,7 @@ fn surface_normal(v:VertexOutput,sample:vec3<f32>)->vec3<f32> {
    let h_m = (length(p_ell) - 1.0) * 6371000.0;
    var ramp = vec3<f32>(1.0);
    if global.globe_imagery_adj2.z < 1.5 {
-    let t = clamp((h_m + 414.0) / 9191.0, 0.0, 1.0);
+    let t = clamp((h_m + 414.0) / 9191.0, 0.045, 1.0);
     if t < 0.045 {
      ramp = mix(vec3<f32>(0.0, 0.0, 0.0), vec3<f32>(0.153, 0.278, 0.878), t / 0.045);
     } else if t < 0.10 {
