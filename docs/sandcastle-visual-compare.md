@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-17T02:10:35.395Z
+- 生成时间: 2026-11-17T02:15:37.344Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 73 / 309
 - 原版视觉误差 <= 10%: 148 / 309
-- 平均像素差异率 (threshold=0.25): 26.35%
-- 平均 RMSE: 0.1970
+- 平均像素差异率 (threshold=0.25): 26.24%
+- 平均 RMSE: 0.1969
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -141,7 +141,7 @@
 | gpx | variants | passed | 518394 | yes | 26.82% | 0.1862 | [diff](../target/e2e-results/sandcastle-diff/gpx.png) |
 | kml-tours | variants | passed | 108282 | yes | 1.39% | 0.0814 | [diff](../target/e2e-results/sandcastle-diff/kml-tours.png) |
 | export-kml | variants | passed | 108353 | yes | 4.46% | 0.1073 | [diff](../target/e2e-results/sandcastle-diff/export-kml.png) |
-| ground-polyline-material-dev | variants | passed | 515488 | yes | 52.21% | 0.2778 | [diff](../target/e2e-results/sandcastle-diff/ground-polyline-material-dev.png) |
+| ground-polyline-material-dev | variants | passed | 513210 | yes | 51.56% | 0.2847 | [diff](../target/e2e-results/sandcastle-diff/ground-polyline-material-dev.png) |
 | drawing-on-terrain | variants | passed | 513043 | yes | 50.07% | 0.2702 | [diff](../target/e2e-results/sandcastle-diff/drawing-on-terrain.png) |
 | rotatable-2d-map | variants | passed | 74518 | yes | 13.89% | 0.1927 | [diff](../target/e2e-results/sandcastle-diff/rotatable-2d-map.png) |
 | polylines-on-terrain-dev | variants | passed | 518370 | yes | 43.79% | 0.2507 | [diff](../target/e2e-results/sandcastle-diff/polylines-on-terrain-dev.png) |
@@ -268,7 +268,7 @@
 | japan-buildings | variants | passed | 518217 | yes | 55.15% | 0.3586 | [diff](../target/e2e-results/sandcastle-diff/japan-buildings.png) |
 | khr-mesh-primitive-restart-dev | variants | passed | 17096 | yes | 7.77% | 0.1572 | [diff](../target/e2e-results/sandcastle-diff/khr-mesh-primitive-restart-dev.png) |
 | lensflare | variants | passed | 17580 | yes | 4.12% | 0.1114 | [diff](../target/e2e-results/sandcastle-diff/lensflare.png) |
-| many-clipping-planes-dev | variants | passed | 518400 | yes | 51.48% | 0.2361 | [diff](../target/e2e-results/sandcastle-diff/many-clipping-planes-dev.png) |
+| many-clipping-planes-dev | variants | passed | 518319 | yes | 18.77% | 0.1914 | [diff](../target/e2e-results/sandcastle-diff/many-clipping-planes-dev.png) |
 | mars | variants | passed | 518317 | yes | 63.85% | 0.3248 | [diff](../target/e2e-results/sandcastle-diff/mars.png) |
 | material-with-custom-glsl | variants | passed | 518373 | yes | 83.04% | 0.3811 | [diff](../target/e2e-results/sandcastle-diff/material-with-custom-glsl.png) |
 | montreal-point-cloud | variants | passed | 518192 | yes | 45.52% | 0.2717 | [diff](../target/e2e-results/sandcastle-diff/montreal-point-cloud.png) |

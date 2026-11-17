@@ -3353,8 +3353,43 @@
   },
   "many-clipping-planes-dev": {
     "terrain": true,
-    "tileset": {
-      "url": "/tests/SampleData/Cesium3DTiles/Instanced/InstancedOrientation/tileset.json"
+    "entities": [
+      {
+        "id": "many-clipping-planes-dev-model",
+        "name": "many-clipping-planes-dev",
+        "positionDegrees": [
+          -123.0744619,
+          44.0503706,
+          300.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumAir/Cesium_Air.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "camera": {
+      "lookOffset": {
+        "heading": 0.0,
+        "pitch": -1.35,
+        "range": 45.0
+      }
     }
   },
   "mars": {

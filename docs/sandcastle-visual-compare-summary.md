@@ -55,16 +55,16 @@
 4. **阶段 D（后处理、粒子系统、阴影与自定义着色器）**：
    - 补齐 Bloom、Fog、Shadows、ParticleSystem、CustomShader / Material 等渲染通道并逐项复测。
 
-## 5. 增量对齐进度与修正详情（截至 Stage D.62）
+## 5. 增量对齐进度与修正详情（截至 Stage D.63）
 
 基于默认 Cesium Ion Token（`eyJhbGciOiJIUzI1NiIs...`）与增量测试工作流（`SANDCASTLE_IDS` / `SANDCASTLE_MIN_DIFF` / `SANDCASTLE_MAX_DIFF` 单批 5–15 秒自动合并至 [sandcastle-visual-compare.json](sandcastle-visual-compare.json) 与 [sandcastle-visual-compare.md](sandcastle-visual-compare.md)），全量 309 个 Sandcastle 案例视觉对齐已取得以下阶段性成果：
 
 ### 5.1 整体指标对比
 
-| 指标 | 首轮基准（2026-11-13） | 当前状态（Stage D.62） | 变化 |
+| 指标 | 首轮基准（2026-11-13） | 当前状态（Stage D.63） | 变化 |
 | --- | --- | --- | --- |
 | 差异率 <= 10% 案例数 | **62 / 309** | **148 / 309** | **+86** |
-| 全量平均差异像素率 | **45.34%** | **26.35%** | **-18.99%** |
+| 全量平均差异像素率 | **45.34%** | **26.24%** | **-19.10%** |
 | 测试稳定性（无报错非空） | 309 / 309 | 309 / 309 | 保持 100% |
 
 ### 5.2 近期核心实现与修正详情（Stage D.35 – D.61）
@@ -81,7 +81,7 @@
    - **多实体 `BoundingSphere::from_bounding_spheres` 聚焦（Stage D.36 `8848a1c`、D.46 `40b4d43`、D.47 `859e34a`）**：在 `crates/cesium-viewer/src/entity_framing.rs` 改为逐实体计算包围球后合并，单批新增 14 个 `<= 10%` 达标案例（`czml-colors` **`0.78%`**、`czml-polyline` **`0.92%`**、`wall` **`0.97%`**、`polyline` **`1.10%`**、`box`/`czml-box` **`1.66%`**、`z-indexing-geometry` **`1.90%`**、`czml-rectangle` **`2.07%`**、`czml-spheres-and-ellipsoids` **`2.31%`**、`polygon` **`2.37%`**、`polyline-dash` **`2.91%`**、`rectangle` **`3.20%`**、`czml-cones-and-cylinders` **`6.55%`**、`czml-corridor` **`9.58%`**）。
 3. **测试基础设施与场景配置对齐**
    - **增量差异区间过滤（Stage D.38 `7e80906`）**：`tests/e2e/sandcastle-compare.spec.cjs` 与 `sandcastle-teardown.cjs` 支持 `SANDCASTLE_MIN_DIFF` / `SANDCASTLE_MAX_DIFF` / `SANDCASTLE_IDS` 增量过滤并自动合并报告，避免每次修改后重跑 309 个案例。
-   - **场景实体与相机补齐（Stage D.39 – D.44、D.48、D.54 – D.62）**：在 `tests/e2e/sandcastle-scenes.json` 与 `sandcastle-harness.html` 对齐模型资产、粒子分支与相机参数（`picking-dev` **`3.01%`**、`time-dynamic-wheels` **`3.86%`**、`per-feature-post-processing` **`3.52%`**、`camera` **`1.50%`**、`post-processing` **`7.58%`**、`terrain-performance-dev` **`2.06%`**、`3d-tiles-picking-dev` **`2.60%`**、`timeline` **`14.08%`**、`procedural-terrain` **`17.44%`**、`3d-tiles-compare` **`36.74%`**、`localtofixedframe` **`34.27%`**、`bing-maps-labels-only` **`23.67%`**、`high-dynamic-range` **`45.67%`**、`lighting` **`48.65%`**）。
+   - **场景实体与相机补齐（Stage D.39 – D.44、D.48、D.54 – D.63）**：在 `tests/e2e/sandcastle-scenes.json` 与 `sandcastle-harness.html` 对齐模型资产、粒子分支与相机参数（`picking-dev` **`3.01%`**、`time-dynamic-wheels` **`3.86%`**、`per-feature-post-processing` **`3.52%`**、`camera` **`1.50%`**、`post-processing` **`7.58%`**、`terrain-performance-dev` **`2.06%`**、`3d-tiles-picking-dev` **`2.60%`**、`timeline` **`14.08%`**、`procedural-terrain` **`17.44%`**、`many-clipping-planes-dev` **`18.77%`**、`3d-tiles-compare` **`36.74%`**、`localtofixedframe` **`34.27%`**、`bing-maps-labels-only` **`23.67%`**、`high-dynamic-range` **`45.67%`**、`lighting` **`48.65%`**）。
 
 ### 5.3 尚余未达标案例（161 / 309）主要分类
 
