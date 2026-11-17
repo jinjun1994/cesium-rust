@@ -312,6 +312,7 @@ pub mod scene;
 pub mod scene_transforms;
 pub mod shadow_map;
 pub mod shadow_map_shader;
+pub mod glsl_to_wgsl;
 pub mod shadow_volume_appearance;
 pub mod single_tile_imagery_provider;
 pub mod sky_atmosphere;
@@ -1455,6 +1456,9 @@ pub struct Renderer {
     color_sampler: wgpu::Sampler,
     tile_sampler: wgpu::Sampler,
     pipeline_cache: PipelineCache,
+    pipeline_layout: wgpu::PipelineLayout,
+    custom_shaders: std::collections::HashMap<u64, wgpu::RenderPipeline>,
+    active_custom_shader: Option<u64>,
     sky_pipeline: wgpu::RenderPipeline,
     pub post_process: PostProcessConfig,
     pub globe_render: GlobeRenderConfig,
@@ -1893,6 +1897,9 @@ impl Renderer {
             color_sampler,
             tile_sampler,
             pipeline_cache,
+            pipeline_layout: layout,
+            custom_shaders: std::collections::HashMap::new(),
+            active_custom_shader: None,
             sky_pipeline,
             post_process: PostProcessConfig::default(),
             globe_render: GlobeRenderConfig::default(),
@@ -1912,6 +1919,67 @@ impl Renderer {
         })
     }
 
+    pub fn set_custom_shader(&mut self, glsl: Option<&str>) -> Result<(), RenderError> {
+        let Some(src) = glsl else {
+            self.active_custom_shader = None;
+            self.render_dirty = true;
+            return Ok(());
+        };
+        let key = glsl_to_wgsl::shader_key(src);
+        if !self.custom_shaders.contains_key(&key) {
+            let wgsl = glsl_to_wgsl::transpile_fragment_glsl(src).map_err(RenderError)?;
+            let module = self.device.create_shader_module(wgpu::ShaderModuleDescriptor {
+                label: Some("custom glsl shader"),
+                source: wgpu::ShaderSource::Wgsl(wgsl.into()),
+            });
+            let attrs = wgpu::vertex_attr_array![
+                0 => Float32x3, 1 => Float32x3, 2 => Float32x2, 3 => Uint32,
+                4 => Float32x2, 5 => Float32x4, 6 => Float32x4
+            ];
+            let pipeline = self.device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
+                label: Some("custom glsl pipeline"),
+                layout: Some(&self.pipeline_layout),
+                vertex: wgpu::VertexState {
+                    module: &module,
+                    entry_point: Some("vs_main"),
+                    compilation_options: Default::default(),
+                    buffers: &[Some(wgpu::VertexBufferLayout {
+                        array_stride: std::mem::size_of::<cesium_formats::Vertex>() as u64,
+                        step_mode: wgpu::VertexStepMode::Vertex,
+                        attributes: &attrs,
+                    })],
+                },
+                fragment: Some(wgpu::FragmentState {
+                    module: &module,
+                    entry_point: Some("fs_custom"),
+                    compilation_options: Default::default(),
+                    targets: &[Some(wgpu::ColorTargetState {
+                        format: self.format,
+                        blend: Some(wgpu::BlendState::ALPHA_BLENDING),
+                        write_mask: wgpu::ColorWrites::ALL,
+                    })],
+                }),
+                primitive: wgpu::PrimitiveState {
+                    cull_mode: Some(wgpu::Face::Back),
+                    ..Default::default()
+                },
+                depth_stencil: Some(wgpu::DepthStencilState {
+                    format: wgpu::TextureFormat::Depth32Float,
+                    depth_write_enabled: Some(true),
+                    depth_compare: Some(wgpu::CompareFunction::GreaterEqual),
+                    stencil: Default::default(),
+                    bias: Default::default(),
+                }),
+                multisample: Default::default(),
+                multiview_mask: None,
+                cache: None,
+            });
+            self.custom_shaders.insert(key, pipeline);
+        }
+        self.active_custom_shader = Some(key);
+        self.render_dirty = true;
+        Ok(())
+    }
     pub fn check_health(&mut self) -> Result<(), RenderError> {
         self.device_context
             .poll_health()
@@ -2914,7 +2982,13 @@ impl Renderer {
                     && !m.line
                     && !m.point,
             };
-            if let Some(pipeline) = self.pipeline_cache.get(&key) {
+            if !pick && !m.earth && !m.line && !m.point && !m.screen {
+                if let Some(cp) = self.active_custom_shader.and_then(|k| self.custom_shaders.get(&k)) {
+                    pass.set_pipeline(cp);
+                } else if let Some(pipeline) = self.pipeline_cache.get(&key) {
+                    pass.set_pipeline(pipeline);
+                }
+            } else if let Some(pipeline) = self.pipeline_cache.get(&key) {
                 pass.set_pipeline(pipeline);
             }
             let (page_idx, offset) = self.paged_uniforms.slot_location(i);

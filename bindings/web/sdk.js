@@ -301,6 +301,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     setParticleSystems(specs) { if(!destroyed) viewer.setParticleSystems(specs ? JSON.stringify(specs) : null); },
     setSceneMode(mode) { if(!destroyed) viewer.setSceneMode(mode); },
     setOrthographic(opt) { if(!destroyed) viewer.setOrthographic(typeof opt === 'number' ? opt : (opt ? -1 : 0)); },
+    setCustomShader(glsl) { if(!destroyed) viewer.setCustomShader(glsl || null); },
     setView2D(lon, lat, height, heading = 0) { if(!destroyed) viewer.setView2D(lon, lat, height, heading); },
     zoom(delta) { if(!destroyed)viewer.zoom(delta); },
     resetView() { if(!destroyed)viewer.focusGlobe(); },

@@ -547,6 +547,16 @@ impl WebViewer {
             }
         }
     }
+    #[wasm_bindgen(js_name=setCustomShader)]
+    pub fn set_custom_shader(&mut self, glsl: Option<String>) -> Result<(), JsValue> {
+        let r = self
+            .running
+            .as_mut()
+            .ok_or_else(|| js("viewer destroyed"))?;
+        r.renderer.set_custom_shader(glsl.as_deref()).map_err(js)?;
+        r.scene.request_render();
+        Ok(())
+    }
     #[wasm_bindgen(js_name=setOrthographic)]
     pub fn set_orthographic(&mut self, half_height: f64) -> Result<(), JsValue> {
         let r = self

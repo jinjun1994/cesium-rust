@@ -116,6 +116,7 @@ window.runSandcastleCase = async (id) => {
   viewer.setParticleSystems(null);
   viewer.setSceneMode('3D');
   viewer.setOrthographic(false);
+  viewer.setCustomShader(null);
   viewer.resolutionScale = 1;
   viewer.useBrowserRecommendedResolution = false;
   viewer.setClock({ startTime: 0, stopTime: 60, currentTime: 0, multiplier: 1, range: 'LOOP_STOP', shouldAnimate: false });
@@ -218,6 +219,9 @@ window.runSandcastleCase = async (id) => {
   }
   if (override?.orthographic) {
     viewer.setOrthographic(override.orthographic);
+  }
+  if (override?.customShader) {
+    viewer.setCustomShader(override.customShader);
   }
   if (override?.uiHtml) {
     toolbar.innerHTML = override.uiHtml;
