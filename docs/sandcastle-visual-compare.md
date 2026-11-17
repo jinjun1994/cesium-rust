@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-17T02:53:53.235Z
+- 生成时间: 2026-11-17T02:58:46.111Z
 - 测试案例数: 309
-- Rust WebGPU 渲染成功: 308 / 309
-- 已有原版 CesiumJS 基准图: 308
-- 原版视觉误差 <= 2%: 74 / 308
-- 原版视觉误差 <= 10%: 150 / 308
-- 平均像素差异率 (threshold=0.25): 25.07%
-- 平均 RMSE: 0.1935
+- Rust WebGPU 渲染成功: 309 / 309
+- 已有原版 CesiumJS 基准图: 309
+- 原版视觉误差 <= 2%: 75 / 309
+- 原版视觉误差 <= 10%: 151 / 309
+- 平均像素差异率 (threshold=0.25): 24.87%
+- 平均 RMSE: 0.1927
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -191,7 +191,7 @@
 | 3d-tiles-interactivity | variants | passed | 518355 | yes | 24.03% | 0.1972 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-interactivity.png) |
 | 3d-tiles-interior | variants | passed | 517612 | yes | 57.00% | 0.3938 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-interior.png) |
 | 3d-tiles-nga-gpm-visualization | variants | passed | 518250 | yes | 66.76% | 0.2998 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-nga-gpm-visualization.png) |
-| 3d-tiles-performance-testing-dev | variants | passed | 518249 | yes | 88.95% | 0.4029 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-performance-testing-dev.png) |
+| 3d-tiles-performance-testing-dev | variants | passed | 108093 | yes | 1.57% | 0.0891 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-performance-testing-dev.png) |
 | 3d-tiles-photogrammetry | variants | passed | 518266 | yes | 38.60% | 0.2133 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-photogrammetry.png) |
 | 3d-tiles-photogrammetry-classification | variants | passed | 518266 | yes | 41.27% | 0.2159 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-photogrammetry-classification.png) |
 | 3d-tiles-picking-dev | variants | passed | 108093 | yes | 2.60% | 0.0756 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-picking-dev.png) |
@@ -272,7 +272,7 @@
 | mars | variants | passed | 518317 | yes | 63.85% | 0.3248 | [diff](../target/e2e-results/sandcastle-diff/mars.png) |
 | material-with-custom-glsl | variants | passed | 518373 | yes | 83.04% | 0.3811 | [diff](../target/e2e-results/sandcastle-diff/material-with-custom-glsl.png) |
 | montreal-point-cloud | variants | passed | 518192 | yes | 45.52% | 0.2717 | [diff](../target/e2e-results/sandcastle-diff/montreal-point-cloud.png) |
-| moon | variants | passed | 517917 | yes | 82.20% | 0.3846 | [diff](../target/e2e-results/sandcastle-diff/moon.png) |
+| moon | variants | passed | 487328 | yes | 41.39% | 0.2546 | [diff](../target/e2e-results/sandcastle-diff/moon.png) |
 | msaa | variants | passed | 518257 | yes | 28.98% | 0.2309 | [diff](../target/e2e-results/sandcastle-diff/msaa.png) |
 | multifrustum-snapping-dev | variants | passed | 518399 | yes | 76.04% | 0.4250 | [diff](../target/e2e-results/sandcastle-diff/multifrustum-snapping-dev.png) |
 | multiple-shadows-dev | variants | passed | 518345 | yes | 68.81% | 0.4029 | [diff](../target/e2e-results/sandcastle-diff/multiple-shadows-dev.png) |
@@ -308,7 +308,7 @@
 | terrain-tweaks-dev | variants | passed | 108093 | yes | 1.85% | 0.0965 | [diff](../target/e2e-results/sandcastle-diff/terrain-tweaks-dev.png) |
 | time-dynamic-point-cloud | variants | passed | 518278 | yes | 0.88% | 0.0429 | [diff](../target/e2e-results/sandcastle-diff/time-dynamic-point-cloud.png) |
 | timeline | variants | passed | 108093 | yes | 14.08% | 0.2212 | [diff](../target/e2e-results/sandcastle-diff/timeline.png) |
-| underground-color | variants | failed | 0 | no | - | - | - |
+| underground-color | variants | passed | 518269 | yes | 90.16% | 0.3717 | [diff](../target/e2e-results/sandcastle-diff/underground-color.png) |
 | vector-3d-tiles | variants | passed | 517946 | yes | 41.97% | 0.2438 | [diff](../target/e2e-results/sandcastle-diff/vector-3d-tiles.png) |
 | video | variants | passed | 518399 | yes | 60.64% | 0.4120 | [diff](../target/e2e-results/sandcastle-diff/video.png) |
 | viewerless | variants | passed | 108093 | yes | 87.52% | 0.6594 | [diff](../target/e2e-results/sandcastle-diff/viewerless.png) |

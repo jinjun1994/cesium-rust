@@ -2049,7 +2049,8 @@
   "3d-tiles-performance-testing-dev": {
     "tileset": {
       "ionAssetId": 75343
-    }
+    },
+    "camera": "default"
   },
   "3d-tiles-photogrammetry": {
     "terrain": true,
