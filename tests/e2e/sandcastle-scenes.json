@@ -1791,7 +1791,8 @@
         "pitch": -0.2206998858596192,
         "roll": 6.280340554587955
       }
-    }
+    },
+    "uiHtml": "\n<table style=\"border-spacing:4px;font-size:9pt\">\n  <tr><td>Background Transparency</td><td><input type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0.5\" style=\"width:90px\"></td></tr>\n  <tr><td>Band Transparency</td><td><input type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0.5\" style=\"width:90px\"></td></tr>\n  <tr><td>Band Thickness</td><td><input type=\"range\" min=\"10\" max=\"1000\" value=\"100\" style=\"width:90px\"></td></tr>\n  <tr><td>Band 1 Position</td><td><input type=\"range\" min=\"4000\" max=\"8848\" value=\"8500\" style=\"width:90px\"></td></tr>\n  <tr><td>Band 2 Position</td><td><input type=\"range\" min=\"4000\" max=\"8848\" value=\"7500\" style=\"width:90px\"></td></tr>\n  <tr><td>Band 3 Position</td><td><input type=\"range\" min=\"4000\" max=\"8848\" value=\"6500\" style=\"width:90px\"></td></tr>\n  <tr><td>Gradient</td><td><input type=\"checkbox\"></td></tr>\n</table>\n"
   },
   "shadows": {
     "terrain": true,
@@ -1877,7 +1878,8 @@
         "pitch": -1.5614542839414822,
         "roll": 0.0
       }
-    }
+    },
+    "uiHtml": "\n<div id=\"zoomButtons\"><select class=\"cesium-button\"><option>Himalayas</option></select></div>\n<div class=\"demo-container\">\n  <label><input type=\"radio\" name=\"shadingMaterials\" value=\"none\"> No shading</label>\n  <label><input type=\"radio\" name=\"shadingMaterials\" value=\"elevation\" checked> Elevation</label>\n  <label><input type=\"radio\" name=\"shadingMaterials\" value=\"slope\"> Slope</label>\n  <label><input type=\"radio\" name=\"shadingMaterials\" value=\"aspect\"> Aspect</label>\n</div>\n<div class=\"demo-container\">\n  <div><label><input type=\"checkbox\"> Enable Contour Lines</label></div>\n  <div>Spacing <input type=\"range\" min=\"20\" max=\"500\" value=\"150\" style=\"width:90px\"> 150m</div>\n  <div>Line Width <input type=\"range\" min=\"1\" max=\"10\" value=\"2\" style=\"width:90px\"> 2px</div>\n  <div><button type=\"button\">Change contour color</button></div>\n</div>\n"
   },
   "lighting": {
     "terrain": true,
@@ -2298,7 +2300,7 @@
   },
   "3d-tiles-clipping-planes": {
     "tileset": {
-      "url": "/tests/SampleData/Cesium3DTiles/Instanced/InstancedOrientation/tileset.json"
+      "ionAssetId": 2464651
     },
     "camera": {
       "lookOffset": {
@@ -4083,43 +4085,9 @@
   },
   "msaa": {
     "terrain": true,
-    "entities": [
-      {
-        "id": "msaa-model",
-        "name": "msaa",
-        "positionDegrees": [
-          -123.0744619,
-          44.0503706,
-          0.0
-        ],
-        "shape": {
-          "type": "model",
-          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
-          "scale": 1.0,
-          "minimumPixelSize": 128.0,
-          "maximumScale": 20000.0
-        },
-        "color": [
-          1.0,
-          1.0,
-          1.0,
-          1.0
-        ],
-        "fill": true,
-        "outline": false,
-        "outlineColor": [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ],
-        "headingPitchRoll": [
-          2.356194490192345,
-          0.0,
-          0.0
-        ]
-      }
-    ],
+    "tileset": {
+      "ionAssetId": 75343
+    },
     "camera": {
       "setView": {
         "destinationDegrees": [
