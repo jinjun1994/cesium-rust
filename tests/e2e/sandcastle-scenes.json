@@ -1684,6 +1684,20 @@
   "3d-tiles-compare": {
     "tileset": {
       "ionAssetId": 96188
+    },
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          144.955,
+          -37.82,
+          0.0
+        ],
+        "offset": {
+          "heading": 0.0,
+          "pitch": -0.55,
+          "range": 3200.0
+        }
+      }
     }
   },
   "3d-tiles-edge-visibility": {
@@ -1926,9 +1940,8 @@
     }
   },
   "3d-tiles-picking-dev": {
-    "tileset": {
-      "ionAssetId": 2275207
-    }
+    "entities": [],
+    "camera": "default"
   },
   "3d-tiles-point-cloud": {
     "terrain": true,
@@ -4171,7 +4184,9 @@
         "pitch": -0.2225518333236931,
         "roll": 6.28274245960864
       }
-    }
+    },
+    "terrain": true,
+    "entities": []
   },
   "projection": {
     "entities": [

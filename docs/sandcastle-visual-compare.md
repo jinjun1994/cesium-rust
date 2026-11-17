@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-17T02:06:26.227Z
+- 生成时间: 2026-11-17T02:10:35.395Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 73 / 309
-- 原版视觉误差 <= 10%: 147 / 309
-- 平均像素差异率 (threshold=0.25): 26.98%
-- 平均 RMSE: 0.1997
+- 原版视觉误差 <= 10%: 148 / 309
+- 平均像素差异率 (threshold=0.25): 26.35%
+- 平均 RMSE: 0.1970
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -179,7 +179,7 @@
 | 3d-tiles-batch-table-hierarchy | variants | passed | 517947 | yes | 9.65% | 0.1197 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-batch-table-hierarchy.png) |
 | 3d-tiles-bim | variants | passed | 518191 | yes | 25.55% | 0.2842 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-bim.png) |
 | 3d-tiles-clipping-planes | variants | passed | 518227 | yes | 13.86% | 0.1917 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-clipping-planes.png) |
-| 3d-tiles-compare | variants | passed | 47154 | yes | 81.60% | 0.4360 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-compare.png) |
+| 3d-tiles-compare | variants | passed | 508274 | yes | 36.74% | 0.2618 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-compare.png) |
 | 3d-tiles-edge-visibility | variants | passed | 518393 | yes | 32.11% | 0.2237 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-edge-visibility.png) |
 | 3d-tiles-feature-picking | variants | passed | 518258 | yes | 16.47% | 0.1693 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-feature-picking.png) |
 | 3d-tiles-feature-styling | variants | passed | 511486 | yes | 40.82% | 0.3024 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-feature-styling.png) |
@@ -194,7 +194,7 @@
 | 3d-tiles-performance-testing-dev | variants | passed | 518249 | yes | 88.95% | 0.4029 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-performance-testing-dev.png) |
 | 3d-tiles-photogrammetry | variants | passed | 518266 | yes | 38.60% | 0.2133 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-photogrammetry.png) |
 | 3d-tiles-photogrammetry-classification | variants | passed | 518266 | yes | 41.27% | 0.2159 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-photogrammetry-classification.png) |
-| 3d-tiles-picking-dev | variants | passed | 518249 | yes | 88.42% | 0.4070 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-picking-dev.png) |
+| 3d-tiles-picking-dev | variants | passed | 108093 | yes | 2.60% | 0.0756 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-picking-dev.png) |
 | 3d-tiles-point-cloud | variants | passed | 518384 | yes | 33.86% | 0.2159 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-point-cloud.png) |
 | 3d-tiles-point-cloud-classification | variants | passed | 518389 | yes | 34.32% | 0.2156 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-point-cloud-classification.png) |
 | 3d-tiles-point-cloud-shading | variants | passed | 518400 | yes | 52.98% | 0.2779 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-point-cloud-shading.png) |
@@ -290,7 +290,7 @@
 | picking-dev | variants | passed | 108093 | yes | 3.01% | 0.0919 | [diff](../target/e2e-results/sandcastle-diff/picking-dev.png) |
 | polylines-on-3d-tiles | variants | passed | 518400 | yes | 46.57% | 0.1961 | [diff](../target/e2e-results/sandcastle-diff/polylines-on-3d-tiles.png) |
 | post-processing | variants | passed | 31793 | yes | 7.58% | 0.1521 | [diff](../target/e2e-results/sandcastle-diff/post-processing.png) |
-| procedural-terrain | variants | passed | 518400 | yes | 79.65% | 0.4904 | [diff](../target/e2e-results/sandcastle-diff/procedural-terrain.png) |
+| procedural-terrain | variants | passed | 518307 | yes | 17.44% | 0.1678 | [diff](../target/e2e-results/sandcastle-diff/procedural-terrain.png) |
 | projection | variants | passed | 517561 | yes | 62.77% | 0.2953 | [diff](../target/e2e-results/sandcastle-diff/projection.png) |
 | sample-height-from-3d-tiles | variants | passed | 518400 | yes | 82.47% | 0.3889 | [diff](../target/e2e-results/sandcastle-diff/sample-height-from-3d-tiles.png) |
 | scene-rendering-performance | variants | passed | 107933 | yes | 3.84% | 0.1172 | [diff](../target/e2e-results/sandcastle-diff/scene-rendering-performance.png) |
