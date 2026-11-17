@@ -1119,6 +1119,69 @@
       }
     ]
   },
+  "callback-position-property": {
+    "terrain": true,
+    "globe": {
+      "enableLighting": true
+    },
+    "entities": [
+      {
+        "id": "callback-drone",
+        "positionDegrees": [-112.84086, 36.27739, 638.81],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumDrone/CesiumDrone.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 64.0
+        },
+        "color": [1.0, 1.0, 1.0, 1.0],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "callback-path",
+        "shape": {
+          "type": "polyline",
+          "positionsDegrees": [
+            [-112.848, 36.27732, 628.9],
+            [-112.84086, 36.27739, 638.81],
+            [-112.83682, 36.27995, 643.31],
+            [-112.83506, 36.2822, 643.31]
+          ],
+          "widthMetres": 4.0
+        },
+        "color": [1.0, 1.0, 0.0, 1.0],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "callback-p0",
+        "positionDegrees": [-112.84086, 36.27739, 638.81],
+        "shape": { "type": "point", "pixelSize": 8.0 },
+        "color": [1.0, 1.0, 0.0, 1.0],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "callback-p1",
+        "positionDegrees": [-112.83682, 36.27995, 643.31],
+        "shape": { "type": "point", "pixelSize": 8.0 },
+        "color": [1.0, 1.0, 0.0, 1.0],
+        "fill": true,
+        "outline": false
+      }
+    ],
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [-112.84086, 36.27739, 638.81],
+        "offset": {
+          "heading": 1.5,
+          "pitch": -0.2,
+          "range": 100.0
+        }
+      }
+    }
+  },
   "clamp-model-to-ground": {
     "terrain": true,
     "tileset": {

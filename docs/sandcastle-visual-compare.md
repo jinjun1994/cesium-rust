@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-17T02:36:23.680Z
+- 生成时间: 2026-11-17T02:41:07.067Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 308 / 309
 - 已有原版 CesiumJS 基准图: 308
 - 原版视觉误差 <= 2%: 74 / 308
 - 原版视觉误差 <= 10%: 150 / 308
-- 平均像素差异率 (threshold=0.25): 25.39%
-- 平均 RMSE: 0.1941
+- 平均像素差异率 (threshold=0.25): 25.32%
+- 平均 RMSE: 0.1942
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -97,7 +97,7 @@
 | billboards | variants | passed | 107933 | yes | 3.24% | 0.0981 | [diff](../target/e2e-results/sandcastle-diff/billboards.png) |
 | czml-model | czml | passed | 518359 | yes | 5.98% | 0.1013 | [diff](../target/e2e-results/sandcastle-diff/czml-model.png) |
 | czml-model-data-url | czml | passed | 518400 | yes | 1.41% | 0.0654 | [diff](../target/e2e-results/sandcastle-diff/czml-model-data-url.png) |
-| callback-position-property | entities | passed | 518400 | yes | 55.08% | 0.2656 | [diff](../target/e2e-results/sandcastle-diff/callback-position-property.png) |
+| callback-position-property | entities | passed | 257220 | yes | 33.22% | 0.2895 | [diff](../target/e2e-results/sandcastle-diff/callback-position-property.png) |
 | labels | variants | passed | 108093 | yes | 1.75% | 0.0883 | [diff](../target/e2e-results/sandcastle-diff/labels.png) |
 | 3d-models | variants | passed | 517765 | yes | 2.17% | 0.0729 | [diff](../target/e2e-results/sandcastle-diff/3d-models.png) |
 | czml-model-node-transformations | czml | passed | 518343 | yes | 2.19% | 0.0721 | [diff](../target/e2e-results/sandcastle-diff/czml-model-node-transformations.png) |
