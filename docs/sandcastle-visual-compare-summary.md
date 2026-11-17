@@ -55,19 +55,19 @@
 4. **阶段 D（后处理、粒子系统、阴影与自定义着色器）**：
    - 补齐 Bloom、Fog、Shadows、ParticleSystem、CustomShader / Material 等渲染通道并逐项复测。
 
-## 5. 增量对齐进度与修正详情（截至 Stage D.76）
+## 5. 增量对齐进度与修正详情（截至 Stage D.77）
 
 基于默认 Cesium Ion Token（`eyJhbGciOiJIUzI1NiIs...`）与增量测试工作流（`SANDCASTLE_IDS` / `SANDCASTLE_MIN_DIFF` / `SANDCASTLE_MAX_DIFF` 单批 5–15 秒自动合并至 [sandcastle-visual-compare.json](sandcastle-visual-compare.json) 与 [sandcastle-visual-compare.md](sandcastle-visual-compare.md)），全量 309 个 Sandcastle 案例视觉对齐已取得以下阶段性成果：
 
 ### 5.1 整体指标对比
 
-| 指标 | 首轮基准（2026-11-13） | 当前状态（Stage D.76） | 变化 |
+| 指标 | 首轮基准（2026-11-13） | 当前状态（Stage D.77） | 变化 |
 | --- | --- | --- | --- |
-| 差异率 <= 10% 案例数 | **62 / 309** | **154 / 309** | **+92** |
-| 全量平均差异像素率 | **45.34%** | **24.43%** | **-20.91%** |
+| 差异率 <= 10% 案例数 | **62 / 309** | **155 / 309** | **+93** |
+| 全量平均差异像素率 | **45.34%** | **24.42%** | **-20.92%** |
 | 测试稳定性（无报错非空） | 309 / 309 | 309 / 309 | 保持 100% |
 
-### 5.2 近期核心实现与修正详情（Stage D.35 – D.76）
+### 5.2 近期核心实现与修正详情（Stage D.35 – D.77）
 
 1. **渲染管线与着色器对齐**
    - **zIndex 深度写入控制（Stage D.35 `66618e7`）**：在 `crates/cesium-renderer/src/pipelines.rs` 与 `lib.rs` 为非透明/非拾取的 `z_index != 0` 图元增加 `no_depth_write` 管线状态（`depth_write_enabled = false`），消除重叠实体 Z-fighting。
@@ -84,7 +84,7 @@
    - **增量差异区间过滤（Stage D.38 `7e80906`）**：`tests/e2e/sandcastle-compare.spec.cjs` 与 `sandcastle-teardown.cjs` 支持 `SANDCASTLE_MIN_DIFF` / `SANDCASTLE_MAX_DIFF` / `SANDCASTLE_IDS` 增量过滤并自动合并报告，避免每次修改后重跑 309 个案例。
    - **场景实体与相机补齐（Stage D.39 – D.44、D.48、D.54 – D.75）**：在 `tests/e2e/sandcastle-scenes.json`、`sandcastle-harness.html` 与 `bindings/web/sdk.js` 对齐模型资产、内联 `tileset.json` / `.pnts` 点云加载、粒子分支、影像色彩与相机参数（`picking-dev` **`3.01%`**、`time-dynamic-wheels` **`3.86%`**、`per-feature-post-processing` **`3.52%`**、`camera` **`1.50%`**、`post-processing` **`7.58%`**、`terrain-performance-dev` **`2.06%`**、`3d-tiles-picking-dev` **`2.60%`**、`time-dynamic-point-cloud` **`0.88%`**、`interpolation` **`8.82%`**、`3d-tiles-performance-testing-dev` **`1.57%`**、`entity-tracking` **`1.67%`**、`natural-earth-ii` **`0.20%`**、`czml-custom-properties` **`6.13%`**、`3d-tiles-point-cloud-shading` **`14.82%`**、`3d-tiles-feature-picking` **`15.89%`**、`particle-system-weather` **`14.78%`**、`timeline` **`14.08%`**、`procedural-terrain` **`17.44%`**、`many-clipping-planes-dev` **`18.77%`**、`arcticdem` **`27.52%`**、`callback-position-property` **`33.22%`**、`3d-tiles-compare` **`36.74%`**、`localtofixedframe` **`34.27%`**、`bing-maps-labels-only` **`23.67%`**、`high-dynamic-range` **`45.67%`**、`lighting` **`48.65%`**）。
 
-### 5.3 尚余未达标案例（155 / 309）主要分类
+### 5.3 尚余未达标案例（154 / 309）主要分类
 
 - **已失效 Ion 资产（默认 Token 返回 404）**：如 `75343`（旧版 NYC 3D Buildings）、`16421`、`40866`、`3812`、`3813`、`5713`、`3827`、`2464651`、`5135960` 等关联案例。
 - **尚未实现的独立特性**：2D/Columbus 视图投影（`rotatable-2d-map` 等）、自定义 GLSL 着色器与材质（`custom-shaders-models`、`material-with-custom-glsl`、`globe-materials` 等）、体素/Voxel 与 3D Tiles 裁剪平面/高斯泼溅等。

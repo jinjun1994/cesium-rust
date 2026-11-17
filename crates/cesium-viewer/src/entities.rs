@@ -904,6 +904,7 @@ impl Entity {
                                                     tex_coord: 0,
                                                 });
                                                 p.material.base_color = [1.0, 1.0, 1.0, 1.0];
+                                                p.material.emissive = [0.06, 0.06, 0.06];
                                                 p.material.metallic = 0.0;
                                                 p.material.roughness = 0.85;
                                             }
