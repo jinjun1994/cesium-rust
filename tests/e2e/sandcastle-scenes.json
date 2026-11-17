@@ -4305,19 +4305,8 @@
     }
   },
   "terrain-performance-dev": {
-    "terrain": true,
-    "camera": {
-      "setView": {
-        "destinationDegrees": [
-          86.92506877231196,
-          27.985659420237468,
-          12773.800837709568
-        ],
-        "heading": 0.0,
-        "pitch": -1.5707963,
-        "roll": 0.0
-      }
-    }
+    "entities": [],
+    "camera": "default"
   },
   "terrain-tweaks-dev": {
     "camera": "default"
@@ -4678,5 +4667,9 @@
         "roll": 0.0
       }
     }
+  },
+  "timeline": {
+    "entities": [],
+    "camera": "default"
   }
 }

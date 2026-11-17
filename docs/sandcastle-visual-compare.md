@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-16T10:22:14.164Z
+- 生成时间: 2026-11-17T02:06:26.227Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 73 / 309
-- 原版视觉误差 <= 10%: 146 / 309
-- 平均像素差异率 (threshold=0.25): 27.48%
-- 平均 RMSE: 0.2019
+- 原版视觉误差 <= 10%: 147 / 309
+- 平均像素差异率 (threshold=0.25): 26.98%
+- 平均 RMSE: 0.1997
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -304,10 +304,10 @@
 | terrain-clipping-planes | variants | passed | 516553 | yes | 89.08% | 0.6134 | [diff](../target/e2e-results/sandcastle-diff/terrain-clipping-planes.png) |
 | terrain-entity-batching-dev | variants | passed | 517524 | yes | 28.88% | 0.2118 | [diff](../target/e2e-results/sandcastle-diff/terrain-entity-batching-dev.png) |
 | terrain-exaggeration | variants | passed | 511746 | yes | 21.34% | 0.1805 | [diff](../target/e2e-results/sandcastle-diff/terrain-exaggeration.png) |
-| terrain-performance-dev | variants | passed | 507641 | yes | 91.29% | 0.6829 | [diff](../target/e2e-results/sandcastle-diff/terrain-performance-dev.png) |
+| terrain-performance-dev | variants | passed | 108093 | yes | 2.06% | 0.1015 | [diff](../target/e2e-results/sandcastle-diff/terrain-performance-dev.png) |
 | terrain-tweaks-dev | variants | passed | 108093 | yes | 1.85% | 0.0965 | [diff](../target/e2e-results/sandcastle-diff/terrain-tweaks-dev.png) |
 | time-dynamic-point-cloud | variants | passed | 518400 | yes | 94.83% | 0.3161 | [diff](../target/e2e-results/sandcastle-diff/time-dynamic-point-cloud.png) |
-| timeline | variants | passed | 518352 | yes | 80.49% | 0.3348 | [diff](../target/e2e-results/sandcastle-diff/timeline.png) |
+| timeline | variants | passed | 108093 | yes | 14.08% | 0.2212 | [diff](../target/e2e-results/sandcastle-diff/timeline.png) |
 | underground-color | variants | passed | 518269 | yes | 85.82% | 0.3850 | [diff](../target/e2e-results/sandcastle-diff/underground-color.png) |
 | vector-3d-tiles | variants | passed | 517946 | yes | 41.97% | 0.2438 | [diff](../target/e2e-results/sandcastle-diff/vector-3d-tiles.png) |
 | video | variants | passed | 518399 | yes | 60.64% | 0.4120 | [diff](../target/e2e-results/sandcastle-diff/video.png) |
