@@ -619,6 +619,9 @@ pub fn primitive(e: &Entity) -> Result<Primitive, String> {
                     origin,
                     false,
                 )?;
+                if e.color[3] < 1.0 {
+                    out.material.double_sided = false;
+                }
             }
         }
         Shape::Wall {
