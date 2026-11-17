@@ -9,7 +9,7 @@
   #htmlOverlay { position: absolute; pointer-events: none; }
   #toolbar {
     position: absolute; top: 0; left: 0; margin: 5px; padding: 8px;
-    background: oklch(24.37% 0.006 268.32); color: #eee; font-family: sans-serif; font-size: 9pt;
+    background: rgba(38, 38, 38, 0.78); color: #eee; font-family: sans-serif; font-size: 9pt;
     border-radius: 4px; max-height: calc(100% - 130px); overflow-y: auto; z-index: 10;
     color-scheme: dark;
   }
@@ -143,7 +143,11 @@ window.runSandcastleCase = async (id) => {
   }
   if (override && override.imagery) {
     const im = override.imagery;
-    viewer.setImageryTemplate(im.template, im.geographic !== false, im.maxLevel ?? 2, im.credit || 'Configured imagery');
+    if (im.ionAssetId) {
+      await viewer.loadIonImagery(im.ionAssetId, ionToken);
+    } else {
+      viewer.setImageryTemplate(im.template, im.geographic !== false, im.maxLevel ?? 2, im.credit || 'Configured imagery');
+    }
     worldImageryActive = false;
   } else if (id === 'offline' || id === 'natural-earth-ii') {
     viewer.setImageryTemplate('/assets/NaturalEarthII/{z}/{x}/{reverseY}.jpg', true, 2, 'Natural Earth II');
@@ -224,7 +228,15 @@ window.runSandcastleCase = async (id) => {
     viewer.setCustomShader(override.customShader);
   }
   if (override?.uiHtml) {
+    const fixedOnly = /^<div\s+style="position:fixed/.test(override.uiHtml.trim());
+    toolbar.style.background = fixedOnly ? 'none' : '';
+    toolbar.style.padding = fixedOnly ? '0' : '';
+    toolbar.style.margin = fixedOnly ? '0' : '';
     toolbar.innerHTML = override.uiHtml;
+  } else {
+    toolbar.style.background = '';
+    toolbar.style.padding = '';
+    toolbar.style.margin = '';
   }
 
   const replacesRecipeContent = override && (override.tileset || override.entities || override.geojson || override.czml);
@@ -321,7 +333,7 @@ window.runSandcastleCase = async (id) => {
     viewer.setParticleSystems(override.particles);
   }
 
-  await window.waitSettled(8000);
+  await window.waitSettled(override?.tileset ? 20000 : 8000);
   return {
     id: entry.id,
     format: entry.format,

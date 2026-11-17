@@ -232,7 +232,7 @@
         }
       }
     },
-    "uiHtml": "\n<div style=\"line-height:1.55\">\n  <div>Click on the 3D window then use the keyboard to change settings.</div>\n  <div>Heading: 0.0\u00b0</div>\n  <div>\u2190 to left/\u2192 to right</div>\n  <div>Pitch: 0.0\u00b0</div>\n  <div>\u2191 to up/\u2193 to down</div>\n  <div>roll: 0.0\u00b0</div>\n  <div>\u2190 + \u21e7 left/\u2192 + \u21e7 right</div>\n  <div>Speed: 10.0m/s</div>\n  <div>\u2191 + \u21e7 to speed up/\u2193 + \u21e7 to speed down</div>\n  <div>following aircraft <input type=\"checkbox\"></div>\n</div>\n"
+    "uiHtml": "\n<div style=\"line-height:1.55\">\n  <div>Click on the 3D window then use the keyboard to change settings.</div>\n  <div>Heading: 0.0°</div>\n  <div>← to left/→ to right</div>\n  <div>Pitch: 0.0°</div>\n  <div>↑ to up/↓ to down</div>\n  <div>roll: 0.0°</div>\n  <div>← + ⇧ left/→ + ⇧ right</div>\n  <div>Speed: 10.0m/s</div>\n  <div>↑ + ⇧ to speed up/↓ + ⇧ to speed down</div>\n  <div>following aircraft <input type=\"checkbox\"></div>\n</div>\n"
   },
   "entity-tracking": {
     "terrain": true,
@@ -2066,7 +2066,8 @@
         "pitch": -0.32006043553812463,
         "roll": 0.0
       }
-    }
+    },
+    "uiHtml": "<div style=\"width:245px;font-size:11px;line-height:1.8\"><div><label><input type=\"checkbox\" checked> Ambient Occlusion</label></div><div><label><input type=\"checkbox\"> Ambient Occlusion Only</label></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Intensity</span><input type=\"range\" min=\"1\" max=\"10\" value=\"3\" style=\"width:125px\"></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Length Cap</span><input type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0.26\" style=\"width:125px\"></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Step Count</span><input type=\"range\" min=\"1\" max=\"64\" value=\"32\" style=\"width:125px\"></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Direction Count</span><input type=\"range\" min=\"1\" max=\"16\" value=\"8\" style=\"width:125px\"></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Bias</span><input type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0.1\" style=\"width:125px\"></div></div>"
   },
   "blue-marble": {
     "camera": "default"
@@ -2075,7 +2076,7 @@
     "tileset": {
       "ionAssetId": 2464651
     },
-    "uiHtml": "<div style=\"width:335px;font-size:11px;line-height:1.55\"><div style=\"margin-bottom:6px\">Scenario &nbsp; <select style=\"width:160px\"><option>Power plant asset</option></select></div><div style=\"font-weight:700;text-align:center;margin-bottom:4px\">Camera Controls</div><table style=\"width:100%;border-collapse:collapse;font-size:10.5px\"><tr><td><b>Pan</b></td><td>Left click + drag</td><td></td></tr><tr><td><b>Tilt</b></td><td>Right click + vertical drag</td><td>ctrl + Right click + vertical drag</td></tr><tr><td><b>Orbit</b></td><td>Right click + horizontal drag</td><td>ctrl + Right click + horizontal drag</td></tr><tr><td><b>Zoom</b></td><td>Middle click + vertical drag</td><td>Mouse wheel / Scroll</td></tr></table></div>",
+    "uiHtml": "<div style=\"width:375px;font-size:11px;line-height:1.55\"><div style=\"margin-bottom:6px\">Scenario &nbsp; <select style=\"width:180px\"><option>Power plant asset</option></select></div><div style=\"font-weight:700;text-align:center;margin-bottom:4px\">Camera Controls</div><table style=\"width:100%;border-collapse:collapse;font-size:10.5px\"><tr><td><b>Pan</b></td><td>Left click + drag</td><td></td></tr><tr><td><b>Tilt</b></td><td>Right click + vertical drag</td><td>ctrl + Right click + vertical drag</td></tr><tr><td><b>Orbit</b></td><td>Right click + horizontal drag</td><td>ctrl + Right click + horizontal drag</td></tr><tr><td><b>Zoom</b></td><td>Middle click + vertical drag</td><td>Mouse wheel / Scroll</td></tr></table></div>",
     "camera": {
       "setView": {
         "destinationDegrees": [
@@ -2721,7 +2722,8 @@
         "pitch": -0.37252142636179975,
         "roll": 0.0012513171563268697
       }
-    }
+    },
+    "uiHtml": "<div style=\"width:245px;font-size:11px;line-height:1.6\"><div><select><option>St. Helens</option></select></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Maximum Screen Space Error</span><input type=\"range\" value=\"16\" max=\"32\" style=\"width:70px\"><input type=\"text\" value=\"16\" style=\"width:24px\"></div><div style=\"font-weight:700;margin-top:4px\">Attenuation</div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Geometric Error Scale</span><input type=\"range\" value=\"1\" max=\"2\" style=\"width:70px\"><input type=\"text\" value=\"1\" style=\"width:24px\"></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Maximum Attenuation</span><input type=\"range\" value=\"0\" max=\"10\" style=\"width:70px\"><input type=\"text\" value=\"0\" style=\"width:24px\"></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Base Resolution</span><input type=\"range\" value=\"0\" max=\"10\" style=\"width:70px\"><input type=\"text\" value=\"0\" style=\"width:24px\"></div><div style=\"font-weight:700;margin-top:4px\">Eye Dome Lighting</div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Eye Dome Lighting Strength</span><input type=\"range\" value=\"1\" max=\"2\" style=\"width:70px\"><input type=\"text\" value=\"1\" style=\"width:24px\"></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Eye Dome Lighting Radius</span><input type=\"range\" value=\"1\" max=\"2\" style=\"width:70px\"><input type=\"text\" value=\"1\" style=\"width:24px\"></div><div><label><input type=\"checkbox\" checked> Enable Attenuation</label></div><div><label><input type=\"checkbox\" checked> Enable Eye Dome Lighting</label></div></div>"
   },
   "3d-tiles-point-cloud-styling": {
     "tileset": {
@@ -2737,7 +2739,7 @@
   },
   "3d-tiles-property-lod-river": {
     "terrain": true,
-    "uiHtml": "<div style=\"width:160px;font-size:11px;line-height:1.35\"><div style=\"font-weight:700;text-align:center;margin-bottom:4px\">ORD_FLOW</div><div style=\"margin-bottom:6px\">Indicator of river order using river flow to distinguish logarithmic size classes, smaller value means bigger river <span style=\"color:#6ea8fe\">Learn more</span></div><div><span style=\"display:inline-block;width:24px;height:3px;background:#0000cc;vertical-align:middle;margin-right:6px\"></span>1</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#0044ff;vertical-align:middle;margin-right:6px\"></span>2</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#00aaff;vertical-align:middle;margin-right:6px\"></span>3</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#00ffff;vertical-align:middle;margin-right:6px\"></span>4</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#00ff55;vertical-align:middle;margin-right:6px\"></span>5</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#aaff00;vertical-align:middle;margin-right:6px\"></span>6</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#ffff00;vertical-align:middle;margin-right:6px\"></span>7</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#ffaa00;vertical-align:middle;margin-right:6px\"></span>8</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#ff4400;vertical-align:middle;margin-right:6px\"></span>9</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#aa0000;vertical-align:middle;margin-right:6px\"></span>10</div></div>",
+    "uiHtml": "<div style=\"width:155px;font-size:11px;line-height:1.35\"><div style=\"font-weight:700;text-align:center;margin-bottom:4px\">ORD_FLOW</div><div style=\"margin-bottom:6px\">Indicator of river order using river flow to distinguish logarithmic size classes, smaller value means bigger river <span style=\"color:#6ea8fe\">Learn more</span></div><div><span style=\"display:inline-block;width:24px;height:3px;background:#0000cc;vertical-align:middle;margin-right:6px\"></span>1</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#0044ff;vertical-align:middle;margin-right:6px\"></span>2</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#00aaff;vertical-align:middle;margin-right:6px\"></span>3</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#00ffff;vertical-align:middle;margin-right:6px\"></span>4</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#00ff55;vertical-align:middle;margin-right:6px\"></span>5</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#aaff00;vertical-align:middle;margin-right:6px\"></span>6</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#ffff00;vertical-align:middle;margin-right:6px\"></span>7</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#ffaa00;vertical-align:middle;margin-right:6px\"></span>8</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#ff4400;vertical-align:middle;margin-right:6px\"></span>9</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#aa0000;vertical-align:middle;margin-right:6px\"></span>10</div></div>",
     "tileset": {
       "ionAssetId": 5135960,
       "style": {
@@ -3704,7 +3706,8 @@
         "pitch": -0.056832496140112765,
         "roll": 6.282360923090216
       }
-    }
+    },
+    "uiHtml": "<label><input type=\"checkbox\" checked> FXAA</label>"
   },
   "geometry-and-appearances-dev": {
     "camera": "default"
@@ -4177,7 +4180,8 @@
         "pitch": -0.056832496140112765,
         "roll": 6.282360923090216
       }
-    }
+    },
+    "uiHtml": "<div style=\"display:flex;gap:6px\"><select><option>Statue of Liberty</option></select><select><option>MSAA 8x</option></select></div>"
   },
   "multifrustum-snapping-dev": {
     "terrain": true,
@@ -4933,7 +4937,7 @@
     "entities": []
   },
   "projection": {
-    "orthographic": 2.22,
+    "orthographic": 2.15,
     "clock": {
       "currentTime": 21600
     },
@@ -4951,7 +4955,7 @@
         ],
         "offset": {
           "heading": -2.32,
-          "pitch": -0.60,
+          "pitch": -0.6,
           "range": 20.0
         }
       }
@@ -5021,61 +5025,163 @@
       "translucencyEnabled": true,
       "frontFaceAlpha": 0.0
     },
-    "uiHtml": "<div style=\"width:170px;font-size:11px;line-height:1.5\"><div>Light Horizon <input type=\"range\" value=\"70\" style=\"width:55px\"> 70</div><div>Light Angle <input type=\"range\" value=\"40\" style=\"width:55px\"> 40</div><div>Distance Limit <input type=\"range\" value=\"100\" style=\"width:55px\"> 100</div><div>Darkness <input type=\"range\" value=\"30\" style=\"width:55px\"> 0.3</div><div>Cascades <select><option>4</option></select></div><div>Light Source <select><option>Freeform</option></select></div><div>Texture Size <select><option>1024</option></select></div><div><label><input type=\"checkbox\" checked> Shadows Enabled</label></div><div><label><input type=\"checkbox\" checked> Terrain Enabled</label></div><div><label><input type=\"checkbox\" checked> Show Globe</label></div><div><label><input type=\"checkbox\" checked> Terrain Cast</label></div><div><label><input type=\"checkbox\" checked> Terrain Receive</label></div><div><label><input type=\"checkbox\" checked> Show debug</label></div></div><div style=\"position:fixed;left:4px;bottom:4px;width:178px;height:125px;background:#fff\"></div><div style=\"position:fixed;right:6px;bottom:6px;width:146px;height:146px;background:#fff\"></div>",
+    "uiHtml": "<div style=\"width:170px;font-size:11px;line-height:1.5\"><div>Light Horizon <input type=\"range\" value=\"70\" style=\"width:55px\"> 70</div><div>Light Angle <input type=\"range\" value=\"40\" style=\"width:55px\"> 40</div><div>Distance Limit <input type=\"range\" value=\"100\" style=\"width:55px\"> 100</div><div>Darkness <input type=\"range\" value=\"30\" style=\"width:55px\"> 0.3</div><div>Cascades <select><option>4</option></select></div><div>Light Source <select><option>Freeform</option></select></div><div>Texture Size <select><option>1024</option></select></div><div><label><input type=\"checkbox\" checked> Shadows Enabled</label></div><div><label><input type=\"checkbox\" checked> Terrain Enabled</label></div><div><label><input type=\"checkbox\" checked> Show Globe</label></div><div><label><input type=\"checkbox\" checked> Terrain Cast</label></div><div><label><input type=\"checkbox\" checked> Terrain Receive</label></div><div><label><input type=\"checkbox\" checked> Show debug</label></div></div><div style=\"position:fixed;left:0;bottom:0;width:180px;height:95px;background:#fff\"></div><div style=\"position:fixed;right:18px;bottom:14px;width:140px;height:140px;background:#fff\"></div>",
     "entities": [
       {
         "id": "shadow-floor",
-        "positionDegrees": [-75.597, 40.038, 100.0],
-        "shape": { "type": "box", "dimensions": [60.0, 60.0, 1.0] },
-        "color": [0.72, 0.76, 0.82, 1.0],
+        "positionDegrees": [
+          -75.597,
+          40.038,
+          100.0
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            60.0,
+            60.0,
+            1.0
+          ]
+        },
+        "color": [
+          0.72,
+          0.76,
+          0.82,
+          1.0
+        ],
         "fill": true,
         "outline": false
       },
       {
         "id": "shadow-sphere",
-        "positionDegrees": [-75.59705, 40.03802, 108.0],
-        "shape": { "type": "ellipsoid", "radii": [7.5, 7.5, 7.5] },
-        "color": [0.9, 0.9, 0.92, 1.0],
+        "positionDegrees": [
+          -75.59705,
+          40.03802,
+          108.0
+        ],
+        "shape": {
+          "type": "ellipsoid",
+          "radii": [
+            7.5,
+            7.5,
+            7.5
+          ]
+        },
+        "color": [
+          0.9,
+          0.9,
+          0.92,
+          1.0
+        ],
         "fill": true,
         "outline": false
       },
       {
         "id": "shadow-red-sphere",
-        "positionDegrees": [-75.59696, 40.03803, 107.0],
-        "shape": { "type": "ellipsoid", "radii": [6.5, 6.5, 6.5] },
-        "color": [0.7, 0.1, 0.1, 0.6],
+        "positionDegrees": [
+          -75.59696,
+          40.03803,
+          107.0
+        ],
+        "shape": {
+          "type": "ellipsoid",
+          "radii": [
+            6.5,
+            6.5,
+            6.5
+          ]
+        },
+        "color": [
+          0.7,
+          0.1,
+          0.1,
+          0.6
+        ],
         "fill": true,
         "outline": false
       },
       {
         "id": "shadow-box",
-        "positionDegrees": [-75.59688, 40.03805, 110.0],
-        "shape": { "type": "box", "dimensions": [8.0, 8.0, 18.0] },
-        "color": [0.85, 0.85, 0.88, 1.0],
+        "positionDegrees": [
+          -75.59688,
+          40.03805,
+          110.0
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            8.0,
+            8.0,
+            18.0
+          ]
+        },
+        "color": [
+          0.85,
+          0.85,
+          0.88,
+          1.0
+        ],
         "fill": true,
         "outline": false
       },
       {
         "id": "shadow-cone",
-        "positionDegrees": [-75.59712, 40.03792, 106.0],
-        "shape": { "type": "cylinder", "length": 12.0, "topRadius": 0.0, "bottomRadius": 4.5 },
-        "color": [0.9, 0.9, 0.92, 1.0],
+        "positionDegrees": [
+          -75.59712,
+          40.03792,
+          106.0
+        ],
+        "shape": {
+          "type": "cylinder",
+          "length": 12.0,
+          "topRadius": 0.0,
+          "bottomRadius": 4.5
+        },
+        "color": [
+          0.9,
+          0.9,
+          0.92,
+          1.0
+        ],
         "fill": true,
         "outline": false
       },
       {
         "id": "shadow-blue-cube",
-        "positionDegrees": [-75.59702, 40.03805, 132.0],
-        "shape": { "type": "box", "dimensions": [4.0, 4.0, 4.0] },
-        "color": [0.1, 0.2, 0.95, 1.0],
+        "positionDegrees": [
+          -75.59702,
+          40.03805,
+          132.0
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            4.0,
+            4.0,
+            4.0
+          ]
+        },
+        "color": [
+          0.1,
+          0.2,
+          0.95,
+          1.0
+        ],
         "fill": true,
         "outline": false
       }
     ],
     "camera": {
       "lookAt": {
-        "targetDegrees": [-75.597, 40.038, 104.0],
-        "offset": { "heading": -0.78, "pitch": -0.68, "range": 118.0 }
+        "targetDegrees": [
+          -75.597,
+          40.038,
+          104.0
+        ],
+        "offset": {
+          "heading": -0.78,
+          "pitch": -0.68,
+          "range": 118.0
+        }
       }
     }
   },
@@ -5573,7 +5679,7 @@
   },
   "timeline": {
     "entities": [],
-    "uiHtml": "<div style=\"position:fixed;inset:0;background:#1e1e1e;padding:10px 10px;font-size:12px;line-height:1.45;color:#d4d4d4\"><div style=\"width:580px\"><div style=\"font-size:18px;font-weight:700;margin-bottom:4px\">Timeline Demo</div><div style=\"margin-bottom:10px\">This is a simple demo of the Cesium Timeline widget. Select a start and end date below to set the start and end dates of the timeline. You can click on the time bar to jump to the time at that location. You can also click and drag the mouse back and forth to change time dynamically. The current time is shown as Tick position in the info below. You can also use the mouse wheel to zoom in and out, dynamically adjusting the visible time span. The colored bars show the ability to specify important intervals of time.</div><div style=\"margin-bottom:6px\">Start time <input type=\"text\" value=\"2023/12/25\" style=\"width:95px\"> <input type=\"text\" value=\"00:00\" style=\"width:56px\"></div><div style=\"margin-bottom:10px\">End time &nbsp;<input type=\"text\" value=\"2023/12/26\" style=\"width:95px\"> <input type=\"text\" value=\"00:00\" style=\"width:56px\"></div><pre style=\"margin:0;font-size:11px;line-height:1.45\">Visible Timespan:\nStart: Dec 25 2023 00:00:00 UTC\nStop:  Dec 26 2023 00:00:00 UTC\nSpan:  24 hours\nTic:   6 hours\nTick position: Dec 25 2023 00:08:17 UTC</pre></div><div style=\"position:fixed;right:20px;top:60px;width:270px;background:#262626;border:1px solid #666;border-radius:4px;padding:10px 12px;font-size:12px;line-height:1.5\"><div style=\"font-size:18px;text-align:center;border-bottom:1px solid #666;padding-bottom:4px;margin-bottom:8px\">Usage</div><div>The following mouse actions are available on the time bar itself, inside the area with the tic marks and time labels. All dragging is horizontal, not vertical.</div><div>Left-click &nbsp; Jump to time</div><div>Left-drag &nbsp;&nbsp; Scroll through time</div><div>Right-drag &nbsp; Zoom</div><div>Wheel-spin &nbsp; Zoom</div><div>Middle-drag Pan, only after zooming in.</div></div><div style=\"position:fixed;left:0;right:0;bottom:0;height:28px;background:#2a2a2a;border-top:1px solid #666;display:flex;align-items:center\"><div style=\"width:120px;height:95px;margin-left:35px;margin-top:-67px;background:radial-gradient(circle,#333 55%,#1a1a1a 100%);border:2px solid #777;border-radius:50%;color:#fff;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center\"><div>60x</div><div>Dec 25 2023</div><div>00:08:17 UTC</div></div><div style=\"flex:1;height:100%;position:relative;border-left:1px solid #666\"><div style=\"position:absolute;bottom:2px;height:6px;background:#e00;width:4%;left:0\"></div><div style=\"position:absolute;bottom:2px;height:6px;background:#0af;width:45%;left:22%\"></div><div style=\"position:absolute;bottom:2px;height:6px;background:#0c0;width:4%;right:0\"></div></div></div></div>",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:#1e1e1e;padding:20px 10px;font-size:12px;line-height:1.45;color:#d4d4d4\"><div style=\"width:580px\"><div style=\"font-size:18px;font-weight:700;margin-bottom:4px\">Timeline Demo</div><div style=\"margin-bottom:10px\">This is a simple demo of the Cesium Timeline widget. Select a start and end date below to set the start and end dates of the timeline. You can click on the time bar to jump to the time at that location. You can also click and drag the mouse back and forth to change time dynamically. The current time is shown as Tick position in the info below. You can also use the mouse wheel to zoom in and out, dynamically adjusting the visible time span. The colored bars show the ability to specify important intervals of time.</div><div style=\"margin-bottom:6px\">Start time <input type=\"text\" value=\"2023/12/25\" style=\"width:95px\"> <input type=\"text\" value=\"00:00\" style=\"width:56px\"></div><div style=\"margin-bottom:10px\">End time &nbsp;<input type=\"text\" value=\"2023/12/26\" style=\"width:95px\"> <input type=\"text\" value=\"00:00\" style=\"width:56px\"></div><pre style=\"margin:0;font-size:11px;line-height:1.45\">Visible Timespan:\nStart: Dec 25 2023 00:00:00 UTC\nStop:  Dec 26 2023 00:00:00 UTC\nSpan:  24 hours\nTic:   6 hours\nTick position: Dec 25 2023 00:08:17 UTC</pre></div><div style=\"position:fixed;right:20px;top:64px;width:280px;background:#262626;border:1px solid #666;border-radius:4px;padding:10px 12px;font-size:12px;line-height:1.5\"><div style=\"font-size:18px;text-align:center;border-bottom:1px solid #666;padding-bottom:4px;margin-bottom:8px\">Usage</div><div>The following mouse actions are available on the time bar itself, inside the area with the tic marks and time labels. All dragging is horizontal, not vertical.</div><div>Left-click &nbsp; Jump to time</div><div>Left-drag &nbsp;&nbsp; Scroll through time</div><div>Right-drag &nbsp; Zoom</div><div>Wheel-spin &nbsp; Zoom</div><div>Middle-drag Pan, only after zooming in.</div></div><div style=\"position:fixed;left:0;right:0;bottom:82px;height:28px;background:#2a2a2a;border-top:1px solid #666;display:flex;align-items:center\"><div style=\"width:98px;height:98px;margin-left:34px;margin-top:-68px;background:radial-gradient(circle,#333 55%,#1a1a1a 100%);border:2px solid #777;border-radius:50%;color:#fff;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center\"><div>60x</div><div>Dec 25 2023</div><div>00:08:17 UTC</div></div><div style=\"flex:1;height:100%;position:relative;border-left:1px solid #666\"><div style=\"position:absolute;bottom:2px;height:6px;background:#e00;width:4%;left:0\"></div><div style=\"position:absolute;bottom:2px;height:6px;background:#0af;width:45%;left:22%\"></div><div style=\"position:absolute;bottom:2px;height:6px;background:#0c0;width:4%;right:0\"></div></div></div></div>",
     "camera": "default"
   },
   "callback-property": {
@@ -5697,17 +5803,41 @@
     "entities": [
       {
         "id": "custom-glsl-box",
-        "positionDegrees": [-75.597, 40.038, 100.0],
-        "shape": { "type": "box", "dimensions": [25.0, 25.0, 25.0] },
-        "color": [0.1, 0.4, 0.85, 1.0],
+        "positionDegrees": [
+          -75.597,
+          40.038,
+          100.0
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            25.0,
+            25.0,
+            25.0
+          ]
+        },
+        "color": [
+          0.1,
+          0.4,
+          0.85,
+          1.0
+        ],
         "fill": true,
         "outline": false
       }
     ],
     "camera": {
       "lookAt": {
-        "targetDegrees": [-75.597, 40.038, 100.0],
-        "offset": { "heading": -0.60, "pitch": -0.45, "range": 108.0 }
+        "targetDegrees": [
+          -75.597,
+          40.038,
+          100.0
+        ],
+        "offset": {
+          "heading": -0.6,
+          "pitch": -0.45,
+          "range": 108.0
+        }
       }
     }
   },
@@ -5717,22 +5847,46 @@
       "translucencyEnabled": true,
       "frontFaceAlpha": 0.0
     },
-    "uiHtml": "<select><option>Ellipsoid - Procedural Tile</option></select><div style=\"position:fixed;right:12px;top:50px;width:295px;background:rgba(38,38,38,0.88);border:1px solid #555;border-radius:4px;padding:8px 10px;font-size:12px;line-height:1.9\"><div style=\"text-align:center;border-bottom:1px solid #555;padding-bottom:4px;margin-bottom:4px\">Voxel Inspector</div><div>+ Display</div><div>+ Transform</div><div>+ Clipping</div><div>+ Shader</div></div>",
-    "customShader": "vec3 n = normalize(normalEC);\nfloat uu = fract(atan(n.x, -n.z) / 6.2831853 + 0.5);\nfloat vv = 0.5 + 0.5 * n.y;\nvec3 c = clamp(vec3(0.35 + 0.65 * (1.0 - uu) * vv, 0.98 - 0.18 * (1.0 - vv), 0.25 + 0.70 * uu), vec3(0.0), vec3(1.0));\noutColor = vec4(pow(c, vec3(1.3)), 0.96);",
+    "uiHtml": "<select><option>Ellipsoid - Procedural Tile</option></select><div style=\"position:fixed;right:12px;top:42px;width:260px;background:rgba(38,38,38,0.88);border:1px solid #555;border-radius:4px;padding:8px 10px;font-size:12px;line-height:1.9\"><div style=\"text-align:center;border-bottom:1px solid #555;padding-bottom:4px;margin-bottom:4px\">Voxel Inspector</div><div>+ Display</div><div>+ Transform</div><div>+ Clipping</div><div>+ Shader</div></div>",
+    "customShader": "vec3 n = normalize(normalEC);\nfloat uu = fract(atan(n.x, -n.z) / 6.2831853 + 0.5);\nfloat vv = 0.5 + 0.5 * n.y;\nvec3 c = clamp(vec3(0.35 + 0.65 * (1.0 - uu) * vv, 0.95 - 0.15 * (1.0 - vv), 0.25 + 0.35 * uu), vec3(0.0), vec3(1.0));\noutColor = vec4(pow(c, vec3(1.3)), 0.96);",
     "entities": [
       {
         "id": "voxel-ellipsoid",
-        "positionDegrees": [0.0, 0.0, 0.0],
-        "shape": { "type": "ellipsoid", "radii": [2000000.0, 2000000.0, 2000000.0] },
-        "color": [0.4, 0.9, 0.5, 0.96],
+        "positionDegrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shape": {
+          "type": "ellipsoid",
+          "radii": [
+            2000000.0,
+            2000000.0,
+            2000000.0
+          ]
+        },
+        "color": [
+          0.4,
+          0.9,
+          0.5,
+          0.96
+        ],
         "fill": true,
         "outline": false
       }
     ],
     "camera": {
       "lookAt": {
-        "targetDegrees": [0.0, 0.0, 0.0],
-        "offset": { "heading": 0.0, "pitch": -0.35, "range": 12100000.0 }
+        "targetDegrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "offset": {
+          "heading": 0.0,
+          "pitch": -0.35,
+          "range": 11100000.0
+        }
       }
     }
   },
@@ -5747,17 +5901,41 @@
     "entities": [
       {
         "id": "voxel-3dtiles-box",
-        "positionDegrees": [-75.597, 40.038, 100.0],
-        "shape": { "type": "box", "dimensions": [30.0, 30.0, 30.0] },
-        "color": [1.0, 0.5, 0.8, 1.0],
+        "positionDegrees": [
+          -75.597,
+          40.038,
+          100.0
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            30.0,
+            30.0,
+            30.0
+          ]
+        },
+        "color": [
+          1.0,
+          0.5,
+          0.8,
+          1.0
+        ],
         "fill": true,
         "outline": false
       }
     ],
     "camera": {
       "lookAt": {
-        "targetDegrees": [-75.597, 40.038, 100.0],
-        "offset": { "heading": 0.0, "pitch": -0.20, "range": 76.0 }
+        "targetDegrees": [
+          -75.597,
+          40.038,
+          100.0
+        ],
+        "offset": {
+          "heading": 0.0,
+          "pitch": -0.2,
+          "range": 76.0
+        }
       }
     }
   }
