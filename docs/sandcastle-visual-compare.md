@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-17T02:23:57.978Z
+- 生成时间: 2026-11-17T02:36:23.680Z
 - 测试案例数: 309
-- Rust WebGPU 渲染成功: 309 / 309
-- 已有原版 CesiumJS 基准图: 309
-- 原版视觉误差 <= 2%: 74 / 309
-- 原版视觉误差 <= 10%: 149 / 309
-- 平均像素差异率 (threshold=0.25): 25.70%
-- 平均 RMSE: 0.1952
+- Rust WebGPU 渲染成功: 308 / 309
+- 已有原版 CesiumJS 基准图: 308
+- 原版视觉误差 <= 2%: 74 / 308
+- 原版视觉误差 <= 10%: 150 / 308
+- 平均像素差异率 (threshold=0.25): 25.39%
+- 平均 RMSE: 0.1941
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -114,7 +114,7 @@
 | clock | variants | passed | 114351 | yes | 3.51% | 0.1007 | [diff](../target/e2e-results/sandcastle-diff/clock.png) |
 | datasource-ordering | variants | passed | 108093 | yes | 1.75% | 0.0773 | [diff](../target/e2e-results/sandcastle-diff/datasource-ordering.png) |
 | display-conditions-dev | variants | passed | 108093 | yes | 2.98% | 0.0918 | [diff](../target/e2e-results/sandcastle-diff/display-conditions-dev.png) |
-| interpolation | variants | passed | 518299 | yes | 42.59% | 0.2539 | [diff](../target/e2e-results/sandcastle-diff/interpolation.png) |
+| interpolation | variants | passed | 518400 | yes | 8.82% | 0.1277 | [diff](../target/e2e-results/sandcastle-diff/interpolation.png) |
 | manually-controlled-animation | variants | passed | 518400 | yes | 30.65% | 0.2243 | [diff](../target/e2e-results/sandcastle-diff/manually-controlled-animation.png) |
 | localtofixedframe | variants | passed | 518072 | yes | 34.27% | 0.2870 | [diff](../target/e2e-results/sandcastle-diff/localtofixedframe.png) |
 | pointprimitives-dev | variants | passed | 108093 | yes | 1.30% | 0.0811 | [diff](../target/e2e-results/sandcastle-diff/pointprimitives-dev.png) |
@@ -308,7 +308,7 @@
 | terrain-tweaks-dev | variants | passed | 108093 | yes | 1.85% | 0.0965 | [diff](../target/e2e-results/sandcastle-diff/terrain-tweaks-dev.png) |
 | time-dynamic-point-cloud | variants | passed | 518278 | yes | 0.88% | 0.0429 | [diff](../target/e2e-results/sandcastle-diff/time-dynamic-point-cloud.png) |
 | timeline | variants | passed | 108093 | yes | 14.08% | 0.2212 | [diff](../target/e2e-results/sandcastle-diff/timeline.png) |
-| underground-color | variants | passed | 518269 | yes | 85.82% | 0.3850 | [diff](../target/e2e-results/sandcastle-diff/underground-color.png) |
+| underground-color | variants | failed | 0 | no | - | - | - |
 | vector-3d-tiles | variants | passed | 517946 | yes | 41.97% | 0.2438 | [diff](../target/e2e-results/sandcastle-diff/vector-3d-tiles.png) |
 | video | variants | passed | 518399 | yes | 60.64% | 0.4120 | [diff](../target/e2e-results/sandcastle-diff/video.png) |
 | viewerless | variants | passed | 108093 | yes | 87.52% | 0.6594 | [diff](../target/e2e-results/sandcastle-diff/viewerless.png) |

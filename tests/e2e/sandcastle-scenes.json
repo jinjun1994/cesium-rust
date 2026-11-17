@@ -254,40 +254,101 @@
     "terrain": true,
     "entities": [
       {
-        "id": "interpolation-model",
-        "name": "interpolation",
-        "positionDegrees": [
-          -123.0744619,
-          44.0503706,
-          0.0
-        ],
+        "id": "interpolation-path",
+        "name": "interpolation-path",
         "shape": {
-          "type": "model",
-          "uri": "/tests/SampleData/models/CesiumAir/Cesium_Air.glb",
-          "scale": 1.0,
-          "minimumPixelSize": 64.0
+          "type": "polyline",
+          "positionsDegrees": [
+            [-112.065693, 36.0994841, 2000.0],
+            [-112.078873, 36.120697, 2000.0],
+            [-112.110693, 36.1294841, 2000.0],
+            [-112.142513, 36.120697, 2000.0],
+            [-112.155693, 36.0994841, 2000.0],
+            [-112.142513, 36.078271, 2000.0],
+            [-112.110693, 36.0694841, 2000.0],
+            [-112.078873, 36.078271, 2000.0],
+            [-112.065693, 36.0994841, 2000.0]
+          ],
+          "widthMetres": 60.0
         },
-        "color": [
-          1.0,
-          1.0,
-          1.0,
-          1.0
-        ],
+        "color": [1.0, 1.0, 0.0, 1.0],
         "fill": true,
         "outline": false,
-        "outlineColor": [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
+        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+      },
+      {
+        "id": "interpolation-p0",
+        "positionDegrees": [-112.065693, 36.0994841, 2000.0],
+        "shape": { "type": "point", "pixelSize": 10.0 },
+        "color": [1.0, 1.0, 0.0, 1.0],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "interpolation-p1",
+        "positionDegrees": [-112.078873, 36.120697, 2000.0],
+        "shape": { "type": "point", "pixelSize": 10.0 },
+        "color": [1.0, 1.0, 0.0, 1.0],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "interpolation-p2",
+        "positionDegrees": [-112.110693, 36.1294841, 2000.0],
+        "shape": { "type": "point", "pixelSize": 10.0 },
+        "color": [1.0, 1.0, 0.0, 1.0],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "interpolation-p3",
+        "positionDegrees": [-112.142513, 36.120697, 2000.0],
+        "shape": { "type": "point", "pixelSize": 10.0 },
+        "color": [1.0, 1.0, 0.0, 1.0],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "interpolation-p4",
+        "positionDegrees": [-112.155693, 36.0994841, 2000.0],
+        "shape": { "type": "point", "pixelSize": 10.0 },
+        "color": [1.0, 1.0, 0.0, 1.0],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "interpolation-p5",
+        "positionDegrees": [-112.142513, 36.078271, 2000.0],
+        "shape": { "type": "point", "pixelSize": 10.0 },
+        "color": [1.0, 1.0, 0.0, 1.0],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "interpolation-p6",
+        "positionDegrees": [-112.110693, 36.0694841, 2000.0],
+        "shape": { "type": "point", "pixelSize": 10.0 },
+        "color": [1.0, 1.0, 0.0, 1.0],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "interpolation-p7",
+        "positionDegrees": [-112.078873, 36.078271, 2000.0],
+        "shape": { "type": "point", "pixelSize": 10.0 },
+        "color": [1.0, 1.0, 0.0, 1.0],
+        "fill": true,
+        "outline": false
       }
     ],
     "camera": {
-      "lookOffset": {
-        "heading": 0.0,
-        "pitch": -1.5707963,
-        "range": 0.0
+      "lookAt": {
+        "targetDegrees": [-112.110693, 36.0994841, 2000.0],
+        "offset": {
+          "heading": 0.0,
+          "pitch": -1.5707963,
+          "range": 12500.0
+        }
       }
     }
   },
