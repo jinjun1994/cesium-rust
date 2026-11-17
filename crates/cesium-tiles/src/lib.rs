@@ -160,7 +160,7 @@ impl Tileset {
                 return Err(bad("composed transform overflow"));
             }
             let bounds = parse_bounds(&r.bounding_volume, world)?;
-            let error = r.geometric_error * scale_bound(linear_part(world));
+            let error = (r.geometric_error * scale_bound(linear_part(world))).min(1e12);
             if !bounds.center.is_finite() || !bounds.radius.is_finite() || !error.is_finite() {
                 return Err(bad("transformed bounds/error overflow"));
             }

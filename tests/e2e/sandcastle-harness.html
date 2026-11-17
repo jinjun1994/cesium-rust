@@ -203,7 +203,8 @@ window.runSandcastleCase = async (id) => {
 
   if (override?.terrain) {
     try {
-      await viewer.loadWorldTerrain(ionToken);
+      const terrainAssetId = typeof override.terrain === 'number' ? override.terrain : 1;
+      await viewer.loadWorldTerrain(ionToken, terrainAssetId);
       if (typeof override.terrainExaggeration === 'number') {
         viewer.setTerrainOptions(override.terrainExaggeration, 8);
       }

@@ -1406,6 +1406,7 @@
     "tileset": {
       "ionAssetId": 40866
     },
+    "uiHtml": "<div style=\"font-size:12px;line-height:1.5\"><div><select style=\"width:170px\"><option>Clamp to ground</option></select></div><div><label><input type=\"checkbox\" checked> Show 3D tileset</label></div><div><label><input type=\"checkbox\" checked> Show globe</label></div><div><label><input type=\"checkbox\"> Track entity</label></div></div>",
     "camera": {
       "setView": {
         "destinationDegrees": [
@@ -2107,6 +2108,12 @@
     "camera": "default"
   },
   "bathymetry": {
+    "terrain": 2426648,
+    "globe": {
+      "elevationRampMode": 2.0,
+      "contourSpacing": 500.0
+    },
+    "uiHtml": "<div style=\"font-size:12px;line-height:1.4\"><div style=\"margin-bottom:4px\">Elevation</div><div style=\"display:flex;align-items:center;gap:6px;margin-bottom:6px\"><span>-10000m</span><div style=\"width:90px;height:14px;background:linear-gradient(to right,#291c2f,#392d52,#424380,#3e6194,#66a3b5,#d9e3c4,#fff,#b39878)\"></div><span>2000m</span></div><div style=\"margin-bottom:4px\">Options</div><div style=\"margin-bottom:4px\">Exaggeration <input type=\"range\" min=\"1\" max=\"5\" value=\"1\" style=\"width:70px\"> <input type=\"text\" value=\"1\" style=\"width:24px\"></div><div><label><input type=\"checkbox\" checked> Lighting enabled</label></div><div><label><input type=\"checkbox\" checked> Fog enabled</label></div><div><label><input type=\"checkbox\" checked> Color ramp enabled</label></div><div><label><input type=\"checkbox\" checked> Contour lines enabled</label></div><div><label><input type=\"checkbox\"> Invert contour line color</label></div></div>",
     "camera": {
       "setView": {
         "destinationDegrees": [
@@ -2353,7 +2360,7 @@
   "3d-tiles-feature-picking": {
     "terrain": true,
     "tileset": {
-      "ionAssetId": 96188
+      "ionAssetId": 75343
     },
     "camera": {
       "setView": {
@@ -3915,7 +3922,8 @@
     "terrain": true
   },
   "imagery-layers-split": {
-    "camera": "default"
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;left:50%;top:0;bottom:0;width:5px;margin-left:-2.5px;background:#d3d3d3;pointer-events:none\"></div><div style=\"position:fixed;left:0;top:50%;transform:translateY(-50%);background:rgba(38,38,38,0.85);color:#fff;padding:10px 14px;border-radius:4px;font-size:15px\">Earth at Night</div><div style=\"position:fixed;right:0;top:50%;transform:translateY(-50%);background:rgba(38,38,38,0.85);color:#fff;padding:10px 14px;border-radius:4px;font-size:15px;text-align:center\">Arc GIS World<br>Street Map</div>"
   },
   "imodel-mesh-export-service": {
     "terrain": true
@@ -4056,6 +4064,11 @@
     "uiHtml": "\n<div style=\"font-size:8.5pt;line-height:1.35\">\n  <div>Distance <input type=\"range\" min=\"-100\" max=\"100\" value=\"-20\" style=\"width:70px\"> -20 Plane Count <input type=\"range\" min=\"1\" max=\"128\" value=\"32\" style=\"width:70px\"> 32</div>\n  <div><select><option>model</option></select></div>\n  <div><label><input type=\"checkbox\"> union</label></div>\n  <div><label><input type=\"checkbox\" checked> enabled</label></div>\n</div>\n"
   },
   "mars": {
+    "globe": {
+      "skyAtmosphereShow": false,
+      "translucencyEnabled": true,
+      "frontFaceAlpha": 0.0
+    },
     "postProcess": {
       "bloom": true,
       "bloomIntensity": 1.0,
@@ -4063,7 +4076,8 @@
     },
     "tileset": {
       "ionAssetId": 3644333
-    }
+    },
+    "uiHtml": "<select><option>Fly to rover...</option></select> <select><option>Fly to landmark...</option></select>"
   },
   "montreal-point-cloud": {
     "terrain": true,
@@ -4084,6 +4098,11 @@
     }
   },
   "moon": {
+    "globe": {
+      "skyAtmosphereShow": false,
+      "translucencyEnabled": true,
+      "frontFaceAlpha": 0.0
+    },
     "tileset": {
       "ionAssetId": 2684829
     }

@@ -125,10 +125,10 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
       invalidateTerrain();viewer.setTerrainLayer(bytes,absolute,'');viewer.setTerrainOptions(terrainOptions.exaggeration,terrainOptions.sse);terrainConfig={kind:'layer',bytes,source:absolute};credits();return true;
     }catch(error){if(destroyed||generation!==terrainEpoch||error.name==='AbortError')return false;throw error;}
   }
-  async function loadWorldTerrain(token){
+  async function loadWorldTerrain(token, assetId = 1){
     if(!token?.trim())throw Error('需要 Cesium ion access token');if(destroyed)throw Error('viewer destroyed');
     invalidateTerrain();const generation=terrainEpoch,signal=terrainController.signal;
-    try{const url=new URL('https://api.cesium.com/v1/assets/1/endpoint');url.searchParams.set('access_token',token);
+    try{const url=new URL(`https://api.cesium.com/v1/assets/${assetId}/endpoint`);url.searchParams.set('access_token',token);
       const endpoint=JSON.parse(new TextDecoder().decode(await boundedFetch(url.href,signal,1024*1024)));
       if(destroyed||generation!==terrainEpoch)return false;
       if(endpoint.type!=='TERRAIN'||typeof endpoint.accessToken!=='string'||!endpoint.accessToken||endpoint.accessToken.length>8192||/[\r\n]/.test(endpoint.accessToken))throw Error('terrain endpoint');

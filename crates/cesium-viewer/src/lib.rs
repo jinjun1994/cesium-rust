@@ -413,7 +413,7 @@ impl Scene {
             point_cloud_options: PointCloudOptions::default(),
             tileset_style: None,
             contents: HashMap::new(),
-            cache: Residency::new(256 * 1024 * 1024),
+            cache: Residency::new(1024 * 1024 * 1024),
             globe,
             globe_2d: None,
             scene_mode: cesium_math::SceneMode::Scene3D,
@@ -708,7 +708,7 @@ impl Scene {
         self.tileset_style = None;
         self.contents.clear();
         self.draws.clear();
-        self.cache = Residency::new(256 * 1024 * 1024);
+        self.cache = Residency::new(1024 * 1024 * 1024);
     }
     pub fn set_tileset_style(&mut self, style_json: Option<&str>) -> Result<(), RenderError> {
         let parsed = match style_json {
@@ -723,7 +723,7 @@ impl Scene {
         if !self.contents.is_empty() {
             self.contents.clear();
             self.draws.clear();
-            self.cache = Residency::new(256 * 1024 * 1024);
+            self.cache = Residency::new(1024 * 1024 * 1024);
             if let Some(t) = &mut self.tileset {
                 for tile in &mut t.tiles {
                     if tile.state == ContentState::GpuReady {
@@ -755,7 +755,7 @@ impl Scene {
         self.poles.clear();
         self.tileset = None;
         self.contents.clear();
-        self.cache = Residency::new(256 * 1024 * 1024);
+        self.cache = Residency::new(1024 * 1024 * 1024);
         let base = if content.tile_frame {
             DMat4::from_translation(content.rtc_center) * gltf_y_up_to_z_up()
         } else {
@@ -876,7 +876,7 @@ impl Scene {
         let resolution = estimated_point_resolution(&cloud);
         let style = self.point_cloud_options.style(None, resolution, 1.0)?;
         let primitive = point_primitive(&cloud)?;
-        let mut cache = Residency::new(256 * 1024 * 1024);
+        let mut cache = Residency::new(1024 * 1024 * 1024);
         cache
             .make_room(primitive.gpu_bytes())
             .map_err(|e| RenderError(e.to_string()))?;
