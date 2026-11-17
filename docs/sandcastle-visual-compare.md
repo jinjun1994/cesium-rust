@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-17T07:00:11.279Z
+- 生成时间: 2026-11-17T07:12:36.977Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 77 / 309
-- 原版视觉误差 <= 10%: 158 / 309
-- 平均像素差异率 (threshold=0.25): 24.34%
-- 平均 RMSE: 0.1903
+- 原版视觉误差 <= 10%: 160 / 309
+- 平均像素差异率 (threshold=0.25): 24.24%
+- 平均 RMSE: 0.1899
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -92,7 +92,7 @@
 | czml-reference-properties | czml | passed | 108091 | yes | 1.79% | 0.0806 | [diff](../target/e2e-results/sandcastle-diff/czml-reference-properties.png) |
 | czml-polygon-interpolating-references | czml | passed | 108776 | yes | 3.31% | 0.1165 | [diff](../target/e2e-results/sandcastle-diff/czml-polygon-interpolating-references.png) |
 | distance-display-conditions | variants | passed | 108093 | yes | 2.98% | 0.0918 | [diff](../target/e2e-results/sandcastle-diff/distance-display-conditions.png) |
-| callback-property | entities | passed | 491495 | yes | 19.99% | 0.1766 | [diff](../target/e2e-results/sandcastle-diff/callback-property.png) |
+| callback-property | entities | passed | 447743 | yes | 6.68% | 0.1282 | [diff](../target/e2e-results/sandcastle-diff/callback-property.png) |
 | map-pins | entities | passed | 518149 | yes | 1.85% | 0.0715 | [diff](../target/e2e-results/sandcastle-diff/map-pins.png) |
 | billboards | variants | passed | 107933 | yes | 3.24% | 0.0981 | [diff](../target/e2e-results/sandcastle-diff/billboards.png) |
 | czml-model | czml | passed | 518359 | yes | 5.98% | 0.1013 | [diff](../target/e2e-results/sandcastle-diff/czml-model.png) |
@@ -138,7 +138,7 @@
 | geojson-simplestyle | variants | passed | 108093 | yes | 31.47% | 0.3362 | [diff](../target/e2e-results/sandcastle-diff/geojson-simplestyle.png) |
 | geojson-and-topojson | variants | passed | 278081 | yes | 1.64% | 0.0693 | [diff](../target/e2e-results/sandcastle-diff/geojson-and-topojson.png) |
 | kml | variants | passed | 108284 | yes | 3.22% | 0.0965 | [diff](../target/e2e-results/sandcastle-diff/kml.png) |
-| gpx | variants | passed | 518394 | yes | 26.82% | 0.1862 | [diff](../target/e2e-results/sandcastle-diff/gpx.png) |
+| gpx | variants | passed | 518400 | yes | 34.12% | 0.2178 | [diff](../target/e2e-results/sandcastle-diff/gpx.png) |
 | kml-tours | variants | passed | 108282 | yes | 1.39% | 0.0814 | [diff](../target/e2e-results/sandcastle-diff/kml-tours.png) |
 | export-kml | variants | passed | 108353 | yes | 4.46% | 0.1073 | [diff](../target/e2e-results/sandcastle-diff/export-kml.png) |
 | ground-polyline-material-dev | variants | passed | 513210 | yes | 51.56% | 0.2847 | [diff](../target/e2e-results/sandcastle-diff/ground-polyline-material-dev.png) |
@@ -302,7 +302,7 @@
 | styled-gltf-points-dev | variants | passed | 518260 | yes | 4.57% | 0.1002 | [diff](../target/e2e-results/sandcastle-diff/styled-gltf-points-dev.png) |
 | terrain | variants | passed | 341870 | yes | 1.19% | 0.1177 | [diff](../target/e2e-results/sandcastle-diff/terrain.png) |
 | terrain-clipping-planes | variants | passed | 516553 | yes | 89.08% | 0.6134 | [diff](../target/e2e-results/sandcastle-diff/terrain-clipping-planes.png) |
-| terrain-entity-batching-dev | variants | passed | 517524 | yes | 28.88% | 0.2118 | [diff](../target/e2e-results/sandcastle-diff/terrain-entity-batching-dev.png) |
+| terrain-entity-batching-dev | variants | passed | 517954 | yes | 4.64% | 0.0961 | [diff](../target/e2e-results/sandcastle-diff/terrain-entity-batching-dev.png) |
 | terrain-exaggeration | variants | passed | 518266 | yes | 9.88% | 0.1402 | [diff](../target/e2e-results/sandcastle-diff/terrain-exaggeration.png) |
 | terrain-performance-dev | variants | passed | 108093 | yes | 2.06% | 0.1015 | [diff](../target/e2e-results/sandcastle-diff/terrain-performance-dev.png) |
 | terrain-tweaks-dev | variants | passed | 108093 | yes | 1.85% | 0.0965 | [diff](../target/e2e-results/sandcastle-diff/terrain-tweaks-dev.png) |
