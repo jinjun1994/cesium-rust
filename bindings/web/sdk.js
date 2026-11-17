@@ -299,6 +299,8 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     setPostProcess(config) { if(!destroyed) viewer.setPostProcess(config ? JSON.stringify(config) : null); },
     setGlobeRender(config) { if(!destroyed) viewer.setGlobeRender(config ? JSON.stringify(config) : null); },
     setParticleSystems(specs) { if(!destroyed) viewer.setParticleSystems(specs ? JSON.stringify(specs) : null); },
+    setSceneMode(mode) { if(!destroyed) viewer.setSceneMode(mode); },
+    setView2D(lon, lat, height, heading = 0) { if(!destroyed) viewer.setView2D(lon, lat, height, heading); },
     zoom(delta) { if(!destroyed)viewer.zoom(delta); },
     resetView() { if(!destroyed)viewer.focusGlobe(); },
     get terrainCredits(){return destroyed?'':viewer.terrainCredits;},

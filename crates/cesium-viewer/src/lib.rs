@@ -1,6 +1,7 @@
 //! Small viewer SDK. Native streaming and browser static loading share the same renderer.
 use cesium_formats::{
-    globe_mesh, gltf_y_up_to_z_up, Content, DecodeLimits, Material, PointCloud, Primitive, Vertex,
+    globe_mesh, globe_mesh_2d, gltf_y_up_to_z_up, Content, DecodeLimits, Material, PointCloud,
+    Primitive, Vertex,
 };
 use cesium_math::{linear_part, Camera};
 use cesium_renderer::{BaseColorTexture, FeatureRef, GpuMesh, PointStyle, RenderError, Renderer};
@@ -352,6 +353,8 @@ pub struct Scene {
     contents: HashMap<usize, ResidentContent>,
     cache: Residency<usize>,
     globe: Option<GpuMesh>,
+    globe_2d: Option<GpuMesh>,
+    pub scene_mode: cesium_math::SceneMode,
     pub imagery: Option<imagery::Imagery>,
     pub terrain: Option<terrain::Terrain>,
     poles: Vec<GpuMesh>,
@@ -400,6 +403,8 @@ impl Scene {
             contents: HashMap::new(),
             cache: Residency::new(256 * 1024 * 1024),
             globe,
+            globe_2d: None,
+            scene_mode: cesium_math::SceneMode::Scene3D,
             imagery: None,
             terrain: None,
             poles: Vec::new(),
@@ -1022,7 +1027,11 @@ impl Scene {
         pick: Option<(u32, u32)>,
     ) -> Result<(), RenderError> {
         let mut meshes = Vec::new();
-        if let Some(terrain) = &self.terrain {
+        if self.scene_mode == cesium_math::SceneMode::Scene2D {
+            if let Some(g2) = &self.globe_2d {
+                meshes.push(g2);
+            }
+        } else if let Some(terrain) = &self.terrain {
             meshes.extend(terrain.meshes());
         } else if let Some(layer) = &self.imagery {
             meshes.extend(layer.meshes());
@@ -1090,6 +1099,52 @@ impl Scene {
     pub fn clear_particle_systems(&mut self) {
         self.particles.clear();
         self.request_render();
+    }
+    pub fn set_scene_mode(
+        &mut self,
+        renderer: &mut Renderer,
+        mode: cesium_math::SceneMode,
+    ) -> Result<(), RenderError> {
+        self.scene_mode = mode;
+        if mode == cesium_math::SceneMode::Scene2D && self.globe_2d.is_none() {
+            let map = image::load_from_memory(include_bytes!("../../../assets/earth-base-color.png"))
+                .map_err(|e| RenderError(format!("Earth texture: {e}")))?
+                .to_rgba8();
+            self.globe_2d = Some(renderer.upload_globe(
+                &globe_mesh_2d(128, 64),
+                &BaseColorTexture {
+                    width: map.width(),
+                    height: map.height(),
+                    rgba: map.as_raw(),
+                },
+            )?);
+        }
+        self.request_render();
+        Ok(())
+    }
+    pub fn set_view_2d(
+        &mut self,
+        lon_deg: f64,
+        lat_deg: f64,
+        height: f64,
+        heading_rad: f64,
+    ) -> Result<(), RenderError> {
+        if !lon_deg.is_finite()
+            || !lat_deg.is_finite()
+            || !height.is_finite()
+            || !heading_rad.is_finite()
+        {
+            return Err(RenderError("finite 2D view parameters required".into()));
+        }
+        let x = lon_deg.to_radians() * cesium_math::WGS84_A;
+        let y = lat_deg.to_radians() * cesium_math::WGS84_A;
+        let eye = DVec3::new(x, y, (height * 0.85).clamp(10.0, 100_000_000.0));
+        self.orbit.view = Some(camera_control::Pose {
+            eye,
+            rotation: glam::DQuat::from_rotation_z(-heading_rad),
+        });
+        self.request_render();
+        Ok(())
     }
     pub fn step_particles(&mut self, dt: f64, renderer: &mut Renderer) -> Result<(), RenderError> {
         if self.particles.is_empty() {
@@ -1406,6 +1461,8 @@ mod earth_tests {
             contents: HashMap::new(),
             cache: Residency::new(1024),
             globe: None,
+            globe_2d: None,
+            scene_mode: cesium_math::SceneMode::Scene3D,
             imagery: None,
             terrain: None,
             poles: Vec::new(),

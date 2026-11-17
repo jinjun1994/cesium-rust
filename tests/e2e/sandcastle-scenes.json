@@ -1759,12 +1759,14 @@
     }
   },
   "rotatable-2d-map": {
+    "sceneMode": "2D",
+    "entities": [],
     "camera": {
       "setView": {
         "destinationDegrees": [
           -73.0,
           42.0,
-          29000000.0
+          50000000.0
         ],
         "heading": -0.7853981633974483,
         "pitch": -1.5707963,

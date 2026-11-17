@@ -114,6 +114,7 @@ window.runSandcastleCase = async (id) => {
   viewer.setPostProcess(null);
   viewer.setGlobeRender(null);
   viewer.setParticleSystems(null);
+  viewer.setSceneMode('3D');
   viewer.resolutionScale = 1;
   viewer.useBrowserRecommendedResolution = false;
   viewer.setClock({ startTime: 0, stopTime: 60, currentTime: 0, multiplier: 1, range: 'LOOP_STOP', shouldAnimate: false });
@@ -160,6 +161,11 @@ window.runSandcastleCase = async (id) => {
   const applyOverrideCamera = (camera, geoId = null, zoomFallback = true) => {
     if (camera) {
       if (camera.setView) {
+        if (override?.sceneMode === '2D') {
+          const [lon, lat, h] = camera.setView.destinationDegrees || [0, 0, 20000000];
+          viewer.setView2D(lon, lat, h, camera.setView.heading || 0);
+          return;
+        }
         viewer.setView(camera.setView);
         return;
       }
@@ -205,6 +211,9 @@ window.runSandcastleCase = async (id) => {
     }
   }
 
+  if (override?.sceneMode) {
+    viewer.setSceneMode(override.sceneMode);
+  }
   if (override?.uiHtml) {
     toolbar.innerHTML = override.uiHtml;
   }

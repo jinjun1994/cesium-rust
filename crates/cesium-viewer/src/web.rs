@@ -547,6 +547,27 @@ impl WebViewer {
             }
         }
     }
+    #[wasm_bindgen(js_name=setSceneMode)]
+    pub fn set_scene_mode(&mut self, mode: &str) -> Result<(), JsValue> {
+        let r = self
+            .running
+            .as_mut()
+            .ok_or_else(|| js("viewer destroyed"))?;
+        let m = match mode {
+            "2D" | "SCENE2D" | "2d" => cesium_math::SceneMode::Scene2D,
+            "CV" | "COLUMBUS_VIEW" | "columbus" => cesium_math::SceneMode::ColumbusView,
+            _ => cesium_math::SceneMode::Scene3D,
+        };
+        r.scene.set_scene_mode(&mut r.renderer, m).map_err(js)
+    }
+    #[wasm_bindgen(js_name=setView2D)]
+    pub fn set_view_2d(&mut self, lon_deg: f64, lat_deg: f64, height: f64, heading_rad: f64) -> Result<(), JsValue> {
+        let r = self
+            .running
+            .as_mut()
+            .ok_or_else(|| js("viewer destroyed"))?;
+        r.scene.set_view_2d(lon_deg, lat_deg, height, heading_rad).map_err(js)
+    }
     #[wasm_bindgen(js_name=setPublicTerrain)]
     pub fn set_public_terrain(&mut self) -> Result<(), JsValue> {
         let r = self

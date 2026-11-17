@@ -1519,6 +1519,50 @@ pub fn globe_mesh(longitudes: u32, latitudes: u32) -> Primitive {
     }
 }
 
+/// Equirectangular 2D globe plane (`SceneMode::Scene2D`) matching `globe_mesh` UVs.
+pub fn globe_mesh_2d(longitudes: u32, latitudes: u32) -> Primitive {
+    let mut vertices = Vec::new();
+    let mut indices = Vec::new();
+    for y in 0..=latitudes {
+        let lat = std::f64::consts::FRAC_PI_2 - y as f64 * std::f64::consts::PI / latitudes as f64;
+        for x in 0..=longitudes {
+            let lon = -std::f64::consts::PI + x as f64 * std::f64::consts::TAU / longitudes as f64;
+            let p = DVec3::new(lon * cesium_math::WGS84_A, lat * cesium_math::WGS84_A, 0.0);
+            vertices.push(Vertex {
+                position: p.as_vec3().to_array(),
+                normal: [0.0, 0.0, 1.0],
+                uv: [x as f32 / longitudes as f32, y as f32 / latitudes as f32],
+                feature_id: 0,
+                uv1: [0.0; 2],
+                color: [1.0; 4],
+                tangent: [1.0, 0.0, 0.0, 1.0],
+            });
+        }
+    }
+    for y in 0..latitudes {
+        for x in 0..longitudes {
+            let a = y * (longitudes + 1) + x;
+            let b = a + longitudes + 1;
+            indices.extend_from_slice(&[a, b, a + 1, a + 1, b, b + 1]);
+        }
+    }
+    Primitive {
+        vertices,
+        indices,
+        transform: DMat4::IDENTITY,
+        material: Material {
+            base_color: [1.0, 1.0, 1.0, 1.0],
+            metallic: 0.0,
+            roughness: 1.0,
+            double_sided: true,
+            unlit: true,
+            alpha_mask: None,
+            topology: PrimitiveTopology::Triangles,
+            ..Default::default()
+        },
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
