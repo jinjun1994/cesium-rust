@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-17T08:15:24.950Z",
+  "generatedAt": "2026-11-17T08:20:21.121Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
   "refMatchedWithin2Pct": 70,
   "refMatchedWithin10Pct": 164,
-  "avgDiffPixelRatio": 0.24062971328259228,
-  "avgRmse": 0.19052921617284596,
+  "avgDiffPixelRatio": 0.24044028926445327,
+  "avgRmse": 0.19030681058563242,
   "cases": [
     {
       "id": "box",
@@ -4006,10 +4006,10 @@
       "framing": "zoomToEntities",
       "rustStatus": "passed",
       "hasReference": true,
-      "visiblePixels": 487072,
-      "diffPixelRatio": 0.2367650462962963,
-      "mae": 0.19444209937050771,
-      "rmse": 0.3752861732798301,
+      "visiblePixels": 487083,
+      "diffPixelRatio": 0.17823302469135802,
+      "mae": 0.14596229222136758,
+      "rmse": 0.3065628468308527,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/web-map-tile-service-picking.png",
       "error": null
     },

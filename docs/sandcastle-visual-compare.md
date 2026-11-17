@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-17T08:15:24.950Z
+- 生成时间: 2026-11-17T08:20:21.121Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 70 / 309
 - 原版视觉误差 <= 10%: 164 / 309
-- 平均像素差异率 (threshold=0.25): 24.06%
-- 平均 RMSE: 0.1905
+- 平均像素差异率 (threshold=0.25): 24.04%
+- 平均 RMSE: 0.1903
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -318,5 +318,5 @@
 | voxels-in-3d-tiles | variants | passed | 517576 | yes | 85.49% | 0.4044 | [diff](../target/e2e-results/sandcastle-diff/voxels-in-3d-tiles.png) |
 | washington-dc-2017 | variants | passed | 518154 | yes | 12.86% | 0.1504 | [diff](../target/e2e-results/sandcastle-diff/washington-dc-2017.png) |
 | web-map-service-wms | variants | passed | 495144 | yes | 97.93% | 0.3290 | [diff](../target/e2e-results/sandcastle-diff/web-map-service-wms.png) |
-| web-map-tile-service-picking | variants | passed | 487072 | yes | 23.68% | 0.3753 | [diff](../target/e2e-results/sandcastle-diff/web-map-tile-service-picking.png) |
+| web-map-tile-service-picking | variants | passed | 487083 | yes | 17.82% | 0.3066 | [diff](../target/e2e-results/sandcastle-diff/web-map-tile-service-picking.png) |
 | web-map-tile-service-with-time | variants | passed | 509939 | yes | 92.32% | 0.3986 | [diff](../target/e2e-results/sandcastle-diff/web-map-tile-service-with-time.png) |
