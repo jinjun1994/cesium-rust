@@ -1572,10 +1572,190 @@
     "camera": "default"
   },
   "ground-polyline-material-dev": {
-    "terrain": true
+    "terrain": true,
+    "entities": [
+      {
+        "id": "gp-glow",
+        "show": true,
+        "name": "glow",
+        "positionDegrees": null,
+        "shape": {
+          "type": "widePolyline",
+          "data": {
+            "positions": [
+              [
+                -122.2558,
+                46.1955,
+                0.0
+              ],
+              [
+                -122.1058,
+                46.1955,
+                0.0
+              ]
+            ],
+            "width": 10.0,
+            "arcType": "GEODESIC",
+            "clampToGround": true,
+            "material": {
+              "type": "solid"
+            }
+          }
+        },
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "outlineWidth": 1,
+        "color": [
+          0.95,
+          0.95,
+          1.0,
+          1.0
+        ],
+        "properties": null
+      },
+      {
+        "id": "gp-dash",
+        "show": true,
+        "name": "dash",
+        "positionDegrees": null,
+        "shape": {
+          "type": "widePolyline",
+          "data": {
+            "positions": [
+              [
+                -122.2558,
+                46.1975,
+                0.0
+              ],
+              [
+                -122.1058,
+                46.1975,
+                0.0
+              ]
+            ],
+            "width": 10.0,
+            "arcType": "GEODESIC",
+            "clampToGround": true,
+            "material": {
+              "type": "dash",
+              "gapColor": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dashLength": 16.0,
+              "dashPattern": 255
+            }
+          }
+        },
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "outlineWidth": 1,
+        "color": [
+          1.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "properties": null
+      },
+      {
+        "id": "gp-outline",
+        "show": true,
+        "name": "outline",
+        "positionDegrees": null,
+        "shape": {
+          "type": "widePolyline",
+          "data": {
+            "positions": [
+              [
+                -122.2558,
+                46.1995,
+                0.0
+              ],
+              [
+                -122.1058,
+                46.1995,
+                0.0
+              ]
+            ],
+            "width": 10.0,
+            "arcType": "GEODESIC",
+            "clampToGround": true,
+            "material": {
+              "type": "outline",
+              "outlineColor": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "outlineWidth": 2.0
+            }
+          }
+        },
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "outlineWidth": 1,
+        "color": [
+          0.0,
+          0.7,
+          1.0,
+          1.0
+        ],
+        "properties": null
+      }
+    ],
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          -122.2058,
+          46.1955,
+          1000.0
+        ],
+        "offset": {
+          "heading": -2.356194490192345,
+          "pitch": -0.6154797086703874,
+          "range": 8660.254037844386
+        }
+      }
+    }
   },
   "drawing-on-terrain": {
-    "terrain": true
+    "terrain": true,
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          -122.2058,
+          46.1955,
+          1000.0
+        ],
+        "offset": {
+          "heading": -2.356194490192345,
+          "pitch": -0.6154797086703874,
+          "range": 8660.254037844386
+        }
+      }
+    }
   },
   "rotatable-2d-map": {
     "camera": {
@@ -3800,14 +3980,26 @@
           0.0,
           0.0,
           1.0
+        ],
+        "headingPitchRoll": [
+          1.5707963,
+          0.0,
+          0.0
         ]
       }
     ],
     "camera": {
-      "lookOffset": {
-        "heading": 0.0,
-        "pitch": -1.35,
-        "range": 45.0
+      "lookAt": {
+        "targetDegrees": [
+          -123.0744619,
+          44.0503706,
+          300.0
+        ],
+        "offset": {
+          "heading": 0.0,
+          "pitch": -1.45,
+          "range": 42.0
+        }
       }
     }
   },
