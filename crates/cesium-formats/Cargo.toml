@@ -15,4 +15,5 @@ gltf.workspace = true
 cesium-math.workspace = true
 image.workspace = true
 base64 = "0.22"
+flate2 = "1.1"
 draco-core = { version = "=2.3.2", default-features = false, features = ["decoder", "point_cloud_decode", "edgebreaker_valence_decode", "legacy_bitstream_decode"] }

@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-17T10:55:11.985Z
+- 生成时间: 2026-11-17T11:05:13.779Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 70 / 309
 - 原版视觉误差 <= 10%: 174 / 309
-- 平均像素差异率 (threshold=0.25): 22.44%
-- 平均 RMSE: 0.1840
+- 平均像素差异率 (threshold=0.25): 22.35%
+- 平均 RMSE: 0.1839
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -184,8 +184,8 @@
 | 3d-tiles-feature-picking | variants | passed | 518386 | yes | 2.96% | 0.0796 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-feature-picking.png) |
 | 3d-tiles-feature-styling | variants | passed | 511486 | yes | 40.82% | 0.3024 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-feature-styling.png) |
 | 3d-tiles-formats | variants | passed | 518399 | yes | 6.40% | 0.0985 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-formats.png) |
-| 3d-tiles-gaussian-splats-with-lod | variants | passed | 518400 | yes | 48.86% | 0.2723 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-gaussian-splats-with-lod.png) |
-| 3d-tiles-gaussian-splatting | variants | passed | 518279 | yes | 45.42% | 0.2418 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-gaussian-splatting.png) |
+| 3d-tiles-gaussian-splats-with-lod | variants | passed | 514821 | yes | 53.89% | 0.3015 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-gaussian-splats-with-lod.png) |
+| 3d-tiles-gaussian-splatting | variants | passed | 503043 | yes | 13.81% | 0.1688 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-gaussian-splatting.png) |
 | 3d-tiles-gaussian-splatting-comparison | variants | passed | 518400 | yes | 81.27% | 0.3735 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-gaussian-splatting-comparison.png) |
 | 3d-tiles-inspector | variants | passed | 487408 | yes | 43.92% | 0.2474 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-inspector.png) |
 | 3d-tiles-interactivity | variants | passed | 518355 | yes | 24.03% | 0.1972 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-interactivity.png) |

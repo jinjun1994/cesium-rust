@@ -2507,6 +2507,20 @@
     "terrain": true,
     "tileset": {
       "ionAssetId": 4547222
+    },
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          -122.13810992689156,
+          47.644519699638366,
+          120.0
+        ],
+        "offset": {
+          "heading": 1.7453292519943295,
+          "pitch": -0.4363323129985824,
+          "range": 500.0
+        }
+      }
     }
   },
   "3d-tiles-gaussian-splatting": {

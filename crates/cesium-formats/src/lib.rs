@@ -806,6 +806,30 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
             arr.iter()
                 .any(|v| v.as_str() == Some("KHR_mesh_primitive_restart"))
         });
+    let has_spz = container
+        .json
+        .get("extensionsRequired")
+        .or_else(|| container.json.get("extensionsUsed"))
+        .and_then(Value::as_array)
+        .is_some_and(|arr| {
+            arr.iter().any(|v| {
+                matches!(
+                    v.as_str(),
+                    Some("KHR_gaussian_splatting" | "KHR_gaussian_splatting_compression_spz_2")
+                )
+            })
+        });
+    if has_spz {
+        let primitives = decode_gaussian_spz(&container, limits)?;
+        let decoded_bytes = primitives.iter().map(|p| p.vertices.len() * std::mem::size_of::<Vertex>() + p.indices.len() * 4).sum();
+        return Ok(Content {
+            tile_frame: data.starts_with(b"b3dm") || data.starts_with(b"i3dm"),
+            primitives,
+            rtc_center,
+            metadata,
+            decoded_bytes,
+        });
+    }
     let slice = normalized_json.as_deref().unwrap_or(glb);
     let g = if has_draco || has_primitive_restart {
         gltf::Gltf::from_slice_without_validation(slice)?
@@ -1467,6 +1491,141 @@ fn read_batch_ids(
         out.push(id);
     }
     Ok(out)
+}
+fn decode_gaussian_spz(container: &Glb<'_>, limits: &DecodeLimits) -> Result<Vec<Primitive>, DecodeError> {
+    use std::io::Read;
+    let bin = container
+        .binary
+        .ok_or_else(|| invalid("SPZ missing binary buffer"))?;
+    let meshes = container
+        .json
+        .get("meshes")
+        .and_then(Value::as_array)
+        .ok_or_else(|| invalid("SPZ missing meshes"))?;
+    let mut node_xforms: std::collections::HashMap<usize, DMat4> = std::collections::HashMap::new();
+    if let Some(nodes) = container.json.get("nodes").and_then(Value::as_array) {
+        for n in nodes {
+            let m = if let Some(mat) = n.get("matrix").and_then(Value::as_array).filter(|a| a.len() == 16) {
+                let mut arr = [0.0; 16];
+                for (i, v) in mat.iter().enumerate() {
+                    arr[i] = v.as_f64().unwrap_or(if i % 5 == 0 { 1.0 } else { 0.0 });
+                }
+                DMat4::from_cols_array(&arr)
+            } else {
+                let t = n.get("translation").and_then(Value::as_array).filter(|a| a.len() == 3)
+                    .map(|a| DVec3::new(a[0].as_f64().unwrap_or(0.0), a[1].as_f64().unwrap_or(0.0), a[2].as_f64().unwrap_or(0.0)))
+                    .unwrap_or(DVec3::ZERO);
+                let r = n.get("rotation").and_then(Value::as_array).filter(|a| a.len() == 4)
+                    .map(|a| glam::DQuat::from_xyzw(a[0].as_f64().unwrap_or(0.0), a[1].as_f64().unwrap_or(0.0), a[2].as_f64().unwrap_or(0.0), a[3].as_f64().unwrap_or(1.0)))
+                    .unwrap_or(glam::DQuat::IDENTITY);
+                let s = n.get("scale").and_then(Value::as_array).filter(|a| a.len() == 3)
+                    .map(|a| DVec3::new(a[0].as_f64().unwrap_or(1.0), a[1].as_f64().unwrap_or(1.0), a[2].as_f64().unwrap_or(1.0)))
+                    .unwrap_or(DVec3::ONE);
+                DMat4::from_scale_rotation_translation(s, r, t)
+            };
+            if let Some(mi) = n.get("mesh").and_then(Value::as_u64).and_then(|v| usize::try_from(v).ok()) {
+                node_xforms.insert(mi, m);
+            }
+        }
+    }
+    let mut primitives = Vec::new();
+    for (mi, mesh) in meshes.iter().enumerate() {
+        let transform = node_xforms.get(&mi).copied().unwrap_or(DMat4::IDENTITY);
+        let Some(prims) = mesh.get("primitives").and_then(Value::as_array) else { continue };
+        for prim in prims {
+            let bv_idx = prim
+                .get("extensions")
+                .and_then(|e| e.get("KHR_gaussian_splatting"))
+                .and_then(|e| e.get("extensions"))
+                .and_then(|e| e.get("KHR_gaussian_splatting_compression_spz_2"))
+                .and_then(|e| e.get("bufferView"))
+                .and_then(Value::as_u64)
+                .and_then(|v| usize::try_from(v).ok())
+                .ok_or_else(|| invalid("SPZ bufferView"))?;
+            let bv = container
+                .json
+                .get("bufferViews")
+                .and_then(|b| b.get(bv_idx))
+                .ok_or_else(|| invalid("SPZ missing bufferView"))?;
+            let byte_offset = bv.get("byteOffset").and_then(Value::as_u64).and_then(|v| usize::try_from(v).ok()).unwrap_or(0);
+            let byte_length = bv.get("byteLength").and_then(Value::as_u64).and_then(|v| usize::try_from(v).ok()).ok_or_else(|| invalid("SPZ bufferView length"))?;
+            let gz = checked_range(bin, byte_offset, byte_length)?;
+            let mut decoder = flate2::read::GzDecoder::new(gz);
+            let mut raw = Vec::new();
+            decoder
+                .take((limits.max_decoded_bytes as u64).saturating_add(1))
+                .read_to_end(&mut raw)
+                .map_err(|_| invalid("SPZ gzip decode"))?;
+            if raw.len() > limits.max_decoded_bytes {
+                return Err(DecodeError::Limit("SPZ decoded bytes"));
+            }
+            if raw.len() < 16 {
+                return Err(invalid("SPZ header"));
+            }
+            let magic = u32::from_le_bytes(raw[0..4].try_into().unwrap());
+            let version = u32::from_le_bytes(raw[4..8].try_into().unwrap());
+            let num_points = u32::from_le_bytes(raw[8..12].try_into().unwrap()) as usize;
+            let fractional_bits = raw[13];
+            if magic != 0x5053_474e || !(2..=3).contains(&version) {
+                return Err(invalid("SPZ magic/version"));
+            }
+            if num_points > limits.max_vertices {
+                return Err(DecodeError::Limit("SPZ vertex count"));
+            }
+            let pos_bytes = num_points * 9;
+            let alpha_off = 16 + pos_bytes;
+            let color_off = alpha_off + num_points;
+            let needed = color_off + num_points * 3;
+            if raw.len() < needed {
+                return Err(invalid("SPZ truncated payload"));
+            }
+            let scale = 1.0f32 / (1u32 << fractional_bits.min(24)) as f32;
+            const SH_C0: f32 = 0.28209479;
+            let mut vertices = Vec::with_capacity(num_points);
+            for i in 0..num_points {
+                let p = &raw[16 + i * 9..16 + i * 9 + 9];
+                let dec24 = |b0: u8, b1: u8, b2: u8| -> f32 {
+                    let mut v = (b0 as i32) | ((b1 as i32) << 8) | ((b2 as i32) << 16);
+                    if (v & 0x80_0000) != 0 {
+                        v |= !0xFF_FFFF;
+                    }
+                    v as f32 * scale
+                };
+                let position = [dec24(p[0], p[1], p[2]), dec24(p[3], p[4], p[5]), dec24(p[6], p[7], p[8])];
+                let a = raw[alpha_off + i] as f32 / 255.0;
+                let c = &raw[color_off + i * 3..color_off + i * 3 + 3];
+                let dec_col = |b: u8| -> f32 {
+                    (0.5 + SH_C0 * ((b as f32 / 255.0 - 0.5) / 0.15)).clamp(0.0, 1.0).powf(2.2)
+                };
+                vertices.push(Vertex {
+                    position,
+                    normal: [0.0, 0.0, 1.0],
+                    uv: [0.0, 0.0],
+                    feature_id: 0,
+                    uv1: [0.0, 0.0],
+                    color: [dec_col(c[0]), dec_col(c[1]), dec_col(c[2]), a],
+                    tangent: [1.0, 0.0, 0.0, 1.0],
+                });
+            }
+            let indices: Vec<u32> = (0..num_points as u32).collect();
+            primitives.push(Primitive {
+                vertices,
+                indices,
+                transform,
+                material: Material {
+                    base_color: [1.0, 1.0, 1.0, 1.0],
+                    metallic: 0.0,
+                    roughness: 1.0,
+                    double_sided: true,
+                    unlit: true,
+                    alpha_mask: None,
+                    topology: PrimitiveTopology::Points,
+                    ..Default::default()
+                },
+            });
+        }
+    }
+    Ok(primitives)
 }
 /// Y-up glTF to Z-up tile frame; used exactly once at the load boundary.
 pub fn gltf_y_up_to_z_up() -> DMat4 {
