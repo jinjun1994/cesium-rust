@@ -1,27 +1,27 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-17T08:05:01.109Z
+- 生成时间: 2026-11-17T08:15:24.950Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
-- 原版视觉误差 <= 2%: 77 / 309
-- 原版视觉误差 <= 10%: 162 / 309
-- 平均像素差异率 (threshold=0.25): 23.94%
-- 平均 RMSE: 0.1890
+- 原版视觉误差 <= 2%: 70 / 309
+- 原版视觉误差 <= 10%: 164 / 309
+- 平均像素差异率 (threshold=0.25): 24.06%
+- 平均 RMSE: 0.1905
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
-| box | entities | passed | 405109 | yes | 1.68% | 0.0557 | [diff](../target/e2e-results/sandcastle-diff/box.png) |
-| cylinders-and-cones | entities | passed | 500982 | yes | 9.68% | 0.1361 | [diff](../target/e2e-results/sandcastle-diff/cylinders-and-cones.png) |
-| plane | entities | passed | 426907 | yes | 20.57% | 0.1927 | [diff](../target/e2e-results/sandcastle-diff/plane.png) |
+| box | entities | passed | 400755 | yes | 5.54% | 0.1122 | [diff](../target/e2e-results/sandcastle-diff/box.png) |
+| cylinders-and-cones | entities | passed | 498507 | yes | 7.70% | 0.1224 | [diff](../target/e2e-results/sandcastle-diff/cylinders-and-cones.png) |
+| plane | entities | passed | 420046 | yes | 18.99% | 0.1868 | [diff](../target/e2e-results/sandcastle-diff/plane.png) |
 | spheres-and-ellipsoids | entities | passed | 430895 | yes | 63.83% | 0.3214 | [diff](../target/e2e-results/sandcastle-diff/spheres-and-ellipsoids.png) |
 | czml-spheres-and-ellipsoids | czml | passed | 415520 | yes | 2.31% | 0.0548 | [diff](../target/e2e-results/sandcastle-diff/czml-spheres-and-ellipsoids.png) |
-| czml-cones-and-cylinders | czml | passed | 499199 | yes | 6.55% | 0.1127 | [diff](../target/e2e-results/sandcastle-diff/czml-cones-and-cylinders.png) |
-| czml-box | czml | passed | 404727 | yes | 1.66% | 0.0473 | [diff](../target/e2e-results/sandcastle-diff/czml-box.png) |
-| wall | entities | passed | 381047 | yes | 0.97% | 0.0410 | [diff](../target/e2e-results/sandcastle-diff/wall.png) |
-| czml-wall | czml | passed | 325514 | yes | 8.35% | 0.1045 | [diff](../target/e2e-results/sandcastle-diff/czml-wall.png) |
-| circles-and-ellipses | entities | passed | 428304 | yes | 13.53% | 0.1619 | [diff](../target/e2e-results/sandcastle-diff/circles-and-ellipses.png) |
-| czml-circles-and-ellipses | czml | passed | 428603 | yes | 13.64% | 0.1649 | [diff](../target/e2e-results/sandcastle-diff/czml-circles-and-ellipses.png) |
+| czml-cones-and-cylinders | czml | passed | 497870 | yes | 9.18% | 0.1325 | [diff](../target/e2e-results/sandcastle-diff/czml-cones-and-cylinders.png) |
+| czml-box | czml | passed | 397218 | yes | 8.47% | 0.1373 | [diff](../target/e2e-results/sandcastle-diff/czml-box.png) |
+| wall | entities | passed | 376676 | yes | 5.84% | 0.1131 | [diff](../target/e2e-results/sandcastle-diff/wall.png) |
+| czml-wall | czml | passed | 322913 | yes | 9.13% | 0.1162 | [diff](../target/e2e-results/sandcastle-diff/czml-wall.png) |
+| circles-and-ellipses | entities | passed | 425100 | yes | 11.40% | 0.1510 | [diff](../target/e2e-results/sandcastle-diff/circles-and-ellipses.png) |
+| czml-circles-and-ellipses | czml | passed | 425397 | yes | 11.51% | 0.1535 | [diff](../target/e2e-results/sandcastle-diff/czml-circles-and-ellipses.png) |
 | czml-point | czml | passed | 518400 | yes | 21.62% | 0.1847 | [diff](../target/e2e-results/sandcastle-diff/czml-point.png) |
 | box-outline-dev | primitives | passed | 108093 | yes | 1.24% | 0.0756 | [diff](../target/e2e-results/sandcastle-diff/box-outline-dev.png) |
 | cylinder-outline-dev | primitives | passed | 108093 | yes | 1.24% | 0.0755 | [diff](../target/e2e-results/sandcastle-diff/cylinder-outline-dev.png) |
@@ -44,39 +44,39 @@
 | simple-polyline-dev | primitives | passed | 108093 | yes | 1.28% | 0.0760 | [diff](../target/e2e-results/sandcastle-diff/simple-polyline-dev.png) |
 | material-dev | primitives | passed | 108093 | yes | 1.24% | 0.0755 | [diff](../target/e2e-results/sandcastle-diff/material-dev.png) |
 | ellipsoid-surface-dev | primitives | passed | 108093 | yes | 1.34% | 0.0748 | [diff](../target/e2e-results/sandcastle-diff/ellipsoid-surface-dev.png) |
-| czml-colors | czml | passed | 369038 | yes | 0.78% | 0.0402 | [diff](../target/e2e-results/sandcastle-diff/czml-colors.png) |
+| czml-colors | czml | passed | 359232 | yes | 8.04% | 0.1329 | [diff](../target/e2e-results/sandcastle-diff/czml-colors.png) |
 | czml-point-time-dynamic | czml | passed | 108093 | yes | 1.40% | 0.0809 | [diff](../target/e2e-results/sandcastle-diff/czml-point-time-dynamic.png) |
 | circle-dev | primitives | passed | 108093 | yes | 1.25% | 0.0750 | [diff](../target/e2e-results/sandcastle-diff/circle-dev.png) |
-| corridor | entities | passed | 374945 | yes | 10.28% | 0.1405 | [diff](../target/e2e-results/sandcastle-diff/corridor.png) |
+| corridor | entities | passed | 369621 | yes | 6.67% | 0.1106 | [diff](../target/e2e-results/sandcastle-diff/corridor.png) |
 | corridor-dev | primitives | passed | 108093 | yes | 1.24% | 0.0752 | [diff](../target/e2e-results/sandcastle-diff/corridor-dev.png) |
 | corridor-outline-dev | primitives | passed | 108093 | yes | 1.24% | 0.0756 | [diff](../target/e2e-results/sandcastle-diff/corridor-outline-dev.png) |
-| czml-corridor | czml | passed | 374945 | yes | 9.58% | 0.1408 | [diff](../target/e2e-results/sandcastle-diff/czml-corridor.png) |
+| czml-corridor | czml | passed | 369621 | yes | 5.96% | 0.1099 | [diff](../target/e2e-results/sandcastle-diff/czml-corridor.png) |
 | czml-position-definitions | czml | passed | 108093 | yes | 1.24% | 0.0754 | [diff](../target/e2e-results/sandcastle-diff/czml-position-definitions.png) |
 | show-or-hide-entities | groups | passed | 432331 | yes | 68.06% | 0.3116 | [diff](../target/e2e-results/sandcastle-diff/show-or-hide-entities.png) |
 | html-overlays | scene | passed | 108093 | yes | 1.23% | 0.0753 | [diff](../target/e2e-results/sandcastle-diff/html-overlays.png) |
 | resolution-scaling | scene | passed | 6751 | yes | 2.32% | 0.0985 | [diff](../target/e2e-results/sandcastle-diff/resolution-scaling.png) |
 | hello-world | scene | passed | 108093 | yes | 1.23% | 0.0755 | [diff](../target/e2e-results/sandcastle-diff/hello-world.png) |
-| polygon | entities | passed | 310183 | yes | 2.37% | 0.0782 | [diff](../target/e2e-results/sandcastle-diff/polygon.png) |
+| polygon | entities | passed | 310325 | yes | 3.40% | 0.0936 | [diff](../target/e2e-results/sandcastle-diff/polygon.png) |
 | polygon-dev | primitives | passed | 108093 | yes | 1.33% | 0.0752 | [diff](../target/e2e-results/sandcastle-diff/polygon-dev.png) |
 | coplanar-polygon-dev | primitives | passed | 108093 | yes | 1.24% | 0.0755 | [diff](../target/e2e-results/sandcastle-diff/coplanar-polygon-dev.png) |
-| czml-polygon | czml | passed | 305672 | yes | 12.89% | 0.1473 | [diff](../target/e2e-results/sandcastle-diff/czml-polygon.png) |
+| czml-polygon | czml | passed | 307155 | yes | 12.48% | 0.1376 | [diff](../target/e2e-results/sandcastle-diff/czml-polygon.png) |
 | points | variants | passed | 108093 | yes | 1.30% | 0.0811 | [diff](../target/e2e-results/sandcastle-diff/points.png) |
 | offline | scene | passed | 108093 | yes | 1.73% | 0.0823 | [diff](../target/e2e-results/sandcastle-diff/offline.png) |
-| polyline | entities | passed | 277599 | yes | 1.10% | 0.0672 | [diff](../target/e2e-results/sandcastle-diff/polyline.png) |
+| polyline | entities | passed | 268675 | yes | 6.98% | 0.1246 | [diff](../target/e2e-results/sandcastle-diff/polyline.png) |
 | polyline-dev | primitives | passed | 108093 | yes | 1.30% | 0.0757 | [diff](../target/e2e-results/sandcastle-diff/polyline-dev.png) |
 | polyline-color-dev | primitives | passed | 108093 | yes | 1.52% | 0.0772 | [diff](../target/e2e-results/sandcastle-diff/polyline-color-dev.png) |
 | polyline-material-dev | primitives | passed | 108093 | yes | 1.48% | 0.0777 | [diff](../target/e2e-results/sandcastle-diff/polyline-material-dev.png) |
-| polyline-dash | entities | passed | 291753 | yes | 2.91% | 0.1380 | [diff](../target/e2e-results/sandcastle-diff/polyline-dash.png) |
-| czml-polyline | czml | passed | 277599 | yes | 0.92% | 0.0666 | [diff](../target/e2e-results/sandcastle-diff/czml-polyline.png) |
-| czml-rectangle | czml | passed | 229813 | yes | 2.07% | 0.0740 | [diff](../target/e2e-results/sandcastle-diff/czml-rectangle.png) |
+| polyline-dash | entities | passed | 282245 | yes | 8.15% | 0.1727 | [diff](../target/e2e-results/sandcastle-diff/polyline-dash.png) |
+| czml-polyline | czml | passed | 268675 | yes | 6.52% | 0.1236 | [diff](../target/e2e-results/sandcastle-diff/czml-polyline.png) |
+| czml-rectangle | czml | passed | 222261 | yes | 6.74% | 0.1197 | [diff](../target/e2e-results/sandcastle-diff/czml-rectangle.png) |
 | partial-ellipsoids | entities | passed | 337291 | yes | 2.10% | 0.0591 | [diff](../target/e2e-results/sandcastle-diff/partial-ellipsoids.png) |
 | polyline-volume | entities | passed | 485133 | yes | 70.31% | 0.3142 | [diff](../target/e2e-results/sandcastle-diff/polyline-volume.png) |
 | polyline-volume-dev | primitives | passed | 108093 | yes | 1.28% | 0.0758 | [diff](../target/e2e-results/sandcastle-diff/polyline-volume-dev.png) |
 | polyline-volume-outline-dev | primitives | passed | 108093 | yes | 1.24% | 0.0757 | [diff](../target/e2e-results/sandcastle-diff/polyline-volume-outline-dev.png) |
-| czml-polyline-volume | czml | passed | 505338 | yes | 12.47% | 0.1518 | [diff](../target/e2e-results/sandcastle-diff/czml-polyline-volume.png) |
-| rectangle | entities | passed | 280641 | yes | 3.20% | 0.1052 | [diff](../target/e2e-results/sandcastle-diff/rectangle.png) |
-| z-indexing-geometry | entities | passed | 276275 | yes | 1.90% | 0.0853 | [diff](../target/e2e-results/sandcastle-diff/z-indexing-geometry.png) |
-| czml-zindex | czml | passed | 412782 | yes | 10.45% | 0.1494 | [diff](../target/e2e-results/sandcastle-diff/czml-zindex.png) |
+| czml-polyline-volume | czml | passed | 503065 | yes | 12.86% | 0.1503 | [diff](../target/e2e-results/sandcastle-diff/czml-polyline-volume.png) |
+| rectangle | entities | passed | 272462 | yes | 6.38% | 0.1328 | [diff](../target/e2e-results/sandcastle-diff/rectangle.png) |
+| z-indexing-geometry | entities | passed | 267523 | yes | 5.29% | 0.1242 | [diff](../target/e2e-results/sandcastle-diff/z-indexing-geometry.png) |
+| czml-zindex | czml | passed | 408504 | yes | 6.08% | 0.1158 | [diff](../target/e2e-results/sandcastle-diff/czml-zindex.png) |
 | volumes-dev | primitives | passed | 108093 | yes | 1.50% | 0.0815 | [diff](../target/e2e-results/sandcastle-diff/volumes-dev.png) |
 | geometry-offset-attribute-dev | primitives | passed | 108093 | yes | 2.35% | 0.1150 | [diff](../target/e2e-results/sandcastle-diff/geometry-offset-attribute-dev.png) |
 | geometry-offset-attribute-box-cylinder-ellipsoid-dev | primitives | passed | 108093 | yes | 2.74% | 0.1219 | [diff](../target/e2e-results/sandcastle-diff/geometry-offset-attribute-box-cylinder-ellipsoid-dev.png) |
@@ -141,7 +141,7 @@
 | gpx | variants | passed | 518400 | yes | 34.12% | 0.2178 | [diff](../target/e2e-results/sandcastle-diff/gpx.png) |
 | kml-tours | variants | passed | 108282 | yes | 1.39% | 0.0814 | [diff](../target/e2e-results/sandcastle-diff/kml-tours.png) |
 | export-kml | variants | passed | 108353 | yes | 4.46% | 0.1073 | [diff](../target/e2e-results/sandcastle-diff/export-kml.png) |
-| ground-polyline-material-dev | variants | passed | 518400 | yes | 13.71% | 0.1597 | [diff](../target/e2e-results/sandcastle-diff/ground-polyline-material-dev.png) |
+| ground-polyline-material-dev | variants | passed | 518196 | yes | 15.12% | 0.1639 | [diff](../target/e2e-results/sandcastle-diff/ground-polyline-material-dev.png) |
 | drawing-on-terrain | variants | passed | 518375 | yes | 6.68% | 0.1228 | [diff](../target/e2e-results/sandcastle-diff/drawing-on-terrain.png) |
 | rotatable-2d-map | variants | passed | 74518 | yes | 13.89% | 0.1927 | [diff](../target/e2e-results/sandcastle-diff/rotatable-2d-map.png) |
 | polylines-on-terrain-dev | variants | passed | 518370 | yes | 43.79% | 0.2507 | [diff](../target/e2e-results/sandcastle-diff/polylines-on-terrain-dev.png) |
