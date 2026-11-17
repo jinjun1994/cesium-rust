@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-17T04:37:16.568Z",
+  "generatedAt": "2026-11-17T06:20:39.921Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
   "refMatchedWithin2Pct": 77,
   "refMatchedWithin10Pct": 154,
-  "avgDiffPixelRatio": 0.24433957858883706,
-  "avgRmse": 0.19113110938301267,
+  "avgDiffPixelRatio": 0.24459712358663957,
+  "avgRmse": 0.19120999872630856,
   "cases": [
     {
       "id": "box",
@@ -2849,10 +2849,10 @@
       "framing": "zoomToEntities",
       "rustStatus": "passed",
       "hasReference": true,
-      "visiblePixels": 510826,
-      "diffPixelRatio": 0.11690586419753086,
-      "mae": 0.06787200435731577,
-      "rmse": 0.16911265784327772,
+      "visiblePixels": 518398,
+      "diffPixelRatio": 0.19648726851851853,
+      "mae": 0.16080252965388245,
+      "rmse": 0.19348946492170618,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/custom-shaders-models.png",
       "error": null
     },

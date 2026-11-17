@@ -2711,6 +2711,10 @@
           "scale": 1.0,
           "minimumPixelSize": 128.0
         },
+        "material": {
+          "type": "image",
+          "image": "/tests/SampleData/cesium_stripes.png"
+        },
         "headingPitchRoll": [
           -1.5707963267948966,
           0.0,

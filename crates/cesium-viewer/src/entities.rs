@@ -885,6 +885,32 @@ impl Entity {
                                     }
                                 }
                             }
+                            if let Some(crate::entity_material::SurfaceMaterial::Image { image, .. }) = &self.material {
+                                if let Some(b64) = image.strip_prefix("data:").and_then(|s| s.split_once(";base64,")).map(|(_, b)| b) {
+                                    use base64::Engine;
+                                    if let Ok(img_bytes) = base64::engine::general_purpose::STANDARD.decode(b64.trim()) {
+                                        if let Ok(img) = image::load_from_memory(&img_bytes) {
+                                            let rgba = img.to_rgba8();
+                                            let (width, height) = rgba.dimensions();
+                                            let tex_img = std::sync::Arc::new(cesium_formats::TextureImage {
+                                                width,
+                                                height,
+                                                rgba: rgba.into_raw(),
+                                            });
+                                            for p in &mut content.primitives {
+                                                p.material.textures[0] = Some(cesium_formats::Texture {
+                                                    image: tex_img.clone(),
+                                                    sampler: cesium_formats::TextureSampler::default(),
+                                                    tex_coord: 0,
+                                                });
+                                                p.material.base_color = [1.0, 1.0, 1.0, 1.0];
+                                                p.material.metallic = 0.0;
+                                                p.material.roughness = 0.85;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
                             return Ok(content.primitives);
                         }
                     }
