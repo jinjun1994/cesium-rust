@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-17T03:13:36.240Z",
+  "generatedAt": "2026-11-17T03:20:51.866Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
   "refMatchedWithin2Pct": 76,
   "refMatchedWithin10Pct": 152,
-  "avgDiffPixelRatio": 0.24526321966518846,
-  "avgRmse": 0.1915517955261065,
+  "avgDiffPixelRatio": 0.2452443977486117,
+  "avgRmse": 0.19151074096894533,
   "cases": [
     {
       "id": "box",
@@ -2225,10 +2225,10 @@
       "framing": "zoomToEntities",
       "rustStatus": "passed",
       "hasReference": true,
-      "visiblePixels": 518258,
-      "diffPixelRatio": 0.16472608024691357,
-      "mae": 0.09676966836107888,
-      "rmse": 0.16931419902760106,
+      "visiblePixels": 517835,
+      "diffPixelRatio": 0.15891010802469135,
+      "mae": 0.0926470512586548,
+      "rmse": 0.15662834086480032,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/3d-tiles-feature-picking.png",
       "error": null
     },

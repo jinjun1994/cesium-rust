@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-17T03:13:36.240Z
+- 生成时间: 2026-11-17T03:20:51.866Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 76 / 309
 - 原版视觉误差 <= 10%: 152 / 309
-- 平均像素差异率 (threshold=0.25): 24.53%
-- 平均 RMSE: 0.1916
+- 平均像素差异率 (threshold=0.25): 24.52%
+- 平均 RMSE: 0.1915
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -181,7 +181,7 @@
 | 3d-tiles-clipping-planes | variants | passed | 518227 | yes | 13.86% | 0.1917 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-clipping-planes.png) |
 | 3d-tiles-compare | variants | passed | 508274 | yes | 36.74% | 0.2618 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-compare.png) |
 | 3d-tiles-edge-visibility | variants | passed | 518393 | yes | 32.11% | 0.2237 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-edge-visibility.png) |
-| 3d-tiles-feature-picking | variants | passed | 518258 | yes | 16.47% | 0.1693 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-feature-picking.png) |
+| 3d-tiles-feature-picking | variants | passed | 517835 | yes | 15.89% | 0.1566 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-feature-picking.png) |
 | 3d-tiles-feature-styling | variants | passed | 511486 | yes | 40.82% | 0.3024 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-feature-styling.png) |
 | 3d-tiles-formats | variants | passed | 518399 | yes | 6.40% | 0.0985 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-formats.png) |
 | 3d-tiles-gaussian-splats-with-lod | variants | passed | 518400 | yes | 48.86% | 0.2723 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-gaussian-splats-with-lod.png) |

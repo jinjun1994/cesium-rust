@@ -1861,7 +1861,7 @@
   "3d-tiles-feature-picking": {
     "terrain": true,
     "tileset": {
-      "ionAssetId": 75343
+      "ionAssetId": 96188
     },
     "camera": {
       "setView": {
