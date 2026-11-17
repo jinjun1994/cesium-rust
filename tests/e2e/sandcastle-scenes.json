@@ -231,7 +231,8 @@
           "range": 1350.0
         }
       }
-    }
+    },
+    "uiHtml": "\n<div style=\"line-height:1.55\">\n  <div>Click on the 3D window then use the keyboard to change settings.</div>\n  <div>Heading: 0.0\u00b0</div>\n  <div>\u2190 to left/\u2192 to right</div>\n  <div>Pitch: 0.0\u00b0</div>\n  <div>\u2191 to up/\u2193 to down</div>\n  <div>roll: 0.0\u00b0</div>\n  <div>\u2190 + \u21e7 left/\u2192 + \u21e7 right</div>\n  <div>Speed: 10.0m/s</div>\n  <div>\u2191 + \u21e7 to speed up/\u2193 + \u21e7 to speed down</div>\n  <div>following aircraft <input type=\"checkbox\"></div>\n</div>\n"
   },
   "entity-tracking": {
     "terrain": true,
@@ -1999,7 +2000,8 @@
         ],
         "warmupSeconds": 0.1
       }
-    ]
+    ],
+    "uiHtml": "\n<table style=\"border-spacing:3px;font-size:8.5pt\">\n  <tr><td>Scale with Max Size</td><td><input type=\"checkbox\" checked></td></tr>\n  <tr><td>Scale X</td><td><input type=\"range\" min=\"5\" max=\"50\" value=\"25\" style=\"width:75px\"></td><td>25</td></tr>\n  <tr><td>Scale Y</td><td><input type=\"range\" min=\"5\" max=\"50\" value=\"12\" style=\"width:75px\"></td><td>12</td></tr>\n  <tr><td>Maximum Size X</td><td><input type=\"range\" min=\"5\" max=\"50\" value=\"25\" style=\"width:75px\"></td><td>25</td></tr>\n  <tr><td>Maximum Size Y</td><td><input type=\"range\" min=\"5\" max=\"50\" value=\"12\" style=\"width:75px\"></td><td>12</td></tr>\n  <tr><td>Maximum Size Z</td><td><input type=\"range\" min=\"5\" max=\"50\" value=\"15\" style=\"width:75px\"></td><td>15</td></tr>\n  <tr><td>Render Slice</td><td><input type=\"checkbox\" checked></td></tr>\n  <tr><td>Slice</td><td><input type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0.36\" style=\"width:75px\"></td><td>0.36</td></tr>\n  <tr><td>Color</td><td><select><option>White</option></select></td></tr>\n  <tr><td>Brightness</td><td><input type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" value=\"1\" style=\"width:75px\"></td><td>1</td></tr>\n</table>\n"
   },
   "clouds": {
     "terrain": true,
@@ -4048,7 +4050,8 @@
           "range": 42.0
         }
       }
-    }
+    },
+    "uiHtml": "\n<div style=\"font-size:8.5pt;line-height:1.35\">\n  <div>Distance <input type=\"range\" min=\"-100\" max=\"100\" value=\"-20\" style=\"width:70px\"> -20 Plane Count <input type=\"range\" min=\"1\" max=\"128\" value=\"32\" style=\"width:70px\"> 32</div>\n  <div><select><option>model</option></select></div>\n  <div><label><input type=\"checkbox\"> union</label></div>\n  <div><label><input type=\"checkbox\" checked> enabled</label></div>\n</div>\n"
   },
   "mars": {
     "postProcess": {
@@ -4623,7 +4626,8 @@
         "pitch": -0.32003481981370063,
         "roll": 0.0
       }
-    }
+    },
+    "uiHtml": "\n<div style=\"display:flex;gap:4px\">\n  <button type=\"button\">Reset Camera</button>\n  <select><option>Snow</option></select>\n</div>\n"
   },
   "per-feature-post-processing": {
     "postProcess": {
