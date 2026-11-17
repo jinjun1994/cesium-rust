@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-17T10:17:00.142Z
+- 生成时间: 2026-11-17T10:32:53.586Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 70 / 309
-- 原版视觉误差 <= 10%: 172 / 309
-- 平均像素差异率 (threshold=0.25): 23.49%
-- 平均 RMSE: 0.1871
+- 原版视觉误差 <= 10%: 173 / 309
+- 平均像素差异率 (threshold=0.25): 23.21%
+- 平均 RMSE: 0.1864
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -146,7 +146,7 @@
 | rotatable-2d-map | variants | passed | 176927 | yes | 9.69% | 0.1366 | [diff](../target/e2e-results/sandcastle-diff/rotatable-2d-map.png) |
 | polylines-on-terrain-dev | variants | passed | 518370 | yes | 43.79% | 0.2507 | [diff](../target/e2e-results/sandcastle-diff/polylines-on-terrain-dev.png) |
 | elevation-band-material | variants | passed | 518400 | yes | 6.39% | 0.1378 | [diff](../target/e2e-results/sandcastle-diff/elevation-band-material.png) |
-| shadows | variants | passed | 518382 | yes | 55.96% | 0.3496 | [diff](../target/e2e-results/sandcastle-diff/shadows.png) |
+| shadows | variants | passed | 1753 | yes | 5.93% | 0.1868 | [diff](../target/e2e-results/sandcastle-diff/shadows.png) |
 | atmosphere | variants | passed | 107933 | yes | 9.98% | 0.1707 | [diff](../target/e2e-results/sandcastle-diff/atmosphere.png) |
 | fog-post-process | variants | passed | 49603 | yes | 45.25% | 0.3227 | [diff](../target/e2e-results/sandcastle-diff/fog-post-process.png) |
 | globe-materials | variants | passed | 518400 | yes | 2.68% | 0.0861 | [diff](../target/e2e-results/sandcastle-diff/globe-materials.png) |
@@ -294,7 +294,7 @@
 | projection | variants | passed | 190415 | yes | 18.63% | 0.1927 | [diff](../target/e2e-results/sandcastle-diff/projection.png) |
 | sample-height-from-3d-tiles | variants | passed | 518400 | yes | 82.47% | 0.3889 | [diff](../target/e2e-results/sandcastle-diff/sample-height-from-3d-tiles.png) |
 | scene-rendering-performance | variants | passed | 107933 | yes | 3.84% | 0.1172 | [diff](../target/e2e-results/sandcastle-diff/scene-rendering-performance.png) |
-| shadows-dev | variants | passed | 518399 | yes | 51.93% | 0.3412 | [diff](../target/e2e-results/sandcastle-diff/shadows-dev.png) |
+| shadows-dev | variants | passed | 110063 | yes | 15.48% | 0.3037 | [diff](../target/e2e-results/sandcastle-diff/shadows-dev.png) |
 | shared-context | variants | passed | 518288 | yes | 40.59% | 0.2779 | [diff](../target/e2e-results/sandcastle-diff/shared-context.png) |
 | splitdirection | variants | passed | 108033 | yes | 2.00% | 0.0932 | [diff](../target/e2e-results/sandcastle-diff/splitdirection.png) |
 | star-burst | variants | passed | 108093 | yes | 1.43% | 0.0771 | [diff](../target/e2e-results/sandcastle-diff/star-burst.png) |

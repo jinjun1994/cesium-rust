@@ -1,7 +1,9 @@
-struct GlobalUniform { projection:mat4x4<f32>, sun_direction_eye:vec4<f32>, viewport_exposure:vec4<f32>, sky_zenith_eye:vec4<f32>, eye_to_ecef_x:vec4<f32>, eye_to_ecef_y:vec4<f32>, eye_to_ecef_z:vec4<f32>, globe_limit_rect:vec4<f32>, globe_color_to_alpha:vec4<f32>, globe_base_color:vec4<f32>, globe_translucency:vec4<f32>, globe_translucency2:vec4<f32>, globe_imagery_adj:vec4<f32>, globe_imagery_adj2:vec4<f32> };
+struct GlobalUniform { projection:mat4x4<f32>, sun_direction_eye:vec4<f32>, viewport_exposure:vec4<f32>, sky_zenith_eye:vec4<f32>, eye_to_ecef_x:vec4<f32>, eye_to_ecef_y:vec4<f32>, eye_to_ecef_z:vec4<f32>, globe_limit_rect:vec4<f32>, globe_color_to_alpha:vec4<f32>, globe_base_color:vec4<f32>, globe_translucency:vec4<f32>, globe_translucency2:vec4<f32>, globe_imagery_adj:vec4<f32>, globe_imagery_adj2:vec4<f32>, shadow_matrix:mat4x4<f32>, shadow_params:vec4<f32> };
 struct ObjectUniform { model_view_relative:mat4x4<f32>, normal_col0:vec4<f32>, normal_col1:vec4<f32>, normal_col2:vec4<f32>, feature_params:vec4<u32>, screen_params:vec4<f32> };
 struct MaterialUniform {base_color:vec4<f32>,factors:vec4<f32>,emissive_normal:vec4<f32>,params:vec4<f32>,uv_sets:vec4<u32>,extras:vec4<u32>,secondary:vec4<f32>,pattern:vec4<f32>};
 @group(0) @binding(0) var<uniform> global:GlobalUniform;
+@group(0) @binding(1) var shadow_tex:texture_depth_2d;
+@group(0) @binding(2) var shadow_sampler:sampler_comparison;
 @group(1) @binding(0) var<uniform> object:ObjectUniform;
 @group(2) @binding(0) var<uniform> material:MaterialUniform;
 @group(2) @binding(1) var base_color_texture:texture_2d<f32>;
@@ -80,6 +82,23 @@ fn vertex_main(v:VertexInput)->VertexOutput {
  }
  out.position=vec4<f32>(out.position.xy+corners[index]*size/global.viewport_exposure.xy*out.position.w,out.position.zw);
  return out;
+}
+@vertex fn shadow_vs(v:VertexInput)->@builtin(position) vec4<f32> {
+ return global.shadow_matrix*object.model_view_relative*vec4<f32>(v.position,1.0);
+}
+fn shadow_factor(eye_pos:vec3<f32>)->f32 {
+ if global.shadow_params.x<0.5 {return 1.0;}
+ let sc=global.shadow_matrix*vec4<f32>(eye_pos,1.0);
+ let suv=sc.xy*vec2<f32>(0.5,-0.5)+vec2<f32>(0.5,0.5);
+ if suv.x<0.0 || suv.x>1.0 || suv.y<0.0 || suv.y>1.0 || sc.z<0.0 || sc.z>1.0 {return 1.0;}
+ let texel=global.shadow_params.z;
+ var vis=0.0;
+ for (var dx=-1;dx<=1;dx=dx+1) {
+  for (var dy=-1;dy<=1;dy=dy+1) {
+   vis+=textureSampleCompareLevel(shadow_tex,shadow_sampler,suv+vec2<f32>(f32(dx),f32(dy))*texel,sc.z-0.0025);
+  }
+ }
+ return mix(global.shadow_params.y,1.0,vis/9.0);
 }
 fn tex_uv(v:VertexOutput,index:u32)->vec2<f32> {return select(v.uv,v.uv1,index==1u);}
 fn base_color(v:VertexOutput)->vec4<f32> {
@@ -167,7 +186,7 @@ fn surface_normal(v:VertexOutput,sample:vec3<f32>)->vec3<f32> {
  let emissive=textureSample(emissive_texture,emissive_sampler,tex_uv(v,material.extras.x)).rgb*material.emissive_normal.rgb;
  let n=surface_normal(v,norm)*select(1.0,select(-1.0,1.0,front),(material.extras.y & 2u)!=0u);
  if (material.extras.y & 4u)!=0u {
-  let diffuse=max(dot(n,normalize(global.sun_direction_eye.xyz)),0.0);
+  let diffuse=max(dot(n,normalize(global.sun_direction_eye.xyz)),0.0)*shadow_factor(v.eye_position);
   var color=base.rgb*(0.65+0.35*diffuse);
   if object.feature_params.y==v.feature_id {color=mix(color,vec3<f32>(1.0,0.7,0.05),0.7);}
   return vec4<f32>(color*global.viewport_exposure.z,select(1.0,base.a,material.factors.z== -2.0));
@@ -319,7 +338,8 @@ fn surface_normal(v:VertexOutput,sample:vec3<f32>)->vec3<f32> {
    out_alpha = mix(near_a, far_a, t) * global.globe_translucency2.y;
   }
  } else {
-  color=(diffuse+specular)*nl*2.0+base.rgb*vec3<f32>(0.09,0.10,0.13)*ao+emissive;
+  let sh=shadow_factor(v.eye_position);
+  color=(diffuse+specular)*nl*2.0*sh+base.rgb*vec3<f32>(0.09,0.10,0.13)*ao+emissive;
  }
  if object.feature_params.y==v.feature_id {color=mix(color,vec3<f32>(1.0,0.7,0.05),0.7);}
  return vec4<f32>(color*global.viewport_exposure.z,out_alpha);

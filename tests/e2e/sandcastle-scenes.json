@@ -1800,6 +1800,27 @@
   },
   "shadows": {
     "terrain": true,
+    "globe": {
+      "shadows": true,
+      "skyAtmosphereShow": false,
+      "translucencyEnabled": true,
+      "frontFaceAlpha": 0.0
+    },
+    "uiHtml": "<div style=\"width:185px;font-size:12px;line-height:1.8\"><div><select style=\"width:88px\"><option>Exton</option></select> <select style=\"width:88px\"><option>Cesium Air</option></select></div><div><span style=\"display:inline-block;width:24px;height:13px;border-radius:7px;background:#198754;vertical-align:middle;margin-right:6px;position:relative\"><span style=\"position:absolute;right:2px;top:2px;width:9px;height:9px;border-radius:50%;background:#fff\"></span></span>Shadows</div><div><span style=\"display:inline-block;width:24px;height:13px;border-radius:7px;background:#198754;vertical-align:middle;margin-right:6px;position:relative\"><span style=\"position:absolute;right:2px;top:2px;width:9px;height:9px;border-radius:50%;background:#fff\"></span></span>Entity Shadows</div><div><span style=\"display:inline-block;width:24px;height:13px;border-radius:7px;background:#198754;vertical-align:middle;margin-right:6px;position:relative\"><span style=\"position:absolute;right:2px;top:2px;width:9px;height:9px;border-radius:50%;background:#fff\"></span></span>Terrain Shadows</div><div><span style=\"display:inline-block;width:24px;height:13px;border-radius:7px;background:#6c757d;vertical-align:middle;margin-right:6px;position:relative\"><span style=\"position:absolute;left:2px;top:2px;width:9px;height:9px;border-radius:50%;background:#fff\"></span></span>Soft Shadows</div><div><select><option>Size : 2048</option></select></div></div>",
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          -123.0744619,
+          44.0503706,
+          100.0
+        ],
+        "offset": {
+          "heading": 1.57,
+          "pitch": -1.48,
+          "range": 34.0
+        }
+      }
+    },
     "entities": [
       {
         "id": "shadows-model",
@@ -1807,7 +1828,7 @@
         "positionDegrees": [
           -123.0744619,
           44.0503706,
-          0.0
+          100.0
         ],
         "shape": {
           "type": "model",
@@ -4962,9 +4983,60 @@
     "camera": "default"
   },
   "shadows-dev": {
-    "terrain": true,
-    "tileset": {
-      "url": "/tests/SampleData/Cesium3DTiles/Tilesets/Tileset/tileset.json"
+    "globe": {
+      "shadows": true,
+      "skyAtmosphereShow": false,
+      "translucencyEnabled": true,
+      "frontFaceAlpha": 0.0
+    },
+    "uiHtml": "<div style=\"width:170px;font-size:11px;line-height:1.5\"><div>Light Horizon <input type=\"range\" value=\"70\" style=\"width:55px\"> 70</div><div>Light Angle <input type=\"range\" value=\"40\" style=\"width:55px\"> 40</div><div>Distance Limit <input type=\"range\" value=\"100\" style=\"width:55px\"> 100</div><div>Darkness <input type=\"range\" value=\"30\" style=\"width:55px\"> 0.3</div><div>Cascades <select><option>4</option></select></div><div>Light Source <select><option>Freeform</option></select></div><div>Texture Size <select><option>1024</option></select></div><div><label><input type=\"checkbox\" checked> Shadows Enabled</label></div><div><label><input type=\"checkbox\" checked> Terrain Enabled</label></div><div><label><input type=\"checkbox\" checked> Show Globe</label></div><div><label><input type=\"checkbox\" checked> Terrain Cast</label></div><div><label><input type=\"checkbox\" checked> Terrain Receive</label></div><div><label><input type=\"checkbox\" checked> Show debug</label></div></div>",
+    "entities": [
+      {
+        "id": "shadow-floor",
+        "positionDegrees": [-75.597, 40.038, 100.0],
+        "shape": { "type": "box", "dimensions": [60.0, 60.0, 1.0] },
+        "color": [0.72, 0.76, 0.82, 1.0],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "shadow-sphere",
+        "positionDegrees": [-75.59705, 40.03802, 108.0],
+        "shape": { "type": "ellipsoid", "radii": [7.5, 7.5, 7.5] },
+        "color": [0.9, 0.9, 0.92, 1.0],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "shadow-red-sphere",
+        "positionDegrees": [-75.59696, 40.03803, 107.0],
+        "shape": { "type": "ellipsoid", "radii": [6.5, 6.5, 6.5] },
+        "color": [0.7, 0.1, 0.1, 0.6],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "shadow-box",
+        "positionDegrees": [-75.59688, 40.03805, 110.0],
+        "shape": { "type": "box", "dimensions": [8.0, 8.0, 18.0] },
+        "color": [0.85, 0.85, 0.88, 1.0],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "shadow-cone",
+        "positionDegrees": [-75.59712, 40.03792, 106.0],
+        "shape": { "type": "cylinder", "length": 12.0, "topRadius": 0.0, "bottomRadius": 4.5 },
+        "color": [0.9, 0.9, 0.92, 1.0],
+        "fill": true,
+        "outline": false
+      }
+    ],
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [-75.597, 40.038, 104.0],
+        "offset": { "heading": -0.55, "pitch": -0.68, "range": 125.0 }
+      }
     }
   },
   "shared-context": {

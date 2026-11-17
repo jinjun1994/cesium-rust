@@ -13,6 +13,8 @@ struct GlobalUniform {
     globe_translucency2: vec4<f32>,
     globe_imagery_adj: vec4<f32>,
     globe_imagery_adj2: vec4<f32>,
+    shadow_matrix: mat4x4<f32>,
+    shadow_params: vec4<f32>,
 };
 @group(0) @binding(0) var<uniform> global: GlobalUniform;
 

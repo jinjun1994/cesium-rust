@@ -1410,6 +1410,8 @@ pub struct GlobeRenderConfig {
     pub enable_lighting: bool,
     pub elevation_ramp_mode: f32,
     pub contour_spacing: f32,
+    #[serde(default)]
+    pub shadows: bool,
 }
 
 impl Default for GlobeRenderConfig {
@@ -1428,6 +1430,7 @@ impl Default for GlobeRenderConfig {
             enable_lighting: false,
             elevation_ramp_mode: 0.0,
             contour_spacing: 0.0,
+            shadows: false,
         }
     }
 }
@@ -1444,6 +1447,7 @@ pub struct Renderer {
     format: wgpu::TextureFormat,
     global_buffer: wgpu::Buffer,
     global_group: wgpu::BindGroup,
+    shadow_global_group: wgpu::BindGroup,
     object_layout: wgpu::BindGroupLayout,
     paged_uniforms: PagedObjectUniforms,
     material_layout: wgpu::BindGroupLayout,
@@ -1460,6 +1464,8 @@ pub struct Renderer {
     post_color: Option<(wgpu::TextureView, u32, u32)>,
     post_group: Option<wgpu::BindGroup>,
     depth: wgpu::TextureView,
+    shadow_view: wgpu::TextureView,
+    shadow_pipeline: wgpu::RenderPipeline,
     pick_texture: wgpu::Texture,
     pick_view: wgpu::TextureView,
     pick_depth: wgpu::TextureView,
@@ -1552,7 +1558,37 @@ impl Renderer {
         }
 
         let global_size = std::mem::size_of::<GlobalUniform>() as u64;
-        let gl = uniform_layout(&device, global_size, false);
+        let gl = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
+            label: Some("global layout"),
+            entries: &[
+                wgpu::BindGroupLayoutEntry {
+                    binding: 0,
+                    visibility: wgpu::ShaderStages::VERTEX_FRAGMENT,
+                    ty: wgpu::BindingType::Buffer {
+                        ty: wgpu::BufferBindingType::Uniform,
+                        has_dynamic_offset: false,
+                        min_binding_size: NonZeroU64::new(global_size),
+                    },
+                    count: None,
+                },
+                wgpu::BindGroupLayoutEntry {
+                    binding: 1,
+                    visibility: wgpu::ShaderStages::FRAGMENT,
+                    ty: wgpu::BindingType::Texture {
+                        sample_type: wgpu::TextureSampleType::Depth,
+                        view_dimension: wgpu::TextureViewDimension::D2,
+                        multisampled: false,
+                    },
+                    count: None,
+                },
+                wgpu::BindGroupLayoutEntry {
+                    binding: 2,
+                    visibility: wgpu::ShaderStages::FRAGMENT,
+                    ty: wgpu::BindingType::Sampler(wgpu::SamplerBindingType::Comparison),
+                    count: None,
+                },
+            ],
+        });
         let ol = uniform_layout(&device, 144, true);
         let ml = material_layout(&device);
 
@@ -1584,13 +1620,67 @@ impl Renderer {
             ..Default::default()
         });
 
+        let shadow_view = depth(&device, 1024, 1024);
+        let shadow_dummy_view = depth(&device, 1, 1);
+        let shadow_sampler = device.create_sampler(&wgpu::SamplerDescriptor {
+            label: Some("shadow comparison sampler"),
+            address_mode_u: wgpu::AddressMode::ClampToEdge,
+            address_mode_v: wgpu::AddressMode::ClampToEdge,
+            mag_filter: wgpu::FilterMode::Linear,
+            min_filter: wgpu::FilterMode::Linear,
+            compare: Some(wgpu::CompareFunction::LessEqual),
+            ..Default::default()
+        });
         let global_buffer = device.create_buffer(&wgpu::BufferDescriptor {
             label: Some("global uniforms"),
             size: global_size,
             usage: wgpu::BufferUsages::UNIFORM | wgpu::BufferUsages::COPY_DST,
             mapped_at_creation: false,
         });
-        let global_group = uniform_group(&device, &gl, &global_buffer, global_size);
+        let global_group = device.create_bind_group(&wgpu::BindGroupDescriptor {
+            label: Some("global bind group"),
+            layout: &gl,
+            entries: &[
+                wgpu::BindGroupEntry {
+                    binding: 0,
+                    resource: wgpu::BindingResource::Buffer(wgpu::BufferBinding {
+                        buffer: &global_buffer,
+                        offset: 0,
+                        size: NonZeroU64::new(global_size),
+                    }),
+                },
+                wgpu::BindGroupEntry {
+                    binding: 1,
+                    resource: wgpu::BindingResource::TextureView(&shadow_view),
+                },
+                wgpu::BindGroupEntry {
+                    binding: 2,
+                    resource: wgpu::BindingResource::Sampler(&shadow_sampler),
+                },
+            ],
+        });
+        let shadow_global_group = device.create_bind_group(&wgpu::BindGroupDescriptor {
+            label: Some("shadow global bind group"),
+            layout: &gl,
+            entries: &[
+                wgpu::BindGroupEntry {
+                    binding: 0,
+                    resource: wgpu::BindingResource::Buffer(wgpu::BufferBinding {
+                        buffer: &global_buffer,
+                        offset: 0,
+                        size: NonZeroU64::new(global_size),
+                    }),
+                },
+                wgpu::BindGroupEntry {
+                    binding: 1,
+                    resource: wgpu::BindingResource::TextureView(&shadow_dummy_view),
+                },
+                wgpu::BindGroupEntry {
+                    binding: 2,
+                    resource: wgpu::BindingResource::Sampler(&shadow_sampler),
+                },
+            ],
+        });
 
         // Dynamically paged uniform manager
         let paged_uniforms = PagedObjectUniforms::new(&device, &ol, DEFAULT_PAGE_CAPACITY);
@@ -1607,6 +1697,48 @@ impl Renderer {
         });
 
         let pipeline_cache = PipelineCache::build(&device, &shader, &layout, format);
+        let shadow_layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
+            label: Some("shadow layout"),
+            bind_group_layouts: &[Some(&gl), Some(&ol)],
+            immediate_size: 0,
+        });
+        let shadow_attributes = wgpu::vertex_attr_array![
+            0 => Float32x3, 1 => Float32x3, 2 => Float32x2, 3 => Uint32,
+            4 => Float32x2, 5 => Float32x4, 6 => Float32x4
+        ];
+        let shadow_pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
+            label: Some("shadow depth pipeline"),
+            layout: Some(&shadow_layout),
+            vertex: wgpu::VertexState {
+                module: &shader,
+                entry_point: Some("shadow_vs"),
+                compilation_options: Default::default(),
+                buffers: &[Some(wgpu::VertexBufferLayout {
+                    array_stride: std::mem::size_of::<cesium_formats::Vertex>() as u64,
+                    step_mode: wgpu::VertexStepMode::Vertex,
+                    attributes: &shadow_attributes,
+                })],
+            },
+            fragment: None,
+            primitive: wgpu::PrimitiveState {
+                cull_mode: Some(wgpu::Face::Back),
+                ..Default::default()
+            },
+            depth_stencil: Some(wgpu::DepthStencilState {
+                format: wgpu::TextureFormat::Depth32Float,
+                depth_write_enabled: Some(true),
+                depth_compare: Some(wgpu::CompareFunction::LessEqual),
+                stencil: Default::default(),
+                bias: wgpu::DepthBiasState {
+                    constant: 2,
+                    slope_scale: 2.0,
+                    clamp: 0.0,
+                },
+            }),
+            multisample: Default::default(),
+            multiview_mask: None,
+            cache: None,
+        });
         let sky_shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
             label: Some("sky shader"),
             source: wgpu::ShaderSource::Wgsl(include_str!("shaders/sky.wgsl").into()),
@@ -1753,6 +1885,7 @@ impl Renderer {
             format,
             global_buffer,
             global_group,
+            shadow_global_group,
             object_layout: ol,
             paged_uniforms,
             material_layout: ml,
@@ -1769,6 +1902,8 @@ impl Renderer {
             post_color: None,
             post_group: None,
             depth: dep,
+            shadow_view,
+            shadow_pipeline,
             pick_texture: pt,
             pick_view: pv,
             pick_depth: pd,
@@ -2324,6 +2459,36 @@ impl Renderer {
                 self.globe_render.elevation_ramp_mode,
                 self.globe_render.contour_spacing,
             ],
+            shadow_matrix: if self.globe_render.shadows {
+                let mut sum = glam::Vec3::ZERO;
+                let mut count = 0usize;
+                let max_r = 120.0f32;
+                for m in draws.iter() {
+                    if !m.earth && !m.screen && !m.line && !m.point {
+                        let mv = relative_model_view(m.model, camera.eye, camera.camera_to_ecef);
+                        let p = mv.w_axis.truncate();
+                        if p.length() < 2000.0 {
+                            sum += p;
+                            count += 1;
+                        }
+                    }
+                }
+                let center = if count > 0 { sum / count as f32 } else { glam::Vec3::new(0.0, 0.0, -50.0) };
+                let ldir = glam::Vec3::new(sun[0], sun[1], sun[2]).normalize_or_zero();
+                let light_eye = center + ldir * (max_r * 2.0);
+                let up = if ldir.y.abs() > 0.99 { glam::Vec3::X } else { glam::Vec3::Y };
+                let lv = glam::Mat4::look_at_rh(light_eye, center, up);
+                let lp = glam::Mat4::orthographic_rh(-max_r, max_r, -max_r, max_r, 0.1, max_r * 4.0);
+                (lp * lv).to_cols_array_2d()
+            } else {
+                glam::Mat4::IDENTITY.to_cols_array_2d()
+            },
+            shadow_params: [
+                if self.globe_render.shadows { 1.0 } else { 0.0 },
+                0.3,
+                1.0 / 1024.0,
+                0.0,
+            ],
         };
         self.queue
             .write_buffer(&self.global_buffer, 0, bytemuck::bytes_of(&global));
@@ -2424,6 +2589,36 @@ impl Renderer {
             .create_command_encoder(&wgpu::CommandEncoderDescriptor {
                 label: Some("frame"),
             });
+        if self.globe_render.shadows {
+            let mut sp = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+                label: Some("shadow pass"),
+                color_attachments: &[],
+                depth_stencil_attachment: Some(wgpu::RenderPassDepthStencilAttachment {
+                    view: &self.shadow_view,
+                    depth_ops: Some(wgpu::Operations {
+                        load: wgpu::LoadOp::Clear(1.0),
+                        store: wgpu::StoreOp::Store,
+                    }),
+                    stencil_ops: None,
+                }),
+                timestamp_writes: None,
+                occlusion_query_set: None,
+                multiview_mask: None,
+            });
+            sp.set_pipeline(&self.shadow_pipeline);
+            sp.set_bind_group(0, &self.shadow_global_group, &[]);
+            for (i, mesh) in draws.iter().enumerate() {
+                if mesh.earth || mesh.screen || mesh.line || mesh.point || mesh.alpha_blend {
+                    continue;
+                }
+                let (page_idx, offset) = self.paged_uniforms.slot_location(i);
+                let page_bg = &self.paged_uniforms.pages[page_idx].bind_group;
+                sp.set_bind_group(1, page_bg, &[offset]);
+                sp.set_vertex_buffer(0, mesh.vertex.slice(..));
+                sp.set_index_buffer(mesh.index.slice(..), wgpu::IndexFormat::Uint32);
+                sp.draw_indexed(0..mesh.count, 0, 0..1);
+            }
+        }
         if self.post_process.enabled() {
             let needs_alloc = self
                 .post_color
