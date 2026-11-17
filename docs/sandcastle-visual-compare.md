@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-17T03:20:51.866Z
+- 生成时间: 2026-11-17T03:31:35.904Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
-- 原版视觉误差 <= 2%: 76 / 309
-- 原版视觉误差 <= 10%: 152 / 309
-- 平均像素差异率 (threshold=0.25): 24.52%
-- 平均 RMSE: 0.1915
+- 原版视觉误差 <= 2%: 77 / 309
+- 原版视觉误差 <= 10%: 153 / 309
+- 平均像素差异率 (threshold=0.25): 24.46%
+- 平均 RMSE: 0.1912
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -159,7 +159,7 @@
 | camera-controllers | variants | passed | 518292 | yes | 17.91% | 0.2559 | [diff](../target/e2e-results/sandcastle-diff/camera-controllers.png) |
 | camera-tutorial | variants | passed | 108093 | yes | 2.44% | 0.1010 | [diff](../target/e2e-results/sandcastle-diff/camera-tutorial.png) |
 | earth-at-night | variants | passed | 108093 | yes | 1.22% | 0.0659 | [diff](../target/e2e-results/sandcastle-diff/earth-at-night.png) |
-| natural-earth-ii | variants | passed | 108093 | yes | 19.28% | 0.1365 | [diff](../target/e2e-results/sandcastle-diff/natural-earth-ii.png) |
+| natural-earth-ii | variants | passed | 108093 | yes | 0.20% | 0.0340 | [diff](../target/e2e-results/sandcastle-diff/natural-earth-ii.png) |
 | sentinel-2 | variants | passed | 108093 | yes | 2.38% | 0.0679 | [diff](../target/e2e-results/sandcastle-diff/sentinel-2.png) |
 | arcgis-mapserver | variants | passed | 108093 | yes | 1.46% | 0.0696 | [diff](../target/e2e-results/sandcastle-diff/arcgis-mapserver.png) |
 | bathymetry | variants | passed | 297462 | yes | 67.75% | 0.4065 | [diff](../target/e2e-results/sandcastle-diff/bathymetry.png) |

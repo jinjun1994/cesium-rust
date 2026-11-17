@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-17T03:20:51.866Z",
+  "generatedAt": "2026-11-17T03:31:35.904Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
-  "refMatchedWithin2Pct": 76,
-  "refMatchedWithin10Pct": 152,
-  "avgDiffPixelRatio": 0.2452443977486117,
-  "avgRmse": 0.19151074096894533,
+  "refMatchedWithin2Pct": 77,
+  "refMatchedWithin10Pct": 153,
+  "avgDiffPixelRatio": 0.2446269140297256,
+  "avgRmse": 0.19117885444382926,
   "cases": [
     {
       "id": "box",
@@ -1940,9 +1940,9 @@
       "rustStatus": "passed",
       "hasReference": true,
       "visiblePixels": 108093,
-      "diffPixelRatio": 0.192758487654321,
-      "mae": 0.06738710108531253,
-      "rmse": 0.13654200876016032,
+      "diffPixelRatio": 0.0019560185185185184,
+      "mae": 0.01860857691849142,
+      "rmse": 0.033989072499297106,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/natural-earth-ii.png",
       "error": null
     },
