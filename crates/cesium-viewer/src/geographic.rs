@@ -552,6 +552,7 @@ pub fn primitive(e: &Entity) -> Result<Primitive, String> {
                 out.material.lambert = true;
                 if e.color[3] < 1.0 {
                     out.material.double_sided = false;
+                    out.material.two_pass = true;
                 }
             }
         }
@@ -628,6 +629,7 @@ pub fn primitive(e: &Entity) -> Result<Primitive, String> {
                 )?;
                 if e.color[3] < 1.0 {
                     out.material.double_sided = false;
+                    out.material.two_pass = true;
                 }
                 out.material.unlit = false;
                 out.material.lambert = true;

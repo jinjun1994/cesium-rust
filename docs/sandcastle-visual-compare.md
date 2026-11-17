@@ -1,6 +1,6 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-17T08:36:08.779Z
+- 生成时间: 2026-11-17T08:43:15.233Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
@@ -20,8 +20,8 @@
 | czml-box | czml | passed | 397218 | yes | 8.47% | 0.1373 | [diff](../target/e2e-results/sandcastle-diff/czml-box.png) |
 | wall | entities | passed | 376676 | yes | 5.84% | 0.1131 | [diff](../target/e2e-results/sandcastle-diff/wall.png) |
 | czml-wall | czml | passed | 322913 | yes | 9.13% | 0.1162 | [diff](../target/e2e-results/sandcastle-diff/czml-wall.png) |
-| circles-and-ellipses | entities | passed | 425100 | yes | 10.65% | 0.1500 | [diff](../target/e2e-results/sandcastle-diff/circles-and-ellipses.png) |
-| czml-circles-and-ellipses | czml | passed | 425397 | yes | 10.72% | 0.1525 | [diff](../target/e2e-results/sandcastle-diff/czml-circles-and-ellipses.png) |
+| circles-and-ellipses | entities | passed | 425109 | yes | 10.62% | 0.1493 | [diff](../target/e2e-results/sandcastle-diff/circles-and-ellipses.png) |
+| czml-circles-and-ellipses | czml | passed | 425397 | yes | 10.78% | 0.1523 | [diff](../target/e2e-results/sandcastle-diff/czml-circles-and-ellipses.png) |
 | czml-point | czml | passed | 518400 | yes | 21.62% | 0.1847 | [diff](../target/e2e-results/sandcastle-diff/czml-point.png) |
 | box-outline-dev | primitives | passed | 108093 | yes | 1.24% | 0.0756 | [diff](../target/e2e-results/sandcastle-diff/box-outline-dev.png) |
 | cylinder-outline-dev | primitives | passed | 108093 | yes | 1.24% | 0.0755 | [diff](../target/e2e-results/sandcastle-diff/cylinder-outline-dev.png) |
