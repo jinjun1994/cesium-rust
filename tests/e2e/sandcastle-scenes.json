@@ -1954,6 +1954,8 @@
   },
   "fog": {
     "terrain": true,
+    "entities": [],
+    "uiHtml": "<div style=\"width:170px;font-size:11px;line-height:1.55\"><div>enabled <input type=\"checkbox\" checked></div><div>density <input type=\"range\" value=\"25\" style=\"width:55px\"> <input type=\"text\" value=\"0.0006\" style=\"width:44px\"></div><div>visual density <input type=\"range\" value=\"15\" style=\"width:45px\"> <input type=\"text\" value=\"0.15\" style=\"width:36px\"></div><div>Fog min brightness <input type=\"range\" value=\"10\" style=\"width:38px\"> <input type=\"text\" value=\"0.03\" style=\"width:34px\"></div><div>sse increase factor <input type=\"text\" value=\"2\" style=\"width:28px\"></div><div>heightScalar <input type=\"text\" value=\"0.001\" style=\"width:42px\"></div><div>heightFalloff <input type=\"text\" value=\"0.59\" style=\"width:38px\"></div><div>maxHeight <input type=\"text\" value=\"800000\" style=\"width:52px\"></div><div style=\"margin-top:4px\"><button>Horizon high altitude</button></div><div><button>Horizon low altitude</button></div><div><button>Snapshot</button></div><div><button>Zoom Out Test</button> <button>Zoom In Test</button></div></div>",
     "camera": {
       "setView": {
         "destinationDegrees": [
@@ -4901,6 +4903,7 @@
     }
   },
   "procedural-terrain": {
+    "uiHtml": "<select><option>Noise</option></select>",
     "camera": {
       "setView": {
         "destinationDegrees": [
