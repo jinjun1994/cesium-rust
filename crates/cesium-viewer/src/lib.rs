@@ -1039,7 +1039,7 @@ impl Scene {
         pick: Option<(u32, u32)>,
     ) -> Result<(), RenderError> {
         let mut meshes = Vec::new();
-        if self.scene_mode == cesium_math::SceneMode::Scene2D {
+        if self.scene_mode != cesium_math::SceneMode::Scene3D {
             if let Some(g2) = &self.globe_2d {
                 meshes.push(g2);
             }
@@ -1128,7 +1128,7 @@ impl Scene {
         mode: cesium_math::SceneMode,
     ) -> Result<(), RenderError> {
         self.scene_mode = mode;
-        if mode == cesium_math::SceneMode::Scene2D && self.globe_2d.is_none() {
+        if mode != cesium_math::SceneMode::Scene3D && self.globe_2d.is_none() {
             let map = image::load_from_memory(include_bytes!("../../../assets/earth-base-color.png"))
                 .map_err(|e| RenderError(format!("Earth texture: {e}")))?
                 .to_rgba8();

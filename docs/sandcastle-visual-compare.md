@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-17T11:28:43.577Z
+- 生成时间: 2026-11-17T11:35:29.740Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 70 / 309
-- 原版视觉误差 <= 10%: 174 / 309
-- 平均像素差异率 (threshold=0.25): 22.31%
-- 平均 RMSE: 0.1835
+- 原版视觉误差 <= 10%: 173 / 309
+- 平均像素差异率 (threshold=0.25): 22.38%
+- 平均 RMSE: 0.1838
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -299,7 +299,7 @@
 | splitdirection | variants | passed | 108033 | yes | 2.00% | 0.0932 | [diff](../target/e2e-results/sandcastle-diff/splitdirection.png) |
 | star-burst | variants | passed | 108093 | yes | 1.43% | 0.0771 | [diff](../target/e2e-results/sandcastle-diff/star-burst.png) |
 | styled-gltf-lines-dev | variants | passed | 518399 | yes | 9.59% | 0.1270 | [diff](../target/e2e-results/sandcastle-diff/styled-gltf-lines-dev.png) |
-| styled-gltf-points-dev | variants | passed | 518260 | yes | 4.57% | 0.1002 | [diff](../target/e2e-results/sandcastle-diff/styled-gltf-points-dev.png) |
+| styled-gltf-points-dev | variants | passed | 518260 | yes | 28.52% | 0.2032 | [diff](../target/e2e-results/sandcastle-diff/styled-gltf-points-dev.png) |
 | terrain | variants | passed | 341870 | yes | 1.19% | 0.1177 | [diff](../target/e2e-results/sandcastle-diff/terrain.png) |
 | terrain-clipping-planes | variants | passed | 516553 | yes | 89.08% | 0.6134 | [diff](../target/e2e-results/sandcastle-diff/terrain-clipping-planes.png) |
 | terrain-entity-batching-dev | variants | passed | 517954 | yes | 4.64% | 0.0961 | [diff](../target/e2e-results/sandcastle-diff/terrain-entity-batching-dev.png) |

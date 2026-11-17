@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-17T11:28:43.577Z",
+  "generatedAt": "2026-11-17T11:35:29.740Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
   "refMatchedWithin2Pct": 70,
-  "refMatchedWithin10Pct": 174,
-  "avgDiffPixelRatio": 0.2230702884653802,
-  "avgRmse": 0.18350902701589106,
+  "refMatchedWithin10Pct": 173,
+  "avgDiffPixelRatio": 0.22384545801869837,
+  "avgRmse": 0.18384246262613688,
   "cases": [
     {
       "id": "box",
@@ -3760,9 +3760,9 @@
       "rustStatus": "passed",
       "hasReference": true,
       "visiblePixels": 518260,
-      "diffPixelRatio": 0.04568094135802469,
-      "mae": 0.06219322399753652,
-      "rmse": 0.1002017530700224,
+      "diffPixelRatio": 0.28520833333333334,
+      "mae": 0.18155353828771592,
+      "rmse": 0.20323335663597955,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/styled-gltf-points-dev.png",
       "error": null
     },
