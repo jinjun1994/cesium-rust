@@ -547,6 +547,13 @@ pub fn primitive(e: &Entity) -> Result<Primitive, String> {
                 rings.push(ring(&h_pos)?);
             }
             surface(&mut out, rings, *extruded_height, origin, e.color)?;
+            if extruded_height.is_some() {
+                out.material.unlit = false;
+                out.material.lambert = true;
+                if e.color[3] < 1.0 {
+                    out.material.double_sided = false;
+                }
+            }
         }
         Shape::Rectangle {
             coordinates,
@@ -622,6 +629,8 @@ pub fn primitive(e: &Entity) -> Result<Primitive, String> {
                 if e.color[3] < 1.0 {
                     out.material.double_sided = false;
                 }
+                out.material.unlit = false;
+                out.material.lambert = true;
             }
         }
         Shape::Wall {
