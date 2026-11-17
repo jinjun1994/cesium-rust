@@ -2075,6 +2075,7 @@
     "tileset": {
       "ionAssetId": 2464651
     },
+    "uiHtml": "<div style=\"width:335px;font-size:11px;line-height:1.55\"><div style=\"margin-bottom:6px\">Scenario &nbsp; <select style=\"width:160px\"><option>Power plant asset</option></select></div><div style=\"font-weight:700;text-align:center;margin-bottom:4px\">Camera Controls</div><table style=\"width:100%;border-collapse:collapse;font-size:10.5px\"><tr><td><b>Pan</b></td><td>Left click + drag</td><td></td></tr><tr><td><b>Tilt</b></td><td>Right click + vertical drag</td><td>ctrl + Right click + vertical drag</td></tr><tr><td><b>Orbit</b></td><td>Right click + horizontal drag</td><td>ctrl + Right click + horizontal drag</td></tr><tr><td><b>Zoom</b></td><td>Middle click + vertical drag</td><td>Mouse wheel / Scroll</td></tr></table></div>",
     "camera": {
       "setView": {
         "destinationDegrees": [
@@ -5307,6 +5308,7 @@
     "camera": "default"
   },
   "web-map-tile-service-picking": {
+    "uiHtml": "<div style=\"width:155px;font-size:11.5px;line-height:1.8\"><div><select><option>KVP</option></select></div><div><span style=\"display:inline-block;width:24px;height:13px;border-radius:7px;background:#198754;vertical-align:middle;margin-right:6px;position:relative\"><span style=\"position:absolute;right:2px;top:2px;width:9px;height:9px;border-radius:50%;background:#fff\"></span></span>Enable Feature Picking</div></div>",
     "camera": {
       "setView": {
         "destinationDegrees": [

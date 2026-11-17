@@ -1,19 +1,19 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-17T11:22:15.951Z
+- 生成时间: 2026-11-17T11:28:43.577Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 70 / 309
 - 原版视觉误差 <= 10%: 174 / 309
-- 平均像素差异率 (threshold=0.25): 22.32%
-- 平均 RMSE: 0.1837
+- 平均像素差异率 (threshold=0.25): 22.31%
+- 平均 RMSE: 0.1835
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
 | box | entities | passed | 400755 | yes | 5.54% | 0.1122 | [diff](../target/e2e-results/sandcastle-diff/box.png) |
 | cylinders-and-cones | entities | passed | 498507 | yes | 7.70% | 0.1224 | [diff](../target/e2e-results/sandcastle-diff/cylinders-and-cones.png) |
-| plane | entities | passed | 420046 | yes | 18.99% | 0.1868 | [diff](../target/e2e-results/sandcastle-diff/plane.png) |
+| plane | entities | passed | 423677 | yes | 19.86% | 0.1898 | [diff](../target/e2e-results/sandcastle-diff/plane.png) |
 | spheres-and-ellipsoids | entities | passed | 430895 | yes | 63.83% | 0.3214 | [diff](../target/e2e-results/sandcastle-diff/spheres-and-ellipsoids.png) |
 | czml-spheres-and-ellipsoids | czml | passed | 415520 | yes | 2.31% | 0.0548 | [diff](../target/e2e-results/sandcastle-diff/czml-spheres-and-ellipsoids.png) |
 | czml-cones-and-cylinders | czml | passed | 497870 | yes | 9.18% | 0.1325 | [diff](../target/e2e-results/sandcastle-diff/czml-cones-and-cylinders.png) |
@@ -156,7 +156,7 @@
 | clouds | variants | passed | 518376 | yes | 33.83% | 0.2342 | [diff](../target/e2e-results/sandcastle-diff/clouds.png) |
 | ambient-occlusion | variants | passed | 512246 | yes | 30.17% | 0.2043 | [diff](../target/e2e-results/sandcastle-diff/ambient-occlusion.png) |
 | blue-marble | variants | passed | 108093 | yes | 0.91% | 0.0558 | [diff](../target/e2e-results/sandcastle-diff/blue-marble.png) |
-| camera-controllers | variants | passed | 518292 | yes | 17.96% | 0.2454 | [diff](../target/e2e-results/sandcastle-diff/camera-controllers.png) |
+| camera-controllers | variants | passed | 518292 | yes | 11.88% | 0.1791 | [diff](../target/e2e-results/sandcastle-diff/camera-controllers.png) |
 | camera-tutorial | variants | passed | 108093 | yes | 2.44% | 0.1010 | [diff](../target/e2e-results/sandcastle-diff/camera-tutorial.png) |
 | earth-at-night | variants | passed | 108093 | yes | 1.22% | 0.0659 | [diff](../target/e2e-results/sandcastle-diff/earth-at-night.png) |
 | natural-earth-ii | variants | passed | 108093 | yes | 0.20% | 0.0340 | [diff](../target/e2e-results/sandcastle-diff/natural-earth-ii.png) |
@@ -318,5 +318,5 @@
 | voxels-in-3d-tiles | variants | passed | 161802 | yes | 21.02% | 0.2209 | [diff](../target/e2e-results/sandcastle-diff/voxels-in-3d-tiles.png) |
 | washington-dc-2017 | variants | passed | 518154 | yes | 12.86% | 0.1504 | [diff](../target/e2e-results/sandcastle-diff/washington-dc-2017.png) |
 | web-map-service-wms | variants | passed | 495144 | yes | 97.93% | 0.3290 | [diff](../target/e2e-results/sandcastle-diff/web-map-service-wms.png) |
-| web-map-tile-service-picking | variants | passed | 487083 | yes | 17.82% | 0.3066 | [diff](../target/e2e-results/sandcastle-diff/web-map-tile-service-picking.png) |
+| web-map-tile-service-picking | variants | passed | 487083 | yes | 17.96% | 0.3071 | [diff](../target/e2e-results/sandcastle-diff/web-map-tile-service-picking.png) |
 | web-map-tile-service-with-time | variants | passed | 509939 | yes | 92.32% | 0.3986 | [diff](../target/e2e-results/sandcastle-diff/web-map-tile-service-with-time.png) |
