@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-17T03:31:35.904Z
+- 生成时间: 2026-11-17T04:37:16.568Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 77 / 309
-- 原版视觉误差 <= 10%: 153 / 309
-- 平均像素差异率 (threshold=0.25): 24.46%
-- 平均 RMSE: 0.1912
+- 原版视觉误差 <= 10%: 154 / 309
+- 平均像素差异率 (threshold=0.25): 24.43%
+- 平均 RMSE: 0.1911
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -81,7 +81,7 @@
 | geometry-offset-attribute-dev | primitives | passed | 108093 | yes | 2.35% | 0.1150 | [diff](../target/e2e-results/sandcastle-diff/geometry-offset-attribute-dev.png) |
 | geometry-offset-attribute-box-cylinder-ellipsoid-dev | primitives | passed | 108093 | yes | 2.74% | 0.1219 | [diff](../target/e2e-results/sandcastle-diff/geometry-offset-attribute-box-cylinder-ellipsoid-dev.png) |
 | czml-polygon-intervals-availability | czml | passed | 108093 | yes | 1.35% | 0.0805 | [diff](../target/e2e-results/sandcastle-diff/czml-polygon-intervals-availability.png) |
-| czml-custom-properties | czml | passed | 517077 | yes | 15.00% | 0.1311 | [diff](../target/e2e-results/sandcastle-diff/czml-custom-properties.png) |
+| czml-custom-properties | czml | passed | 517081 | yes | 6.13% | 0.1163 | [diff](../target/e2e-results/sandcastle-diff/czml-custom-properties.png) |
 | polylines-dev | primitives | passed | 108093 | yes | 1.59% | 0.0781 | [diff](../target/e2e-results/sandcastle-diff/polylines-dev.png) |
 | frustum-dev | primitives | passed | 516735 | yes | 5.96% | 0.0968 | [diff](../target/e2e-results/sandcastle-diff/frustum-dev.png) |
 | parallels-and-meridians | entities | passed | 108093 | yes | 2.34% | 0.1019 | [diff](../target/e2e-results/sandcastle-diff/parallels-and-meridians.png) |

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-17T03:31:35.904Z",
+  "generatedAt": "2026-11-17T04:37:16.568Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
   "refMatchedWithin2Pct": 77,
-  "refMatchedWithin10Pct": 153,
-  "avgDiffPixelRatio": 0.2446269140297256,
-  "avgRmse": 0.19117885444382926,
+  "refMatchedWithin10Pct": 154,
+  "avgDiffPixelRatio": 0.24433957858883706,
+  "avgRmse": 0.19113110938301267,
   "cases": [
     {
       "id": "box",
@@ -925,10 +925,10 @@
       "framing": "zoomToEntities",
       "rustStatus": "passed",
       "hasReference": true,
-      "visiblePixels": 517077,
-      "diffPixelRatio": 0.15004243827160493,
-      "mae": 0.09597649883004522,
-      "rmse": 0.13109124326373514,
+      "visiblePixels": 517081,
+      "diffPixelRatio": 0.06125578703703704,
+      "mae": 0.08561115649970372,
+      "rmse": 0.11633801947140758,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/czml-custom-properties.png",
       "error": null
     },

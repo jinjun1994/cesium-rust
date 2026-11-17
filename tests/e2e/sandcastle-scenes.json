@@ -1217,6 +1217,29 @@
   "time-dependent-path-graphics": {
     "camera": "default"
   },
+  "czml-custom-properties": {
+    "entities": [
+      {
+        "id": "colorado",
+        "name": "Colorado",
+        "shape": {
+          "type": "polygon",
+          "positionsDegrees": [
+            [-109.03, 41.0, 0.0],
+            [-102.03, 41.0, 0.0],
+            [-102.03, 37.0, 0.0],
+            [-109.03, 37.0, 0.0]
+          ],
+          "height": 0.0,
+          "extrudedHeight": 44192.0
+        },
+        "color": [0.0, 0.85, 0.0, 0.588],
+        "fill": true,
+        "outline": false
+      }
+    ],
+    "camera": "zoomToEntities"
+  },
   "czml": {
     "camera": "default"
   },
