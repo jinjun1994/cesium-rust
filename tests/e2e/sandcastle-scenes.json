@@ -2153,9 +2153,9 @@
     "camera": {
       "setView": {
         "destinationDegrees": [
-          2.9268571955287195,
-          46.38803048091658,
-          437.0257990611717
+          -122.29711103568346,
+          46.24560260799482,
+          5743.394497982162
         ],
         "heading": 1.972151660600119,
         "pitch": -0.37252142636179975,
@@ -2418,7 +2418,19 @@
     "camera": "default"
   },
   "arcticdem": {
-    "terrain": true
+    "terrain": true,
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -151.25987616117445,
+          62.98840566039398,
+          5795.0
+        ],
+        "heading": 3.8455,
+        "pitch": -0.4535,
+        "roll": 0.0
+      }
+    }
   },
   "cesium-inspector": {
     "terrain": true,
