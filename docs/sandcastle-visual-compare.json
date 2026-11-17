@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-17T02:41:07.067Z",
+  "generatedAt": "2026-11-17T02:49:17.873Z",
   "totalSelected": 309,
   "rustRendered": 308,
   "rustFailed": 1,
   "withReference": 308,
   "refMatchedWithin2Pct": 74,
   "refMatchedWithin10Pct": 150,
-  "avgDiffPixelRatio": 0.25320115214646477,
-  "avgRmse": 0.19420574581889133,
+  "avgDiffPixelRatio": 0.2511757142356102,
+  "avgRmse": 0.19358081492916393,
   "cases": [
     {
       "id": "box",
@@ -1809,10 +1809,10 @@
       "framing": "zoomToEntities",
       "rustStatus": "passed",
       "hasReference": true,
-      "visiblePixels": 517632,
-      "diffPixelRatio": 0.9102025462962963,
-      "mae": 0.30774120219071827,
-      "rmse": 0.37768938785010253,
+      "visiblePixels": 518400,
+      "diffPixelRatio": 0.2863676697530864,
+      "mae": 0.08210596455666892,
+      "rmse": 0.18521067381407058,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/globe-materials.png",
       "error": null
     },

@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-17T02:41:07.067Z
+- 生成时间: 2026-11-17T02:49:17.873Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 308 / 309
 - 已有原版 CesiumJS 基准图: 308
 - 原版视觉误差 <= 2%: 74 / 308
 - 原版视觉误差 <= 10%: 150 / 308
-- 平均像素差异率 (threshold=0.25): 25.32%
-- 平均 RMSE: 0.1942
+- 平均像素差异率 (threshold=0.25): 25.12%
+- 平均 RMSE: 0.1936
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -149,7 +149,7 @@
 | shadows | variants | passed | 518382 | yes | 55.96% | 0.3496 | [diff](../target/e2e-results/sandcastle-diff/shadows.png) |
 | atmosphere | variants | passed | 107933 | yes | 9.98% | 0.1707 | [diff](../target/e2e-results/sandcastle-diff/atmosphere.png) |
 | fog-post-process | variants | passed | 49603 | yes | 45.25% | 0.3227 | [diff](../target/e2e-results/sandcastle-diff/fog-post-process.png) |
-| globe-materials | variants | passed | 517632 | yes | 91.02% | 0.3777 | [diff](../target/e2e-results/sandcastle-diff/globe-materials.png) |
+| globe-materials | variants | passed | 518400 | yes | 28.64% | 0.1852 | [diff](../target/e2e-results/sandcastle-diff/globe-materials.png) |
 | lighting | variants | passed | 518381 | yes | 48.65% | 0.2798 | [diff](../target/e2e-results/sandcastle-diff/lighting.png) |
 | fog | variants | passed | 518100 | yes | 36.78% | 0.2805 | [diff](../target/e2e-results/sandcastle-diff/fog.png) |
 | cloud-parameters | variants | passed | 518400 | yes | 63.73% | 0.3723 | [diff](../target/e2e-results/sandcastle-diff/cloud-parameters.png) |

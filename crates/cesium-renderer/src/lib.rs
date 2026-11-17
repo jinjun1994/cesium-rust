@@ -1408,6 +1408,8 @@ pub struct GlobeRenderConfig {
     pub imagery_adjustment: [f32; 4],
     pub imagery_gamma: f32,
     pub enable_lighting: bool,
+    pub elevation_ramp_mode: f32,
+    pub contour_spacing: f32,
 }
 
 impl Default for GlobeRenderConfig {
@@ -1424,6 +1426,8 @@ impl Default for GlobeRenderConfig {
             imagery_adjustment: [1.0, 1.0, 0.0, 1.0],
             imagery_gamma: 1.0,
             enable_lighting: false,
+            elevation_ramp_mode: 0.0,
+            contour_spacing: 0.0,
         }
     }
 }
@@ -2317,8 +2321,8 @@ impl Renderer {
             globe_imagery_adj2: [
                 self.globe_render.imagery_gamma,
                 if self.globe_render.enable_lighting { 1.0 } else { 0.0 },
-                0.0,
-                0.0,
+                self.globe_render.elevation_ramp_mode,
+                self.globe_render.contour_spacing,
             ],
         };
         self.queue

@@ -1417,6 +1417,9 @@
   },
   "globe-materials": {
     "terrain": true,
+    "globe": {
+      "elevationRampMode": 1.0
+    },
     "camera": {
       "setView": {
         "destinationDegrees": [

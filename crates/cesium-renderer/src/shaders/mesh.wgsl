@@ -221,6 +221,30 @@ fn surface_normal(v:VertexOutput,sample:vec3<f32>)->vec3<f32> {
    srgb = pow(clamp(srgb, vec3<f32>(0.0), vec3<f32>(1.0)), vec3<f32>(1.0 / gamma_v));
    globe_rgb = pow(clamp(srgb, vec3<f32>(0.0), vec3<f32>(1.0)), vec3<f32>(2.2));
   }
+  if global.globe_imagery_adj2.z > 0.5 {
+   let ecef_pos = global.eye_to_ecef_x.xyz * v.eye_position.x
+     + global.eye_to_ecef_y.xyz * v.eye_position.y
+     + global.eye_to_ecef_z.xyz * v.eye_position.z
+     + vec3<f32>(global.eye_to_ecef_x.w, global.eye_to_ecef_y.w, global.eye_to_ecef_z.w);
+   let p_ell = vec3<f32>(ecef_pos.x / 6378137.0, ecef_pos.y / 6378137.0, ecef_pos.z / 6356752.3);
+   let h_m = (length(p_ell) - 1.0) * 6371000.0;
+   let t = clamp((h_m + 414.0) / 9191.0, 0.0, 1.0);
+   var ramp = vec3<f32>(1.0);
+   if t < 0.045 {
+    ramp = mix(vec3<f32>(0.0, 0.0, 0.0), vec3<f32>(0.020, 0.063, 0.745), t / 0.045);
+   } else if t < 0.10 {
+    ramp = mix(vec3<f32>(0.020, 0.063, 0.745), vec3<f32>(0.651, 0.044, 0.205), (t - 0.045) / 0.055);
+   } else if t < 0.15 {
+    ramp = mix(vec3<f32>(0.651, 0.044, 0.205), vec3<f32>(0.651, 0.029, 0.039), (t - 0.10) / 0.05);
+   } else if t < 0.37 {
+    ramp = mix(vec3<f32>(0.651, 0.029, 0.039), vec3<f32>(1.000, 0.309, 0.054), (t - 0.15) / 0.22);
+   } else if t < 0.54 {
+    ramp = mix(vec3<f32>(1.000, 0.309, 0.054), vec3<f32>(1.000, 0.680, 0.000), (t - 0.37) / 0.17);
+   } else {
+    ramp = mix(vec3<f32>(1.000, 0.680, 0.000), vec3<f32>(1.000, 1.000, 1.000), (t - 0.54) / 0.46);
+   }
+   globe_rgb = ramp;
+  }
   if global.globe_imagery_adj2.y > 0.5 {
    let sun_dot = dot(normalize(n), normalize(global.sun_direction_eye.xyz));
    let light = smoothstep(-0.08, 0.25, sun_dot);
