@@ -481,6 +481,7 @@ pub struct Material {
     pub occlusion_strength: f32,
     pub unlit: bool,
     pub topology: PrimitiveTopology,
+    pub point_size: f32,
     pub textures: [Option<Texture>; 5], // baseColor, metallicRoughness, normal, occlusion, emissive
 }
 impl Default for Material {
@@ -501,6 +502,7 @@ impl Default for Material {
             occlusion_strength: 1.0,
             unlit: false,
             topology: PrimitiveTopology::Triangles,
+            point_size: 3.0,
             textures: std::array::from_fn(|_| None),
         }
     }
@@ -1294,6 +1296,7 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                     textures,
                     unlit: topology != PrimitiveTopology::Triangles,
                     topology,
+                    point_size: 3.0,
                     alpha_mask: (mat.alpha_mode() == gltf::material::AlphaMode::Mask)
                         .then(|| mat.alpha_cutoff().unwrap_or(0.5)),
                 };
@@ -1767,6 +1770,7 @@ fn decode_gaussian_spz(container: &Glb<'_>, limits: &DecodeLimits) -> Result<Vec
                     unlit: true,
                     alpha_mask: None,
                     topology: PrimitiveTopology::Points,
+                    point_size: 4.0,
                     ..Default::default()
                 },
             });

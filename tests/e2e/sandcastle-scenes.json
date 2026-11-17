@@ -5944,5 +5944,27 @@
         }
       }
     }
+  },
+  "spheres-and-ellipsoids": {
+    "globe": {
+      "skyAtmosphereShow": false,
+      "translucencyEnabled": true,
+      "frontFaceAlpha": 0.0
+    }
+  },
+  "polyline-volume": {
+    "globe": {
+      "skyAtmosphereShow": false,
+      "translucencyEnabled": true,
+      "frontFaceAlpha": 0.0
+    }
+  },
+  "show-or-hide-entities": {
+    "globe": {
+      "skyAtmosphereShow": false,
+      "translucencyEnabled": true,
+      "frontFaceAlpha": 0.0
+    },
+    "uiHtml": "<div style=\"display:flex;gap:4px\"><button type=\"button\">Toggle Boxes</button><button type=\"button\">Toggle Ellipsoids</button><button type=\"button\">Toggle Spheres</button></div>"
   }
 }

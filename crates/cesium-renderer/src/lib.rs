@@ -2071,7 +2071,7 @@ impl Renderer {
                 let _ = Self::configure_points(
                     &mut mesh,
                     PointStyle {
-                        size: 3.0,
+                        size: p.material.point_size,
                         ..Default::default()
                     },
                 );
