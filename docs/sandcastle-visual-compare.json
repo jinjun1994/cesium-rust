@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-17T06:55:30.829Z",
+  "generatedAt": "2026-11-17T07:00:11.279Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
   "refMatchedWithin2Pct": 77,
-  "refMatchedWithin10Pct": 157,
-  "avgDiffPixelRatio": 0.24358153916456918,
-  "avgRmse": 0.19043294962492857,
+  "refMatchedWithin10Pct": 158,
+  "avgDiffPixelRatio": 0.24339383190499028,
+  "avgRmse": 0.1902805297905036,
   "cases": [
     {
       "id": "box",
@@ -1432,10 +1432,10 @@
       "framing": "zoomToEntities",
       "rustStatus": "passed",
       "hasReference": true,
-      "visiblePixels": 107933,
-      "diffPixelRatio": 0.13306134259259259,
-      "mae": 0.08025385802468561,
-      "rmse": 0.17418655696664004,
+      "visiblePixels": 105042,
+      "diffPixelRatio": 0.07505979938271605,
+      "mae": 0.05732872639813338,
+      "rmse": 0.12708882812932015,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/billboards-instancing-dev.png",
       "error": null
     },

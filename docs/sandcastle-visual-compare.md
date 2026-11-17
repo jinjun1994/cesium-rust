@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-17T06:55:30.829Z
+- 生成时间: 2026-11-17T07:00:11.279Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 77 / 309
-- 原版视觉误差 <= 10%: 157 / 309
-- 平均像素差异率 (threshold=0.25): 24.36%
-- 平均 RMSE: 0.1904
+- 原版视觉误差 <= 10%: 158 / 309
+- 平均像素差异率 (threshold=0.25): 24.34%
+- 平均 RMSE: 0.1903
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -120,7 +120,7 @@
 | pointprimitives-dev | variants | passed | 108093 | yes | 1.30% | 0.0811 | [diff](../target/e2e-results/sandcastle-diff/pointprimitives-dev.png) |
 | cartographic-limit-rectangle | variants | passed | 55285 | yes | 8.47% | 0.0887 | [diff](../target/e2e-results/sandcastle-diff/cartographic-limit-rectangle.png) |
 | clamp-entities-to-ground | variants | passed | 516565 | yes | 61.67% | 0.3172 | [diff](../target/e2e-results/sandcastle-diff/clamp-entities-to-ground.png) |
-| billboards-instancing-dev | variants | passed | 107933 | yes | 13.31% | 0.1742 | [diff](../target/e2e-results/sandcastle-diff/billboards-instancing-dev.png) |
+| billboards-instancing-dev | variants | passed | 105042 | yes | 7.51% | 0.1271 | [diff](../target/e2e-results/sandcastle-diff/billboards-instancing-dev.png) |
 | geometry-and-appearances | variants | passed | 192400 | yes | 5.94% | 0.1211 | [diff](../target/e2e-results/sandcastle-diff/geometry-and-appearances.png) |
 | materials | variants | passed | 108093 | yes | 4.71% | 0.1292 | [diff](../target/e2e-results/sandcastle-diff/materials.png) |
 | bloom | variants | passed | 517855 | yes | 9.86% | 0.1538 | [diff](../target/e2e-results/sandcastle-diff/bloom.png) |
