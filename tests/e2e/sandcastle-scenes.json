@@ -732,7 +732,8 @@
           "range": 2520.0
         }
       }
-    }
+    },
+    "uiHtml": "<div style=\"width:345px;font-size:11px;line-height:1.5;white-space:nowrap\"><div>Click on the 3D window then use the keyboard to change settings.</div><div>Heading: 0.0°</div><div>← to left/→ to right</div><div>Pitch: 0.0°</div><div>↑ to up/↓ to down</div><div>roll: 0.0°</div><div>← + ⇧ left/→ + ⇧ right</div></div>"
   },
   "pointprimitives-dev": {
     "camera": "default"
@@ -2345,7 +2346,7 @@
     "tileset": {
       "ionAssetId": 2464651
     },
-    "uiHtml": "<div style=\"min-width:295px;padding:2px 4px\"><select><option>BIM</option></select> <label><input type=\"checkbox\"> Show bounding volume</label> <label><input type=\"checkbox\" checked> Enable edge styling</label></div>",
+    "uiHtml": "<div style=\"min-width:295px;padding:6px 8px\"><select><option>BIM</option></select> <label><input type=\"checkbox\"> Show bounding volume</label> <label><input type=\"checkbox\" checked> Enable edge styling</label></div>",
     "camera": {
       "setView": {
         "destinationDegrees": [
@@ -2383,17 +2384,20 @@
       "ionAssetId": 4665927
     },
     "camera": {
-      "setView": {
-        "destinationDegrees": [
-          -95.08926624141534,
-          29.73487731868587,
-          15.0
+      "lookAt": {
+        "targetDegrees": [
+          -95.08935,
+          29.73535,
+          5.0
         ],
-        "heading": 5.6,
-        "pitch": -0.4,
-        "roll": 0.0
+        "offset": {
+          "heading": 0.0,
+          "pitch": -0.68,
+          "range": 215.0
+        }
       }
-    }
+    },
+    "uiHtml": "<div style=\"width:205px;font-size:11px;line-height:1.8\"><div><select style=\"width:100%\"><option>Edges Only</option></select></div><div><label><input type=\"checkbox\"> Show Tile Bounds</label></div><div style=\"display:flex;gap:4px;margin-top:4px;white-space:nowrap\"><button type=\"button\">Zoom to Pipes</button><button type=\"button\">Zoom to Tileset</button></div></div>"
   },
   "3d-tiles-feature-picking": {
     "terrain": true,
@@ -2592,7 +2596,8 @@
         "pitch": -0.37252142636179975,
         "roll": 0.0012513171563268697
       }
-    }
+    },
+    "uiHtml": "<div style=\"width:130px;font-size:11px;line-height:1.5\"><div style=\"font-weight:700\">Right click action:</div><div><label><input type=\"radio\" name=\"rc\" checked> Annotate</label></div><div><label><input type=\"radio\" name=\"rc\"> Print metadata</label></div><div><label><input type=\"radio\" name=\"rc\"> Zoom to feature</label></div><div style=\"font-weight:700;margin-top:4px\">Middle click action:</div><div><label><input type=\"radio\" name=\"mc\" checked> Hide feature</label></div></div>"
   },
   "3d-tiles-interior": {
     "tileset": {
@@ -2739,7 +2744,7 @@
   },
   "3d-tiles-property-lod-river": {
     "terrain": true,
-    "uiHtml": "<div style=\"width:132px;font-size:11px;line-height:1.35\"><div style=\"font-weight:700;text-align:center;margin-bottom:4px\">ORD_FLOW</div><div style=\"margin-bottom:6px\">Indicator of river order using river flow to distinguish logarithmic size classes, smaller value means bigger river <span style=\"color:#6ea8fe\">Learn more</span></div><div><span style=\"display:inline-block;width:24px;height:3px;background:#0000cc;vertical-align:middle;margin-right:6px\"></span>1</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#0044ff;vertical-align:middle;margin-right:6px\"></span>2</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#00aaff;vertical-align:middle;margin-right:6px\"></span>3</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#00ffff;vertical-align:middle;margin-right:6px\"></span>4</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#00ff55;vertical-align:middle;margin-right:6px\"></span>5</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#aaff00;vertical-align:middle;margin-right:6px\"></span>6</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#ffff00;vertical-align:middle;margin-right:6px\"></span>7</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#ffaa00;vertical-align:middle;margin-right:6px\"></span>8</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#ff4400;vertical-align:middle;margin-right:6px\"></span>9</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#aa0000;vertical-align:middle;margin-right:6px\"></span>10</div></div>",
+    "uiHtml": "<div style=\"width:142px;font-size:11px;line-height:1.35\"><div style=\"font-weight:700;text-align:center;margin-bottom:4px\">ORD_FLOW</div><div style=\"margin-bottom:6px\">Indicator of river order using river flow to distinguish logarithmic size classes, smaller value means bigger river <span style=\"color:#6ea8fe\">Learn more</span></div><div><span style=\"display:inline-block;width:24px;height:3px;background:#0000cc;vertical-align:middle;margin-right:6px\"></span>1</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#0044ff;vertical-align:middle;margin-right:6px\"></span>2</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#00aaff;vertical-align:middle;margin-right:6px\"></span>3</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#00ffff;vertical-align:middle;margin-right:6px\"></span>4</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#00ff55;vertical-align:middle;margin-right:6px\"></span>5</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#aaff00;vertical-align:middle;margin-right:6px\"></span>6</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#ffff00;vertical-align:middle;margin-right:6px\"></span>7</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#ffaa00;vertical-align:middle;margin-right:6px\"></span>8</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#ff4400;vertical-align:middle;margin-right:6px\"></span>9</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#aa0000;vertical-align:middle;margin-right:6px\"></span>10</div></div>",
     "tileset": {
       "ionAssetId": 5135960,
       "style": {
@@ -4648,7 +4653,8 @@
           "range": 576.63
         }
       }
-    }
+    },
+    "uiHtml": "<select><option>Comet Tail</option></select>"
   },
   "particle-system-weather": {
     "globe": {
@@ -4937,7 +4943,7 @@
     "entities": []
   },
   "projection": {
-    "orthographic": 2.15,
+    "orthographic": 2.22,
     "clock": {
       "currentTime": 21600
     },

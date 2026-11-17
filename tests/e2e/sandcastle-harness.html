@@ -94,7 +94,7 @@ window.waitSettled = async (maxWaitMs = 4500) => {
   while (performance.now() - start < maxWaitMs) {
     const d = viewer.diagnostics;
     if (d.imageryPending === 0 && d.tilePending === 0 && d.terrainPending === 0) {
-      await window.waitFrames(2);
+      await window.waitFrames(4);
       const d2 = viewer.diagnostics;
       if (d2.imageryPending === 0 && d2.tilePending === 0 && d2.terrainPending === 0) break;
     }
