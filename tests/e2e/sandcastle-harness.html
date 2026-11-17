@@ -184,6 +184,9 @@ window.runSandcastleCase = async (id) => {
   if (override?.terrain) {
     try {
       await viewer.loadWorldTerrain(ionToken);
+      if (typeof override.terrainExaggeration === 'number') {
+        viewer.setTerrainOptions(override.terrainExaggeration, 8);
+      }
     } catch (err) {
       console.warn('Terrain fallback:', err?.message || err);
     }

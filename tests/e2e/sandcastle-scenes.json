@@ -237,7 +237,11 @@
     "terrain": true,
     "camera": {
       "lookAt": {
-        "targetDegrees": [-45.0, 20.0, 400000.0],
+        "targetDegrees": [
+          -45.0,
+          20.0,
+          400000.0
+        ],
         "offset": {
           "heading": 1.5,
           "pitch": -0.321,
@@ -269,91 +273,237 @@
         "shape": {
           "type": "polyline",
           "positionsDegrees": [
-            [-112.065693, 36.0994841, 2000.0],
-            [-112.078873, 36.120697, 2000.0],
-            [-112.110693, 36.1294841, 2000.0],
-            [-112.142513, 36.120697, 2000.0],
-            [-112.155693, 36.0994841, 2000.0],
-            [-112.142513, 36.078271, 2000.0],
-            [-112.110693, 36.0694841, 2000.0],
-            [-112.078873, 36.078271, 2000.0],
-            [-112.065693, 36.0994841, 2000.0]
+            [
+              -112.065693,
+              36.0994841,
+              2000.0
+            ],
+            [
+              -112.078873,
+              36.120697,
+              2000.0
+            ],
+            [
+              -112.110693,
+              36.1294841,
+              2000.0
+            ],
+            [
+              -112.142513,
+              36.120697,
+              2000.0
+            ],
+            [
+              -112.155693,
+              36.0994841,
+              2000.0
+            ],
+            [
+              -112.142513,
+              36.078271,
+              2000.0
+            ],
+            [
+              -112.110693,
+              36.0694841,
+              2000.0
+            ],
+            [
+              -112.078873,
+              36.078271,
+              2000.0
+            ],
+            [
+              -112.065693,
+              36.0994841,
+              2000.0
+            ]
           ],
           "widthMetres": 60.0
         },
-        "color": [1.0, 1.0, 0.0, 1.0],
+        "color": [
+          1.0,
+          1.0,
+          0.0,
+          1.0
+        ],
         "fill": true,
         "outline": false,
-        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
       },
       {
         "id": "interpolation-p0",
-        "positionDegrees": [-112.065693, 36.0994841, 2000.0],
-        "shape": { "type": "point", "pixelSize": 10.0 },
-        "color": [1.0, 1.0, 0.0, 1.0],
+        "positionDegrees": [
+          -112.065693,
+          36.0994841,
+          2000.0
+        ],
+        "shape": {
+          "type": "point",
+          "pixelSize": 10.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          0.0,
+          1.0
+        ],
         "fill": true,
         "outline": false
       },
       {
         "id": "interpolation-p1",
-        "positionDegrees": [-112.078873, 36.120697, 2000.0],
-        "shape": { "type": "point", "pixelSize": 10.0 },
-        "color": [1.0, 1.0, 0.0, 1.0],
+        "positionDegrees": [
+          -112.078873,
+          36.120697,
+          2000.0
+        ],
+        "shape": {
+          "type": "point",
+          "pixelSize": 10.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          0.0,
+          1.0
+        ],
         "fill": true,
         "outline": false
       },
       {
         "id": "interpolation-p2",
-        "positionDegrees": [-112.110693, 36.1294841, 2000.0],
-        "shape": { "type": "point", "pixelSize": 10.0 },
-        "color": [1.0, 1.0, 0.0, 1.0],
+        "positionDegrees": [
+          -112.110693,
+          36.1294841,
+          2000.0
+        ],
+        "shape": {
+          "type": "point",
+          "pixelSize": 10.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          0.0,
+          1.0
+        ],
         "fill": true,
         "outline": false
       },
       {
         "id": "interpolation-p3",
-        "positionDegrees": [-112.142513, 36.120697, 2000.0],
-        "shape": { "type": "point", "pixelSize": 10.0 },
-        "color": [1.0, 1.0, 0.0, 1.0],
+        "positionDegrees": [
+          -112.142513,
+          36.120697,
+          2000.0
+        ],
+        "shape": {
+          "type": "point",
+          "pixelSize": 10.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          0.0,
+          1.0
+        ],
         "fill": true,
         "outline": false
       },
       {
         "id": "interpolation-p4",
-        "positionDegrees": [-112.155693, 36.0994841, 2000.0],
-        "shape": { "type": "point", "pixelSize": 10.0 },
-        "color": [1.0, 1.0, 0.0, 1.0],
+        "positionDegrees": [
+          -112.155693,
+          36.0994841,
+          2000.0
+        ],
+        "shape": {
+          "type": "point",
+          "pixelSize": 10.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          0.0,
+          1.0
+        ],
         "fill": true,
         "outline": false
       },
       {
         "id": "interpolation-p5",
-        "positionDegrees": [-112.142513, 36.078271, 2000.0],
-        "shape": { "type": "point", "pixelSize": 10.0 },
-        "color": [1.0, 1.0, 0.0, 1.0],
+        "positionDegrees": [
+          -112.142513,
+          36.078271,
+          2000.0
+        ],
+        "shape": {
+          "type": "point",
+          "pixelSize": 10.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          0.0,
+          1.0
+        ],
         "fill": true,
         "outline": false
       },
       {
         "id": "interpolation-p6",
-        "positionDegrees": [-112.110693, 36.0694841, 2000.0],
-        "shape": { "type": "point", "pixelSize": 10.0 },
-        "color": [1.0, 1.0, 0.0, 1.0],
+        "positionDegrees": [
+          -112.110693,
+          36.0694841,
+          2000.0
+        ],
+        "shape": {
+          "type": "point",
+          "pixelSize": 10.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          0.0,
+          1.0
+        ],
         "fill": true,
         "outline": false
       },
       {
         "id": "interpolation-p7",
-        "positionDegrees": [-112.078873, 36.078271, 2000.0],
-        "shape": { "type": "point", "pixelSize": 10.0 },
-        "color": [1.0, 1.0, 0.0, 1.0],
+        "positionDegrees": [
+          -112.078873,
+          36.078271,
+          2000.0
+        ],
+        "shape": {
+          "type": "point",
+          "pixelSize": 10.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          0.0,
+          1.0
+        ],
         "fill": true,
         "outline": false
       }
     ],
     "camera": {
       "lookAt": {
-        "targetDegrees": [-112.110693, 36.0994841, 2000.0],
+        "targetDegrees": [
+          -112.110693,
+          36.0994841,
+          2000.0
+        ],
         "offset": {
           "heading": 0.0,
           "pitch": -1.5707963,
@@ -1137,14 +1287,23 @@
     "entities": [
       {
         "id": "callback-drone",
-        "positionDegrees": [-112.84086, 36.27739, 638.81],
+        "positionDegrees": [
+          -112.84086,
+          36.27739,
+          638.81
+        ],
         "shape": {
           "type": "model",
           "uri": "/tests/SampleData/models/CesiumDrone/CesiumDrone.glb",
           "scale": 1.0,
           "minimumPixelSize": 64.0
         },
-        "color": [1.0, 1.0, 1.0, 1.0],
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
         "fill": true,
         "outline": false
       },
@@ -1153,37 +1312,86 @@
         "shape": {
           "type": "polyline",
           "positionsDegrees": [
-            [-112.848, 36.27732, 628.9],
-            [-112.84086, 36.27739, 638.81],
-            [-112.83682, 36.27995, 643.31],
-            [-112.83506, 36.2822, 643.31]
+            [
+              -112.848,
+              36.27732,
+              628.9
+            ],
+            [
+              -112.84086,
+              36.27739,
+              638.81
+            ],
+            [
+              -112.83682,
+              36.27995,
+              643.31
+            ],
+            [
+              -112.83506,
+              36.2822,
+              643.31
+            ]
           ],
           "widthMetres": 4.0
         },
-        "color": [1.0, 1.0, 0.0, 1.0],
+        "color": [
+          1.0,
+          1.0,
+          0.0,
+          1.0
+        ],
         "fill": true,
         "outline": false
       },
       {
         "id": "callback-p0",
-        "positionDegrees": [-112.84086, 36.27739, 638.81],
-        "shape": { "type": "point", "pixelSize": 8.0 },
-        "color": [1.0, 1.0, 0.0, 1.0],
+        "positionDegrees": [
+          -112.84086,
+          36.27739,
+          638.81
+        ],
+        "shape": {
+          "type": "point",
+          "pixelSize": 8.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          0.0,
+          1.0
+        ],
         "fill": true,
         "outline": false
       },
       {
         "id": "callback-p1",
-        "positionDegrees": [-112.83682, 36.27995, 643.31],
-        "shape": { "type": "point", "pixelSize": 8.0 },
-        "color": [1.0, 1.0, 0.0, 1.0],
+        "positionDegrees": [
+          -112.83682,
+          36.27995,
+          643.31
+        ],
+        "shape": {
+          "type": "point",
+          "pixelSize": 8.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          0.0,
+          1.0
+        ],
         "fill": true,
         "outline": false
       }
     ],
     "camera": {
       "lookAt": {
-        "targetDegrees": [-112.84086, 36.27739, 638.81],
+        "targetDegrees": [
+          -112.84086,
+          36.27739,
+          638.81
+        ],
         "offset": {
           "heading": 1.5,
           "pitch": -0.2,
@@ -1225,15 +1433,36 @@
         "shape": {
           "type": "polygon",
           "positionsDegrees": [
-            [-109.03, 41.0, 0.0],
-            [-102.03, 41.0, 0.0],
-            [-102.03, 37.0, 0.0],
-            [-109.03, 37.0, 0.0]
+            [
+              -109.03,
+              41.0,
+              0.0
+            ],
+            [
+              -102.03,
+              41.0,
+              0.0
+            ],
+            [
+              -102.03,
+              37.0,
+              0.0
+            ],
+            [
+              -109.03,
+              37.0,
+              0.0
+            ]
           ],
           "height": 0.0,
           "extrudedHeight": 44192.0
         },
-        "color": [0.0, 0.85, 0.0, 0.588],
+        "color": [
+          0.0,
+          0.85,
+          0.0,
+          0.588
+        ],
         "fill": true,
         "outline": false
       }
@@ -4546,7 +4775,41 @@
         "pitch": -0.32239612370237514,
         "roll": 0.0027207329018610338
       }
-    }
+    },
+    "terrainExaggeration": 2.0,
+    "entities": [
+      {
+        "id": "terrain-exaggeration-sphere",
+        "name": "terrain-exaggeration-sphere",
+        "positionDegrees": [
+          86.81887549980829,
+          27.4396504545746,
+          7200.0
+        ],
+        "shape": {
+          "type": "ellipsoid",
+          "radii": [
+            400.0,
+            400.0,
+            400.0
+          ]
+        },
+        "color": [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ]
   },
   "terrain-performance-dev": {
     "entities": [],
