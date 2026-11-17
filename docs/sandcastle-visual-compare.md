@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-17T02:15:37.344Z
+- 生成时间: 2026-11-17T02:23:57.978Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
-- 原版视觉误差 <= 2%: 73 / 309
-- 原版视觉误差 <= 10%: 148 / 309
-- 平均像素差异率 (threshold=0.25): 26.24%
-- 平均 RMSE: 0.1969
+- 原版视觉误差 <= 2%: 74 / 309
+- 原版视觉误差 <= 10%: 149 / 309
+- 平均像素差异率 (threshold=0.25): 25.70%
+- 平均 RMSE: 0.1952
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -282,7 +282,7 @@
 | particle-system | variants | passed | 518294 | yes | 65.19% | 0.4769 | [diff](../target/e2e-results/sandcastle-diff/particle-system.png) |
 | particle-system-fireworks | variants | passed | 53039 | yes | 12.45% | 0.2098 | [diff](../target/e2e-results/sandcastle-diff/particle-system-fireworks.png) |
 | particle-system-tails | variants | passed | 517930 | yes | 20.78% | 0.1799 | [diff](../target/e2e-results/sandcastle-diff/particle-system-tails.png) |
-| particle-system-weather | variants | passed | 514934 | yes | 90.07% | 0.5372 | [diff](../target/e2e-results/sandcastle-diff/particle-system-weather.png) |
+| particle-system-weather | variants | passed | 34616 | yes | 14.78% | 0.2800 | [diff](../target/e2e-results/sandcastle-diff/particle-system-weather.png) |
 | pbr-lighting-dev | variants | passed | 518399 | yes | 62.53% | 0.2832 | [diff](../target/e2e-results/sandcastle-diff/pbr-lighting-dev.png) |
 | per-feature-post-processing | variants | passed | 507199 | yes | 3.52% | 0.0768 | [diff](../target/e2e-results/sandcastle-diff/per-feature-post-processing.png) |
 | physically-based-materials | variants | passed | 518352 | yes | 39.89% | 0.2189 | [diff](../target/e2e-results/sandcastle-diff/physically-based-materials.png) |
@@ -306,7 +306,7 @@
 | terrain-exaggeration | variants | passed | 511746 | yes | 21.34% | 0.1805 | [diff](../target/e2e-results/sandcastle-diff/terrain-exaggeration.png) |
 | terrain-performance-dev | variants | passed | 108093 | yes | 2.06% | 0.1015 | [diff](../target/e2e-results/sandcastle-diff/terrain-performance-dev.png) |
 | terrain-tweaks-dev | variants | passed | 108093 | yes | 1.85% | 0.0965 | [diff](../target/e2e-results/sandcastle-diff/terrain-tweaks-dev.png) |
-| time-dynamic-point-cloud | variants | passed | 518400 | yes | 94.83% | 0.3161 | [diff](../target/e2e-results/sandcastle-diff/time-dynamic-point-cloud.png) |
+| time-dynamic-point-cloud | variants | passed | 518278 | yes | 0.88% | 0.0429 | [diff](../target/e2e-results/sandcastle-diff/time-dynamic-point-cloud.png) |
 | timeline | variants | passed | 108093 | yes | 14.08% | 0.2212 | [diff](../target/e2e-results/sandcastle-diff/timeline.png) |
 | underground-color | variants | passed | 518269 | yes | 85.82% | 0.3850 | [diff](../target/e2e-results/sandcastle-diff/underground-color.png) |
 | vector-3d-tiles | variants | passed | 517946 | yes | 41.97% | 0.2438 | [diff](../target/e2e-results/sandcastle-diff/vector-3d-tiles.png) |

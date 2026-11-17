@@ -250,11 +250,19 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
       invalidate(); const generation=epoch; const absolute=new URL(url,location.href).href;
       const bytes=await boundedFetch(absolute,controller.signal); if (destroyed || epoch!==generation) return;
       const magic=String.fromCharCode(...bytes.subarray(0,4));
-      if (magic==='glTF' || magic==='b3dm') {invalidate();viewer.loadBytes(bytes);}
+      if (magic==='glTF' || magic==='b3dm' || magic==='pnts') {invalidate();viewer.loadBytes(bytes);}
       else {const json=JSON.parse(new TextDecoder().decode(bytes));if(Array.isArray(json)) {const revision=entityRevision;const data=await hydrateImages(json,absolute,imageFetch,entityController.signal);if(destroyed||generation!==epoch||revision!==entityRevision)return;viewer.loadCzml(new TextEncoder().encode(JSON.stringify(data)));} else if(json.type) {viewer.addGeoJson(bytes,'{}');} else {invalidate();viewer.loadTileset(bytes,absolute);applyTerrain();}}
       if (!raf) raf=requestAnimationFrame(frame);
     },
     loadBytes(bytes) { invalidate(); if (bytes.byteLength>MAX_BYTES) throw new Error('Input byte limit'); viewer.loadBytes(bytes); },
+    loadTilesetJson(json, baseUrl = location.href) {
+      if (destroyed) throw new Error('viewer destroyed');
+      invalidate();
+      const absolute = new URL(baseUrl, location.href).href;
+      viewer.loadTileset(new TextEncoder().encode(JSON.stringify(json)), absolute);
+      applyTerrain();
+      if (!raf) raf = requestAnimationFrame(frame);
+    },
     async loadGeoJson(url, style = {}) {
       if(destroyed)throw new Error('viewer destroyed');
       if(geoActive>=4)throw new Error('GeoJSON load concurrency limit');

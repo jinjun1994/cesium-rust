@@ -3944,7 +3944,11 @@
     }
   },
   "particle-system-weather": {
-    "terrain": true,
+    "globe": {
+      "skyAtmosphereShow": false,
+      "translucencyEnabled": true,
+      "frontFaceAlpha": 0.0
+    },
     "particles": [
       {
         "positionCartesian": [
@@ -3954,15 +3958,15 @@
         ],
         "emitter": "box",
         "emitterDimensions": [
-          400.0,
-          400.0,
-          200.0
+          500.0,
+          500.0,
+          300.0
         ],
         "startColor": [
           1.0,
           1.0,
           1.0,
-          0.9
+          0.95
         ],
         "endColor": [
           1.0,
@@ -3971,16 +3975,16 @@
           0.0
         ],
         "particleSize": [
-          12.0,
-          12.0
+          14.0,
+          14.0
         ],
-        "emissionRate": 80.0,
+        "emissionRate": 1800.0,
         "minimumSpeed": 10.0,
         "maximumSpeed": 30.0,
         "minimumParticleLife": 3.0,
         "maximumParticleLife": 5.0,
-        "gravity": -30.0,
-        "warmupSeconds": 2.5
+        "gravity": -10.0,
+        "warmupSeconds": 3.5
       }
     ],
     "camera": {
@@ -4362,6 +4366,32 @@
     "camera": "default"
   },
   "time-dynamic-point-cloud": {
+    "tileset": {
+      "baseUrl": "/tests/SampleData/Cesium3DTiles/PointCloud/PointCloudTimeDynamic/tileset.json",
+      "inline": {
+        "asset": {
+          "version": "1.0"
+        },
+        "geometricError": 500,
+        "root": {
+          "boundingVolume": {
+            "sphere": [
+              1215012.8828876738,
+              -4736313.051199594,
+              4081605.22126042,
+              30.0
+            ]
+          },
+          "geometricError": 0,
+          "content": {
+            "uri": "0.pnts"
+          }
+        }
+      },
+      "style": {
+        "pointSize": 5.0
+      }
+    },
     "camera": {
       "lookOffset": {
         "heading": 0.0,

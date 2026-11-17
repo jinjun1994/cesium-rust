@@ -198,6 +198,8 @@ window.runSandcastleCase = async (id) => {
         } catch (err) {
           console.warn('Ion tileset fallback:', err?.message || err);
         }
+      } else if (override.tileset.inline) {
+        viewer.loadTilesetJson(override.tileset.inline, override.tileset.baseUrl || location.href);
       } else if (override.tileset.url) {
         await viewer.load(override.tileset.url);
       }
