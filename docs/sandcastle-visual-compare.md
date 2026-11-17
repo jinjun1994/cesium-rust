@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-17T03:08:23.048Z
+- 生成时间: 2026-11-17T03:13:36.240Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
-- 原版视觉误差 <= 2%: 75 / 309
-- 原版视觉误差 <= 10%: 151 / 309
-- 平均像素差异率 (threshold=0.25): 24.58%
-- 平均 RMSE: 0.1918
+- 原版视觉误差 <= 2%: 76 / 309
+- 原版视觉误差 <= 10%: 152 / 309
+- 平均像素差异率 (threshold=0.25): 24.53%
+- 平均 RMSE: 0.1916
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -109,7 +109,7 @@
 | 3d-models-articulations-dev | variants | passed | 108093 | yes | 1.50% | 0.0792 | [diff](../target/e2e-results/sandcastle-diff/3d-models-articulations-dev.png) |
 | 3d-models-node-explorer-dev | variants | passed | 516785 | yes | 58.10% | 0.3590 | [diff](../target/e2e-results/sandcastle-diff/3d-models-node-explorer-dev.png) |
 | headingpitchroll | variants | passed | 518379 | yes | 18.01% | 0.1642 | [diff](../target/e2e-results/sandcastle-diff/headingpitchroll.png) |
-| entity-tracking | variants | passed | 107933 | yes | 16.86% | 0.2089 | [diff](../target/e2e-results/sandcastle-diff/entity-tracking.png) |
+| entity-tracking | variants | passed | 74708 | yes | 1.67% | 0.1261 | [diff](../target/e2e-results/sandcastle-diff/entity-tracking.png) |
 | billboardclamptoground-dev | variants | passed | 107933 | yes | 2.08% | 0.0985 | [diff](../target/e2e-results/sandcastle-diff/billboardclamptoground-dev.png) |
 | clock | variants | passed | 114351 | yes | 3.51% | 0.1007 | [diff](../target/e2e-results/sandcastle-diff/clock.png) |
 | datasource-ordering | variants | passed | 108093 | yes | 1.75% | 0.0773 | [diff](../target/e2e-results/sandcastle-diff/datasource-ordering.png) |

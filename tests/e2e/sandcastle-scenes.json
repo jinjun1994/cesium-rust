@@ -234,7 +234,17 @@
     }
   },
   "entity-tracking": {
-    "terrain": true
+    "terrain": true,
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [-45.0, 20.0, 400000.0],
+        "offset": {
+          "heading": 1.5,
+          "pitch": -0.321,
+          "range": 316.9
+        }
+      }
+    }
   },
   "billboardclamptoground-dev": {
     "terrain": true,

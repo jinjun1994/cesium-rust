@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-17T03:08:23.048Z",
+  "generatedAt": "2026-11-17T03:13:36.240Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
-  "refMatchedWithin2Pct": 75,
-  "refMatchedWithin10Pct": 151,
-  "avgDiffPixelRatio": 0.24575500544368542,
-  "avgRmse": 0.19181977884128562,
+  "refMatchedWithin2Pct": 76,
+  "refMatchedWithin10Pct": 152,
+  "avgDiffPixelRatio": 0.24526321966518846,
+  "avgRmse": 0.1915517955261065,
   "cases": [
     {
       "id": "box",
@@ -1289,10 +1289,10 @@
       "framing": "viewer-default",
       "rustStatus": "passed",
       "hasReference": true,
-      "visiblePixels": 107933,
-      "diffPixelRatio": 0.16862847222222221,
-      "mae": 0.12507675199716484,
-      "rmse": 0.2089478338196786,
+      "visiblePixels": 74708,
+      "diffPixelRatio": 0.016666666666666666,
+      "mae": 0.07086965424032077,
+      "rmse": 0.1261409894293356,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/entity-tracking.png",
       "error": null
     },
