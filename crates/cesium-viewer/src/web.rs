@@ -547,6 +547,15 @@ impl WebViewer {
             }
         }
     }
+    #[wasm_bindgen(js_name=setOrthographic)]
+    pub fn set_orthographic(&mut self, half_height: f64) -> Result<(), JsValue> {
+        let r = self
+            .running
+            .as_mut()
+            .ok_or_else(|| js("viewer destroyed"))?;
+        r.scene.set_orthographic(half_height);
+        Ok(())
+    }
     #[wasm_bindgen(js_name=setSceneMode)]
     pub fn set_scene_mode(&mut self, mode: &str) -> Result<(), JsValue> {
         let r = self

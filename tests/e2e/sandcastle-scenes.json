@@ -4859,6 +4859,29 @@
     "entities": []
   },
   "projection": {
+    "orthographic": 2.22,
+    "clock": {
+      "currentTime": 21600
+    },
+    "globe": {
+      "skyAtmosphereShow": false,
+      "translucencyEnabled": true,
+      "frontFaceAlpha": 0.0
+    },
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          -123.0744619,
+          44.0503706,
+          1.38
+        ],
+        "offset": {
+          "heading": -2.32,
+          "pitch": -0.60,
+          "range": 20.0
+        }
+      }
+    },
     "entities": [
       {
         "id": "projection-model",

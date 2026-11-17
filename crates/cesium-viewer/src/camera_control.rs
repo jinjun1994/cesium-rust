@@ -388,7 +388,9 @@ impl Scene {
         if target[0].abs() > 180. || !(-10000.0..=1e8).contains(&target[2]) {
             return Err(RenderError("lookAt target bounds".into()));
         }
-        let orbit = offset.orbit(c.to_ecef())?;
+        let ortho = self.orbit.orthographic;
+        let mut orbit = offset.orbit(c.to_ecef())?;
+        orbit.orthographic = ortho;
         self.release_camera();
         self.orbit = orbit;
         self.camera_control.mode = "lookAt";

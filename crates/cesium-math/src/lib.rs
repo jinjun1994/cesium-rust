@@ -1087,6 +1087,31 @@ pub fn reverse_z(fovy: f64, aspect: f64, near: f64) -> Result<Mat4, MathError> {
         Vec4::new(0.0, 0.0, near as f32, 0.0),
     ))
 }
+pub fn reverse_z_ortho(
+    half_height: f64,
+    aspect: f64,
+    near: f64,
+    far: f64,
+) -> Result<Mat4, MathError> {
+    if half_height <= 0.0
+        || !half_height.is_finite()
+        || !aspect.is_finite()
+        || aspect <= 0.0
+        || !near.is_finite()
+        || !far.is_finite()
+        || far <= near
+    {
+        return Err(MathError);
+    }
+    let half_width = half_height * aspect;
+    let inv_z = (1.0 / (far - near)) as f32;
+    Ok(Mat4::from_cols(
+        Vec4::new((1.0 / half_width) as f32, 0.0, 0.0, 0.0),
+        Vec4::new(0.0, (1.0 / half_height) as f32, 0.0, 0.0),
+        Vec4::new(0.0, 0.0, inv_z, 0.0),
+        Vec4::new(0.0, 0.0, (far / (far - near)) as f32, 1.0),
+    ))
+}
 
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Sphere {
@@ -1165,14 +1190,30 @@ impl Camera {
         if self.width == 0 || self.height == 0 {
             return Err(MathError);
         }
-        reverse_z(self.fovy, self.width as f64 / self.height as f64, self.near)
+        let aspect = self.width as f64 / self.height as f64;
+        if self.fovy < 0.0 {
+            let far = (self.near + (-self.fovy) * 1000.0).max(10_000.0);
+            reverse_z_ortho(-self.fovy, aspect, self.near, far)
+        } else {
+            reverse_z(self.fovy, aspect, self.near)
+        }
     }
     pub fn sse(self, sphere: Sphere, error: f64) -> f64 {
+        if self.fovy < 0.0 {
+            return error * self.height as f64 / (2.0 * (-self.fovy)).max(1e-6);
+        }
         error * self.height as f64
             / (2.0 * (self.fovy * 0.5).tan() * sphere.distance(self.eye).max(1e-6))
     }
     pub fn visible(self, s: Sphere) -> bool {
         let p = self.camera_to_ecef.transpose() * (s.center - self.eye);
+        if self.fovy < 0.0 {
+            let half_h = -self.fovy;
+            let half_w = half_h * self.width as f64 / self.height.max(1) as f64;
+            return -p.z + s.radius >= self.near
+                && p.x.abs() <= half_w + s.radius
+                && p.y.abs() <= half_h + s.radius;
+        }
         let ty = (self.fovy * 0.5).tan();
         let tx = ty * self.width as f64 / self.height.max(1) as f64;
         // Exact sphere/side-plane distances, conservative for all orientations.

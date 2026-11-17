@@ -58,6 +58,7 @@ pub struct Orbit {
     basis: DMat3,
     minimum_distance: f64,
     globe_mode: bool,
+    pub orthographic: Option<f64>,
     view: Option<camera_control::Pose>,
 }
 impl Orbit {
@@ -76,6 +77,7 @@ impl Orbit {
             basis: DMat3::from_cols(east, up.cross(east), up),
             minimum_distance: 1.0,
             globe_mode: false,
+            orthographic: None,
             view: None,
         }
     }
@@ -154,27 +156,37 @@ impl Orbit {
                 .clamp(self.minimum_distance, 100_000_000.0 - surface);
     }
     pub fn camera(&self, w: u32, h: u32) -> Camera {
-        if let Some(view) = self.view {
-            return view.camera(w, h);
-        }
-        let dir = DVec3::new(
-            self.yaw.cos() * self.pitch.cos(),
-            self.yaw.sin() * self.pitch.cos(),
-            self.pitch.sin(),
-        );
-        let mut camera = Camera::look_at(
-            self.target + self.basis * dir * self.distance,
-            self.target,
-            self.basis.z_axis,
-            w,
-            h,
-        )
-        .expect("bounded orbit camera");
-        camera.near = if self.globe_mode {
-            (self.height() * 0.01).clamp(0.1, 1000.0)
+        let mut camera = if let Some(view) = self.view {
+            view.camera(w, h)
         } else {
-            (self.distance * 1e-5).clamp(0.1, 1000.0)
+            let dir = DVec3::new(
+                self.yaw.cos() * self.pitch.cos(),
+                self.yaw.sin() * self.pitch.cos(),
+                self.pitch.sin(),
+            );
+            let mut camera = Camera::look_at(
+                self.target + self.basis * dir * self.distance,
+                self.target,
+                self.basis.z_axis,
+                w,
+                h,
+            )
+            .expect("bounded orbit camera");
+            camera.near = if self.globe_mode {
+                (self.height() * 0.01).clamp(0.1, 1000.0)
+            } else {
+                (self.distance * 1e-5).clamp(0.1, 1000.0)
+            };
+            camera
         };
+        if let Some(h) = self.orthographic {
+            let half_h = if h > 0.0 {
+                h
+            } else {
+                (self.distance * (camera.fovy * 0.5).tan()).max(0.5)
+            };
+            camera.fovy = -half_h;
+        }
         camera
     }
 }
@@ -1098,6 +1110,16 @@ impl Scene {
     }
     pub fn clear_particle_systems(&mut self) {
         self.particles.clear();
+        self.request_render();
+    }
+    pub fn set_orthographic(&mut self, half_height: f64) {
+        self.orbit.orthographic = if half_height > 0.0 {
+            Some(half_height)
+        } else if half_height < 0.0 {
+            Some(-1.0)
+        } else {
+            None
+        };
         self.request_render();
     }
     pub fn set_scene_mode(

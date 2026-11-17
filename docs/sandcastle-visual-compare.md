@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-17T09:44:07.677Z
+- 生成时间: 2026-11-17T10:01:00.166Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 70 / 309
 - 原版视觉误差 <= 10%: 168 / 309
-- 平均像素差异率 (threshold=0.25): 23.99%
-- 平均 RMSE: 0.1892
+- 平均像素差异率 (threshold=0.25): 23.85%
+- 平均 RMSE: 0.1888
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -291,7 +291,7 @@
 | polylines-on-3d-tiles | variants | passed | 518400 | yes | 46.57% | 0.1961 | [diff](../target/e2e-results/sandcastle-diff/polylines-on-3d-tiles.png) |
 | post-processing | variants | passed | 31793 | yes | 7.58% | 0.1521 | [diff](../target/e2e-results/sandcastle-diff/post-processing.png) |
 | procedural-terrain | variants | passed | 518307 | yes | 17.44% | 0.1678 | [diff](../target/e2e-results/sandcastle-diff/procedural-terrain.png) |
-| projection | variants | passed | 517561 | yes | 62.77% | 0.2953 | [diff](../target/e2e-results/sandcastle-diff/projection.png) |
+| projection | variants | passed | 190415 | yes | 18.63% | 0.1927 | [diff](../target/e2e-results/sandcastle-diff/projection.png) |
 | sample-height-from-3d-tiles | variants | passed | 518400 | yes | 82.47% | 0.3889 | [diff](../target/e2e-results/sandcastle-diff/sample-height-from-3d-tiles.png) |
 | scene-rendering-performance | variants | passed | 107933 | yes | 3.84% | 0.1172 | [diff](../target/e2e-results/sandcastle-diff/scene-rendering-performance.png) |
 | shadows-dev | variants | passed | 518399 | yes | 51.93% | 0.3412 | [diff](../target/e2e-results/sandcastle-diff/shadows-dev.png) |
