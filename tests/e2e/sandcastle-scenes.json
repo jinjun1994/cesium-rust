@@ -2326,11 +2326,17 @@
     "tileset": {
       "ionAssetId": 2464651
     },
+    "uiHtml": "<span style=\"display:inline-block;width:24px;height:13px;border-radius:7px;background:#6c757d;vertical-align:middle;margin-right:6px;position:relative\"><span style=\"position:absolute;left:2px;top:2px;width:9px;height:9px;border-radius:50%;background:#fff\"></span></span>Per-feature selection",
     "camera": {
-      "lookOffset": {
-        "heading": 0.5,
+      "setView": {
+        "destinationDegrees": [
+          -3.835515936690741,
+          53.12347145969866,
+          15.0
+        ],
+        "heading": 2.0,
         "pitch": -0.2,
-        "range": 0.0
+        "roll": 0.0
       }
     }
   },
@@ -2340,10 +2346,15 @@
     },
     "uiHtml": "<select><option>BIM</option></select> <label><input type=\"checkbox\"> Show bounding volume</label> <label><input type=\"checkbox\" checked> Enable edge styling</label>",
     "camera": {
-      "lookOffset": {
-        "heading": 0.5,
+      "setView": {
+        "destinationDegrees": [
+          -3.835515936690741,
+          53.12347145969866,
+          15.0
+        ],
+        "heading": 2.0,
         "pitch": -0.2,
-        "range": 0.0
+        "roll": 0.0
       }
     }
   },
