@@ -1334,6 +1334,10 @@
   },
   "elevation-band-material": {
     "terrain": true,
+    "globe": {
+      "elevationRampMode": 3.0
+    },
+    "entities": [],
     "camera": {
       "setView": {
         "destinationDegrees": [

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-17T02:58:46.111Z",
+  "generatedAt": "2026-11-17T03:04:22.783Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
   "refMatchedWithin2Pct": 75,
   "refMatchedWithin10Pct": 151,
-  "avgDiffPixelRatio": 0.24870724959047516,
-  "avgRmse": 0.19268460596508122,
+  "avgDiffPixelRatio": 0.24760850538375498,
+  "avgRmse": 0.1924527492882552,
   "cases": [
     {
       "id": "box",
@@ -1757,10 +1757,10 @@
       "framing": "zoomToEntities",
       "rustStatus": "passed",
       "hasReference": true,
-      "visiblePixels": 518255,
-      "diffPixelRatio": 0.46622878086419756,
-      "mae": 0.1981759940087418,
-      "rmse": 0.27667294752166127,
+      "visiblePixels": 518400,
+      "diffPixelRatio": 0.12671682098765433,
+      "mae": 0.10825515159779805,
+      "rmse": 0.20502923438241327,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/elevation-band-material.png",
       "error": null
     },

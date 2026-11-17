@@ -244,7 +244,7 @@ fn surface_normal(v:VertexOutput,sample:vec3<f32>)->vec3<f32> {
     } else {
      ramp = mix(vec3<f32>(1.000, 0.843, 0.000), vec3<f32>(1.000, 1.000, 1.000), (t - 0.54) / 0.46);
     }
-   } else {
+   } else if global.globe_imagery_adj2.z < 2.5 {
     let t = clamp((h_m + 10000.0) / 12000.0, 0.0, 1.0);
     if t < 0.1667 {
      ramp = mix(vec3<f32>(0.161, 0.110, 0.184), vec3<f32>(0.224, 0.176, 0.322), t / 0.1667);
@@ -263,6 +263,28 @@ fn surface_normal(v:VertexOutput,sample:vec3<f32>)->vec3<f32> {
     } else {
      ramp = mix(vec3<f32>(0.976, 0.988, 0.792), vec3<f32>(0.718, 0.620, 0.424), (t - 0.8333) / 0.1667);
     }
+   } else {
+    var gs = pow(max(globe_rgb, vec3<f32>(0.0)), vec3<f32>(1.0 / 2.2));
+    var bg = vec3<f32>(0.0, 0.0, 0.2);
+    if h_m < 8000.0 {
+     bg = mix(vec3<f32>(0.0, 0.0, 0.2), vec3<f32>(1.0, 1.0, 1.0), clamp((h_m - 4200.0) / 3800.0, 0.0, 1.0));
+    } else {
+     bg = mix(vec3<f32>(1.0, 1.0, 1.0), vec3<f32>(1.0, 0.0, 0.0), clamp((h_m - 8000.0) / 500.0, 0.0, 1.0));
+    }
+    gs = mix(gs, bg, 0.75);
+    if h_m >= 4200.0 && h_m <= 8848.0 {
+     let grid_sp = (8848.0 - 4200.0) / 49.0;
+     let rem = (h_m - 4200.0) - floor((h_m - 4200.0) / grid_sp) * grid_sp;
+     let ga = (1.0 - smoothstep(8.0, 12.0, rem)) * 0.25;
+     gs = mix(gs, vec3<f32>(1.0), ga);
+    }
+    let b1 = (smoothstep(6940.0, 6950.0, h_m) - smoothstep(7050.0, 7060.0, h_m)) * 0.5;
+    gs = mix(gs, vec3<f32>(0.0, 0.0, 1.0), b1);
+    let b2 = (smoothstep(7440.0, 7450.0, h_m) - smoothstep(7550.0, 7560.0, h_m)) * 0.5;
+    gs = mix(gs, vec3<f32>(0.0, 1.0, 0.0), b2);
+    let b3 = (smoothstep(7940.0, 7950.0, h_m) - smoothstep(8050.0, 8060.0, h_m)) * 0.5;
+    gs = mix(gs, vec3<f32>(1.0, 0.0, 0.0), b3);
+    ramp = gs;
    }
    if global.globe_imagery_adj2.w > 0.0 {
     let sp = global.globe_imagery_adj2.w;

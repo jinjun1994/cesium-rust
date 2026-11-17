@@ -55,19 +55,19 @@
 4. **阶段 D（后处理、粒子系统、阴影与自定义着色器）**：
    - 补齐 Bloom、Fog、Shadows、ParticleSystem、CustomShader / Material 等渲染通道并逐项复测。
 
-## 5. 增量对齐进度与修正详情（截至 Stage D.69）
+## 5. 增量对齐进度与修正详情（截至 Stage D.70）
 
 基于默认 Cesium Ion Token（`eyJhbGciOiJIUzI1NiIs...`）与增量测试工作流（`SANDCASTLE_IDS` / `SANDCASTLE_MIN_DIFF` / `SANDCASTLE_MAX_DIFF` 单批 5–15 秒自动合并至 [sandcastle-visual-compare.json](sandcastle-visual-compare.json) 与 [sandcastle-visual-compare.md](sandcastle-visual-compare.md)），全量 309 个 Sandcastle 案例视觉对齐已取得以下阶段性成果：
 
 ### 5.1 整体指标对比
 
-| 指标 | 首轮基准（2026-11-13） | 当前状态（Stage D.69） | 变化 |
+| 指标 | 首轮基准（2026-11-13） | 当前状态（Stage D.70） | 变化 |
 | --- | --- | --- | --- |
 | 差异率 <= 10% 案例数 | **62 / 309** | **151 / 309** | **+89** |
-| 全量平均差异像素率 | **45.34%** | **24.87%** | **-20.47%** |
+| 全量平均差异像素率 | **45.34%** | **24.76%** | **-20.58%** |
 | 测试稳定性（无报错非空） | 309 / 309 | 309 / 309 | 保持 100% |
 
-### 5.2 近期核心实现与修正详情（Stage D.35 – D.69）
+### 5.2 近期核心实现与修正详情（Stage D.35 – D.70）
 
 1. **渲染管线与着色器对齐**
    - **zIndex 深度写入控制（Stage D.35 `66618e7`）**：在 `crates/cesium-renderer/src/pipelines.rs` 与 `lib.rs` 为非透明/非拾取的 `z_index != 0` 图元增加 `no_depth_write` 管线状态（`depth_write_enabled = false`），消除重叠实体 Z-fighting。
@@ -75,7 +75,7 @@
    - **glTF 非三角形图元与 `KHR_mesh_primitive_restart`（Stage D.45 `f5eda9c`）**：在 `crates/cesium-formats/src/lib.rs` 新增 `PrimitiveTopology` 与 `expand_primitive_indices`，支持 glTF `POINTS`、`LINES`、`LINE_STRIP`、`LINE_LOOP`、`TRIANGLE_STRIP`、`TRIANGLE_FAN` 及重启索引（`0xFF`/`0xFFFF`/`0xFFFFFFFF`），并在 `crates/cesium-renderer/src/lib.rs` 按拓扑分发 `upload_lines` / `upload_points` / `upload_material`（`cesium-formats` 17/17 单元测试通过；`khr-mesh-primitive-restart-dev`: `33.40%` -> **`7.77%`**、`styled-gltf-points-dev`: `8.76%` -> **`4.57%`**）。
    - **PBR 阴影面环境光校准（Stage D.49 `17518b2` & D.50 `d4d2797`）**：在 `crates/cesium-renderer/src/shaders/mesh.wgsl` 将 PBR 环境光由线性 `0.35` 校准为 `vec3<f32>(0.09, 0.10, 0.13)`，使模型与 3D Tiles 阴影面与 CesiumJS IBL 对齐（`czml-model-data-url`: `17.03%` -> **`1.41%`**、`3d-models-dev`: `15.26%` -> **`6.24%`**、`cesium-osm-buildings`: `10.40%` -> **`6.67%`**、`3d-models-coloring`: `11.68%` -> **`8.20%`**）。
    - **`globe.enableLighting` 昼夜晨昏线与地面散射（Stage D.58 `8c08316` & D.59 `b784586`）**：在 `GlobeRenderConfig` 与 `mesh.wgsl` 实现太阳方向昼夜明暗过渡及向阳面蓝光散射（`atmosphere`: `12.70%` -> **`9.98%`**、`terrain`: `88.68%` -> **`1.19%`**）。
-   - **地表高程色带材质 `ElevationRamp` 与等高线（Stage D.67 `0de6459` & D.68）**：在 `GlobeRenderConfig` 新增 `elevation_ramp_mode` / `contour_spacing` 并在 `mesh.wgsl` 实现基于 ECEF 椭球高度的 sRGB 7 段高程色带与等高线着色（`globe-materials`: `91.02%` -> **`15.50%`**）。
+   - **地表高程色带材质 `ElevationRamp` 与 `ElevationBand`（Stage D.67 `0de6459`、D.68 `3fe8f33`、D.70）**：在 `GlobeRenderConfig` 新增 `elevation_ramp_mode` / `contour_spacing` 并在 `mesh.wgsl` 实现基于 ECEF 椭球高度的 sRGB 7 段高程色带、等高线及珠峰多段高程带+网格线着色（`globe-materials`: `91.02%` -> **`15.50%`**、`elevation-band-material`: `46.62%` -> **`12.67%`**）。
 2. **几何体、数据解析与取景对齐**
    - **Frustum `+Z` 朝向修正（Stage D.38 `7e80906`）**：修正 `crates/cesium-viewer/src/entities.rs` 与 `outline.rs` 中 `Shape::Frustum` 沿 `+Z` 构建以匹配 `Cesium.FrustumGeometry`（`frustum-dev`: `13.20%` -> **`5.96%`**）。
    - **TopoJSON 弧段解码与半透明样式（Stage D.41 `d200855`）**：在 `crates/cesium-viewer/src/geojson.rs` 实现 TopoJSON `Topology` 弧段解码与半透明填充（`geojson-and-topojson`: `27.03%` -> **`1.64%`**）。
