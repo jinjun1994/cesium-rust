@@ -315,6 +315,7 @@ impl WebViewer {
             format: Some(r.renderer.format()),
             ..Default::default()
         });
+        let _ = r.scene.step_particles(0.0, &mut r.renderer);
         r.scene.render(&mut r.renderer, &view, pick).map_err(js)?;
 
         r.renderer.queue.present(texture);

@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-17T07:12:36.977Z
+- 生成时间: 2026-11-17T07:31:24.094Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 77 / 309
-- 原版视觉误差 <= 10%: 160 / 309
-- 平均像素差异率 (threshold=0.25): 24.24%
-- 平均 RMSE: 0.1899
+- 原版视觉误差 <= 10%: 161 / 309
+- 平均像素差异率 (threshold=0.25): 24.23%
+- 平均 RMSE: 0.1896
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -135,7 +135,7 @@
 | relative-paths | variants | passed | 4453 | yes | 2.70% | 0.1142 | [diff](../target/e2e-results/sandcastle-diff/relative-paths.png) |
 | time-dynamic-wheels | variants | passed | 29189 | yes | 3.86% | 0.0977 | [diff](../target/e2e-results/sandcastle-diff/time-dynamic-wheels.png) |
 | clustering | variants | passed | 109600 | yes | 6.05% | 0.1521 | [diff](../target/e2e-results/sandcastle-diff/clustering.png) |
-| geojson-simplestyle | variants | passed | 108093 | yes | 31.47% | 0.3362 | [diff](../target/e2e-results/sandcastle-diff/geojson-simplestyle.png) |
+| geojson-simplestyle | variants | passed | 291346 | yes | 35.71% | 0.3422 | [diff](../target/e2e-results/sandcastle-diff/geojson-simplestyle.png) |
 | geojson-and-topojson | variants | passed | 278081 | yes | 1.64% | 0.0693 | [diff](../target/e2e-results/sandcastle-diff/geojson-and-topojson.png) |
 | kml | variants | passed | 108284 | yes | 3.22% | 0.0965 | [diff](../target/e2e-results/sandcastle-diff/kml.png) |
 | gpx | variants | passed | 518400 | yes | 34.12% | 0.2178 | [diff](../target/e2e-results/sandcastle-diff/gpx.png) |
@@ -279,10 +279,10 @@
 | multiple-synced-views | variants | passed | 518376 | yes | 60.90% | 0.3451 | [diff](../target/e2e-results/sandcastle-diff/multiple-synced-views.png) |
 | pamap-terrain | variants | passed | 518371 | yes | 33.31% | 0.2328 | [diff](../target/e2e-results/sandcastle-diff/pamap-terrain.png) |
 | panorama | variants | passed | 518011 | yes | 96.53% | 0.6436 | [diff](../target/e2e-results/sandcastle-diff/panorama.png) |
-| particle-system | variants | passed | 518294 | yes | 65.19% | 0.4769 | [diff](../target/e2e-results/sandcastle-diff/particle-system.png) |
-| particle-system-fireworks | variants | passed | 53039 | yes | 12.45% | 0.2098 | [diff](../target/e2e-results/sandcastle-diff/particle-system-fireworks.png) |
-| particle-system-tails | variants | passed | 517930 | yes | 20.78% | 0.1799 | [diff](../target/e2e-results/sandcastle-diff/particle-system-tails.png) |
-| particle-system-weather | variants | passed | 34616 | yes | 14.78% | 0.2800 | [diff](../target/e2e-results/sandcastle-diff/particle-system-weather.png) |
+| particle-system | variants | passed | 518283 | yes | 65.16% | 0.4766 | [diff](../target/e2e-results/sandcastle-diff/particle-system.png) |
+| particle-system-fireworks | variants | passed | 14434 | yes | 5.41% | 0.1396 | [diff](../target/e2e-results/sandcastle-diff/particle-system-fireworks.png) |
+| particle-system-tails | variants | passed | 517923 | yes | 20.62% | 0.1797 | [diff](../target/e2e-results/sandcastle-diff/particle-system-tails.png) |
+| particle-system-weather | variants | passed | 32162 | yes | 14.54% | 0.2792 | [diff](../target/e2e-results/sandcastle-diff/particle-system-weather.png) |
 | pbr-lighting-dev | variants | passed | 518399 | yes | 62.53% | 0.2832 | [diff](../target/e2e-results/sandcastle-diff/pbr-lighting-dev.png) |
 | per-feature-post-processing | variants | passed | 507199 | yes | 3.52% | 0.0768 | [diff](../target/e2e-results/sandcastle-diff/per-feature-post-processing.png) |
 | physically-based-materials | variants | passed | 518352 | yes | 39.89% | 0.2189 | [diff](../target/e2e-results/sandcastle-diff/physically-based-materials.png) |

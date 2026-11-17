@@ -4268,7 +4268,8 @@
         "pitch": 0.3217505543966422,
         "roll": 0.0
       }
-    }
+    },
+    "entities": []
   },
   "particle-system-tails": {
     "particles": [
