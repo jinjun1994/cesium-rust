@@ -1952,7 +1952,52 @@
         "pitch": 0.23147071138344158,
         "roll": 0.0
       }
-    }
+    },
+    "entities": [],
+    "particles": [
+      {
+        "positionDegrees": [
+          -123.07446,
+          44.05037,
+          50.0
+        ],
+        "emitter": "box",
+        "emitterDimensions": [
+          12.0,
+          6.0,
+          6.0
+        ],
+        "startColor": [
+          0.98,
+          0.98,
+          0.99,
+          0.32
+        ],
+        "endColor": [
+          0.95,
+          0.94,
+          0.92,
+          0.32
+        ],
+        "particleSize": [
+          24.0,
+          24.0
+        ],
+        "emissionRate": 0.0,
+        "minimumSpeed": 0.0,
+        "maximumSpeed": 0.0,
+        "minimumParticleLife": 100.0,
+        "maximumParticleLife": 100.0,
+        "bursts": [
+          {
+            "time": 0.0,
+            "minimum": 40.0,
+            "maximum": 40.0
+          }
+        ],
+        "warmupSeconds": 0.1
+      }
+    ]
   },
   "clouds": {
     "terrain": true,
