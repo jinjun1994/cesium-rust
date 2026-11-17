@@ -110,6 +110,9 @@ test.describe('Sandcastle same-scene screenshot comparison', () => {
 
       try {
         await page.evaluate(id => window.runSandcastleCase(id), entry.id);
+        if (process.env.DEBUG_DIAG === '1') {
+          console.log('DIAG', entry.id, await page.evaluate(() => JSON.stringify({ diag: window.viewer.diagnostics, stats: window.viewer.stats })));
+        }
         const testErrors = await page.evaluate(() => window.testErrors);
         expect(testErrors).toEqual([]);
         expect(pageErrors).toEqual([]);

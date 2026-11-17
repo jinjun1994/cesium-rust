@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-17T12:19:34.047Z
+- 生成时间: 2026-11-17T12:43:35.969Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 70 / 309
 - 原版视觉误差 <= 10%: 178 / 309
-- 平均像素差异率 (threshold=0.25): 22.04%
-- 平均 RMSE: 0.1825
+- 平均像素差异率 (threshold=0.25): 22.17%
+- 平均 RMSE: 0.1829
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -180,7 +180,7 @@
 | 3d-tiles-bim | variants | passed | 518290 | yes | 9.11% | 0.1466 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-bim.png) |
 | 3d-tiles-clipping-planes | variants | passed | 518292 | yes | 11.38% | 0.1620 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-clipping-planes.png) |
 | 3d-tiles-compare | variants | passed | 508274 | yes | 36.74% | 0.2618 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-compare.png) |
-| 3d-tiles-edge-visibility | variants | passed | 518393 | yes | 32.11% | 0.2237 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-edge-visibility.png) |
+| 3d-tiles-edge-visibility | variants | passed | 518393 | yes | 64.76% | 0.2951 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-edge-visibility.png) |
 | 3d-tiles-feature-picking | variants | passed | 518386 | yes | 2.96% | 0.0796 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-feature-picking.png) |
 | 3d-tiles-feature-styling | variants | passed | 511486 | yes | 40.82% | 0.3024 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-feature-styling.png) |
 | 3d-tiles-formats | variants | passed | 518399 | yes | 6.40% | 0.0985 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-formats.png) |
@@ -204,7 +204,7 @@
 | 3d-tiles-terrain-classification | variants | passed | 518400 | yes | 38.43% | 0.2211 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-terrain-classification.png) |
 | 3d-tiles-vertical-exaggeration | variants | passed | 470559 | yes | 54.90% | 0.2627 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-vertical-exaggeration.png) |
 | aec-architectural-design | variants | passed | 474837 | yes | 41.93% | 0.2805 | [diff](../target/e2e-results/sandcastle-diff/aec-architectural-design.png) |
-| aec-clipping | variants | passed | 518249 | yes | 41.63% | 0.2527 | [diff](../target/e2e-results/sandcastle-diff/aec-clipping.png) |
+| aec-clipping | variants | passed | 487328 | yes | 51.82% | 0.3000 | [diff](../target/e2e-results/sandcastle-diff/aec-clipping.png) |
 | aec-elements-api-query | variants | passed | 518400 | yes | 37.32% | 0.2393 | [diff](../target/e2e-results/sandcastle-diff/aec-elements-api-query.png) |
 | aec-isolate-by-category | variants | passed | 474837 | yes | 44.37% | 0.2841 | [diff](../target/e2e-results/sandcastle-diff/aec-isolate-by-category.png) |
 | aec-metadata-styling | variants | passed | 474837 | yes | 39.16% | 0.2656 | [diff](../target/e2e-results/sandcastle-diff/aec-metadata-styling.png) |
@@ -212,10 +212,10 @@
 | aec-tileset-metadata-filtering | variants | passed | 518400 | yes | 32.44% | 0.2316 | [diff](../target/e2e-results/sandcastle-diff/aec-tileset-metadata-filtering.png) |
 | aerometrex-san-francisco | variants | passed | 518372 | yes | 4.82% | 0.1594 | [diff](../target/e2e-results/sandcastle-diff/aerometrex-san-francisco.png) |
 | arcgis-tiled-elevation-terrain | variants | passed | 108093 | yes | 1.23% | 0.0781 | [diff](../target/e2e-results/sandcastle-diff/arcgis-tiled-elevation-terrain.png) |
-| arcticdem | variants | passed | 518400 | yes | 27.52% | 0.2078 | [diff](../target/e2e-results/sandcastle-diff/arcticdem.png) |
+| arcticdem | variants | passed | 518374 | yes | 30.58% | 0.2334 | [diff](../target/e2e-results/sandcastle-diff/arcticdem.png) |
 | cesium-inspector | variants | passed | 107933 | yes | 2.42% | 0.1149 | [diff](../target/e2e-results/sandcastle-diff/cesium-inspector.png) |
 | cesium-osm-buildings | variants | passed | 518326 | yes | 6.67% | 0.1113 | [diff](../target/e2e-results/sandcastle-diff/cesium-osm-buildings.png) |
-| cesium-world-terrain | variants | passed | 513902 | yes | 18.15% | 0.1647 | [diff](../target/e2e-results/sandcastle-diff/cesium-world-terrain.png) |
+| cesium-world-terrain | variants | passed | 518400 | yes | 15.27% | 0.1636 | [diff](../target/e2e-results/sandcastle-diff/cesium-world-terrain.png) |
 | clamp-to-3d-model | variants | passed | 505651 | yes | 1.34% | 0.0876 | [diff](../target/e2e-results/sandcastle-diff/clamp-to-3d-model.png) |
 | classification | variants | passed | 518400 | yes | 63.26% | 0.4264 | [diff](../target/e2e-results/sandcastle-diff/classification.png) |
 | classification-types | variants | passed | 518396 | yes | 60.47% | 0.3932 | [diff](../target/e2e-results/sandcastle-diff/classification-types.png) |
@@ -273,11 +273,11 @@
 | material-with-custom-glsl | variants | passed | 62872 | yes | 5.83% | 0.0937 | [diff](../target/e2e-results/sandcastle-diff/material-with-custom-glsl.png) |
 | montreal-point-cloud | variants | passed | 518192 | yes | 45.52% | 0.2717 | [diff](../target/e2e-results/sandcastle-diff/montreal-point-cloud.png) |
 | moon | variants | passed | 26047 | yes | 5.82% | 0.1145 | [diff](../target/e2e-results/sandcastle-diff/moon.png) |
-| msaa | variants | passed | 518386 | yes | 24.22% | 0.2204 | [diff](../target/e2e-results/sandcastle-diff/msaa.png) |
+| msaa | variants | passed | 518366 | yes | 24.58% | 0.2217 | [diff](../target/e2e-results/sandcastle-diff/msaa.png) |
 | multifrustum-snapping-dev | variants | passed | 518399 | yes | 76.04% | 0.4250 | [diff](../target/e2e-results/sandcastle-diff/multifrustum-snapping-dev.png) |
 | multiple-shadows-dev | variants | passed | 518345 | yes | 68.81% | 0.4029 | [diff](../target/e2e-results/sandcastle-diff/multiple-shadows-dev.png) |
 | multiple-synced-views | variants | passed | 518376 | yes | 60.90% | 0.3451 | [diff](../target/e2e-results/sandcastle-diff/multiple-synced-views.png) |
-| pamap-terrain | variants | passed | 518371 | yes | 33.31% | 0.2328 | [diff](../target/e2e-results/sandcastle-diff/pamap-terrain.png) |
+| pamap-terrain | variants | passed | 518354 | yes | 33.48% | 0.2341 | [diff](../target/e2e-results/sandcastle-diff/pamap-terrain.png) |
 | panorama | variants | passed | 518011 | yes | 96.53% | 0.6436 | [diff](../target/e2e-results/sandcastle-diff/panorama.png) |
 | particle-system | variants | passed | 518283 | yes | 65.16% | 0.4766 | [diff](../target/e2e-results/sandcastle-diff/particle-system.png) |
 | particle-system-fireworks | variants | passed | 14434 | yes | 5.41% | 0.1396 | [diff](../target/e2e-results/sandcastle-diff/particle-system-fireworks.png) |
@@ -290,7 +290,7 @@
 | picking-dev | variants | passed | 108093 | yes | 3.01% | 0.0919 | [diff](../target/e2e-results/sandcastle-diff/picking-dev.png) |
 | polylines-on-3d-tiles | variants | passed | 518400 | yes | 46.57% | 0.1961 | [diff](../target/e2e-results/sandcastle-diff/polylines-on-3d-tiles.png) |
 | post-processing | variants | passed | 31793 | yes | 7.58% | 0.1521 | [diff](../target/e2e-results/sandcastle-diff/post-processing.png) |
-| procedural-terrain | variants | passed | 518336 | yes | 15.86% | 0.1617 | [diff](../target/e2e-results/sandcastle-diff/procedural-terrain.png) |
+| procedural-terrain | variants | passed | 518364 | yes | 12.61% | 0.1527 | [diff](../target/e2e-results/sandcastle-diff/procedural-terrain.png) |
 | projection | variants | passed | 202083 | yes | 20.31% | 0.2012 | [diff](../target/e2e-results/sandcastle-diff/projection.png) |
 | sample-height-from-3d-tiles | variants | passed | 518400 | yes | 82.47% | 0.3889 | [diff](../target/e2e-results/sandcastle-diff/sample-height-from-3d-tiles.png) |
 | scene-rendering-performance | variants | passed | 107933 | yes | 3.84% | 0.1172 | [diff](../target/e2e-results/sandcastle-diff/scene-rendering-performance.png) |

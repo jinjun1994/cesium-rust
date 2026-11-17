@@ -76,7 +76,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     pick:(x,y)=>{pick=[x,y];},reset:()=>viewer.focusGlobe(),
   }));
   function stream() {
-    for (const request of JSON.parse(viewer.takeRequests(16-active))) {
+    for (const request of JSON.parse(viewer.takeRequests(12-active))) {
       const generation=epoch; const signal=controller.signal; active++;tileRequested++;
       boundedFetch(request.url,signal,MAX_BYTES,tilesetHeaders).then(bytes => {
         if (!destroyed && generation===epoch) {viewer.submitTile(request.id,bytes);tileCompleted++;}

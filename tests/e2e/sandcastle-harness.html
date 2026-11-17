@@ -210,9 +210,8 @@ window.runSandcastleCase = async (id) => {
     try {
       const terrainAssetId = typeof override.terrain === 'number' ? override.terrain : 1;
       await viewer.loadWorldTerrain(ionToken, terrainAssetId);
-      if (typeof override.terrainExaggeration === 'number') {
-        viewer.setTerrainOptions(override.terrainExaggeration, 8);
-      }
+      const exag = typeof override.terrainExaggeration === 'number' ? override.terrainExaggeration : 1;
+      viewer.setTerrainOptions(exag, 4);
     } catch (err) {
       console.warn('Terrain fallback:', err?.message || err);
     }
@@ -333,7 +332,7 @@ window.runSandcastleCase = async (id) => {
     viewer.setParticleSystems(override.particles);
   }
 
-  await window.waitSettled(override?.tileset ? 20000 : 8000);
+  await window.waitSettled(override?.tileset ? 45000 : (override?.terrain ? 20000 : 8000));
   return {
     id: entry.id,
     format: entry.format,

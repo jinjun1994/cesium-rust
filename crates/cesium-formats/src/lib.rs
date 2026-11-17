@@ -28,7 +28,7 @@ impl Default for DecodeLimits {
     fn default() -> Self {
         Self {
             max_input_bytes: 64 * 1024 * 1024,
-            max_decoded_bytes: 256 * 1024 * 1024,
+            max_decoded_bytes: 512 * 1024 * 1024,
             max_vertices: 4_000_000,
             max_indices: 12_000_000,
             max_nodes: 100_000,
@@ -618,15 +618,81 @@ fn resolve_texture(
         },
     })
 }
+fn decode_cmpt(data: &[u8], limits: &DecodeLimits, depth: usize) -> Result<Content, DecodeError> {
+    if depth >= limits.max_depth {
+        return Err(DecodeError::Limit("cmpt nesting depth"));
+    }
+    check_input(data, limits)?;
+    if data.len() < 16 || u32_at(data, 4)? != 1 {
+        return Err(invalid("cmpt header"));
+    }
+    let byte_len = u32_at(data, 8)? as usize;
+    if byte_len > data.len() || byte_len < 16 {
+        return Err(invalid("cmpt byteLength"));
+    }
+    let tiles_len = u32_at(data, 12)? as usize;
+    let mut cursor = 16usize;
+    let mut combined = Content {
+        tile_frame: true,
+        primitives: Vec::new(),
+        rtc_center: DVec3::ZERO,
+        metadata: Value::Null,
+        decoded_bytes: 0,
+    };
+    let mut has_rtc = false;
+    let z_up_to_y_up = DMat4::from_cols_array(&[
+        1.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0,
+    ]);
+    for _ in 0..tiles_len {
+        if cursor + 12 > byte_len {
+            return Err(invalid("cmpt inner tile header"));
+        }
+        let inner_len = u32_at(data, cursor + 8)? as usize;
+        if inner_len < 12 || cursor + inner_len > byte_len {
+            return Err(invalid("cmpt inner tile byteLength"));
+        }
+        let inner = &data[cursor..cursor + inner_len];
+        cursor += inner_len;
+        if inner.starts_with(b"pnts") {
+            continue;
+        }
+        let mut child = if inner.starts_with(b"cmpt") {
+            decode_cmpt(inner, limits, depth + 1)?
+        } else {
+            decode_content(inner, limits)?
+        };
+        if !has_rtc {
+            combined.rtc_center = child.rtc_center;
+            combined.tile_frame = child.tile_frame;
+            has_rtc = true;
+        } else if child.rtc_center != combined.rtc_center {
+            let delta = z_up_to_y_up.transform_vector3(child.rtc_center - combined.rtc_center);
+            let offset = DMat4::from_translation(delta);
+            for prim in &mut child.primitives {
+                prim.transform = offset * prim.transform;
+            }
+        }
+        combined.decoded_bytes = combined
+            .decoded_bytes
+            .checked_add(child.decoded_bytes)
+            .ok_or(DecodeError::Overflow)?;
+        if combined.decoded_bytes > limits.max_decoded_bytes {
+            return Err(DecodeError::Limit("decoded bytes"));
+        }
+        if combined.metadata.is_null() && !child.metadata.is_null() {
+            combined.metadata = child.metadata;
+        }
+        combined.primitives.extend(child.primitives);
+    }
+    Ok(combined)
+}
+
 pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, DecodeError> {
-    if [b"pnts", b"cmpt"]
-        .iter()
-        .any(|magic| data.starts_with(*magic))
-    {
-        return Err(DecodeError::Unsupported(format!(
-            "{} tile content",
-            String::from_utf8_lossy(&data[..4])
-        )));
+    if data.starts_with(b"pnts") {
+        return Err(DecodeError::Unsupported("pnts tile content".into()));
+    }
+    if data.starts_with(b"cmpt") {
+        return decode_cmpt(data, limits, 0);
     }
     let mut instance_positions: Vec<DVec3> = Vec::new();
     let (glb, mut rtc_center, metadata, batch_length, metadata_bytes) = if data.starts_with(b"i3dm") {
@@ -806,6 +872,15 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
             arr.iter()
                 .any(|v| v.as_str() == Some("KHR_mesh_primitive_restart"))
         });
+    let has_quantization = container
+        .json
+        .get("extensionsRequired")
+        .or_else(|| container.json.get("extensionsUsed"))
+        .and_then(Value::as_array)
+        .is_some_and(|arr| {
+            arr.iter()
+                .any(|v| v.as_str() == Some("KHR_mesh_quantization"))
+        });
     let has_spz = container
         .json
         .get("extensionsRequired")
@@ -831,7 +906,7 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
         });
     }
     let slice = normalized_json.as_deref().unwrap_or(glb);
-    let g = if has_draco || has_primitive_restart {
+    let g = if has_draco || has_primitive_restart || has_quantization {
         gltf::Gltf::from_slice_without_validation(slice)?
     } else {
         gltf::Gltf::from_slice(slice)?
@@ -841,6 +916,7 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
             && ext != "KHR_materials_unlit"
             && ext != "KHR_draco_mesh_compression"
             && ext != "KHR_mesh_primitive_restart"
+            && ext != "KHR_mesh_quantization"
     }) {
         return Err(DecodeError::Unsupported("required glTF extensions".into()));
     }
@@ -1055,8 +1131,9 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                     });
                     let positions: Vec<_> = reader
                         .read_positions()
-                        .ok_or_else(|| invalid("POSITION buffer"))?
-                        .collect();
+                        .map(|p| p.collect())
+                        .or_else(|| read_accessor_vec3(&accessor, container.binary))
+                        .ok_or_else(|| invalid("POSITION buffer"))?;
                     if positions.len() != accessor.count()
                         || positions.iter().flatten().any(|v| !v.is_finite())
                     {
@@ -1080,6 +1157,11 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                     let normals: Vec<[f32; 3]> = reader
                         .read_normals()
                         .map(|n| n.collect())
+                        .or_else(|| {
+                            primitive
+                                .get(&gltf::Semantic::Normals)
+                                .and_then(|a| read_accessor_vec3(&a, container.binary))
+                        })
                         .unwrap_or_default();
                     let uvs: Vec<_> = reader
                         .read_tex_coords(0)
@@ -1351,6 +1433,71 @@ fn expand_primitive_indices(
     }
     Ok((topology, out))
 }
+fn read_accessor_vec3(accessor: &gltf::Accessor<'_>, bin: Option<&[u8]>) -> Option<Vec<[f32; 3]>> {
+    use gltf::accessor::DataType;
+    if accessor.dimensions() != gltf::accessor::Dimensions::Vec3 {
+        return None;
+    }
+    let view = accessor.view()?;
+    let bin = bin?;
+    let comp_size = match accessor.data_type() {
+        DataType::F32 => 4usize,
+        DataType::I16 | DataType::U16 => 2usize,
+        DataType::I8 | DataType::U8 => 1usize,
+        _ => return None,
+    };
+    let stride = view.stride().unwrap_or(comp_size * 3);
+    let base = view.offset() + accessor.offset();
+    let norm = accessor.normalized();
+    let count = accessor.count();
+    let mut out = Vec::with_capacity(count);
+    for i in 0..count {
+        let off = base + i * stride;
+        if off + comp_size * 3 > bin.len() {
+            return None;
+        }
+        let s = &bin[off..];
+        let v = match accessor.data_type() {
+            DataType::F32 => [
+                f32::from_le_bytes(s[0..4].try_into().ok()?),
+                f32::from_le_bytes(s[4..8].try_into().ok()?),
+                f32::from_le_bytes(s[8..12].try_into().ok()?),
+            ],
+            DataType::I16 => {
+                let d = if norm { 32767.0 } else { 1.0 };
+                [
+                    (i16::from_le_bytes(s[0..2].try_into().ok()?) as f32 / d).max(-1.0),
+                    (i16::from_le_bytes(s[2..4].try_into().ok()?) as f32 / d).max(-1.0),
+                    (i16::from_le_bytes(s[4..6].try_into().ok()?) as f32 / d).max(-1.0),
+                ]
+            }
+            DataType::U16 => {
+                let d = if norm { 65535.0 } else { 1.0 };
+                [
+                    u16::from_le_bytes(s[0..2].try_into().ok()?) as f32 / d,
+                    u16::from_le_bytes(s[2..4].try_into().ok()?) as f32 / d,
+                    u16::from_le_bytes(s[4..6].try_into().ok()?) as f32 / d,
+                ]
+            }
+            DataType::I8 => {
+                let d = if norm { 127.0 } else { 1.0 };
+                [
+                    (s[0] as i8 as f32 / d).max(-1.0),
+                    (s[1] as i8 as f32 / d).max(-1.0),
+                    (s[2] as i8 as f32 / d).max(-1.0),
+                ]
+            }
+            DataType::U8 => {
+                let d = if norm { 255.0 } else { 1.0 };
+                [s[0] as f32 / d, s[1] as f32 / d, s[2] as f32 / d]
+            }
+            _ => return None,
+        };
+        out.push(v);
+    }
+    Some(out)
+}
+
 fn validate_accessors(
     g: &gltf::Gltf,
     bin: Option<&[u8]>,

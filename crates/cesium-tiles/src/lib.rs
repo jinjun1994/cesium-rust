@@ -44,6 +44,7 @@ pub struct Tileset {
 #[serde(rename_all = "camelCase")]
 struct RawSet {
     asset: Asset,
+    #[serde(default)]
     geometric_error: f64,
     root: RawTile,
     #[serde(default)]
@@ -61,6 +62,7 @@ struct Asset {
 #[serde(rename_all = "camelCase")]
 struct RawTile {
     bounding_volume: Value,
+    #[serde(default)]
     geometric_error: f64,
     refine: Option<Refine>,
     transform: Option<[f64; 16]>,
