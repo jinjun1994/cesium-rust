@@ -328,6 +328,8 @@ window.runSandcastleCase = async (id) => {
   }
 
   applyOverrideCamera(override?.camera);
+  const camState = viewer.cameraState;
+  if (camState) console.log('CAMERA_VIEW_' + id + ':' + JSON.stringify(camState));
   if (override?.particles) {
     viewer.setParticleSystems(override.particles);
   }

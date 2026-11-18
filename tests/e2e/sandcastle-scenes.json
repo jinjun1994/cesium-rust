@@ -232,7 +232,7 @@
         }
       }
     },
-    "uiHtml": "\n<div style=\"line-height:1.55\">\n  <div>Click on the 3D window then use the keyboard to change settings.</div>\n  <div>Heading: 0.0°</div>\n  <div>← to left/→ to right</div>\n  <div>Pitch: 0.0°</div>\n  <div>↑ to up/↓ to down</div>\n  <div>roll: 0.0°</div>\n  <div>← + ⇧ left/→ + ⇧ right</div>\n  <div>Speed: 10.0m/s</div>\n  <div>↑ + ⇧ to speed up/↓ + ⇧ to speed down</div>\n  <div>following aircraft <input type=\"checkbox\"></div>\n</div>\n"
+    "uiHtml": "\n<div style=\"line-height:1.55\">\n  <div>Click on the 3D window then use the keyboard to change settings.</div>\n  <div>Heading: 0.0\u00b0</div>\n  <div>\u2190 to left/\u2192 to right</div>\n  <div>Pitch: 0.0\u00b0</div>\n  <div>\u2191 to up/\u2193 to down</div>\n  <div>roll: 0.0\u00b0</div>\n  <div>\u2190 + \u21e7 left/\u2192 + \u21e7 right</div>\n  <div>Speed: 10.0m/s</div>\n  <div>\u2191 + \u21e7 to speed up/\u2193 + \u21e7 to speed down</div>\n  <div>following aircraft <input type=\"checkbox\"></div>\n</div>\n"
   },
   "entity-tracking": {
     "terrain": true,
@@ -733,7 +733,7 @@
         }
       }
     },
-    "uiHtml": "<div style=\"width:345px;font-size:11px;line-height:1.5;white-space:nowrap\"><div>Click on the 3D window then use the keyboard to change settings.</div><div>Heading: 0.0°</div><div>← to left/→ to right</div><div>Pitch: 0.0°</div><div>↑ to up/↓ to down</div><div>roll: 0.0°</div><div>← + ⇧ left/→ + ⇧ right</div></div>"
+    "uiHtml": "<div style=\"width:345px;font-size:11px;line-height:1.5;white-space:nowrap\"><div>Click on the 3D window then use the keyboard to change settings.</div><div>Heading: 0.0\u00b0</div><div>\u2190 to left/\u2192 to right</div><div>Pitch: 0.0\u00b0</div><div>\u2191 to up/\u2193 to down</div><div>roll: 0.0\u00b0</div><div>\u2190 + \u21e7 left/\u2192 + \u21e7 right</div></div>"
   },
   "pointprimitives-dev": {
     "camera": "default"
@@ -2191,7 +2191,7 @@
     "camera": "default"
   },
   "imagery-layers-manipulation": {
-    "uiHtml": "<table style=\"font-size:12px;border-collapse:collapse\"><tr><td><label><input type=\"checkbox\" checked> Single Image</label></td><td><input type=\"range\" value=\"100\" style=\"width:90px\"></td><td><button>▼</button></td></tr><tr><td><label><input type=\"checkbox\" checked> TileMapService Image</label></td><td><input type=\"range\" value=\"30\" style=\"width:90px\"></td><td><button>▲</button><button>▼</button></td></tr><tr><td><label><input type=\"checkbox\"> Tile Coordinates</label></td><td><input type=\"range\" value=\"100\" style=\"width:90px\"></td><td><button>▲</button><button>▼</button></td></tr><tr><td><label><input type=\"checkbox\"> Grid</label></td><td><input type=\"range\" value=\"100\" style=\"width:90px\"></td><td><button>▲</button><button>▼</button></td></tr><tr><td><label><input type=\"checkbox\" checked> United States Weather Radar</label></td><td><input type=\"range\" value=\"50\" style=\"width:90px\"></td><td><button>▲</button><button>▼</button></td></tr><tr><td><label><input type=\"checkbox\" checked> United States GOES Infrared</label></td><td><input type=\"range\" value=\"50\" style=\"width:90px\"></td><td><button>▲</button><button>▼</button></td></tr><tr><td><label><input type=\"checkbox\" checked> <select><option>OpenStreetMaps</option></select></label></td><td><input type=\"range\" value=\"100\" style=\"width:90px\"></td><td><button>▲</button></td></tr></table>",
+    "uiHtml": "<table style=\"font-size:12px;border-collapse:collapse\"><tr><td><label><input type=\"checkbox\" checked> Single Image</label></td><td><input type=\"range\" value=\"100\" style=\"width:90px\"></td><td><button>\u25bc</button></td></tr><tr><td><label><input type=\"checkbox\" checked> TileMapService Image</label></td><td><input type=\"range\" value=\"30\" style=\"width:90px\"></td><td><button>\u25b2</button><button>\u25bc</button></td></tr><tr><td><label><input type=\"checkbox\"> Tile Coordinates</label></td><td><input type=\"range\" value=\"100\" style=\"width:90px\"></td><td><button>\u25b2</button><button>\u25bc</button></td></tr><tr><td><label><input type=\"checkbox\"> Grid</label></td><td><input type=\"range\" value=\"100\" style=\"width:90px\"></td><td><button>\u25b2</button><button>\u25bc</button></td></tr><tr><td><label><input type=\"checkbox\" checked> United States Weather Radar</label></td><td><input type=\"range\" value=\"50\" style=\"width:90px\"></td><td><button>\u25b2</button><button>\u25bc</button></td></tr><tr><td><label><input type=\"checkbox\" checked> United States GOES Infrared</label></td><td><input type=\"range\" value=\"50\" style=\"width:90px\"></td><td><button>\u25b2</button><button>\u25bc</button></td></tr><tr><td><label><input type=\"checkbox\" checked> <select><option>OpenStreetMaps</option></select></label></td><td><input type=\"range\" value=\"100\" style=\"width:90px\"></td><td><button>\u25b2</button></td></tr></table>",
     "camera": "default"
   },
   "3d-tiles-1.1-cdb-yemen": {
@@ -2348,15 +2348,10 @@
     },
     "uiHtml": "<div style=\"min-width:295px;padding:6px 8px\"><select><option>BIM</option></select> <label><input type=\"checkbox\"> Show bounding volume</label> <label><input type=\"checkbox\" checked> Enable edge styling</label></div>",
     "camera": {
-      "setView": {
-        "destinationDegrees": [
-          -3.835515936690741,
-          53.12347145969866,
-          15.0
-        ],
-        "heading": 2.0,
+      "lookOffset": {
+        "heading": 0.5,
         "pitch": -0.2,
-        "roll": 0.0
+        "range": 0.0
       }
     }
   },
@@ -2597,7 +2592,7 @@
         "roll": 0.0012513171563268697
       }
     },
-    "uiHtml": "<div style=\"width:130px;font-size:11px;line-height:1.5\"><div style=\"font-weight:700\">Right click action:</div><div><label><input type=\"radio\" name=\"rc\" checked> Annotate</label></div><div><label><input type=\"radio\" name=\"rc\"> Print metadata</label></div><div><label><input type=\"radio\" name=\"rc\"> Zoom to feature</label></div><div style=\"font-weight:700;margin-top:4px\">Middle click action:</div><div><label><input type=\"radio\" name=\"mc\" checked> Hide feature</label></div></div>"
+    "uiHtml": "<div style=\"width:108px;font-size:9pt;line-height:1.35\"><div style=\"font-weight:bold;padding-top:2px;padding-bottom:4px\">Right click action:</div><div style=\"margin:2px 0\"><input type=\"radio\" checked name=\"rc\"> Annotate</div><div style=\"margin:2px 0\"><input type=\"radio\" name=\"rc\"> Print metadata</div><div style=\"margin:2px 0\"><input type=\"radio\" name=\"rc\"> Zoom to feature</div><div style=\"font-weight:bold;padding-top:5px;padding-bottom:4px\">Middle click action:</div><div style=\"margin:2px 0\"><input type=\"radio\" checked name=\"mc\"> Hide feature</div></div>"
   },
   "3d-tiles-interior": {
     "tileset": {
@@ -2744,7 +2739,6 @@
   },
   "3d-tiles-property-lod-river": {
     "terrain": true,
-    "uiHtml": "<div style=\"width:142px;font-size:11px;line-height:1.35\"><div style=\"font-weight:700;text-align:center;margin-bottom:4px\">ORD_FLOW</div><div style=\"margin-bottom:6px\">Indicator of river order using river flow to distinguish logarithmic size classes, smaller value means bigger river <span style=\"color:#6ea8fe\">Learn more</span></div><div><span style=\"display:inline-block;width:24px;height:3px;background:#0000cc;vertical-align:middle;margin-right:6px\"></span>1</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#0044ff;vertical-align:middle;margin-right:6px\"></span>2</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#00aaff;vertical-align:middle;margin-right:6px\"></span>3</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#00ffff;vertical-align:middle;margin-right:6px\"></span>4</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#00ff55;vertical-align:middle;margin-right:6px\"></span>5</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#aaff00;vertical-align:middle;margin-right:6px\"></span>6</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#ffff00;vertical-align:middle;margin-right:6px\"></span>7</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#ffaa00;vertical-align:middle;margin-right:6px\"></span>8</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#ff4400;vertical-align:middle;margin-right:6px\"></span>9</div><div><span style=\"display:inline-block;width:24px;height:3px;background:#aa0000;vertical-align:middle;margin-right:6px\"></span>10</div></div>",
     "tileset": {
       "ionAssetId": 5135960,
       "style": {
@@ -2810,7 +2804,8 @@
         "pitch": -0.672824426643814,
         "roll": 6.283185307179586
       }
-    }
+    },
+    "uiHtml": "<div style=\"position:fixed;top:10px;left:10px;width:150px;box-sizing:border-box;padding:10px 12px;background:rgba(0,0,0,0.6);color:#fff;font:12px/1.4 sans-serif;border-radius:6px;pointer-events:none\"><div style=\"font-weight:bold;text-align:center;margin-bottom:4px\">ORD_FLOW</div><div style=\"font-size:11px;opacity:0.85;margin-bottom:8px;line-height:1.3\">Indicator of river order using river flow to distinguish logarithmic size classes, smaller value means bigger river <a href=\"#\" style=\"color:#8cf;text-decoration:underline\">Learn more</a></div><div style=\"display:flex;align-items:center;gap:8px;margin:3px 0\"><span style=\"display:inline-block;width:28px;height:6px;background:navy;border-radius:1px;flex:none\"></span><span>1</span></div><div style=\"display:flex;align-items:center;gap:8px;margin:3px 0\"><span style=\"display:inline-block;width:28px;height:5.6px;background:blue;border-radius:1px;flex:none\"></span><span>2</span></div><div style=\"display:flex;align-items:center;gap:8px;margin:3px 0\"><span style=\"display:inline-block;width:28px;height:5.2px;background:dodgerblue;border-radius:1px;flex:none\"></span><span>3</span></div><div style=\"display:flex;align-items:center;gap:8px;margin:3px 0\"><span style=\"display:inline-block;width:28px;height:4.8px;background:cyan;border-radius:1px;flex:none\"></span><span>4</span></div><div style=\"display:flex;align-items:center;gap:8px;margin:3px 0\"><span style=\"display:inline-block;width:28px;height:4.4px;background:limegreen;border-radius:1px;flex:none\"></span><span>5</span></div><div style=\"display:flex;align-items:center;gap:8px;margin:3px 0\"><span style=\"display:inline-block;width:28px;height:4px;background:yellow;border-radius:1px;flex:none\"></span><span>6</span></div><div style=\"display:flex;align-items:center;gap:8px;margin:3px 0\"><span style=\"display:inline-block;width:28px;height:3.6px;background:gold;border-radius:1px;flex:none\"></span><span>7</span></div><div style=\"display:flex;align-items:center;gap:8px;margin:3px 0\"><span style=\"display:inline-block;width:28px;height:3.2px;background:orange;border-radius:1px;flex:none\"></span><span>8</span></div><div style=\"display:flex;align-items:center;gap:8px;margin:3px 0\"><span style=\"display:inline-block;width:28px;height:2.8px;background:orangered;border-radius:1px;flex:none\"></span><span>9</span></div><div style=\"display:flex;align-items:center;gap:8px;margin:3px 0\"><span style=\"display:inline-block;width:28px;height:2.4px;background:red;border-radius:1px;flex:none\"></span><span>10</span></div></div>"
   },
   "3d-tiles-split-dev": {
     "tileset": {
@@ -2882,7 +2877,8 @@
         "pitch": -0.30293409742984756,
         "roll": 0.0009187098191985044
       }
-    }
+    },
+    "uiHtml": "<div style=\"width:205px;font-size:11px;line-height:1.8\"><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Exaggeration</span><input type=\"range\" value=\"3\" max=\"5\" style=\"width:95px\"><input type=\"text\" value=\"3\" style=\"width:24px\"></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Relative Height</span><input type=\"range\" value=\"50\" max=\"100\" style=\"width:95px\"><input type=\"text\" value=\"0\" style=\"width:24px\"></div></div>"
   },
   "aec-architectural-design": {
     "postProcess": {
@@ -3985,7 +3981,13 @@
   },
   "imagery-layers-split": {
     "camera": "default",
-    "uiHtml": "<div style=\"position:fixed;left:50%;top:0;bottom:0;width:5px;margin-left:-2.5px;background:#d3d3d3;pointer-events:none\"></div><div style=\"position:fixed;left:0;top:50%;transform:translateY(-50%);background:rgba(38,38,38,0.85);color:#fff;padding:10px 14px;border-radius:4px;font-size:15px\">Earth at Night</div><div style=\"position:fixed;right:0;top:50%;transform:translateY(-50%);background:rgba(38,38,38,0.85);color:#fff;padding:10px 14px;border-radius:4px;font-size:15px;text-align:center\">Arc GIS World<br>Street Map</div>"
+    "imagery": {
+      "template": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+      "geographic": false,
+      "maxLevel": 4,
+      "credit": "ArcGIS"
+    },
+    "uiHtml": "<div style=\"position:fixed;left:50%;top:0;height:100%;width:5px;background:#d3d3d3;pointer-events:none;z-index:9999\"></div><div style=\"position:fixed;left:0;top:50%;transform:translateY(-50%);background:rgba(42,42,42,0.8);color:#fff;padding:8px;border-radius:4px;font-size:large;font-weight:bold;text-align:center;font-family:sans-serif\">Earth at Night</div><div style=\"position:fixed;right:0;top:50%;transform:translateY(-50%);background:rgba(42,42,42,0.8);color:#fff;padding:8px;border-radius:4px;font-size:large;font-weight:bold;text-align:center;font-family:sans-serif\">Arc GIS World<br />Street Map</div>"
   },
   "imodel-mesh-export-service": {
     "terrain": true
@@ -4239,16 +4241,40 @@
     "terrain": true
   },
   "particle-system": {
-    "particles": [
+    "globe": {
+      "skyAtmosphereShow": false,
+      "translucencyEnabled": true,
+      "frontFaceAlpha": 0.0
+    },
+    "entities": [
       {
+        "id": "milk-truck",
         "positionDegrees": [
           -75.15787310614596,
           39.97862668312678,
           0.0
         ],
-        "offset": [
-          -4.0,
-          0.0,
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumMilkTruck/CesiumMilkTruck.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 64.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false
+      }
+    ],
+    "particles": [
+      {
+        "positionDegrees": [
+          -75.15787310614596,
+          39.97862668312678,
           1.4
         ],
         "emitter": "circle",
@@ -4271,57 +4297,30 @@
           25.0,
           25.0
         ],
-        "emissionRate": 5.0,
+        "emissionRate": 15.0,
         "minimumSpeed": 1.0,
         "maximumSpeed": 4.0,
         "minimumParticleLife": 1.2,
         "maximumParticleLife": 1.2,
-        "warmupSeconds": 2.5
-      }
-    ],
-    "entities": [
-      {
-        "id": "particle-system-model",
-        "name": "particle-system",
-        "positionDegrees": [
-          -75.15787310614596,
-          39.97862668312678,
-          0.0
-        ],
-        "shape": {
-          "type": "model",
-          "uri": "/tests/SampleData/models/CesiumMilkTruck/CesiumMilkTruck.glb",
-          "scale": 1.0,
-          "minimumPixelSize": 64.0
-        },
-        "color": [
-          1.0,
-          1.0,
-          1.0,
-          1.0
-        ],
-        "fill": true,
-        "outline": false,
-        "outlineColor": [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
+        "gravity": 0.0,
+        "warmupSeconds": 2.0
       }
     ],
     "camera": {
-      "setView": {
-        "destinationDegrees": [
-          -75.15904376732753,
-          39.978626677215395,
-          100.00078283343464
+      "lookAt": {
+        "targetDegrees": [
+          -75.15787310614596,
+          39.97862668312678,
+          1.5
         ],
-        "heading": 1.5707831992704129,
-        "pitch": -0.7854138200320571,
-        "roll": 0.0
+        "offset": {
+          "heading": 1.57,
+          "pitch": -0.78,
+          "range": 141.0
+        }
       }
-    }
+    },
+    "uiHtml": "<div style=\"width:210px;font-size:11px;line-height:1.8\"><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Rate</span><input type=\"range\" value=\"5\" max=\"100\" style=\"width:95px\"><input type=\"text\" value=\"5\" style=\"width:28px\"></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Size</span><input type=\"range\" value=\"25\" max=\"60\" style=\"width:95px\"><input type=\"text\" value=\"25\" style=\"width:28px\"></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Min Life</span><input type=\"range\" value=\"12\" max=\"100\" style=\"width:95px\"><input type=\"text\" value=\"1.2\" style=\"width:28px\"></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Max Life</span><input type=\"range\" value=\"12\" max=\"100\" style=\"width:95px\"><input type=\"text\" value=\"1.2\" style=\"width:28px\"></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Min Speed</span><input type=\"range\" value=\"1\" max=\"20\" style=\"width:95px\"><input type=\"text\" value=\"1\" style=\"width:28px\"></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Max Speed</span><input type=\"range\" value=\"4\" max=\"20\" style=\"width:95px\"><input type=\"text\" value=\"4\" style=\"width:28px\"></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Start Scale</span><input type=\"range\" value=\"1\" max=\"10\" style=\"width:95px\"><input type=\"text\" value=\"1\" style=\"width:28px\"></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>End Scale</span><input type=\"range\" value=\"5\" max=\"10\" style=\"width:95px\"><input type=\"text\" value=\"5\" style=\"width:28px\"></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Gravity</span><input type=\"range\" value=\"50\" max=\"100\" style=\"width:95px\"><input type=\"text\" value=\"0\" style=\"width:28px\"></div><div><select><option>Circle Emitter</option></select></div></div>"
   },
   "particle-system-fireworks": {
     "particles": [
@@ -4688,10 +4687,10 @@
           0.0
         ],
         "particleSize": [
-          14.0,
-          14.0
+          6.0,
+          6.0
         ],
-        "emissionRate": 1800.0,
+        "emissionRate": 800.0,
         "minimumSpeed": 10.0,
         "maximumSpeed": 30.0,
         "minimumParticleLife": 3.0,
@@ -4847,12 +4846,21 @@
   },
   "washington-dc-2017": {
     "entities": [],
+    "globe": {
+      "imageryAdjustment": [
+        0.75,
+        0.9,
+        0.0,
+        1.0
+      ],
+      "imageryGamma": 1.0
+    },
     "camera": {
       "setView": {
         "destinationDegrees": [
-          -77.015,
-          38.905,
-          38000.0
+          -77.008,
+          38.91,
+          45200.0
         ],
         "heading": 0.0,
         "pitch": -1.5707963267948966,
@@ -4926,7 +4934,7 @@
     }
   },
   "procedural-terrain": {
-    "uiHtml": "<select><option>Noise</option></select>",
+    "uiHtml": "<select><option>Noise</option><option>Sine</option></select>",
     "camera": {
       "setView": {
         "destinationDegrees": [
@@ -5031,7 +5039,7 @@
       "translucencyEnabled": true,
       "frontFaceAlpha": 0.0
     },
-    "uiHtml": "<div style=\"width:170px;font-size:11px;line-height:1.5\"><div>Light Horizon <input type=\"range\" value=\"70\" style=\"width:55px\"> 70</div><div>Light Angle <input type=\"range\" value=\"40\" style=\"width:55px\"> 40</div><div>Distance Limit <input type=\"range\" value=\"100\" style=\"width:55px\"> 100</div><div>Darkness <input type=\"range\" value=\"30\" style=\"width:55px\"> 0.3</div><div>Cascades <select><option>4</option></select></div><div>Light Source <select><option>Freeform</option></select></div><div>Texture Size <select><option>1024</option></select></div><div><label><input type=\"checkbox\" checked> Shadows Enabled</label></div><div><label><input type=\"checkbox\" checked> Terrain Enabled</label></div><div><label><input type=\"checkbox\" checked> Show Globe</label></div><div><label><input type=\"checkbox\" checked> Terrain Cast</label></div><div><label><input type=\"checkbox\" checked> Terrain Receive</label></div><div><label><input type=\"checkbox\" checked> Show debug</label></div></div><div style=\"position:fixed;z-index:20;left:0;bottom:0;width:180px;height:95px;background:#fff\"></div><div style=\"position:fixed;z-index:20;right:18px;bottom:14px;width:140px;height:140px;background:#fff\"></div>",
+    "uiHtml": "<table style=\"font-size:11px;border-collapse:collapse;color:#fff;background:rgba(42,42,42,0.8);padding:4px;border-radius:4px;font-family:sans-serif\"><tbody><tr><td style=\"color:#fff\">Light Horizon</td><td><input type=\"range\" value=\"70\" min=\"0\" max=\"90\" style=\"width:70px;vertical-align:middle\"><input type=\"text\" size=\"2\" value=\"70\" style=\"vertical-align:middle\"></td></tr><tr><td style=\"color:#fff\">Light Angle</td><td><input type=\"range\" value=\"40\" min=\"0\" max=\"360\" style=\"width:70px;vertical-align:middle\"><input type=\"text\" size=\"2\" value=\"40\" style=\"vertical-align:middle\"></td></tr><tr><td style=\"color:#fff\">Distance Limit</td><td><input type=\"range\" value=\"10000\" min=\"100\" max=\"10000\" style=\"width:70px;vertical-align:middle\"><input type=\"text\" size=\"2\" value=\"10000\" style=\"vertical-align:middle\"></td></tr><tr><td style=\"color:gray\">Radius</td><td><input type=\"range\" value=\"200\" min=\"10\" max=\"1000\" disabled style=\"width:70px;vertical-align:middle\"><input type=\"text\" size=\"2\" value=\"200\" disabled style=\"vertical-align:middle\"></td></tr><tr><td>Darkness</td><td><input type=\"range\" value=\"30\" min=\"0\" max=\"100\" style=\"width:70px;vertical-align:middle\"><input type=\"text\" size=\"2\" value=\"0.3\" style=\"vertical-align:middle\"></td></tr><tr><td style=\"color:#fff\">Cascades</td><td><select><option>4</option></select></td></tr><tr><td>Light Source</td><td><select><option>Freeform</option></select></td></tr><tr><td>Texture Size</td><td><select><option>1024</option></select></td></tr><tr><td>Shadows Enabled</td><td><input type=\"checkbox\" checked style=\"vertical-align:middle\"></td></tr><tr><td>Terrain Enabled</td><td><input type=\"checkbox\" checked style=\"vertical-align:middle\"></td></tr><tr><td>Show Globe</td><td><input type=\"checkbox\" checked style=\"vertical-align:middle\"></td></tr><tr><td>Terrain Cast</td><td><input type=\"checkbox\" checked style=\"vertical-align:middle\"></td></tr><tr><td>Terrain Receive</td><td><input type=\"checkbox\" checked style=\"vertical-align:middle\"></td></tr><tr><td>Show debug</td><td><input type=\"checkbox\" checked style=\"vertical-align:middle\"></td></tr><tr><td>Freeze frame</td><td><input type=\"checkbox\" style=\"vertical-align:middle\"></td></tr><tr><td style=\"color:#fff\">Cascade colors</td><td><input type=\"checkbox\" style=\"vertical-align:middle\"></td></tr><tr><td style=\"color:#fff\">Fit near/far</td><td><input type=\"checkbox\" style=\"vertical-align:middle\"></td></tr><tr><td style=\"color:#fff\">Soft shadows</td><td><input type=\"checkbox\" style=\"vertical-align:middle\"></td></tr><tr><td>Location</td><td><select><option>Pinnacle PA</option></select></td></tr><tr><td>Model</td><td><select><option>Shadow Tester</option></select></td></tr><tr><td>Model Position</td><td><select><option>Center</option></select><input type=\"checkbox\" style=\"vertical-align:middle\"><span>Grid</span></td></tr><tr><td>Bias Mode</td><td><select><option>terrain</option></select></td></tr><tr><td>Polygon Offset</td><td><input type=\"checkbox\" checked style=\"vertical-align:middle\"><input type=\"text\" size=\"2\" value=\"1.1\" style=\"vertical-align:middle\"><input type=\"text\" size=\"2\" value=\"4\" style=\"vertical-align:middle\"></td></tr><tr><td>Normal Offset</td><td><input type=\"checkbox\" checked style=\"vertical-align:middle\"><input type=\"text\" size=\"2\" value=\"0.5\" style=\"vertical-align:middle\"></td></tr><tr><td>Normal Shading</td><td><input type=\"checkbox\" checked style=\"vertical-align:middle\"><input type=\"text\" size=\"2\" value=\"0.3\" style=\"vertical-align:middle\"></td></tr><tr><td>Depth Bias</td><td><input type=\"text\" size=\"2\" value=\"0.0001\" style=\"vertical-align:middle\"></td></tr></tbody></table><div style=\"position:fixed;z-index:20;right:0;bottom:0;width:162px;height:162px;background:#fff\"></div>",
     "entities": [
       {
         "id": "shadow-floor",
@@ -5966,5 +5974,50 @@
       "frontFaceAlpha": 0.0
     },
     "uiHtml": "<div style=\"display:flex;gap:4px\"><button type=\"button\">Toggle Boxes</button><button type=\"button\">Toggle Ellipsoids</button><button type=\"button\">Toggle Spheres</button></div>"
+  },
+  "circles-and-ellipses": {
+    "camera": {
+      "lookOffset": {
+        "heading": 0.0,
+        "pitch": -0.755,
+        "range": 0.0
+      }
+    }
+  },
+  "czml-circles-and-ellipses": {
+    "camera": {
+      "lookOffset": {
+        "heading": 0.0,
+        "pitch": -0.755,
+        "range": 0.0
+      }
+    }
+  },
+  "czml-polyline-volume": {
+    "camera": {
+      "lookOffset": {
+        "heading": -0.035,
+        "pitch": -0.764,
+        "range": 0.0
+      }
+    }
+  },
+  "czml-polygon": {
+    "camera": {
+      "lookOffset": {
+        "heading": 0.08,
+        "pitch": -0.77,
+        "range": 6460000
+      }
+    },
+    "globe": {
+      "imageryAdjustment": [
+        1.15,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "imageryGamma": 0.85
+    }
   }
 }

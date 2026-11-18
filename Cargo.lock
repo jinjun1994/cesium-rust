@@ -226,6 +226,7 @@ dependencies = [
  "bytemuck",
  "cesium-math",
  "draco-core",
+ "flate2",
  "glam",
  "gltf",
  "image",

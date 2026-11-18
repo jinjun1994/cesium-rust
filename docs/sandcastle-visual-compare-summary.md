@@ -55,16 +55,16 @@
 4. **阶段 D（后处理、粒子系统、阴影与自定义着色器）**：
    - 补齐 Bloom、Fog、Shadows、ParticleSystem、CustomShader / Material 等渲染通道并逐项复测。
 
-## 5. 增量对齐进度与修正详情（截至 Stage D.110）
+## 5. 增量对齐进度与修正详情（截至 Stage D.114）
 
 基于 CesiumJS 1.146 `Ion.defaultAccessToken` 与增量测试工作流（`SANDCASTLE_IDS` / `SANDCASTLE_MIN_DIFF` / `SANDCASTLE_MAX_DIFF` 单批 5–15 秒自动合并至 [sandcastle-visual-compare.json](sandcastle-visual-compare.json) 与 [sandcastle-visual-compare.md](sandcastle-visual-compare.md)），全量 309 个 Sandcastle 案例视觉对齐已取得以下阶段性成果：
 
 ### 5.1 整体指标对比
 
-| 指标 | 首轮基准（2026-11-13） | 当前状态（Stage D.110） | 变化 |
+| 指标 | 首轮基准（2026-11-13） | 当前状态（Stage D.114） | 变化 |
 | --- | --- | --- | --- |
-| 差异率 <= 10% 案例数 | **62 / 309** | **181 / 309** | **+119** |
-| 全量平均差异像素率 | **45.34%** | **21.33%** | **-24.01%** |
+| 差异率 <= 10% 案例数 | **62 / 309** | **190 / 309** | **+128** |
+| 全量平均差异像素率 | **45.34%** | **21.05%** | **-24.29%** |
 | 测试稳定性（无报错非空） | 309 / 309 | 309 / 309 | 保持 100% |
 
 ### 5.2 近期核心实现与修正详情（Stage D.35 – D.77）
