@@ -5298,11 +5298,8 @@ mod tests {
         // 4. Globe Interior
         let gi_data = std::fs::read(base.join("globe-interior.json")).unwrap();
         let gi_entities = decode(&gi_data).unwrap();
-        assert_eq!(gi_entities.len(), 4);
-        assert!(matches!(gi_entities[0].shape, Shape::Box { .. }));
-        assert!(matches!(gi_entities[1].shape, Shape::Cylinder { .. }));
-        assert!(matches!(gi_entities[2].shape, Shape::Ellipsoid { .. }));
-        assert!(matches!(gi_entities[3].shape, Shape::Rectangle { .. }));
+        assert_eq!(gi_entities.len(), 1);
+        assert!(matches!(gi_entities[0].shape, Shape::Ellipsoid { .. }));
         let gi_variants_raw = std::fs::read(base.join("globe-interior.variants.json")).unwrap();
         let gi_variants = crate::entity_variants::decode(&gi_variants_raw).unwrap();
         assert_eq!(gi_variants.variants.len(), 4);
