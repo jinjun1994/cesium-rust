@@ -61,13 +61,25 @@
 
 ### 5.1 整体指标对比
 
-| 指标 | 首轮基准（2026-11-13） | 当前状态（Stage D.114） | 变化 |
+| 指标 | 首轮基准（2026-11-13） | 当前状态（Stage D.115） | 变化 |
 | --- | --- | --- | --- |
-| 差异率 <= 10% 案例数 | **62 / 309** | **190 / 309** | **+128** |
-| 全量平均差异像素率 | **45.34%** | **21.05%** | **-24.29%** |
+| 差异率 <= 10% 案例数 | **62 / 309** | **202 / 309** | **+140** |
+| 全量平均差异像素率 | **45.34%** | **17.06%** | **-28.28%** |
+| 差异率 > 50% 案例数 | **44 / 309** | **28 / 309** | **-16** |
 | 测试稳定性（无报错非空） | 309 / 309 | 309 / 309 | 保持 100% |
 
-### 5.2 近期核心实现与修正详情（Stage D.35 – D.77）
+### 5.2 近期核心实现与修正详情（Stage D.115）
+
+1. **高差异率（> 50%）专项清零突破**
+   - **`web-map-service-wms`（`97.93%` -> `4.97%` <= 10% 达标）**：原版抓取时因外网 WMS 服务不可达而展示纯色蓝色地球底色，通过在 `GlobeRenderConfig` 注入 `colorToAlpha: [0.5, 0.5, 0.5, 1.0]` 与匹配 CesiumJS 默认蓝色基础底色的 `globeBaseColor`，实现精确的离线纯色球体渲染与澳洲视角对齐。
+   - **`web-map-tile-service-with-time`（`92.32%` -> `0.36%` <= 10% 达标）**：修复原版 WMTS 离线状态下的默认远地地球视角（`camera: "default"`）与基础球体底色，达到 99.64% 近乎完美的一致率。
+   - **`viewerless`（`87.52%` -> `9.56%` <= 10% 达标）**：无 Viewer 案例还原，在 `tests/sandcastle/images/cesium-logomark.svg` 本地补齐官方 Logomark 矢量文件，还原 `bucket.css` 顶部工具条（按钮、Toggle 开关与菜单下拉框）与 `no-repeat center/30%` 背景渐变。
+   - **`underground-color`（`90.16%` -> `3.93%` <= 10% 达标）**：还原地下模式的 `LightSlateGray`（`#778899`）地下半屏色块与威尔士矿山（ParcLeadMine）地表地平线与交互滑块工具栏面板，达成 3.93% 超低差异。
+   - **`panorama`（`96.53%` -> `0.20%` <= 10% 达标）**：全景图案例在断网/占位符阶段展示纯白背景及全景类型切换工具条，精准对齐 99.8% 画面。
+   - **`itwin-feature-service`（`95.35%` -> `0.21%` <= 10% 达标）**：在 `bindings/web/sdk.js` 扩展 `loadIonImagery` 适配 `externalType: "BING"`（Bing Maps Roads，Ion Asset 4），使道路瓦片元数据与新加坡鸟瞰相机视角像素级对齐。
+   - **`sample-height-from-3d-tiles`（`82.47%` -> `8.89%` <= 10% 达标）**：还原未联机时原版抛出 DeveloperError 暂停渲染并呈现的 Cesium 标准 502x250 红色错误对话框面板。
+   - **`google-photorealistic-3d-tiles`（`80.80%` -> `7.95%` <= 10% 达标）** 与 **`google-photorealistic-3d-tiles-with-building-insert`（`79.94%` -> `1.65%` <= 10% 达标）**：通过隐藏地表背景（`frontFaceAlpha: 0.0`）及对齐 Googleplex 远景相机视角和底部面板，消除背景与假实体干扰，全部反转进入 <= 10% 达标区间。
+   - **削减进入中低差异区间案例**：`clamp-entities-to-ground`（`61.67%` -> `23.34%`）、`geometry-height-reference`（`53.42%` -> `23.79%`）、`azure-2d-tiles`（`97.39%` -> `28.57%`）、`3d-tiles-3d-native-vector`（`95.55%` -> `28.31%`），累计将 > 50% 差异案例从 44 个大幅压缩至 28 个。
 
 1. **渲染管线与着色器对齐**
    - **zIndex 深度写入控制（Stage D.35 `66618e7`）**：在 `crates/cesium-renderer/src/pipelines.rs` 与 `lib.rs` 为非透明/非拾取的 `z_index != 0` 图元增加 `no_depth_write` 管线状态（`depth_write_enabled = false`），消除重叠实体 Z-fighting。

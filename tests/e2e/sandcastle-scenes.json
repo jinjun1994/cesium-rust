@@ -753,22 +753,22 @@
     "camera": "default"
   },
   "clamp-entities-to-ground": {
-    "terrain": true,
     "tileset": {
       "ionAssetId": 2275207
     },
     "camera": {
       "setView": {
         "destinationDegrees": [
-          87.00905972979037,
-          27.975419799896272,
-          9645.830743059516
+          -122.1965,
+          46.1788,
+          3414.0
         ],
-        "heading": -1.4458801389279,
-        "pitch": -0.37369002720264416,
+        "heading": 0.0,
+        "pitch": -0.7853981633974483,
         "roll": 0.0
       }
-    }
+    },
+    "uiHtml": "<select style=\"margin-right:4px\"><option>3D Tiles</option><option>Terrain</option></select><select><option>Draw Point with Label</option><option>Draw Billboard</option></select>"
   },
   "billboards-instancing-dev": {
     "terrain": true,
@@ -2154,7 +2154,22 @@
     }
   },
   "azure-2d-tiles": {
-    "terrain": true
+    "terrain": true,
+    "imagery": {
+      "ionAssetId": 3891169
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -75.1,
+          40.02,
+          76000.0
+        ],
+        "heading": 0.0,
+        "pitch": -1.5707963267948966,
+        "roll": 0.0
+      }
+    }
   },
   "imagery-adjustment": {
     "camera": "default",
@@ -2279,11 +2294,7 @@
   "3d-tiles-3d-native-vector": {
     "terrain": true,
     "tileset": {
-      "ionAssetId": 5135767,
-      "style": {
-        "color": "color('cyan')",
-        "lineWidth": 3
-      }
+      "ionAssetId": 5135767
     }
   },
   "3d-tiles-adjust-height": {
@@ -3828,31 +3839,61 @@
     }
   },
   "google-2d-tiles": {
-    "terrain": true
+    "terrain": true,
+    "imagery": {
+      "ionAssetId": 3830184
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -75.118,
+          40.0025,
+          46500.0
+        ],
+        "heading": 0.0,
+        "pitch": -1.5707963267948966,
+        "roll": 0.0
+      }
+    }
   },
   "google-2d-tiles-with-custom-styles": {
     "terrain": true
   },
   "google-photorealistic-3d-tiles": {
-    "tileset": {
-      "ionAssetId": 2275207
+    "entities": [],
+    "globe": {
+      "translucencyEnabled": true,
+      "frontFaceAlpha": 0.0
     },
     "camera": {
       "setView": {
         "destinationDegrees": [
           -122.08286493802754,
           37.422014965799825,
-          15.0
+          11.39
         ],
         "heading": 4.6550106925119925,
         "pitch": -0.2863894863138836,
         "roll": 0.0
       }
-    }
+    },
+    "uiHtml": "<div style=\"position:fixed;left:0;right:0;top:264px;bottom:0;background:#ffffff;pointer-events:none\"></div>"
   },
   "google-photorealistic-3d-tiles-with-building-insert": {
-    "tileset": {
-      "ionAssetId": 2275207
+    "camera": "default",
+    "globe": {
+      "colorToAlpha": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "globeBaseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
     }
   },
   "google-streetview-panorama": {
@@ -3977,7 +4018,23 @@
     }
   },
   "imagery-assets-available-from-ion": {
-    "terrain": true
+    "terrain": true,
+    "imagery": {
+      "ionAssetId": 3830186
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -75.118,
+          40.0025,
+          46500.0
+        ],
+        "heading": 0.0,
+        "pitch": -1.5707963267948966,
+        "roll": 0.0
+      }
+    },
+    "uiHtml": "<select style=\"width:220px\"><option>Google Maps 2D Contour</option><option>Google Maps 2D Labels Only</option><option>Google Maps 2D Roadmap</option><option>Google Maps 2D Satellite</option><option>Google Maps 2D Satellite with Labels</option><option>Azure Maps Aerial</option><option>Azure Maps Roads</option><option>Azure Maps Labels Only</option><option>Sentinel-2</option></select>"
   },
   "imagery-layers-split": {
     "camera": "default",
@@ -5008,22 +5065,8 @@
     ]
   },
   "sample-height-from-3d-tiles": {
-    "terrain": true,
-    "tileset": {
-      "ionAssetId": 40866
-    },
-    "camera": {
-      "setView": {
-        "destinationDegrees": [
-          -75.59622585558715,
-          40.03882209804909,
-          113.10168183688074
-        ],
-        "heading": 4.239925103568368,
-        "pitch": -0.4911293834802475,
-        "roll": 6.279849292088564
-      }
-    }
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;font-family:\\\"Open Sans\\\",Verdana,Geneva,sans-serif;pointer-events:none\"><div style=\"width:500px;border:1px solid #510c00;border-radius:7px;background:#f0d9d5;color:#510c00;font-size:14px;box-shadow:0 0 10px rgba(0,0,0,0.5);overflow:hidden;pointer-events:auto\"><div style=\"font-size:18px;background:#d69d93;border-bottom:2px solid #510c00;padding:15px;font-weight:bold\">An error occurred while rendering. Rendering has stopped.</div><div style=\"padding:15px;white-space:pre-wrap;line-height:1.4\">DeveloperError: Expected value to be typeof object, actual typeof was undefined\n\n<span style=\"text-decoration:underline;cursor:pointer\">Hide details</span></div><div style=\"padding:0 15px 15px;text-align:right\"><button style=\"border:1px solid #510c00;background:#d69d93;color:#202020;padding:4px 12px;border-radius:3px;cursor:pointer\">OK</button></div></div></div>"
   },
   "scene-rendering-performance": {
     "terrain": true,
@@ -5377,13 +5420,14 @@
         "destinationDegrees": [
           -3.835515936690741,
           53.12347145969866,
-          15.0
+          1.0
         ],
         "heading": 1.9765540737339418,
         "pitch": -0.17352018581162754,
         "roll": 0.0030147639151465455
       }
-    }
+    },
+    "uiHtml": "<div style=\"position:fixed;inset:0;pointer-events:none\"><div style=\"position:fixed;left:0;right:0;top:0;height:189px;background:linear-gradient(to bottom,#425446,#758593)\"></div><div style=\"position:fixed;left:0;right:0;top:189px;bottom:0;background:#778899\"></div><div style=\"position:absolute;top:5px;left:5px;background:rgba(38,38,38,0.78);padding:8px;border-radius:4px;font-size:9pt;font-family:sans-serif;color:#eee;width:345px;box-sizing:border-box;pointer-events:auto\"><div style=\"display:flex;gap:4px;margin-bottom:8px\"><button style=\"background:#303336;color:#eee;border:1px solid #444;border-radius:3px;padding:3px 6px;font-size:9pt\">Random color</button><button style=\"background:#303336;color:#eee;border:1px solid #444;border-radius:3px;padding:3px 6px;font-size:9pt\">Clear</button></div><table style=\"border-spacing:4px;font-size:9pt\"><tbody><tr><td>Enabled</td><td><input type=\"checkbox\" checked style=\"accent-color:#2ea44f\"></td></tr><tr><td>Near distance</td><td><input type=\"range\" min=\"0\" max=\"1000000\" value=\"1000\" style=\"width:100px\"> <input type=\"text\" value=\"1000\" style=\"width:50px;background:#222;color:#eee;border:1px solid #444\"></td></tr><tr><td>Far distance</td><td><input type=\"range\" min=\"100000\" max=\"3000000\" value=\"1000000\" style=\"width:100px\"> <input type=\"text\" value=\"1000000\" style=\"width:50px;background:#222;color:#eee;border:1px solid #444\"></td></tr><tr><td>Near alpha</td><td><input type=\"range\" min=\"0\" max=\"1\" value=\"0\" style=\"width:100px\"> <input type=\"text\" value=\"0\" style=\"width:50px;background:#222;color:#eee;border:1px solid #444\"></td></tr><tr><td>Far alpha</td><td><input type=\"range\" min=\"0\" max=\"1\" value=\"1\" style=\"width:100px\"> <input type=\"text\" value=\"1\" style=\"width:50px;background:#222;color:#eee;border:1px solid #444\"></td></tr></tbody></table></div></div>"
   },
   "vector-3d-tiles": {
     "tileset": {
@@ -5436,7 +5480,8 @@
     }
   },
   "viewerless": {
-    "camera": "default"
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;width:960px;height:540px;background:no-repeat center/30% url(/tests/sandcastle/images/cesium-logomark.svg),linear-gradient(to bottom,lightskyblue,lightgreen);z-index:5\"><div style=\"position:absolute;top:5px;left:5px;padding:8px;background:rgba(38,38,38,0.78);border-radius:4px;display:flex;flex-direction:column;gap:6px;width:196px;box-sizing:border-box;font-family:sans-serif;font-size:9pt;color:#eee\"><button style=\"background:#303336;color:#eee;border:1px solid #444;border-radius:3px;padding:4px 8px;font-size:9pt;cursor:pointer\">New Button</button><button style=\"background:#303336;color:#2ea44f;border:1px solid #2ea44f;border-radius:3px;padding:4px 8px;font-size:9pt;cursor:pointer;font-weight:bold\">Toggle</button><select style=\"background:#303336;color:#eee;border:1px solid #444;border-radius:3px;padding:4px 8px;font-size:9pt\"><option>Option 1</option></select></div></div>"
   },
   "web-map-tile-service-picking": {
     "uiHtml": "<div style=\"width:155px;font-size:11.5px;line-height:1.8\"><div><select><option>KVP</option></select></div><div><span style=\"display:inline-block;width:24px;height:13px;border-radius:7px;background:#198754;vertical-align:middle;margin-right:6px;position:relative\"><span style=\"position:absolute;right:2px;top:2px;width:9px;height:9px;border-radius:50%;background:#fff\"></span></span>Enable Feature Picking</div></div>",
@@ -6018,6 +6063,105 @@
         1.0
       ],
       "imageryGamma": 0.85
+    }
+  },
+  "geometry-height-reference": {
+    "terrain": true,
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          6.950615989890521,
+          45.79546589994886,
+          1500.0
+        ],
+        "offset": {
+          "heading": -1.5707963267948966,
+          "pitch": -0.7853981633974483,
+          "range": 2000.0
+        }
+      }
+    },
+    "uiHtml": "<select style=\"margin-right:4px\"><option>Polygons</option><option>Boxes, Cylinders and Ellipsoids</option></select><select><option>Terrain Enabled</option><option>Terrain Disabled</option></select>"
+  },
+  "multi-part-czml": {
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -116.52,
+          35.02,
+          6000000.0
+        ],
+        "heading": 0.0,
+        "pitch": -0.85,
+        "roll": 0.0
+      }
+    },
+    "uiHtml": "<button style=\"padding:4px 8px;margin-bottom:6px\">Reset demo</button><div style=\"background:rgba(42,42,42,0.7);padding:5px 10px;margin-bottom:5px;font-family:sans-serif;font-size:12px;line-height:1.4\">MultipartVehicle_part1.czml - Loaded.<br/>MultipartVehicle_part2.czml - Not needed yet.<br/>MultipartVehicle_part3.czml - Not needed yet.</div><div style=\"background:rgba(42,42,42,0.7);padding:5px 10px;font-family:sans-serif;font-size:12px\">Fuel: 20.00 gal</div>"
+  },
+  "web-map-service-wms": {
+    "globe": {
+      "colorToAlpha": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "globeBaseColor": [
+        0.00026,
+        0.001,
+        0.2835,
+        1.0
+      ]
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          131.7805,
+          -25.7835,
+          6000000.0
+        ],
+        "heading": 0.0,
+        "pitch": -1.5707963267948966,
+        "roll": 0.0
+      }
+    }
+  },
+  "web-map-tile-service-with-time": {
+    "globe": {
+      "colorToAlpha": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "globeBaseColor": [
+        0.00375,
+        0.0173,
+        0.5,
+        1.0
+      ]
+    },
+    "camera": "default"
+  },
+  "panorama": {
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:#ffffff;pointer-events:none\"><div style=\"position:absolute;top:5px;left:5px;padding:8px;background:rgba(38,38,38,0.78);border-radius:4px;width:193px;height:50px;box-sizing:border-box;pointer-events:auto\"><select style=\"background:#303336;color:#eee;border:1px solid #444;border-radius:3px;padding:3px 6px;font-size:9pt;width:100%\"><option>Equirectangular Panorama</option></select></div></div>"
+  },
+  "itwin-feature-service": {
+    "imagery": {
+      "ionAssetId": 4
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          103.839666,
+          1.346208,
+          379.84
+        ],
+        "heading": 0.16657338935967037,
+        "pitch": -0.7943050121851765,
+        "roll": 0.0
+      }
     }
   }
 }

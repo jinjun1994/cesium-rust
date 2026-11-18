@@ -164,7 +164,36 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     const url=new URL(`https://api.cesium.com/v1/assets/${assetId}/endpoint`);url.searchParams.set('access_token',token);
     const ep=JSON.parse(new TextDecoder().decode(await boundedFetch(url.href,signal,1024*1024)));
     if(destroyed || generation!==epoch)return;
-    if(ep.type!=='IMAGERY' || !ep.url)throw new Error(`Ion asset ${assetId} is not IMAGERY`);
+    if(ep.type!=='IMAGERY')throw new Error(`Ion asset ${assetId} is not IMAGERY`);
+    if(ep.externalType==='GOOGLE_2D_MAPS'&&ep.options){
+      const {url,session,key}=ep.options;
+      const base=(url||'https://assets.ion.cesium.com/proxy/'+assetId).replace(/\/?$/,'/');
+      const tmpl=`${base}v1/2dtiles/{z}/{x}/{y}?session=${encodeURIComponent(session)}&key=${encodeURIComponent(key)}`;
+      imageryHeaders={};
+      viewer.setImageryTemplate(tmpl,false,20,`Google 2D Maps ${assetId}`);
+      credits();
+      return;
+    }
+    if(ep.externalType==='AZURE_MAPS'&&ep.options){
+      const {url,tilesetId}=ep.options;
+      const subKey=ep.options['subscription-key'];
+      const base=(url||'https://assets.ion.cesium.com/proxy/'+assetId).replace(/\/?$/,'/');
+      const tmpl=`${base}map/tile?api-version=2024-04-01&tilesetId=${tilesetId}&subscription-key=${encodeURIComponent(subKey)}&zoom={z}&x={x}&y={y}`;
+      imageryHeaders={};
+      viewer.setImageryTemplate(tmpl,false,20,`Azure Maps ${assetId}`);
+      credits();
+      return;
+    }
+    if(ep.externalType==='BING'){
+      const epStr=JSON.stringify(ep);
+      const metadata=new TextDecoder().decode(await boundedFetch(bingMetadataUrl(epStr),signal,1024*1024));
+      if(destroyed || generation!==epoch)return;
+      imageryHeaders={};
+      viewer.setWorldImagery(epStr,metadata);
+      credits();
+      return;
+    }
+    if(!ep.url)throw new Error(`Ion asset ${assetId} has no url`);
     const headers=ep.accessToken?{Authorization:`Bearer ${ep.accessToken}`}:{};
     const xml=new TextDecoder().decode(await boundedFetch(new URL('tilemapresource.xml',ep.url).href,signal,1024*1024,headers));
     if(destroyed || generation!==epoch)return;

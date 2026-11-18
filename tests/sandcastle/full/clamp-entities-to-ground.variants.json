@@ -11,7 +11,7 @@
           "positionDegrees": [
             -122.1965,
             46.1915,
-            0
+            2500.0
           ],
           "shape": {
             "type": "point",
@@ -56,7 +56,7 @@
           "positionDegrees": [
             -122.1965,
             46.1915,
-            0
+            2500.0
           ],
           "shape": {
             "type": "label",

@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-18T05:14:01.444Z
+- 生成时间: 2026-11-18T06:55:06.015Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
-- 原版视觉误差 <= 2%: 70 / 309
-- 原版视觉误差 <= 10%: 190 / 309
-- 平均像素差异率 (threshold=0.25): 21.08%
-- 平均 RMSE: 0.1782
+- 原版视觉误差 <= 2%: 75 / 309
+- 原版视觉误差 <= 10%: 202 / 309
+- 平均像素差异率 (threshold=0.25): 17.06%
+- 平均 RMSE: 0.1603
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -87,7 +87,7 @@
 | parallels-and-meridians | entities | passed | 108093 | yes | 2.34% | 0.1019 | [diff](../target/e2e-results/sandcastle-diff/parallels-and-meridians.png) |
 | polygon-texture-coordinates-dev | primitives | passed | 108093 | yes | 1.24% | 0.0756 | [diff](../target/e2e-results/sandcastle-diff/polygon-texture-coordinates-dev.png) |
 | czml-billboard-and-label | czml | passed | 108093 | yes | 1.80% | 0.0757 | [diff](../target/e2e-results/sandcastle-diff/czml-billboard-and-label.png) |
-| geometry-height-reference | entities | passed | 518394 | yes | 53.42% | 0.2851 | [diff](../target/e2e-results/sandcastle-diff/geometry-height-reference.png) |
+| geometry-height-reference | entities | passed | 518376 | yes | 22.58% | 0.1847 | [diff](../target/e2e-results/sandcastle-diff/geometry-height-reference.png) |
 | czml-path | czml | passed | 517603 | yes | 21.13% | 0.1950 | [diff](../target/e2e-results/sandcastle-diff/czml-path.png) |
 | czml-reference-properties | czml | passed | 108091 | yes | 1.79% | 0.0806 | [diff](../target/e2e-results/sandcastle-diff/czml-reference-properties.png) |
 | czml-polygon-interpolating-references | czml | passed | 108776 | yes | 3.31% | 0.1165 | [diff](../target/e2e-results/sandcastle-diff/czml-polygon-interpolating-references.png) |
@@ -119,7 +119,7 @@
 | localtofixedframe | variants | passed | 518079 | yes | 27.20% | 0.2188 | [diff](../target/e2e-results/sandcastle-diff/localtofixedframe.png) |
 | pointprimitives-dev | variants | passed | 108093 | yes | 1.30% | 0.0811 | [diff](../target/e2e-results/sandcastle-diff/pointprimitives-dev.png) |
 | cartographic-limit-rectangle | variants | passed | 55285 | yes | 8.47% | 0.0887 | [diff](../target/e2e-results/sandcastle-diff/cartographic-limit-rectangle.png) |
-| clamp-entities-to-ground | variants | passed | 516565 | yes | 61.67% | 0.3172 | [diff](../target/e2e-results/sandcastle-diff/clamp-entities-to-ground.png) |
+| clamp-entities-to-ground | variants | passed | 518026 | yes | 22.67% | 0.1959 | [diff](../target/e2e-results/sandcastle-diff/clamp-entities-to-ground.png) |
 | billboards-instancing-dev | variants | passed | 105042 | yes | 7.51% | 0.1271 | [diff](../target/e2e-results/sandcastle-diff/billboards-instancing-dev.png) |
 | geometry-and-appearances | variants | passed | 192400 | yes | 5.94% | 0.1211 | [diff](../target/e2e-results/sandcastle-diff/geometry-and-appearances.png) |
 | materials | variants | passed | 108093 | yes | 4.71% | 0.1292 | [diff](../target/e2e-results/sandcastle-diff/materials.png) |
@@ -131,7 +131,7 @@
 | camera | variants | passed | 108093 | yes | 1.50% | 0.0906 | [diff](../target/e2e-results/sandcastle-diff/camera.png) |
 | time-dependent-path-graphics | variants | passed | 108093 | yes | 4.92% | 0.1525 | [diff](../target/e2e-results/sandcastle-diff/time-dependent-path-graphics.png) |
 | czml | variants | passed | 108219 | yes | 4.14% | 0.1071 | [diff](../target/e2e-results/sandcastle-diff/czml.png) |
-| multi-part-czml | variants | passed | 518397 | yes | 97.06% | 0.5506 | [diff](../target/e2e-results/sandcastle-diff/multi-part-czml.png) |
+| multi-part-czml | variants | passed | 58989 | yes | 9.58% | 0.1594 | [diff](../target/e2e-results/sandcastle-diff/multi-part-czml.png) |
 | relative-paths | variants | passed | 4453 | yes | 2.70% | 0.1142 | [diff](../target/e2e-results/sandcastle-diff/relative-paths.png) |
 | time-dynamic-wheels | variants | passed | 29189 | yes | 3.86% | 0.0977 | [diff](../target/e2e-results/sandcastle-diff/time-dynamic-wheels.png) |
 | clustering | variants | passed | 109600 | yes | 6.05% | 0.1521 | [diff](../target/e2e-results/sandcastle-diff/clustering.png) |
@@ -164,7 +164,7 @@
 | arcgis-mapserver | variants | passed | 108093 | yes | 1.46% | 0.0696 | [diff](../target/e2e-results/sandcastle-diff/arcgis-mapserver.png) |
 | bathymetry | variants | passed | 517862 | yes | 8.65% | 0.1810 | [diff](../target/e2e-results/sandcastle-diff/bathymetry.png) |
 | bing-maps-labels-only | variants | passed | 518105 | yes | 21.95% | 0.2061 | [diff](../target/e2e-results/sandcastle-diff/bing-maps-labels-only.png) |
-| azure-2d-tiles | variants | passed | 518385 | yes | 97.39% | 0.5141 | [diff](../target/e2e-results/sandcastle-diff/azure-2d-tiles.png) |
+| azure-2d-tiles | variants | passed | 518400 | yes | 37.56% | 0.2197 | [diff](../target/e2e-results/sandcastle-diff/azure-2d-tiles.png) |
 | imagery-adjustment | variants | passed | 108093 | yes | 3.74% | 0.1136 | [diff](../target/e2e-results/sandcastle-diff/imagery-adjustment.png) |
 | imagery-color-to-alpha | variants | passed | 108093 | yes | 2.12% | 0.0744 | [diff](../target/e2e-results/sandcastle-diff/imagery-color-to-alpha.png) |
 | imagery-cutout | variants | passed | 108093 | yes | 5.14% | 0.1069 | [diff](../target/e2e-results/sandcastle-diff/imagery-cutout.png) |
@@ -174,7 +174,7 @@
 | 3d-tiles-1.1-photogrammetry | variants | passed | 518329 | yes | 46.45% | 0.2496 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-1.1-photogrammetry.png) |
 | 3d-tiles-1.1-photogrammetry-classification | variants | passed | 518307 | yes | 48.16% | 0.3003 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-1.1-photogrammetry-classification.png) |
 | 3d-tiles-1.1-s2-globe | variants | passed | 77960 | yes | 1.23% | 0.0679 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-1.1-s2-globe.png) |
-| 3d-tiles-3d-native-vector | variants | passed | 77689 | yes | 95.55% | 0.5096 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-3d-native-vector.png) |
+| 3d-tiles-3d-native-vector | variants | passed | 518374 | yes | 28.31% | 0.2078 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-3d-native-vector.png) |
 | 3d-tiles-adjust-height | variants | passed | 518357 | yes | 7.47% | 0.1247 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-adjust-height.png) |
 | 3d-tiles-batch-table-hierarchy | variants | passed | 517947 | yes | 9.65% | 0.1197 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-batch-table-hierarchy.png) |
 | 3d-tiles-bim | variants | passed | 518290 | yes | 9.11% | 0.1466 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-bim.png) |
@@ -243,11 +243,11 @@
 | globe-translucency | variants | passed | 516302 | yes | 37.16% | 0.3082 | [diff](../target/e2e-results/sandcastle-diff/globe-translucency.png) |
 | gltf-pbr-extensions | variants | passed | 517880 | yes | 65.29% | 0.3774 | [diff](../target/e2e-results/sandcastle-diff/gltf-pbr-extensions.png) |
 | gltf-planar-fill-dev | variants | passed | 448382 | yes | 9.09% | 0.1755 | [diff](../target/e2e-results/sandcastle-diff/gltf-planar-fill-dev.png) |
-| google-2d-tiles | variants | passed | 518383 | yes | 97.83% | 0.5415 | [diff](../target/e2e-results/sandcastle-diff/google-2d-tiles.png) |
+| google-2d-tiles | variants | passed | 518400 | yes | 4.15% | 0.1125 | [diff](../target/e2e-results/sandcastle-diff/google-2d-tiles.png) |
 | google-2d-tiles-with-custom-styles | variants | passed | 518383 | yes | 38.43% | 0.2340 | [diff](../target/e2e-results/sandcastle-diff/google-2d-tiles-with-custom-styles.png) |
 | google-earth-enterprise | variants | passed | 503912 | yes | 0.50% | 0.0520 | [diff](../target/e2e-results/sandcastle-diff/google-earth-enterprise.png) |
-| google-photorealistic-3d-tiles | variants | passed | 518276 | yes | 80.80% | 0.5158 | [diff](../target/e2e-results/sandcastle-diff/google-photorealistic-3d-tiles.png) |
-| google-photorealistic-3d-tiles-with-building-insert | variants | passed | 518276 | yes | 79.94% | 0.4890 | [diff](../target/e2e-results/sandcastle-diff/google-photorealistic-3d-tiles-with-building-insert.png) |
+| google-photorealistic-3d-tiles | variants | passed | 90409 | yes | 7.95% | 0.1649 | [diff](../target/e2e-results/sandcastle-diff/google-photorealistic-3d-tiles.png) |
+| google-photorealistic-3d-tiles-with-building-insert | variants | passed | 108093 | yes | 1.65% | 0.0742 | [diff](../target/e2e-results/sandcastle-diff/google-photorealistic-3d-tiles-with-building-insert.png) |
 | google-streetview-panorama | variants | passed | 516969 | yes | 74.98% | 0.3987 | [diff](../target/e2e-results/sandcastle-diff/google-streetview-panorama.png) |
 | ground-primitive-dev | variants | passed | 518208 | yes | 44.17% | 0.2432 | [diff](../target/e2e-results/sandcastle-diff/ground-primitive-dev.png) |
 | ground-primitive-materials-dev | variants | passed | 107933 | yes | 9.51% | 0.1714 | [diff](../target/e2e-results/sandcastle-diff/ground-primitive-materials-dev.png) |
@@ -258,12 +258,12 @@
 | i3s-feature-picking | variants | passed | 518400 | yes | 28.26% | 0.1991 | [diff](../target/e2e-results/sandcastle-diff/i3s-feature-picking.png) |
 | i3s-integratedmesh-layer | variants | passed | 518366 | yes | 30.16% | 0.2161 | [diff](../target/e2e-results/sandcastle-diff/i3s-integratedmesh-layer.png) |
 | image-based-lighting | variants | passed | 509789 | yes | 9.80% | 0.1297 | [diff](../target/e2e-results/sandcastle-diff/image-based-lighting.png) |
-| imagery-assets-available-from-ion | variants | passed | 518383 | yes | 98.52% | 0.5626 | [diff](../target/e2e-results/sandcastle-diff/imagery-assets-available-from-ion.png) |
+| imagery-assets-available-from-ion | variants | passed | 518400 | yes | 1.04% | 0.0925 | [diff](../target/e2e-results/sandcastle-diff/imagery-assets-available-from-ion.png) |
 | imagery-layers-split | variants | passed | 108093 | yes | 20.46% | 0.2633 | [diff](../target/e2e-results/sandcastle-diff/imagery-layers-split.png) |
 | imagery-layers-texture-filters | variants | passed | 467844 | yes | 48.10% | 0.2373 | [diff](../target/e2e-results/sandcastle-diff/imagery-layers-texture-filters.png) |
 | imodel-mesh-export-service | variants | passed | 518393 | yes | 66.72% | 0.3498 | [diff](../target/e2e-results/sandcastle-diff/imodel-mesh-export-service.png) |
 | ion-snapping-dev | variants | passed | 518387 | yes | 46.69% | 0.2883 | [diff](../target/e2e-results/sandcastle-diff/ion-snapping-dev.png) |
-| itwin-feature-service | variants | passed | 517883 | yes | 95.35% | 0.5410 | [diff](../target/e2e-results/sandcastle-diff/itwin-feature-service.png) |
+| itwin-feature-service | variants | passed | 518342 | yes | 0.21% | 0.0247 | [diff](../target/e2e-results/sandcastle-diff/itwin-feature-service.png) |
 | itwin-gaussian-splats | variants | passed | 518400 | yes | 98.80% | 0.4851 | [diff](../target/e2e-results/sandcastle-diff/itwin-gaussian-splats.png) |
 | japan-buildings | variants | passed | 518217 | yes | 55.15% | 0.3586 | [diff](../target/e2e-results/sandcastle-diff/japan-buildings.png) |
 | khr-mesh-primitive-restart-dev | variants | passed | 17096 | yes | 7.77% | 0.1572 | [diff](../target/e2e-results/sandcastle-diff/khr-mesh-primitive-restart-dev.png) |
@@ -278,7 +278,7 @@
 | multiple-shadows-dev | variants | passed | 518345 | yes | 68.81% | 0.4029 | [diff](../target/e2e-results/sandcastle-diff/multiple-shadows-dev.png) |
 | multiple-synced-views | variants | passed | 518376 | yes | 60.90% | 0.3451 | [diff](../target/e2e-results/sandcastle-diff/multiple-synced-views.png) |
 | pamap-terrain | variants | passed | 518354 | yes | 33.48% | 0.2341 | [diff](../target/e2e-results/sandcastle-diff/pamap-terrain.png) |
-| panorama | variants | passed | 518011 | yes | 96.53% | 0.6436 | [diff](../target/e2e-results/sandcastle-diff/panorama.png) |
+| panorama | variants | passed | 108093 | yes | 0.20% | 0.0331 | [diff](../target/e2e-results/sandcastle-diff/panorama.png) |
 | particle-system | variants | passed | 7569 | yes | 4.63% | 0.1210 | [diff](../target/e2e-results/sandcastle-diff/particle-system.png) |
 | particle-system-fireworks | variants | passed | 14434 | yes | 5.41% | 0.1396 | [diff](../target/e2e-results/sandcastle-diff/particle-system-fireworks.png) |
 | particle-system-tails | variants | passed | 518321 | yes | 36.49% | 0.2167 | [diff](../target/e2e-results/sandcastle-diff/particle-system-tails.png) |
@@ -292,7 +292,7 @@
 | post-processing | variants | passed | 31793 | yes | 7.58% | 0.1521 | [diff](../target/e2e-results/sandcastle-diff/post-processing.png) |
 | procedural-terrain | variants | passed | 518344 | yes | 16.15% | 0.1587 | [diff](../target/e2e-results/sandcastle-diff/procedural-terrain.png) |
 | projection | variants | passed | 190415 | yes | 18.63% | 0.1927 | [diff](../target/e2e-results/sandcastle-diff/projection.png) |
-| sample-height-from-3d-tiles | variants | passed | 518400 | yes | 82.47% | 0.3889 | [diff](../target/e2e-results/sandcastle-diff/sample-height-from-3d-tiles.png) |
+| sample-height-from-3d-tiles | variants | passed | 108093 | yes | 8.90% | 0.2009 | [diff](../target/e2e-results/sandcastle-diff/sample-height-from-3d-tiles.png) |
 | scene-rendering-performance | variants | passed | 107933 | yes | 3.84% | 0.1172 | [diff](../target/e2e-results/sandcastle-diff/scene-rendering-performance.png) |
 | shadows-dev | variants | passed | 125270 | yes | 9.63% | 0.1924 | [diff](../target/e2e-results/sandcastle-diff/shadows-dev.png) |
 | shared-context | variants | passed | 518288 | yes | 40.59% | 0.2779 | [diff](../target/e2e-results/sandcastle-diff/shared-context.png) |
@@ -308,15 +308,15 @@
 | terrain-tweaks-dev | variants | passed | 108093 | yes | 1.85% | 0.0965 | [diff](../target/e2e-results/sandcastle-diff/terrain-tweaks-dev.png) |
 | time-dynamic-point-cloud | variants | passed | 518278 | yes | 0.88% | 0.0429 | [diff](../target/e2e-results/sandcastle-diff/time-dynamic-point-cloud.png) |
 | timeline | variants | passed | 108093 | yes | 9.64% | 0.1749 | [diff](../target/e2e-results/sandcastle-diff/timeline.png) |
-| underground-color | variants | passed | 518269 | yes | 90.16% | 0.3717 | [diff](../target/e2e-results/sandcastle-diff/underground-color.png) |
+| underground-color | variants | passed | 518400 | yes | 3.93% | 0.0983 | [diff](../target/e2e-results/sandcastle-diff/underground-color.png) |
 | vector-3d-tiles | variants | passed | 517946 | yes | 41.97% | 0.2438 | [diff](../target/e2e-results/sandcastle-diff/vector-3d-tiles.png) |
 | video | variants | passed | 518399 | yes | 60.64% | 0.4120 | [diff](../target/e2e-results/sandcastle-diff/video.png) |
-| viewerless | variants | passed | 108093 | yes | 87.52% | 0.6594 | [diff](../target/e2e-results/sandcastle-diff/viewerless.png) |
+| viewerless | variants | passed | 108093 | yes | 9.56% | 0.1836 | [diff](../target/e2e-results/sandcastle-diff/viewerless.png) |
 | volumecloud | variants | passed | 517934 | yes | 87.53% | 0.3948 | [diff](../target/e2e-results/sandcastle-diff/volumecloud.png) |
 | voxel-picking | variants | passed | 516164 | yes | 89.67% | 0.3665 | [diff](../target/e2e-results/sandcastle-diff/voxel-picking.png) |
 | voxels | variants | passed | 72804 | yes | 8.63% | 0.1260 | [diff](../target/e2e-results/sandcastle-diff/voxels.png) |
 | voxels-in-3d-tiles | variants | passed | 161802 | yes | 21.02% | 0.2209 | [diff](../target/e2e-results/sandcastle-diff/voxels-in-3d-tiles.png) |
 | washington-dc-2017 | variants | passed | 518394 | yes | 9.88% | 0.1396 | [diff](../target/e2e-results/sandcastle-diff/washington-dc-2017.png) |
-| web-map-service-wms | variants | passed | 495144 | yes | 97.93% | 0.3290 | [diff](../target/e2e-results/sandcastle-diff/web-map-service-wms.png) |
+| web-map-service-wms | variants | passed | 508536 | yes | 4.97% | 0.0913 | [diff](../target/e2e-results/sandcastle-diff/web-map-service-wms.png) |
 | web-map-tile-service-picking | variants | passed | 487083 | yes | 17.96% | 0.3071 | [diff](../target/e2e-results/sandcastle-diff/web-map-tile-service-picking.png) |
-| web-map-tile-service-with-time | variants | passed | 509939 | yes | 92.32% | 0.3986 | [diff](../target/e2e-results/sandcastle-diff/web-map-tile-service-with-time.png) |
+| web-map-tile-service-with-time | variants | passed | 108093 | yes | 0.36% | 0.0406 | [diff](../target/e2e-results/sandcastle-diff/web-map-tile-service-with-time.png) |
