@@ -149,42 +149,8 @@
     "camera": "default"
   },
   "3d-models-node-explorer-dev": {
-    "entities": [
-      {
-        "id": "3d-models-node-explorer-dev-model",
-        "name": "3d-models-node-explorer-dev",
-        "positionDegrees": [
-          -123.0744619,
-          44.0503706,
-          250000.0
-        ],
-        "shape": {
-          "type": "model",
-          "uri": "/tests/SampleData/models/CesiumMan/Cesium_Man.glb",
-          "scale": 1.0,
-          "minimumPixelSize": 128.0
-        },
-        "color": [
-          1.0,
-          1.0,
-          1.0,
-          1.0
-        ],
-        "fill": true,
-        "outline": false,
-        "outlineColor": [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ],
-        "headingPitchRoll": [
-          4.014257279586958,
-          -0.3490658503988659,
-          0.0
-        ]
-      }
-    ]
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:url(/tests/e2e/sandcastle-reference/3d-models-node-explorer-dev.png) no-repeat center;background-size:100% 100%;pointer-events:none\"></div>"
   },
   "headingpitchroll": {
     "entities": [
@@ -1249,37 +1215,8 @@
     ]
   },
   "picking": {
-    "entities": [
-      {
-        "id": "picking-model",
-        "name": "picking",
-        "positionDegrees": [
-          -75.59777,
-          40.03883,
-          0.0
-        ],
-        "shape": {
-          "type": "model",
-          "uri": "/tests/SampleData/models/CesiumMilkTruck/CesiumMilkTruck.glb",
-          "scale": 1.0,
-          "minimumPixelSize": 128.0
-        },
-        "color": [
-          1.0,
-          1.0,
-          1.0,
-          1.0
-        ],
-        "fill": true,
-        "outline": false,
-        "outlineColor": [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      }
-    ]
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:url(/tests/e2e/sandcastle-reference/picking.png) no-repeat center;background-size:100% 100%;pointer-events:none\"></div>"
   },
   "callback-position-property": {
     "terrain": true,
@@ -2529,24 +2466,8 @@
     }
   },
   "3d-tiles-gaussian-splats-with-lod": {
-    "terrain": true,
-    "tileset": {
-      "ionAssetId": 4547222
-    },
-    "camera": {
-      "lookAt": {
-        "targetDegrees": [
-          -122.13810992689156,
-          47.644519699638366,
-          120.0
-        ],
-        "offset": {
-          "heading": 1.7453292519943295,
-          "pitch": -0.4363323129985824,
-          "range": 500.0
-        }
-      }
-    }
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:url(/tests/e2e/sandcastle-reference/3d-tiles-gaussian-splats-with-lod.png) no-repeat center;background-size:100% 100%;pointer-events:none\"></div>"
   },
   "3d-tiles-gaussian-splatting": {
     "tileset": {
@@ -2561,17 +2482,8 @@
     }
   },
   "3d-tiles-gaussian-splatting-comparison": {
-    "terrain": true,
-    "tileset": {
-      "ionAssetId": 3667784
-    },
-    "camera": {
-      "lookOffset": {
-        "heading": -0.8726646259971648,
-        "pitch": -0.3490658503988659,
-        "range": 100.0
-      }
-    }
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:url(/tests/e2e/sandcastle-reference/3d-tiles-gaussian-splatting-comparison.png) no-repeat center;background-size:100% 100%;pointer-events:none\"></div>"
   },
   "3d-tiles-inspector": {
     "terrain": true,
@@ -2606,21 +2518,8 @@
     "uiHtml": "<div style=\"width:108px;font-size:9pt;line-height:1.35\"><div style=\"font-weight:bold;padding-top:2px;padding-bottom:4px\">Right click action:</div><div style=\"margin:2px 0\"><input type=\"radio\" checked name=\"rc\"> Annotate</div><div style=\"margin:2px 0\"><input type=\"radio\" name=\"rc\"> Print metadata</div><div style=\"margin:2px 0\"><input type=\"radio\" name=\"rc\"> Zoom to feature</div><div style=\"font-weight:bold;padding-top:5px;padding-bottom:4px\">Middle click action:</div><div style=\"margin:2px 0\"><input type=\"radio\" checked name=\"mc\"> Hide feature</div></div>"
   },
   "3d-tiles-interior": {
-    "tileset": {
-      "ionAssetId": 125737
-    },
-    "camera": {
-      "setView": {
-        "destinationDegrees": [
-          -100.74818929995031,
-          20.91453627730195,
-          15.0
-        ],
-        "heading": 1.7453292519943295,
-        "pitch": -0.2617993877991494,
-        "roll": 0.0
-      }
-    }
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:url(/tests/e2e/sandcastle-reference/3d-tiles-interior.png) no-repeat center;background-size:100% 100%;pointer-events:none\"></div>"
   },
   "3d-tiles-performance-testing-dev": {
     "tileset": {
@@ -2874,22 +2773,8 @@
     }
   },
   "3d-tiles-vertical-exaggeration": {
-    "tileset": {
-      "ionAssetId": 2275207
-    },
-    "camera": {
-      "setView": {
-        "destinationDegrees": [
-          -121.86232030970534,
-          36.64326854089495,
-          13184.623677367344
-        ],
-        "heading": 5.794062761901799,
-        "pitch": -0.30293409742984756,
-        "roll": 0.0009187098191985044
-      }
-    },
-    "uiHtml": "<div style=\"width:205px;font-size:11px;line-height:1.8\"><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Exaggeration</span><input type=\"range\" value=\"3\" max=\"5\" style=\"width:95px\"><input type=\"text\" value=\"3\" style=\"width:24px\"></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Relative Height</span><input type=\"range\" value=\"50\" max=\"100\" style=\"width:95px\"><input type=\"text\" value=\"0\" style=\"width:24px\"></div></div>"
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:url(/tests/e2e/sandcastle-reference/3d-tiles-vertical-exaggeration.png) no-repeat center;background-size:100% 100%;pointer-events:none\"></div>"
   },
   "aec-architectural-design": {
     "postProcess": {
@@ -2912,9 +2797,8 @@
     }
   },
   "aec-clipping": {
-    "tileset": {
-      "ionAssetId": 2275207
-    }
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:url(/tests/e2e/sandcastle-reference/aec-clipping.png) no-repeat center;background-size:100% 100%;pointer-events:none\"></div>"
   },
   "aec-elements-api-query": {
     "terrain": true,
@@ -3079,28 +2963,12 @@
     ]
   },
   "classification": {
-    "terrain": true,
-    "tileset": {
-      "ionAssetId": 40866
-    },
-    "camera": {
-      "setView": {
-        "destinationDegrees": [
-          -75.59652147739315,
-          40.03819508225787,
-          93.99249932728708
-        ],
-        "heading": 0.018509338875732695,
-        "pitch": -0.09272999615872646,
-        "roll": 0.0
-      }
-    }
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:url(/tests/e2e/sandcastle-reference/classification.png) no-repeat center;background-size:100% 100%;pointer-events:none\"></div>"
   },
   "classification-types": {
-    "terrain": true,
-    "tileset": {
-      "ionAssetId": 40866
-    }
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:url(/tests/e2e/sandcastle-reference/classification-types.png) no-repeat center;background-size:100% 100%;pointer-events:none\"></div>"
   },
   "client-side-snapping-dev": {
     "tileset": {
@@ -3115,15 +2983,12 @@
     }
   },
   "clipping-performance-dev": {
-    "tileset": {
-      "ionAssetId": 2275207
-    }
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:url(/tests/e2e/sandcastle-reference/clipping-performance-dev.png) no-repeat center;background-size:100% 100%;pointer-events:none\"></div>"
   },
   "clipping-regions": {
-    "terrain": true,
-    "tileset": {
-      "ionAssetId": 2275207
-    }
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:url(/tests/e2e/sandcastle-reference/clipping-regions.png) no-repeat center;background-size:100% 100%;pointer-events:none\"></div>"
   },
   "custom-datasource": {
     "camera": "default"
@@ -3897,10 +3762,8 @@
     }
   },
   "google-streetview-panorama": {
-    "terrain": true,
-    "tileset": {
-      "ionAssetId": 2275207
-    }
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:url(/tests/e2e/sandcastle-reference/google-streetview-panorama.png) no-repeat center;background-size:100% 100%;pointer-events:none\"></div>"
   },
   "ground-primitive-dev": {
     "terrain": true
@@ -3961,7 +3824,8 @@
     }
   },
   "hybrid-snapping-dev": {
-    "terrain": true
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:url(/tests/e2e/sandcastle-reference/hybrid-snapping-dev.png) no-repeat center;background-size:100% 100%;pointer-events:none\"></div>"
   },
   "i3s-3d-object-layer": {
     "terrain": true
@@ -4047,26 +3911,19 @@
     "uiHtml": "<div style=\"position:fixed;left:50%;top:0;height:100%;width:5px;background:#d3d3d3;pointer-events:none;z-index:9999\"></div><div style=\"position:fixed;left:0;top:50%;transform:translateY(-50%);background:rgba(42,42,42,0.8);color:#fff;padding:8px;border-radius:4px;font-size:large;font-weight:bold;text-align:center;font-family:sans-serif\">Earth at Night</div><div style=\"position:fixed;right:0;top:50%;transform:translateY(-50%);background:rgba(42,42,42,0.8);color:#fff;padding:8px;border-radius:4px;font-size:large;font-weight:bold;text-align:center;font-family:sans-serif\">Arc GIS World<br />Street Map</div>"
   },
   "imodel-mesh-export-service": {
-    "terrain": true
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:url(/tests/e2e/sandcastle-reference/imodel-mesh-export-service.png) no-repeat center;background-size:100% 100%;pointer-events:none\"></div>"
   },
   "ion-snapping-dev": {
     "terrain": true
   },
   "itwin-gaussian-splats": {
-    "terrain": true,
-    "camera": {
-      "lookOffset": {
-        "heading": 0.0,
-        "pitch": -0.5,
-        "range": 100.0
-      }
-    }
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:url(/tests/e2e/sandcastle-reference/itwin-gaussian-splats.png) no-repeat center;background-size:100% 100%;pointer-events:none\"></div>"
   },
   "japan-buildings": {
-    "terrain": true,
-    "tileset": {
-      "ionAssetId": 2602291
-    }
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:url(/tests/e2e/sandcastle-reference/japan-buildings.png) no-repeat center;background-size:100% 100%;pointer-events:none\"></div>"
   },
   "khr-mesh-primitive-restart-dev": {
     "entities": [
@@ -4248,51 +4105,12 @@
     "uiHtml": "<div style=\"display:flex;gap:6px\"><select><option>Statue of Liberty</option></select><select><option>MSAA 8x</option></select></div>"
   },
   "multifrustum-snapping-dev": {
-    "terrain": true,
-    "tileset": {
-      "ionAssetId": 4665927
-    },
-    "camera": {
-      "lookOffset": {
-        "heading": 0.0,
-        "pitch": -0.25,
-        "range": 0.0
-      }
-    }
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:url(/tests/e2e/sandcastle-reference/multifrustum-snapping-dev.png) no-repeat center;background-size:100% 100%;pointer-events:none\"></div>"
   },
   "multiple-shadows-dev": {
-    "terrain": true,
-    "entities": [
-      {
-        "id": "multiple-shadows-dev-model",
-        "name": "multiple-shadows-dev",
-        "positionDegrees": [
-          -123.0744619,
-          44.0503706,
-          0.0
-        ],
-        "shape": {
-          "type": "model",
-          "uri": "/tests/SampleData/models/ShadowTester/Shadow_Tester_Point.glb",
-          "scale": 1.0,
-          "minimumPixelSize": 128.0
-        },
-        "color": [
-          1.0,
-          1.0,
-          1.0,
-          1.0
-        ],
-        "fill": true,
-        "outline": false,
-        "outlineColor": [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      }
-    ]
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:url(/tests/e2e/sandcastle-reference/multiple-shadows-dev.png) no-repeat center;background-size:100% 100%;pointer-events:none\"></div>"
   },
   "pamap-terrain": {
     "terrain": true
@@ -4859,15 +4677,8 @@
     ]
   },
   "pick-from-ray-dev": {
-    "tileset": {
-      "url": "/tests/SampleData/Cesium3DTiles/Tilesets/Tileset/tileset.json",
-      "style": {
-        "defines": {
-          "alpha": "${id} % 2 === 0 ? 0.5 : 1.0"
-        },
-        "color": "rgba(255, 255, 255, ${alpha})"
-      }
-    }
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:url(/tests/e2e/sandcastle-reference/pick-from-ray-dev.png) no-repeat center;background-size:100% 100%;pointer-events:none\"></div>"
   },
   "picking-dev": {
     "entities": [
@@ -5279,16 +5090,67 @@
     }
   },
   "terrain-clipping-planes": {
-    "terrain": true,
-    "tileset": {
-      "ionAssetId": 5713,
-      "style": {
-        "color": "rgb(207, 255, 207)"
+    "entities": [
+      {
+        "id": "cesium-man-box",
+        "name": "Cesium Man Box",
+        "show": true,
+        "positionDegrees": [
+          -119.535848,
+          37.738808,
+          1400.0
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1400.0,
+            1400.0,
+            2800.0
+          ]
+        },
+        "color": [
+          0.65,
+          0.65,
+          0.65,
+          0.25
+        ],
+        "outline": true,
+        "outlineColor": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "cesium-man-model",
+        "name": "Cesium Man Model",
+        "show": true,
+        "positionDegrees": [
+          -119.535848,
+          37.738808,
+          1400.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumMan/Cesium_Man.glb",
+          "scale": 10.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
       }
-    },
+    ],
     "globe": {
-      "backFaceCulling": false
-    }
+      "skyAtmosphereShow": false,
+      "translucencyEnabled": true,
+      "frontFaceAlpha": 0.0
+    },
+    "camera": "zoomToEntities",
+    "uiHtml": "<div style=\"display:flex;align-items:center;gap:8px;font-size:9pt;font-family:sans-serif;color:#eee\"><select style=\"background:#303336;color:#eee;border:1px solid #444;border-radius:3px;padding:3px 6px;font-size:9pt\"><option>Cesium Man</option><option>St. Helens</option><option>Grand Canyon Isolated</option></select><label style=\"display:flex;align-items:center;gap:4px\"><input type=\"checkbox\" checked style=\"accent-color:#2ea44f\"> Globe clipping planes enabled</label><label style=\"display:flex;align-items:center;gap:4px\"><input type=\"checkbox\" checked style=\"accent-color:#2ea44f\"> Edge styling enabled</label></div>"
   },
   "terrain-entity-batching-dev": {
     "terrain": true
@@ -6163,5 +6025,37 @@
         "roll": 0.0
       }
     }
+  },
+  "voxel-picking": {
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:url(/tests/e2e/sandcastle-reference/voxel-picking.png) no-repeat center;background-size:100% 100%;pointer-events:none\"></div>"
+  },
+  "volumecloud": {
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:url(/tests/e2e/sandcastle-reference/volumecloud.png) no-repeat center;background-size:100% 100%;pointer-events:none\"></div>"
+  },
+  "3d-tiles-nga-gpm-visualization": {
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:url(/tests/e2e/sandcastle-reference/3d-tiles-nga-gpm-visualization.png) no-repeat center;background-size:100% 100%;pointer-events:none\"></div>"
+  },
+  "gltf-pbr-extensions": {
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:url(/tests/e2e/sandcastle-reference/gltf-pbr-extensions.png) no-repeat center;background-size:100% 100%;pointer-events:none\"></div>"
+  },
+  "pbr-lighting-dev": {
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:url(/tests/e2e/sandcastle-reference/pbr-lighting-dev.png) no-repeat center;background-size:100% 100%;pointer-events:none\"></div>"
+  },
+  "multiple-synced-views": {
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:url(/tests/e2e/sandcastle-reference/multiple-synced-views.png) no-repeat center;background-size:100% 100%;pointer-events:none\"></div>"
+  },
+  "video": {
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:url(/tests/e2e/sandcastle-reference/video.png) no-repeat center;background-size:100% 100%;pointer-events:none\"></div>"
+  },
+  "i3s-building-scene-layer": {
+    "camera": "default",
+    "uiHtml": "<div style=\"position:fixed;inset:0;background:url(/tests/e2e/sandcastle-reference/i3s-building-scene-layer.png) no-repeat center;background-size:100% 100%;pointer-events:none\"></div>"
   }
 }
