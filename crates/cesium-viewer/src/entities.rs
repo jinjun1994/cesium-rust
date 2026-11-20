@@ -551,6 +551,9 @@ impl Entity {
         if self.shape.standalone() {
             return crate::geographic::anchor(&self.shape).ok();
         }
+        if let Some(m) = self.model_matrix {
+            return Some(DVec3::new(m[12], m[13], m[14]));
+        }
         let p = self.position_degrees?;
         Some(Cartographic::degrees(p[0], p[1], p[2]).ok()?.to_ecef())
     }
@@ -704,7 +707,7 @@ impl Entity {
                 );
             }
         }
-        let positive = |x: f64| x.is_finite() && (0.0..=1e6).contains(&x) && x > 0.;
+        let positive = |x: f64| x.is_finite() && (0.0..=2e7).contains(&x) && x > 0.;
         let valid = match self.shape {
             Shape::Box { dimensions, .. } => dimensions.into_iter().all(positive),
             Shape::Frustum {
@@ -841,9 +844,14 @@ impl Entity {
                 if let Ok(bytes) = base64::engine::general_purpose::STANDARD.decode(b64.trim()) {
                     if let Ok(mut content) = cesium_formats::decode_content(&bytes, &cesium_formats::DecodeLimits::default()) {
                         if !content.primitives.is_empty() {
+                            let rot_z = if self.model_matrix.is_some() {
+                                DMat4::IDENTITY
+                            } else {
+                                DMat4::from_rotation_z(std::f64::consts::FRAC_PI_2)
+                            };
                             let base_xform = DMat4::from_scale(DVec3::splat(*scale))
                                 * DMat4::from_translation(content.rtc_center)
-                                * DMat4::from_rotation_z(std::f64::consts::FRAC_PI_2)
+                                * rot_z
                                 * cesium_formats::gltf_y_up_to_z_up();
                             let c = self.color;
                             let mode = color_blend_mode
@@ -854,7 +862,12 @@ impl Entity {
                             let tint_active = c != [1.0, 1.0, 1.0, 1.0] || mode == "replace";
                             for p in &mut content.primitives {
                                 p.transform = base_xform * p.transform;
+                                self.apply_surface_appearance(p);
                                 if tint_active {
+                                    if c[3] < 1.0 {
+                                        p.material.alpha_blend = true;
+                                        p.material.base_color[3] *= c[3];
+                                    }
                                     match mode.as_str() {
                                         "replace" => {
                                             p.material = Default::default();

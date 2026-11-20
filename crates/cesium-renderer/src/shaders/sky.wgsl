@@ -15,6 +15,9 @@ struct GlobalUniform {
     globe_imagery_adj2: vec4<f32>,
     shadow_matrix: mat4x4<f32>,
     shadow_params: vec4<f32>,
+    clipping_params: vec4<f32>,
+    clipping_edge_style: vec4<f32>,
+    clipping_planes: array<vec4<f32>, 32>,
 };
 @group(0) @binding(0) var<uniform> global: GlobalUniform;
 
@@ -45,12 +48,14 @@ struct SkyOut {
     var sky = vec3<f32>(0.0);
     if alt_fade > 0.001 && global.viewport_exposure.w >= 0.0 {
         let elev = clamp(dot(ray, zenith), -0.2, 1.0);
-        let horizon_t = pow(clamp(1.0 - max(elev, 0.0) * 1.45, 0.0, 1.0), 2.2);
-        let zenith_col = vec3<f32>(0.16, 0.56, 0.92);
-        let horizon_col = vec3<f32>(0.45, 0.82, 0.96);
-        let sun_glow = pow(max(dot(ray, sun_dir), 0.0), 20.0) * vec3<f32>(0.16, 0.14, 0.10);
-        let above_horizon = smoothstep(-0.08, 0.02, dot(ray, zenith));
-        sky += (mix(zenith_col, horizon_col, horizon_t) + sun_glow) * alt_fade * above_horizon;
+        let horizon_t = pow(clamp(1.0 - max(elev, 0.0) * 1.2, 0.0, 1.0), 1.8);
+        let zenith_col = vec3<f32>(0.42, 0.63, 0.86);
+        let horizon_col = vec3<f32>(0.48, 0.70, 0.92);
+        let sun_glow = pow(max(dot(ray, sun_dir), 0.0), 40.0) * vec3<f32>(0.04, 0.03, 0.02);
+        let haze_col = vec3<f32>(0.282, 0.329, 0.369);
+        let sky_above = mix(zenith_col, horizon_col, horizon_t) + sun_glow;
+        let ground_blend = smoothstep(-0.05, -0.25, dot(ray, zenith));
+        sky += mix(sky_above, haze_col, ground_blend) * alt_fade;
     }
 
     let space_fade = smoothstep(40000.0, 280000.0, alt);

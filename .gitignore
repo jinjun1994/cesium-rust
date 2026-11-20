@@ -19,6 +19,10 @@ pnpm-debug.log*
 
 # Test output / temporary images
 *.ppm
+/*.png
+/tests/e2e/temp_*.png
+/target/e2e-results/tmp/
+/test-results/
 /tests/e2e/sandcastle-reference/*.png
 /tests/e2e/sandcastle-compare.spec.cjs-snapshots/
 

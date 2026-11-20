@@ -34,7 +34,7 @@ module.exports = defineConfig({
     command: 'python3 scripts/start-test-ui.py --port 18766 --no-browser',
     cwd: path.resolve(__dirname, '../..'),
     url: 'http://127.0.0.1:18766/',
-    reuseExistingServer: false,
+    reuseExistingServer: true,
     timeout: 30000,
   },
 });

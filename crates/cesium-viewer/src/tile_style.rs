@@ -40,8 +40,17 @@ impl TileStyle {
     }
 
     pub fn evaluate_feature(&self, feature_id: u32, metadata: &Value) -> (bool, Option<[f32; 4]>) {
+        self.evaluate_feature_with_hierarchy(feature_id, metadata, None)
+    }
+
+    pub fn evaluate_feature_with_hierarchy(
+        &self,
+        feature_id: u32,
+        metadata: &Value,
+        bth: Option<&cesium_renderer::batch_table_hierarchy::BatchTableHierarchy>,
+    ) -> (bool, Option<[f32; 4]>) {
         let visible = match &self.show {
-            Some(expr) => match eval_style_expr(expr, feature_id as usize, metadata) {
+            Some(expr) => match eval_style_expr(expr, feature_id as usize, metadata, bth) {
                 EvalVal::Bool(b) => b,
                 EvalVal::Num(n) => n != 0.0,
                 _ => true,
@@ -49,7 +58,7 @@ impl TileStyle {
             None => true,
         };
         let color = match &self.color {
-            Some(expr) => match eval_style_expr(expr, feature_id as usize, metadata) {
+            Some(expr) => match eval_style_expr(expr, feature_id as usize, metadata, bth) {
                 EvalVal::Color(c) => Some(c),
                 _ => None,
             },
@@ -84,14 +93,19 @@ fn parse_style_expr(value: &Value) -> Result<StyleExpr, String> {
     }
 }
 
-fn eval_style_expr(expr: &StyleExpr, feature_id: usize, metadata: &Value) -> EvalVal {
+fn eval_style_expr(
+    expr: &StyleExpr,
+    feature_id: usize,
+    metadata: &Value,
+    bth: Option<&cesium_renderer::batch_table_hierarchy::BatchTableHierarchy>,
+) -> EvalVal {
     match expr {
         StyleExpr::Bool(b) => EvalVal::Bool(*b),
-        StyleExpr::Constant(s) => eval_expr(s, feature_id, metadata),
+        StyleExpr::Constant(s) => eval_expr(s, feature_id, metadata, bth),
         StyleExpr::Conditions(conds) => {
             for (cond, res) in conds {
-                if as_bool(&eval_expr(cond, feature_id, metadata)) {
-                    return eval_expr(res, feature_id, metadata);
+                if as_bool(&eval_expr(cond, feature_id, metadata, bth)) {
+                    return eval_expr(res, feature_id, metadata, bth);
                 }
             }
             EvalVal::Null
@@ -118,7 +132,12 @@ fn as_num(v: &EvalVal) -> Option<f64> {
     }
 }
 
-fn eval_expr(raw: &str, feature_id: usize, metadata: &Value) -> EvalVal {
+fn eval_expr(
+    raw: &str,
+    feature_id: usize,
+    metadata: &Value,
+    bth: Option<&cesium_renderer::batch_table_hierarchy::BatchTableHierarchy>,
+) -> EvalVal {
     let s = raw.trim();
     if s.is_empty() || s == "null" || s == "undefined" {
         return EvalVal::Null;
@@ -131,92 +150,114 @@ fn eval_expr(raw: &str, feature_id: usize, metadata: &Value) -> EvalVal {
     }
     if let Some((cond, rest)) = split_top_level(s, "?") {
         if let Some((when_true, when_false)) = split_top_level(rest, ":") {
-            return if as_bool(&eval_expr(cond, feature_id, metadata)) {
-                eval_expr(when_true, feature_id, metadata)
+            return if as_bool(&eval_expr(cond, feature_id, metadata, bth)) {
+                eval_expr(when_true, feature_id, metadata, bth)
             } else {
-                eval_expr(when_false, feature_id, metadata)
+                eval_expr(when_false, feature_id, metadata, bth)
             };
         }
     }
     if let Some((lhs, rhs)) = split_top_level(s, "||") {
         return EvalVal::Bool(
-            as_bool(&eval_expr(lhs, feature_id, metadata))
-                || as_bool(&eval_expr(rhs, feature_id, metadata)),
+            as_bool(&eval_expr(lhs, feature_id, metadata, bth))
+                || as_bool(&eval_expr(rhs, feature_id, metadata, bth)),
         );
     }
     if let Some((lhs, rhs)) = split_top_level(s, "&&") {
         return EvalVal::Bool(
-            as_bool(&eval_expr(lhs, feature_id, metadata))
-                && as_bool(&eval_expr(rhs, feature_id, metadata)),
+            as_bool(&eval_expr(lhs, feature_id, metadata, bth))
+                && as_bool(&eval_expr(rhs, feature_id, metadata, bth)),
         );
     }
     for op in ["===", "!==", "==", "!=", ">=", "<=", ">", "<"] {
         if let Some((lhs, rhs)) = split_top_level(s, op) {
-            let l = eval_expr(lhs, feature_id, metadata);
-            let r = eval_expr(rhs, feature_id, metadata);
+            let l = eval_expr(lhs, feature_id, metadata, bth);
+            let r = eval_expr(rhs, feature_id, metadata, bth);
             return EvalVal::Bool(compare_vals(op, &l, &r));
         }
     }
     if let Some(rest) = s.strip_prefix('!') {
         if !rest.starts_with('=') {
-            return EvalVal::Bool(!as_bool(&eval_expr(rest, feature_id, metadata)));
+            return EvalVal::Bool(!as_bool(&eval_expr(rest, feature_id, metadata, bth)));
         }
     }
     if s.starts_with('(') && s.ends_with(')') && matching_outer_parens(s) {
-        return eval_expr(&s[1..s.len() - 1], feature_id, metadata);
+        return eval_expr(&s[1..s.len() - 1], feature_id, metadata, bth);
     }
     if (s.starts_with('\'') && s.ends_with('\'')) || (s.starts_with('"') && s.ends_with('"')) {
         return EvalVal::Str(s[1..s.len() - 1].to_string());
     }
     if let Some(inner) = s.strip_prefix("${").and_then(|v| v.strip_suffix('}')) {
         let prop = normalize_feature_prop(inner.trim());
-        return lookup_property(prop, feature_id, metadata);
+        return lookup_property(prop, feature_id, metadata, bth);
     }
     if let Ok(n) = s.parse::<f64>() {
         return EvalVal::Num(n);
     }
     if let Some((name, args_str)) = parse_call(s) {
         let args = split_args(args_str);
-        return eval_call(name, &args, feature_id, metadata);
+        return eval_call(name, &args, feature_id, metadata, bth);
     }
     EvalVal::Null
 }
 
-fn eval_call(name: &str, args: &[&str], feature_id: usize, metadata: &Value) -> EvalVal {
+fn eval_call(
+    name: &str,
+    args: &[&str],
+    feature_id: usize,
+    metadata: &Value,
+    bth: Option<&cesium_renderer::batch_table_hierarchy::BatchTableHierarchy>,
+) -> EvalVal {
     match name {
         "isExactClass" => {
             let target = args
                 .first()
-                .map(|a| eval_expr(a, feature_id, metadata))
+                .map(|a| eval_expr(a, feature_id, metadata, bth))
                 .and_then(|v| match v {
                     EvalVal::Str(s) => Some(s),
                     _ => None,
                 });
-            let actual = hierarchy_exact_class(feature_id, metadata);
+            let actual = if let Some(hierarchy) = bth {
+                hierarchy.get_class_name(feature_id).map(|s| s.to_string())
+            } else {
+                hierarchy_exact_class(feature_id, metadata)
+            };
             EvalVal::Bool(target.is_some() && target.as_deref() == actual.as_deref())
         }
         "isClass" => {
             let target = args
                 .first()
-                .map(|a| eval_expr(a, feature_id, metadata))
+                .map(|a| eval_expr(a, feature_id, metadata, bth))
                 .and_then(|v| match v {
                     EvalVal::Str(s) => Some(s),
                     _ => None,
                 });
-            EvalVal::Bool(
+            let ok = if let Some(hierarchy) = bth {
                 target
                     .as_deref()
-                    .is_some_and(|t| hierarchy_is_class(feature_id, t, metadata)),
-            )
+                    .is_some_and(|t| hierarchy.is_class(feature_id, t))
+            } else {
+                target
+                    .as_deref()
+                    .is_some_and(|t| hierarchy_is_class(feature_id, t, metadata))
+            };
+            EvalVal::Bool(ok)
         }
-        "getExactClassName" => match hierarchy_exact_class(feature_id, metadata) {
-            Some(name) => EvalVal::Str(name),
-            None => EvalVal::Null,
-        },
+        "getExactClassName" => {
+            let actual = if let Some(hierarchy) = bth {
+                hierarchy.get_class_name(feature_id).map(|s| s.to_string())
+            } else {
+                hierarchy_exact_class(feature_id, metadata)
+            };
+            match actual {
+                Some(name) => EvalVal::Str(name),
+                None => EvalVal::Null,
+            }
+        }
         "color" => {
             let spec = args
                 .first()
-                .map(|a| eval_expr(a, feature_id, metadata))
+                .map(|a| eval_expr(a, feature_id, metadata, bth))
                 .and_then(|v| match v {
                     EvalVal::Str(s) => Some(s),
                     _ => None,
@@ -224,7 +265,7 @@ fn eval_call(name: &str, args: &[&str], feature_id: usize, metadata: &Value) -> 
                 .unwrap_or_else(|| "white".to_string());
             let mut rgba = parse_css_color(&spec).unwrap_or([1.0, 1.0, 1.0, 1.0]);
             if let Some(alpha_arg) = args.get(1) {
-                if let Some(a) = as_num(&eval_expr(alpha_arg, feature_id, metadata)) {
+                if let Some(a) = as_num(&eval_expr(alpha_arg, feature_id, metadata, bth)) {
                     rgba[3] = a.clamp(0.0, 1.0) as f32;
                 }
             }
@@ -233,22 +274,22 @@ fn eval_call(name: &str, args: &[&str], feature_id: usize, metadata: &Value) -> 
         "rgb" | "rgba" => {
             let r = args
                 .first()
-                .and_then(|a| as_num(&eval_expr(a, feature_id, metadata)))
+                .and_then(|a| as_num(&eval_expr(a, feature_id, metadata, bth)))
                 .unwrap_or(255.0) as f32
                 / 255.0;
             let g = args
                 .get(1)
-                .and_then(|a| as_num(&eval_expr(a, feature_id, metadata)))
+                .and_then(|a| as_num(&eval_expr(a, feature_id, metadata, bth)))
                 .unwrap_or(255.0) as f32
                 / 255.0;
             let b = args
                 .get(2)
-                .and_then(|a| as_num(&eval_expr(a, feature_id, metadata)))
+                .and_then(|a| as_num(&eval_expr(a, feature_id, metadata, bth)))
                 .unwrap_or(255.0) as f32
                 / 255.0;
             let a = args
                 .get(3)
-                .and_then(|a| as_num(&eval_expr(a, feature_id, metadata)))
+                .and_then(|a| as_num(&eval_expr(a, feature_id, metadata, bth)))
                 .unwrap_or(1.0) as f32;
             EvalVal::Color([
                 srgb_to_linear(r.clamp(0.0, 1.0)),
@@ -260,29 +301,29 @@ fn eval_call(name: &str, args: &[&str], feature_id: usize, metadata: &Value) -> 
         "vec4" => {
             let x = args
                 .first()
-                .and_then(|a| as_num(&eval_expr(a, feature_id, metadata)))
+                .and_then(|a| as_num(&eval_expr(a, feature_id, metadata, bth)))
                 .unwrap_or(1.0) as f32;
             let y = args
                 .get(1)
-                .and_then(|a| as_num(&eval_expr(a, feature_id, metadata)))
+                .and_then(|a| as_num(&eval_expr(a, feature_id, metadata, bth)))
                 .unwrap_or(1.0) as f32;
             let z = args
                 .get(2)
-                .and_then(|a| as_num(&eval_expr(a, feature_id, metadata)))
+                .and_then(|a| as_num(&eval_expr(a, feature_id, metadata, bth)))
                 .unwrap_or(1.0) as f32;
             let w = args
                 .get(3)
-                .and_then(|a| as_num(&eval_expr(a, feature_id, metadata)))
+                .and_then(|a| as_num(&eval_expr(a, feature_id, metadata, bth)))
                 .unwrap_or(1.0) as f32;
             EvalVal::Color([x, y, z, w])
         }
         "Number" => args
             .first()
-            .and_then(|a| as_num(&eval_expr(a, feature_id, metadata)))
+            .and_then(|a| as_num(&eval_expr(a, feature_id, metadata, bth)))
             .map_or(EvalVal::Null, EvalVal::Num),
         "Boolean" => args
             .first()
-            .map(|a| EvalVal::Bool(as_bool(&eval_expr(a, feature_id, metadata))))
+            .map(|a| EvalVal::Bool(as_bool(&eval_expr(a, feature_id, metadata, bth))))
             .unwrap_or(EvalVal::Bool(false)),
         _ => EvalVal::Null,
     }
@@ -290,14 +331,28 @@ fn eval_call(name: &str, args: &[&str], feature_id: usize, metadata: &Value) -> 
 
 fn compare_vals(op: &str, l: &EvalVal, r: &EvalVal) -> bool {
     match op {
-        "===" | "==" => match (l, r) {
+        "===" => match (l, r) {
             (EvalVal::Null, EvalVal::Null) => true,
             (EvalVal::Bool(a), EvalVal::Bool(b)) => a == b,
             (EvalVal::Num(a), EvalVal::Num(b)) => a == b,
             (EvalVal::Str(a), EvalVal::Str(b)) => a == b,
-            _ => false,
+            _ => match (as_num(l), as_num(r)) {
+                (Some(a), Some(b)) => a == b,
+                _ => false,
+            },
         },
-        "!==" | "!=" => !compare_vals("===", l, r),
+        "==" => match (l, r) {
+            (EvalVal::Null, EvalVal::Null) => true,
+            (EvalVal::Bool(a), EvalVal::Bool(b)) => a == b,
+            (EvalVal::Num(a), EvalVal::Num(b)) => a == b,
+            (EvalVal::Str(a), EvalVal::Str(b)) => a == b,
+            _ => match (as_num(l), as_num(r)) {
+                (Some(a), Some(b)) => a == b,
+                _ => false,
+            },
+        },
+        "!==" => !compare_vals("===", l, r),
+        "!=" => !compare_vals("==", l, r),
         ">=" => match (as_num(l), as_num(r)) {
             (Some(a), Some(b)) => a >= b,
             _ => false,
@@ -345,69 +400,43 @@ fn json_to_eval(v: &Value) -> EvalVal {
     }
 }
 
-fn lookup_property(name: &str, feature_id: usize, metadata: &Value) -> EvalVal {
+fn lookup_property(
+    name: &str,
+    feature_id: usize,
+    metadata: &Value,
+    bth: Option<&cesium_renderer::batch_table_hierarchy::BatchTableHierarchy>,
+) -> EvalVal {
     if let Some(val) = metadata.get(name).and_then(|v| v.get(feature_id)) {
         return json_to_eval(val);
     }
-    if let Some(bth) = metadata
+    if let Some(hierarchy) = bth {
+        if let Some(val) = hierarchy.get_property(feature_id, name) {
+            return json_to_eval(&val);
+        }
+    } else if let Some(bth_json) = metadata
         .get("extensions")
         .and_then(|e| e.get("3DTILES_batch_table_hierarchy"))
     {
-        let mut cur = Some(feature_id);
-        let mut hops = 0;
-        while let Some(id) = cur {
-            if hops > 32 {
-                break;
+        if let Ok(hierarchy) =
+            cesium_renderer::batch_table_hierarchy::BatchTableHierarchy::new(Some(bth_json), None)
+        {
+            if let Some(val) = hierarchy.get_property(feature_id, name) {
+                return json_to_eval(&val);
             }
-            hops += 1;
-            if let Some((cls_idx, inst_idx)) = hierarchy_class_instance(bth, id) {
-                if let Some(val) = bth
-                    .get("classes")
-                    .and_then(|c| c.get(cls_idx))
-                    .and_then(|c| c.get("instances"))
-                    .and_then(|i| i.get(name))
-                    .and_then(|arr| arr.get(inst_idx))
-                {
-                    return json_to_eval(val);
-                }
-            }
-            cur = hierarchy_parent(bth, id);
         }
     }
     EvalVal::Null
 }
 
-fn hierarchy_class_instance(bth: &Value, id: usize) -> Option<(usize, usize)> {
-    let classes = bth.get("classes")?.as_array()?;
-    let class_ids = bth.get("classIds")?.as_array()?;
-    let cls_idx = class_ids.get(id)?.as_u64()? as usize;
-    let _ = classes.get(cls_idx)?;
-    let inst_idx = class_ids[..id]
-        .iter()
-        .filter(|v| v.as_u64() == Some(cls_idx as u64))
-        .count();
-    Some((cls_idx, inst_idx))
-}
 
-fn hierarchy_parent(bth: &Value, id: usize) -> Option<usize> {
-    let pid = bth.get("parentIds")?.get(id)?.as_u64()? as usize;
-    if pid == id || pid >= bth.get("instancesLength")?.as_u64()? as usize {
-        None
-    } else {
-        Some(pid)
-    }
-}
 
 fn hierarchy_exact_class(feature_id: usize, metadata: &Value) -> Option<String> {
     let bth = metadata
         .get("extensions")?
         .get("3DTILES_batch_table_hierarchy")?;
-    let cls_idx = bth.get("classIds")?.get(feature_id)?.as_u64()? as usize;
-    bth.get("classes")?
-        .get(cls_idx)?
-        .get("name")?
-        .as_str()
-        .map(ToString::to_string)
+    let hierarchy =
+        cesium_renderer::batch_table_hierarchy::BatchTableHierarchy::new(Some(bth), None).ok()?;
+    hierarchy.get_class_name(feature_id).map(|s| s.to_string())
 }
 
 fn hierarchy_is_class(feature_id: usize, target: &str, metadata: &Value) -> bool {
@@ -417,29 +446,10 @@ fn hierarchy_is_class(feature_id: usize, target: &str, metadata: &Value) -> bool
     else {
         return false;
     };
-    let mut cur = Some(feature_id);
-    let mut hops = 0;
-    while let Some(id) = cur {
-        if hops > 32 {
-            break;
-        }
-        hops += 1;
-        if let Some(cls_idx) = bth
-            .get("classIds")
-            .and_then(|a| a.get(id))
-            .and_then(|v| v.as_u64())
-        {
-            if bth
-                .get("classes")
-                .and_then(|c| c.get(cls_idx as usize))
-                .and_then(|c| c.get("name"))
-                .and_then(|n| n.as_str())
-                == Some(target)
-            {
-                return true;
-            }
-        }
-        cur = hierarchy_parent(bth, id);
+    if let Ok(hierarchy) =
+        cesium_renderer::batch_table_hierarchy::BatchTableHierarchy::new(Some(bth), None)
+    {
+        return hierarchy.is_class(feature_id, target);
     }
     false
 }
@@ -748,5 +758,31 @@ mod tests {
         assert_eq!(style.evaluate_feature(0, &meta).1, parse_css_color("#aabbcc"));
         assert_eq!(style.evaluate_feature(1, &meta).1, parse_css_color("tan"));
         assert_eq!(style.evaluate_feature(2, &meta).1, parse_css_color("#ffffff"));
+    }
+
+    #[test]
+    fn evaluates_vector_3d_tiles_style() {
+        let meta = json!({
+            "cnstrct_yr": [1970, 1994, 0, Value::Null]
+        });
+        let style = TileStyle::from_json(&json!({
+            "color": {
+                "conditions": [
+                    ["Number(${cnstrct_yr}) === 0 || ${cnstrct_yr} === null", "color('grey', 0.6)"],
+                    ["Number(${cnstrct_yr}) < 1900", "color('#4b0082', 0.8)"],
+                    ["Number(${cnstrct_yr}) < 1940", "color('#0000cd', 0.8)"],
+                    ["Number(${cnstrct_yr}) < 1970", "color('#008080', 0.8)"],
+                    ["Number(${cnstrct_yr}) < 1990", "color('#228b22', 0.8)"],
+                    ["Number(${cnstrct_yr}) < 2000", "color('#ffd700', 0.8)"],
+                    ["Number(${cnstrct_yr}) < 2010", "color('#ff8c00', 0.8)"],
+                    ["true", "color('#ff3300', 0.8)"]
+                ]
+            }
+        })).unwrap();
+        let (_v0, c0) = style.evaluate_feature(0, &meta);
+        println!("Feature 0 (1970): {:?}", c0);
+        let (_v2, c2) = style.evaluate_feature(2, &meta);
+        println!("Feature 2 (0): {:?}", c2);
+        assert_eq!(c0, Some([0.015996292, 0.2581829, 0.015996292, 0.8]));
     }
 }

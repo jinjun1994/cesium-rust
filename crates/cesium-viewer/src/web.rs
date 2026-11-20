@@ -527,6 +527,23 @@ impl WebViewer {
         r.renderer.render_dirty = true;
         Ok(())
     }
+    #[wasm_bindgen(js_name=setClippingPlanes)]
+    pub fn set_clipping_planes(&mut self, config_json: Option<String>) -> Result<(), JsValue> {
+        let r = self
+            .running
+            .as_mut()
+            .ok_or_else(|| js("viewer destroyed"))?;
+        let config = match config_json.as_deref() {
+            Some(text) if !text.trim().is_empty() => {
+                Some(serde_json::from_str::<cesium_renderer::ClippingPlanesConfig>(text)
+                    .map_err(|e| js(&format!("invalid clipping config: {e}")))?)
+            }
+            _ => None,
+        };
+        r.renderer.clipping_planes = config;
+        r.renderer.render_dirty = true;
+        Ok(())
+    }
     #[wasm_bindgen(js_name=setParticleSystems)]
     pub fn set_particle_systems(&mut self, specs_json: Option<String>) -> Result<(), JsValue> {
         let r = self
@@ -862,13 +879,17 @@ impl WebViewer {
             .ok_or_else(|| js("viewer destroyed"))?;
         r.scene.select(r.renderer.width, r.renderer.height);
         if bytes.iter().find(|v| !v.is_ascii_whitespace()) == Some(&b'{') {
-            return r
-                .scene
-                .tileset
-                .as_mut()
-                .ok_or_else(|| js("no tileset"))?
-                .attach_external(id as usize, bytes, &limits())
-                .map_err(js);
+            if let Ok(val) = serde_json::from_slice::<serde_json::Value>(bytes) {
+                if val.get("root").is_some() || val.get("geometricError").is_some() {
+                    return r
+                        .scene
+                        .tileset
+                        .as_mut()
+                        .ok_or_else(|| js("no tileset"))?
+                        .attach_external(id as usize, bytes, &limits())
+                        .map_err(js);
+                }
+            }
         }
         if bytes.starts_with(b"pnts") {
             let cloud = cesium_formats::decode_point_cloud(bytes, &limits()).map_err(js)?;

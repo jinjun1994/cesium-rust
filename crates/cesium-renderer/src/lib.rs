@@ -394,8 +394,8 @@ pub mod resource_cache_statistics;
 pub mod resource_loader;
 
 use cesium_formats::Primitive as FormatPrimitive;
-use cesium_math::{linear_part, relative_model_view, Camera as MathCamera};
-use glam::{DMat4, DVec3};
+use cesium_math::{linear_part, relative_model_view, Camera as MathCamera, Cartesian3, Ellipsoid, FixedFrameTransforms};
+use glam::{DMat3, DMat4, DVec3, EulerRot};
 use std::num::NonZeroU64;
 use std::sync::mpsc;
 use thiserror::Error;
@@ -1255,6 +1255,8 @@ enum UploadMode {
     Points,
     Globe,
     Imagery,
+    Tileset,
+    TilesetPoints,
 }
 
 /// Point diameter and optional geometric-error attenuation, in framebuffer pixels.
@@ -1395,9 +1397,37 @@ struct PostUniform {
     fog_color: [f32; 4],
 }
 
-#[derive(Clone, Copy, Debug, serde::Deserialize)]
+fn default_edge_color() -> [f32; 4] {
+    [1.0, 1.0, 1.0, 1.0]
+}
+
+#[derive(Clone, Debug, Default, serde::Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct ClippingPlanesConfig {
+    #[serde(default)]
+    pub planes: Vec<[f64; 4]>,
+    #[serde(default)]
+    pub union: bool,
+    #[serde(default)]
+    pub union_clipping_regions: Option<bool>,
+    #[serde(default)]
+    pub edge_width: f32,
+    #[serde(default = "default_edge_color")]
+    pub edge_color: [f32; 4],
+    #[serde(default)]
+    pub target: Option<String>,
+    #[serde(default)]
+    pub model_matrix_degrees: Option<[f64; 3]>,
+    #[serde(default)]
+    pub heading_pitch_roll: Option<[f64; 3]>,
+    #[serde(default)]
+    pub polygon_degrees: Option<Vec<[f64; 2]>>,
+}
+
+#[derive(Clone, Debug, serde::Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct GlobeRenderConfig {
+    pub show: bool,
     pub cartographic_limit_rect: Option<[f32; 4]>,
     pub back_face_culling: bool,
     pub sky_atmosphere_show: bool,
@@ -1413,11 +1443,18 @@ pub struct GlobeRenderConfig {
     pub contour_spacing: f32,
     #[serde(default)]
     pub shadows: bool,
+    #[serde(default)]
+    pub light_direction: Option<[f64; 3]>,
+    #[serde(default)]
+    pub exposure: Option<f32>,
+    #[serde(default)]
+    pub clipping_planes: Option<ClippingPlanesConfig>,
 }
 
 impl Default for GlobeRenderConfig {
     fn default() -> Self {
         Self {
+            show: true,
             cartographic_limit_rect: None,
             back_face_culling: true,
             sky_atmosphere_show: true,
@@ -1432,6 +1469,9 @@ impl Default for GlobeRenderConfig {
             elevation_ramp_mode: 0.0,
             contour_spacing: 0.0,
             shadows: false,
+            light_direction: None,
+            exposure: None,
+            clipping_planes: None,
         }
     }
 }
@@ -1462,6 +1502,7 @@ pub struct Renderer {
     sky_pipeline: wgpu::RenderPipeline,
     pub post_process: PostProcessConfig,
     pub globe_render: GlobeRenderConfig,
+    pub clipping_planes: Option<ClippingPlanesConfig>,
     post_layout: wgpu::BindGroupLayout,
     post_pipeline: wgpu::RenderPipeline,
     post_uniform: wgpu::Buffer,
@@ -1903,6 +1944,7 @@ impl Renderer {
             sky_pipeline,
             post_process: PostProcessConfig::default(),
             globe_render: GlobeRenderConfig::default(),
+            clipping_planes: None,
             post_layout,
             post_pipeline,
             post_uniform,
@@ -2080,6 +2122,32 @@ impl Renderer {
         }
     }
 
+    /// Upload a 3D tileset tile primitive, tagged so that clipping planes targeting tilesets apply.
+    pub fn upload_tileset(
+        &mut self,
+        p: &FormatPrimitive,
+        model: DMat4,
+        pickable: bool,
+    ) -> Result<GpuMesh, RenderError> {
+        match p.material.topology {
+            cesium_formats::PrimitiveTopology::Triangles => {
+                self.upload_material(p, model, pickable, None, UploadMode::Tileset)
+            }
+            cesium_formats::PrimitiveTopology::Lines => self.upload_lines(p, model, pickable),
+            cesium_formats::PrimitiveTopology::Points => {
+                let mut mesh = self.upload_material(p, model, pickable, None, UploadMode::TilesetPoints)?;
+                let _ = Self::configure_points(
+                    &mut mesh,
+                    PointStyle {
+                        size: p.material.point_size,
+                        ..Default::default()
+                    },
+                );
+                Ok(mesh)
+            }
+        }
+    }
+
     /// Polyline strips with previous/next ECEF positions and framebuffer-pixel widths.
     pub fn upload_wide_line(
         &mut self,
@@ -2233,9 +2301,10 @@ impl Renderer {
         mode: UploadMode,
     ) -> Result<GpuMesh, RenderError> {
         let earth = matches!(mode, UploadMode::Globe | UploadMode::Imagery);
+        let tileset = matches!(mode, UploadMode::Tileset | UploadMode::TilesetPoints);
         let tile = matches!(mode, UploadMode::Imagery);
         let line = matches!(mode, UploadMode::Lines);
-        let point = matches!(mode, UploadMode::Points);
+        let point = matches!(mode, UploadMode::Points | UploadMode::TilesetPoints);
         self.check_health()?;
         if p.indices.is_empty() || p.vertices.is_empty() {
             return Err(RenderError("empty primitive".into()));
@@ -2282,7 +2351,13 @@ impl Renderer {
                 } else {
                     p.material.alpha_mask.unwrap_or(-1.0)
                 },
-                if earth { 1.0 } else { 0.0 },
+                if earth {
+                    1.0
+                } else if tileset {
+                    2.0
+                } else {
+                    0.0
+                },
             ],
             emissive_normal: [
                 p.material.emissive[0],
@@ -2474,7 +2549,12 @@ impl Renderer {
             .ensure_capacity(&self.device, &self.object_layout, draws.len());
         self.paged_uniforms.begin_frame();
 
-        let sun = (camera.camera_to_ecef.transpose() * DVec3::new(0.794, -0.459, -0.397).normalize())
+        let light_ecef = if let Some(dir) = self.globe_render.light_direction {
+            DVec3::new(dir[0], dir[1], dir[2]).normalize()
+        } else {
+            DVec3::new(0.794, -0.459, -0.397).normalize()
+        };
+        let sun = (camera.camera_to_ecef.transpose() * light_ecef)
             .as_vec3()
             .extend(0.0)
             .to_array();
@@ -2493,6 +2573,106 @@ impl Renderer {
         } else {
             (0.0, 0.0, 1.0, 1.0, 1.0)
         };
+        let mut clip_params = [0.0f32; 4];
+        let mut clip_edge_style = [1.0f32; 4];
+        let mut clip_planes = [[0.0f32; 4]; 32];
+        if let Some(cfg) = self
+            .clipping_planes
+            .as_ref()
+            .or(self.globe_render.clipping_planes.as_ref())
+        {
+            let is_union = cfg.union_clipping_regions.unwrap_or(cfg.union);
+            let target_mode = match cfg.target.as_deref() {
+                Some("globe") | Some("terrain") => 2.0f32,
+                Some("model") | Some("models") | Some("tileset") | Some("3dtiles") => 3.0f32,
+                _ => 1.0f32,
+            };
+            clip_edge_style = cfg.edge_color;
+            let cam_r = camera.camera_to_ecef.transpose();
+            let mut raw_planes: Vec<(DVec3, f64)> = Vec::new();
+
+            if let Some(poly) = &cfg.polygon_degrees {
+                let n = poly.len();
+                let pts: Vec<DVec3> = poly
+                    .iter()
+                    .filter_map(|p| {
+                        Cartesian3::from_radians(
+                            p[0].to_radians(),
+                            p[1].to_radians(),
+                            Some(0.0),
+                            Some(&Ellipsoid::WGS84),
+                        )
+                        .ok()
+                        .map(|c| DVec3::new(c.x, c.y, c.z))
+                    })
+                    .collect();
+                if pts.len() == n && n > 0 {
+                    let centroid = pts.iter().copied().sum::<DVec3>() / (n as f64);
+                    for i in 0..n {
+                        let v1 = pts[i];
+                        let v2 = pts[(i + 1) % n];
+                        let c = v1.cross(v2);
+                        if let Some(norm_c) = c.try_normalize() {
+                            let n_cand = -norm_c;
+                            let n_plane = if n_cand.dot(centroid) <= 0.0 {
+                                n_cand
+                            } else {
+                                norm_c
+                            };
+                            raw_planes.push((n_plane, 0.0));
+                        }
+                    }
+                }
+            } else if let Some(center_deg) = cfg.model_matrix_degrees {
+                if let Ok(origin_cart) = Cartesian3::from_radians(
+                    center_deg[0].to_radians(),
+                    center_deg[1].to_radians(),
+                    Some(center_deg[2]),
+                    Some(&Ellipsoid::WGS84),
+                ) {
+                    let origin = DVec3::new(origin_cart.x, origin_cart.y, origin_cart.z);
+                    if let Ok(enu_mat) =
+                        FixedFrameTransforms::east_north_up_to_fixed_frame(origin_cart, Some(Ellipsoid::WGS84))
+                    {
+                        let hpr_rot = if let Some(hpr) = cfg.heading_pitch_roll {
+                            DMat3::from_euler(EulerRot::ZYX, hpr[0], hpr[1], hpr[2])
+                        } else {
+                            DMat3::IDENTITY
+                        };
+                        let frame = linear_part(DMat4::from(enu_mat)) * hpr_rot;
+                        for p in &cfg.planes {
+                            let n_loc = DVec3::new(p[0], p[1], p[2]);
+                            if let Some(n_ecef) = (frame * n_loc).try_normalize() {
+                                let d_ecef = p[3] - n_ecef.dot(origin);
+                                raw_planes.push((n_ecef, d_ecef));
+                            }
+                        }
+                    }
+                }
+            } else {
+                for p in &cfg.planes {
+                    let n = DVec3::new(p[0], p[1], p[2]);
+                    if let Some(n_norm) = n.try_normalize() {
+                        raw_planes.push((n_norm, p[3]));
+                    }
+                }
+            }
+
+            let count = raw_planes.len().min(32);
+            for i in 0..count {
+                let (n_ecef, d_ecef) = raw_planes[i];
+                let n_eye = (cam_r * n_ecef).try_normalize().unwrap_or(DVec3::X);
+                let d_eye = d_ecef + n_ecef.dot(camera.eye);
+                clip_planes[i] = [n_eye.x as f32, n_eye.y as f32, n_eye.z as f32, d_eye as f32];
+            }
+            clip_params = [
+                count as f32,
+                if is_union { 1.0 } else { 0.0 },
+                cfg.edge_width,
+                target_mode,
+            ];
+        }
+
         let global = GlobalUniform {
             projection: camera
                 .projection()
@@ -2502,7 +2682,7 @@ impl Renderer {
             viewport_exposure: [
                 self.width as f32,
                 self.height as f32,
-                1.0,
+                self.globe_render.exposure.unwrap_or(1.0),
                 if self.globe_render.sky_atmosphere_show { 1.0 } else { -1.0 },
             ],
             sky_zenith_eye: [zenith_eye.x, zenith_eye.y, zenith_eye.z, altitude],
@@ -2557,6 +2737,9 @@ impl Renderer {
                 1.0 / 1024.0,
                 0.0,
             ],
+            clipping_params: clip_params,
+            clipping_edge_style: clip_edge_style,
+            clipping_planes: clip_planes,
         };
         self.queue
             .write_buffer(&self.global_buffer, 0, bytemuck::bytes_of(&global));
@@ -2967,6 +3150,9 @@ impl Renderer {
             pass.draw(0..3, 0..1);
         }
         for (i, m) in draws.iter().enumerate() {
+            if m.earth && !self.globe_render.show {
+                continue;
+            }
             let blend = m.alpha_blend || (m.earth && self.globe_render.translucency_enabled);
             let key = PipelineKey {
                 pick,

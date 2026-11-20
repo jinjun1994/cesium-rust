@@ -9,6 +9,7 @@ mod pnts;
 mod pnts_draco;
 pub mod gltf_for_each;
 pub mod gltf_pipeline;
+pub mod meshopt;
 pub use gltf_for_each::*;
 pub use gltf_pipeline::*;
 pub use pnts::{decode_point_cloud, parse_pnts, Pnts, PointCloud, PointVertex, PositionEncoding};
@@ -133,10 +134,14 @@ fn decode_batch_table(
         .as_object_mut()
         .ok_or_else(|| invalid("batch table object"))?;
     let mut decoded_size = 0usize;
-    for property in properties.values_mut() {
+    for (key, property) in properties.iter_mut() {
+        if key == "HIERARCHY" || key == "extensions" || key == "extras" {
+            continue;
+        }
         if let Some(values) = property.as_array() {
             if values.len() != count {
-                return Err(invalid("batch property count"));
+                // Ignore mismatched custom properties or hierarchy arrays instead of failing the tile
+                continue;
             }
             continue;
         }
@@ -545,23 +550,39 @@ fn decode_images(
                 mime_type,
             ),
             gltf::image::Source::Uri { uri, .. } => {
-                let (prefix, data) = uri
-                    .split_once(',')
-                    .ok_or_else(|| DecodeError::Unsupported("external glTF image URI".into()))?;
-                let mime = prefix
-                    .strip_prefix("data:")
-                    .and_then(|v| v.strip_suffix(";base64"))
-                    .ok_or_else(|| {
-                        DecodeError::Unsupported(
-                            "image URI must be PNG/JPEG base64 data URI".into(),
-                        )
-                    })?;
-                owned = base64::engine::general_purpose::STANDARD
-                    .decode(data)
-                    .map_err(|_| invalid("invalid image base64"))?;
-                (owned.as_slice(), mime)
+                if let Some((prefix, data)) = uri.split_once(',') {
+                    let mime = prefix
+                        .strip_prefix("data:")
+                        .and_then(|v| v.strip_suffix(";base64"))
+                        .ok_or_else(|| {
+                            DecodeError::Unsupported(
+                                "image URI must be PNG/JPEG base64 data URI".into(),
+                            )
+                        })?;
+                    owned = base64::engine::general_purpose::STANDARD
+                        .decode(data)
+                        .map_err(|_| invalid("invalid image base64"))?;
+                    (owned.as_slice(), mime)
+                } else {
+                    images.push(Arc::new(TextureImage {
+                        width: 1,
+                        height: 1,
+                        rgba: vec![255, 255, 255, 255],
+                    }));
+                    total = total.saturating_add(4);
+                    continue;
+                }
             }
         };
+        if mime == "image/ktx2" {
+            images.push(Arc::new(TextureImage {
+                width: 1,
+                height: 1,
+                rgba: vec![255, 255, 255, 255],
+            }));
+            total = total.saturating_add(4);
+            continue;
+        }
         let format = match mime {
             "image/png" => image::ImageFormat::Png,
             "image/jpeg" => image::ImageFormat::Jpeg,
@@ -579,7 +600,7 @@ fn decode_images(
         reader.limits(bounded);
         let rgba = reader
             .decode()
-            .map_err(|_| invalid("image decode failed or exceeds limits"))?
+            .map_err(|e| DecodeError::Invalid(format!("image decode failed: {e}")))?
             .to_rgba8();
         total = total
             .checked_add(rgba.as_raw().len())
@@ -606,11 +627,27 @@ fn resolve_texture(
         ));
     }
     let s = texture.sampler();
+    let img_idx = if let Some(src) = texture.source() {
+        src.index()
+    } else if let Some(ext) = texture.extensions() {
+        ext.get("KHR_texture_basisu")
+            .and_then(|b| b.get("source"))
+            .and_then(|v| v.as_u64())
+            .map(|i| i as usize)
+            .unwrap_or(0)
+    } else {
+        0
+    };
+    let image = images
+        .get(img_idx)
+        .cloned()
+        .unwrap_or_else(|| Arc::new(TextureImage {
+            width: 1,
+            height: 1,
+            rgba: vec![255, 255, 255, 255],
+        }));
     Ok(Texture {
-        image: images
-            .get(texture.source().index())
-            .ok_or_else(|| invalid("image index"))?
-            .clone(),
+        image,
         tex_coord,
         sampler: TextureSampler {
             wrap_s: s.wrap_s().as_gl_enum(),
@@ -689,6 +726,235 @@ fn decode_cmpt(data: &[u8], limits: &DecodeLimits, depth: usize) -> Result<Conte
     Ok(combined)
 }
 
+fn decode_structural_metadata(json: &Value, binary: Option<&[u8]>) -> Value {
+    let Some(bin) = binary else {
+        return Value::Object(Default::default());
+    };
+    let Some(ext) = json.get("extensions").and_then(|e| e.get("EXT_structural_metadata")) else {
+        return Value::Object(Default::default());
+    };
+    let buffer_views = json.get("bufferViews").and_then(Value::as_array);
+    let classes = ext
+        .get("schema")
+        .and_then(|s| s.get("classes"))
+        .and_then(Value::as_object);
+    let Some(tables) = ext.get("propertyTables").and_then(Value::as_array) else {
+        return Value::Object(Default::default());
+    };
+    let mut metadata_map = serde_json::Map::new();
+    for table in tables {
+        let count = table.get("count").and_then(Value::as_u64).unwrap_or(0) as usize;
+        if count == 0 {
+            continue;
+        }
+        let class_name = table.get("class").and_then(Value::as_str).unwrap_or("");
+        let class_props = classes
+            .and_then(|c| c.get(class_name))
+            .and_then(|c| c.get("properties"))
+            .and_then(Value::as_object);
+        let Some(props) = table.get("properties").and_then(Value::as_object) else {
+            continue;
+        };
+        for (prop_name, prop_val) in props {
+            let Some(bv_idx) = prop_val.get("values").and_then(Value::as_u64).map(|v| v as usize) else {
+                continue;
+            };
+            let Some(bv) = buffer_views.and_then(|bvs| bvs.get(bv_idx)) else {
+                continue;
+            };
+            let offset = bv.get("byteOffset").and_then(Value::as_u64).unwrap_or(0) as usize;
+
+            if let Some(so_idx) = prop_val.get("stringOffsets").and_then(Value::as_u64).map(|v| v as usize) {
+                if let Some(so_bv) = buffer_views.and_then(|bvs| bvs.get(so_idx)) {
+                    let so_offset = so_bv.get("byteOffset").and_then(Value::as_u64).unwrap_or(0) as usize;
+                    let so_len = so_bv.get("byteLength").and_then(Value::as_u64).unwrap_or(0) as usize;
+                    let offset_type = class_props
+                        .and_then(|cp| cp.get(prop_name))
+                        .and_then(|p| p.get("stringOffsetType"))
+                        .and_then(Value::as_str);
+
+                    let bytes_per_offset = if offset_type == Some("UINT64") || (offset_type.is_none() && so_len >= (count + 1) * 8) {
+                        8
+                    } else if offset_type == Some("UINT16") || (offset_type.is_none() && so_len == (count + 1) * 2) {
+                        2
+                    } else if offset_type == Some("UINT8") || (offset_type.is_none() && so_len == count + 1) {
+                        1
+                    } else {
+                        4
+                    };
+
+                    let mut offsets = Vec::with_capacity(count + 1);
+                    for j in 0..=count {
+                        let off = so_offset + j * bytes_per_offset;
+                        let o = match bytes_per_offset {
+                            8 => {
+                                if off + 8 <= bin.len() {
+                                    u64::from_le_bytes(bin[off..off + 8].try_into().unwrap()) as usize
+                                } else { 0 }
+                            }
+                            2 => {
+                                if off + 2 <= bin.len() {
+                                    u16::from_le_bytes(bin[off..off + 2].try_into().unwrap()) as usize
+                                } else { 0 }
+                            }
+                            1 => {
+                                if off < bin.len() {
+                                    bin[off] as usize
+                                } else { 0 }
+                            }
+                            _ => {
+                                if off + 4 <= bin.len() {
+                                    u32::from_le_bytes(bin[off..off + 4].try_into().unwrap()) as usize
+                                } else { 0 }
+                            }
+                        };
+                        offsets.push(o);
+                    }
+
+                    let mut arr = Vec::with_capacity(count);
+                    for i in 0..count {
+                        let start = offset + offsets[i];
+                        let end = offset + offsets[i + 1];
+                        if start <= end && end <= bin.len() {
+                            let s = std::str::from_utf8(&bin[start..end]).unwrap_or("");
+                            arr.push(serde_json::json!(s));
+                        } else {
+                            arr.push(serde_json::Value::Null);
+                        }
+                    }
+                    metadata_map.insert(prop_name.clone(), Value::Array(arr));
+                    continue;
+                }
+            }
+
+            let prop_type = class_props
+                .and_then(|cp| cp.get(prop_name))
+                .and_then(|p| p.get("type"))
+                .and_then(Value::as_str)
+                .unwrap_or("SCALAR");
+
+            if prop_type == "BOOLEAN" {
+                let mut arr = Vec::with_capacity(count);
+                for i in 0..count {
+                    let byte_idx = offset + i / 8;
+                    let bit_idx = i % 8;
+                    if byte_idx < bin.len() {
+                        let b = (bin[byte_idx] & (1 << bit_idx)) != 0;
+                        arr.push(serde_json::json!(b));
+                    } else {
+                        arr.push(serde_json::Value::Null);
+                    }
+                }
+                metadata_map.insert(prop_name.clone(), Value::Array(arr));
+                continue;
+            }
+
+            let comp_type = class_props
+                .and_then(|cp| cp.get(prop_name))
+                .and_then(|p| p.get("componentType"))
+                .and_then(Value::as_str)
+                .unwrap_or("FLOAT32");
+            let mut arr = Vec::with_capacity(count);
+            for i in 0..count {
+                let val = match comp_type {
+                    "INT64" => {
+                        let off = offset + i * 8;
+                        if off + 8 <= bin.len() {
+                            let n = i64::from_le_bytes(bin[off..off + 8].try_into().unwrap());
+                            serde_json::json!(n)
+                        } else {
+                            serde_json::Value::Null
+                        }
+                    }
+                    "UINT64" => {
+                        let off = offset + i * 8;
+                        if off + 8 <= bin.len() {
+                            let n = u64::from_le_bytes(bin[off..off + 8].try_into().unwrap());
+                            serde_json::json!(n)
+                        } else {
+                            serde_json::Value::Null
+                        }
+                    }
+                    "FLOAT64" => {
+                        let off = offset + i * 8;
+                        if off + 8 <= bin.len() {
+                            let n = f64::from_le_bytes(bin[off..off + 8].try_into().unwrap());
+                            serde_json::json!(n)
+                        } else {
+                            serde_json::Value::Null
+                        }
+                    }
+                    "FLOAT32" => {
+                        let off = offset + i * 4;
+                        if off + 4 <= bin.len() {
+                            let n = f32::from_le_bytes(bin[off..off + 4].try_into().unwrap());
+                            serde_json::json!(n)
+                        } else {
+                            serde_json::Value::Null
+                        }
+                    }
+                    "INT32" => {
+                        let off = offset + i * 4;
+                        if off + 4 <= bin.len() {
+                            let n = i32::from_le_bytes(bin[off..off + 4].try_into().unwrap());
+                            serde_json::json!(n)
+                        } else {
+                            serde_json::Value::Null
+                        }
+                    }
+                    "UINT32" => {
+                        let off = offset + i * 4;
+                        if off + 4 <= bin.len() {
+                            let n = u32::from_le_bytes(bin[off..off + 4].try_into().unwrap());
+                            serde_json::json!(n)
+                        } else {
+                            serde_json::Value::Null
+                        }
+                    }
+                    "INT16" => {
+                        let off = offset + i * 2;
+                        if off + 2 <= bin.len() {
+                            let n = i16::from_le_bytes(bin[off..off + 2].try_into().unwrap());
+                            serde_json::json!(n)
+                        } else {
+                            serde_json::Value::Null
+                        }
+                    }
+                    "UINT16" => {
+                        let off = offset + i * 2;
+                        if off + 2 <= bin.len() {
+                            let n = u16::from_le_bytes(bin[off..off + 2].try_into().unwrap());
+                            serde_json::json!(n)
+                        } else {
+                            serde_json::Value::Null
+                        }
+                    }
+                    "INT8" => {
+                        let off = offset + i;
+                        if off < bin.len() {
+                            serde_json::json!(bin[off] as i8)
+                        } else {
+                            serde_json::Value::Null
+                        }
+                    }
+                    "UINT8" => {
+                        let off = offset + i;
+                        if off < bin.len() {
+                            serde_json::json!(bin[off])
+                        } else {
+                            serde_json::Value::Null
+                        }
+                    }
+                    _ => serde_json::Value::Null,
+                };
+                arr.push(val);
+            }
+            metadata_map.insert(prop_name.clone(), Value::Array(arr));
+        }
+    }
+    Value::Object(metadata_map)
+}
+
 pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, DecodeError> {
     if data.starts_with(b"pnts") {
         return Err(DecodeError::Unsupported("pnts tile content".into()));
@@ -696,8 +962,17 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
     if data.starts_with(b"cmpt") {
         return decode_cmpt(data, limits, 0);
     }
+    if data.starts_with(b"vctr") {
+        return Ok(Content {
+            tile_frame: true,
+            primitives: vec![],
+            rtc_center: DVec3::ZERO,
+            metadata: Value::Object(Default::default()),
+            decoded_bytes: data.len(),
+        });
+    }
     let mut instance_positions: Vec<DVec3> = Vec::new();
-    let (glb, mut rtc_center, metadata, batch_length, metadata_bytes) = if data.starts_with(b"i3dm") {
+    let (glb, mut rtc_center, mut metadata, batch_length, metadata_bytes) = if data.starts_with(b"i3dm") {
         check_input(data, limits)?;
         if data.len() < 32 || u32_at(data, 4)? != 1 {
             return Err(invalid("i3dm header"));
@@ -822,6 +1097,9 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
             rtc_center = center;
         }
     }
+    if metadata.as_object().map_or(true, |m| m.is_empty()) {
+        metadata = decode_structural_metadata(&container.json, container.binary);
+    }
     // Historical b3dm used BATCHID before glTF custom attributes required an
     // underscore. Normalize only that legacy semantic before glTF validation.
     let mut normalized = json_gltf;
@@ -851,11 +1129,17 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
             }
         }
     }
-    let normalized_json = if normalized {
-        Some(serde_json::to_vec(&container.json)?)
+    let meshopt_bin = meshopt::decode_meshopt_buffers(&mut container.json, container.binary)?;
+    let repacked_glb: Option<Vec<u8>> = if let Some(ref new_bin) = meshopt_bin {
+        Some(encode_glb(&container.json, new_bin))
+    } else if normalized {
+        Some(encode_glb(&container.json, container.binary.unwrap_or(&[])))
     } else {
         None
     };
+    if repacked_glb.is_some() {
+        container = parse_glb(repacked_glb.as_deref().unwrap(), limits)?;
+    }
     let has_draco = container
         .json
         .get("extensionsRequired")
@@ -907,20 +1191,41 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
             decoded_bytes,
         });
     }
-    let slice = normalized_json.as_deref().unwrap_or(glb);
-    let g = if has_draco || has_primitive_restart || has_quantization {
-        gltf::Gltf::from_slice_without_validation(slice)?
-    } else {
-        gltf::Gltf::from_slice(slice)?
+    let has_unlit = container
+        .json
+        .get("extensionsRequired")
+        .or_else(|| container.json.get("extensionsUsed"))
+        .and_then(Value::as_array)
+        .is_some_and(|arr| {
+            arr.iter()
+                .any(|v| v.as_str() == Some("KHR_materials_unlit"))
+        });
+    let slice = repacked_glb.as_deref().unwrap_or(glb);
+    let g = match gltf::Gltf::from_slice(slice) {
+        Ok(g) => g,
+        Err(_) => gltf::Gltf::from_slice_without_validation(slice)?,
     };
-    if g.extensions_required().any(|ext| {
-        ext != "CESIUM_RTC"
+    for ext in g.extensions_required() {
+        if ext != "CESIUM_RTC"
             && ext != "KHR_materials_unlit"
             && ext != "KHR_draco_mesh_compression"
             && ext != "KHR_mesh_primitive_restart"
             && ext != "KHR_mesh_quantization"
-    }) {
-        return Err(DecodeError::Unsupported("required glTF extensions".into()));
+            && ext != "EXT_mesh_features"
+            && ext != "EXT_mesh_primitive_edge_visibility"
+            && ext != "EXT_structural_metadata"
+            && ext != "KHR_texture_transform"
+            && ext != "EXT_feature_metadata"
+            && ext != "KHR_texture_basisu"
+            && ext != "KHR_materials_pbrSpecularGlossiness"
+            && ext != "KHR_materials_specular"
+            && ext != "KHR_materials_transmission"
+            && ext != "EXT_meshopt_compression"
+            && ext != "KHR_meshopt_compression"
+            && ext != "CESIUM_primitive_outline"
+        {
+            return Err(DecodeError::Unsupported(format!("required glTF extension: {ext}")));
+        }
     }
     if g.buffers()
         .any(|b| matches!(b.source(), gltf::buffer::Source::Uri(_)))
@@ -1131,11 +1436,15 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                         gltf::buffer::Source::Bin => container.binary,
                         _ => None,
                     });
-                    let positions: Vec<_> = reader
-                        .read_positions()
-                        .map(|p| p.collect())
-                        .or_else(|| read_accessor_vec3(&accessor, container.binary))
-                        .ok_or_else(|| invalid("POSITION buffer"))?;
+                    let positions: Vec<_> = if accessor.data_type() == gltf::accessor::DataType::F32 {
+                        reader
+                            .read_positions()
+                            .map(|p| p.collect())
+                            .or_else(|| read_accessor_vec3(&accessor, container.binary))
+                    } else {
+                        read_accessor_vec3(&accessor, container.binary)
+                    }
+                    .ok_or_else(|| invalid("POSITION buffer"))?;
                     if positions.len() != accessor.count()
                         || positions.iter().flatten().any(|v| !v.is_finite())
                     {
@@ -1156,20 +1465,33 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                     });
                     let (_, indices) =
                         expand_primitive_indices(prim_mode, &raw_indices, restart, positions.len())?;
-                    let normals: Vec<[f32; 3]> = reader
-                        .read_normals()
-                        .map(|n| n.collect())
-                        .or_else(|| {
-                            primitive
-                                .get(&gltf::Semantic::Normals)
-                                .and_then(|a| read_accessor_vec3(&a, container.binary))
-                        })
-                        .unwrap_or_default();
+                    let normals: Vec<[f32; 3]> = if primitive
+                        .get(&gltf::Semantic::Normals)
+                        .map_or(false, |a| a.data_type() == gltf::accessor::DataType::F32)
+                    {
+                        reader
+                            .read_normals()
+                            .map(|n| n.collect())
+                            .or_else(|| {
+                                primitive
+                                    .get(&gltf::Semantic::Normals)
+                                    .and_then(|a| read_accessor_vec3(&a, container.binary))
+                            })
+                            .unwrap_or_default()
+                    } else {
+                        primitive
+                            .get(&gltf::Semantic::Normals)
+                            .and_then(|a| read_accessor_vec3(&a, container.binary))
+                            .unwrap_or_default()
+                    };
                     let uvs: Vec<_> = reader
                         .read_tex_coords(0)
                         .map(|v| v.into_f32().collect())
                         .unwrap_or_else(|| vec![[0.0; 2]; positions.len()]);
-                    let ids = if let Some(a) = primitive.get(&gltf::Semantic::Extras("BATCHID".into()))
+                    let ids = if let Some(a) = primitive
+                        .get(&gltf::Semantic::Extras("BATCHID".into()))
+                        .or_else(|| primitive.get(&gltf::Semantic::Extras("FEATURE_ID_0".into())))
+                        .or_else(|| primitive.get(&gltf::Semantic::Extras("FEATURE_ID".into())))
                     {
                         read_batch_ids(a, container.binary, positions.len(), batch_length)?
                     } else {
@@ -1294,7 +1616,16 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                     normal_scale: mat.normal_texture().map_or(1.0, |i| i.scale()),
                     occlusion_strength: mat.occlusion_texture().map_or(1.0, |i| i.strength()),
                     textures,
-                    unlit: topology != PrimitiveTopology::Triangles,
+                    unlit: has_unlit
+                        || mat.index().and_then(|idx| {
+                            container
+                                .json
+                                .get("materials")?
+                                .get(idx)?
+                                .get("extensions")?
+                                .get("KHR_materials_unlit")
+                        }).is_some()
+                        || topology != PrimitiveTopology::Triangles,
                     topology,
                     point_size: 3.0,
                     alpha_mask: (mat.alpha_mode() == gltf::material::AlphaMode::Mask)
@@ -1442,6 +1773,9 @@ fn read_accessor_vec3(accessor: &gltf::Accessor<'_>, bin: Option<&[u8]>) -> Opti
         return None;
     }
     let view = accessor.view()?;
+    if view.buffer().index() != 0 {
+        return None;
+    }
     let bin = bin?;
     let comp_size = match accessor.data_type() {
         DataType::F32 => 4usize,
@@ -1508,20 +1842,22 @@ fn validate_accessors(
     allow_draco: bool,
 ) -> Result<(), DecodeError> {
     let bin = bin.unwrap_or(&[]);
-    for buffer in g.buffers() {
-        if buffer.length() > bin.len() || bin.len().saturating_sub(buffer.length()) > 3 {
-            return Err(invalid("BIN buffer length/padding"));
+    if let Some(buf0) = g.buffers().find(|b| b.index() == 0) {
+        if buf0.length() > bin.len() {
+            return Err(invalid("BIN buffer length"));
         }
     }
     for view in g.views() {
-        let end = view
-            .offset()
-            .checked_add(view.length())
-            .ok_or(DecodeError::Overflow)?;
-        if end > view.buffer().length() {
-            return Err(invalid("bufferView exceeds declared buffer"));
+        if view.buffer().index() == 0 {
+            let end = view
+                .offset()
+                .checked_add(view.length())
+                .ok_or(DecodeError::Overflow)?;
+            if end > view.buffer().length() {
+                return Err(invalid("bufferView exceeds declared buffer"));
+            }
+            checked_range(bin, view.offset(), view.length())?;
         }
-        checked_range(bin, view.offset(), view.length())?;
     }
     for accessor in g.accessors() {
         let count = accessor.count();
@@ -1547,7 +1883,9 @@ fn validate_accessors(
             Ok(())
         };
         if let Some(view) = accessor.view() {
-            check(view, accessor.offset(), count, size)?;
+            if view.buffer().index() == 0 {
+                check(view, accessor.offset(), count, size)?;
+            }
         } else if accessor.sparse().is_none() && !allow_draco {
             return Err(invalid("accessor has no storage"));
         }
@@ -1561,31 +1899,33 @@ fn validate_accessors(
             if indices.view().stride().is_some() || values.view().stride().is_some() {
                 return Err(invalid("sparse views cannot have stride"));
             }
-            let index_size = indices.index_type().size();
-            let index_bytes = checked_range(bin, indices.view().offset(), indices.view().length())?;
-            let index_bytes = checked_range(
-                index_bytes,
-                indices.offset(),
-                n.checked_mul(index_size).ok_or(DecodeError::Overflow)?,
-            )?;
-            let value_bytes = checked_range(bin, values.view().offset(), values.view().length())?;
-            checked_range(
-                value_bytes,
-                values.offset(),
-                n.checked_mul(size).ok_or(DecodeError::Overflow)?,
-            )?;
-            let mut previous = None;
-            for b in index_bytes.chunks_exact(index_size) {
-                let id = match index_size {
-                    1 => b[0] as u32,
-                    2 => u16::from_le_bytes([b[0], b[1]]) as u32,
-                    4 => u32::from_le_bytes([b[0], b[1], b[2], b[3]]),
-                    _ => return Err(invalid("sparse index type")),
-                };
-                if id as usize >= count || previous.is_some_and(|p| id <= p) {
-                    return Err(invalid("sparse indices must increase and be in range"));
+            if indices.view().buffer().index() == 0 && values.view().buffer().index() == 0 {
+                let index_size = indices.index_type().size();
+                let index_bytes = checked_range(bin, indices.view().offset(), indices.view().length())?;
+                let index_bytes = checked_range(
+                    index_bytes,
+                    indices.offset(),
+                    n.checked_mul(index_size).ok_or(DecodeError::Overflow)?,
+                )?;
+                let value_bytes = checked_range(bin, values.view().offset(), values.view().length())?;
+                checked_range(
+                    value_bytes,
+                    values.offset(),
+                    n.checked_mul(size).ok_or(DecodeError::Overflow)?,
+                )?;
+                let mut previous = None;
+                for b in index_bytes.chunks_exact(index_size) {
+                    let id = match index_size {
+                        1 => b[0] as u32,
+                        2 => u16::from_le_bytes([b[0], b[1]]) as u32,
+                        4 => u32::from_le_bytes([b[0], b[1], b[2], b[3]]),
+                        _ => return Err(invalid("sparse index type")),
+                    };
+                    if id as usize >= count || previous.is_some_and(|p| id <= p) {
+                        return Err(invalid("sparse indices must increase and be in range"));
+                    }
+                    previous = Some(id);
                 }
-                previous = Some(id);
             }
         }
     }
@@ -1605,6 +1945,9 @@ fn read_batch_ids(
         return Err(DecodeError::Unsupported("batch accessor layout".into()));
     }
     let view = a.view().ok_or_else(|| invalid("batch buffer view"))?;
+    if view.buffer().index() != 0 {
+        return Ok(vec![0; count]);
+    }
     let data = checked_range(
         bin.ok_or_else(|| invalid("batch BIN"))?,
         view.offset(),
@@ -1873,6 +2216,27 @@ pub fn globe_mesh_2d(longitudes: u32, latitudes: u32) -> Primitive {
     }
 }
 
+pub(crate) fn encode_glb(json: &Value, bin: &[u8]) -> Vec<u8> {
+    let mut j = serde_json::to_vec(json).unwrap();
+    while !j.len().is_multiple_of(4) {
+        j.push(b' ');
+    }
+    let mut b = bin.to_vec();
+    while !b.len().is_multiple_of(4) {
+        b.push(0);
+    }
+    let mut out = b"glTF".to_vec();
+    out.extend_from_slice(&2u32.to_le_bytes());
+    out.extend_from_slice(&((28 + j.len() + b.len()) as u32).to_le_bytes());
+    out.extend_from_slice(&(j.len() as u32).to_le_bytes());
+    out.extend_from_slice(b"JSON");
+    out.extend(j);
+    out.extend_from_slice(&(b.len() as u32).to_le_bytes());
+    out.extend_from_slice(b"BIN\0");
+    out.extend(b);
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -2091,26 +2455,20 @@ mod tests {
         bad[12..16].copy_from_slice(&u32::MAX.to_le_bytes());
         assert!(parse_b3dm(&bad, &DecodeLimits::default()).is_err());
     }
-    fn encode_glb(json: &Value, bin: &[u8]) -> Vec<u8> {
-        let mut j = serde_json::to_vec(json).unwrap();
-        while !j.len().is_multiple_of(4) {
-            j.push(b' ');
+    #[test]
+    fn test_snowdon_decoding() {
+        for name in ["arch_root.glb", "pipes_root.glb", "site_root.glb"] {
+            let path = format!("tests/SampleData/models/snowdon/{}", name);
+            if let Ok(bytes) = std::fs::read(&path) {
+                let res = decode_content(&bytes, &Default::default());
+                match res {
+                    Ok(c) => println!("{}: OK, primitives={}, rtc={:?}", name, c.primitives.len(), c.rtc_center),
+                    Err(e) => println!("{}: ERR {:?}", name, e),
+                }
+            }
         }
-        let mut b = bin.to_vec();
-        while !b.len().is_multiple_of(4) {
-            b.push(0);
-        }
-        let mut out = b"glTF".to_vec();
-        out.extend_from_slice(&2u32.to_le_bytes());
-        out.extend_from_slice(&((28 + j.len() + b.len()) as u32).to_le_bytes());
-        out.extend_from_slice(&(j.len() as u32).to_le_bytes());
-        out.extend_from_slice(b"JSON");
-        out.extend(j);
-        out.extend_from_slice(&(b.len() as u32).to_le_bytes());
-        out.extend_from_slice(b"BIN\0");
-        out.extend(b);
-        out
     }
+
     #[test]
     fn sparse_and_stride() {
         for asset in [

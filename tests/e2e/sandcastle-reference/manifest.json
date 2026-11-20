@@ -139,11 +139,9 @@
     },
     "3d-models-node-explorer-dev": {
       "status": "ok",
-      "consoleErrors": [
-        "An error occurred while rendering.  Rendering has stopped.\nTypeError: Cannot read properties of undefined (reading 'onselect')\nTypeError: Cannot read properties of undefined (reading 'onselect')\n    at <anonymous>:140:16\n    at Event.raiseEvent (http://localhost:8081/packages/core/Build/Unminified/index.js:23803:16)\n    at Array.<anonymous> (http://localhost:8081/packages/engine/Build/Unminified/index.js:113400:24)\n    at callAfterRenderFunctions (http://localhost:8081/packages/engine/Build/Unminified/index.js:194353:48)\n    at Scene4.render (http://localhost:8081/packages/engine/Build/Unminified/index.js:194702:3)\n    at CesiumWidget.render (http://localhost:8081/packages/engine/Build/Unminified/index.js:198189:17)\n    at render2 (http://localhost:8081/packages/engine/Build/Unminified/index.js:197435:18)\n    at ClockController._callFirstTimer (<anonymous>:285:20)\n    at ClockController._runTo (<anonymous>:120:33)\n    at <anonymous>:168:38"
-      ],
+      "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-14T22:51:18.415Z",
+      "capturedAt": "2026-11-19T08:13:06.299Z",
       "file": "3d-models-node-explorer-dev.png"
     },
     "3d-models-articulations-dev": {
@@ -280,12 +278,10 @@
       "file": "3d-tiles-inspector.png"
     },
     "3d-tiles-gaussian-splatting-comparison": {
-      "status": "error",
-      "consoleErrors": [
-        "page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
-      ],
+      "status": "ok",
+      "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-14T22:56:06.962Z",
+      "capturedAt": "2026-11-19T00:57:00.111Z",
       "file": "3d-tiles-gaussian-splatting-comparison.png"
     },
     "3d-tiles-photogrammetry": {
@@ -723,7 +719,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-14T23:14:40.913Z",
+      "capturedAt": "2026-11-19T06:56:50.547Z",
       "file": "clipping-regions.png"
     },
     "coplanar-polygon-dev": {
@@ -798,14 +794,9 @@
     },
     "custom-primitive-dev": {
       "status": "ok",
-      "consoleErrors": [
-        "Uncaught TypeError: primitive.isDestroyed is not a function",
-        "An error occurred while rendering.  Rendering has stopped.\nTypeError: primitive.isDestroyed is not a function\nTypeError: primitive.isDestroyed is not a function\n    at createPrimitiveEventListener (http://localhost:8081/packages/engine/Build/Unminified/index.js:194450:36)\n    at Scene4.updateHeight (http://localhost:8081/packages/engine/Build/Unminified/index.js:194464:7)\n    at Scene4.initializeFrame (http://localhost:8081/packages/engine/Build/Unminified/index.js:194522:45)\n    at CesiumWidget.render (http://localhost:8081/packages/engine/Build/Unminified/index.js:198187:17)\n    at render2 (http://localhost:8081/packages/engine/Build/Unminified/index.js:197435:18)\n    at ClockController._callFirstTimer (<anonymous>:285:20)\n    at ClockController._runTo (<anonymous>:120:33)\n    at <anonymous>:168:38"
-      ],
-      "pageErrors": [
-        "primitive.isDestroyed is not a function"
-      ],
-      "capturedAt": "2026-11-14T23:16:04.189Z",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "capturedAt": "2026-11-18T23:24:08.840Z",
       "file": "custom-primitive-dev.png"
     },
     "custom-post-process": {
@@ -1706,7 +1697,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-15T18:28:19.933Z",
+      "capturedAt": "2026-11-19T06:34:33.174Z",
       "file": "japan-buildings.png"
     },
     "labels": {
@@ -1826,19 +1817,9 @@
     },
     "multiple-shadows-dev": {
       "status": "ok",
-      "consoleErrors": [
-        "Uncaught TypeError: primitive.isDestroyed is not a function",
-        "An error occurred while rendering.  Rendering has stopped.\nTypeError: primitive.isDestroyed is not a function\nTypeError: primitive.isDestroyed is not a function\n    at createPrimitiveEventListener (http://localhost:8081/packages/engine/Build/Unminified/index.js:194450:36)\n    at Scene4.updateHeight (http://localhost:8081/packages/engine/Build/Unminified/index.js:194464:7)\n    at Scene4.initializeFrame (http://localhost:8081/packages/engine/Build/Unminified/index.js:194522:45)\n    at CesiumWidget.render (http://localhost:8081/packages/engine/Build/Unminified/index.js:198187:17)\n    at render2 (http://localhost:8081/packages/engine/Build/Unminified/index.js:197435:18)\n    at ClockController._callFirstTimer (<anonymous>:285:20)\n    at ClockController._runTo (<anonymous>:120:33)\n    at <anonymous>:168:38",
-        "RequestErrorEvent",
-        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
-        "RequestErrorEvent",
-        "RequestErrorEvent",
-        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
-      ],
-      "pageErrors": [
-        "primitive.isDestroyed is not a function"
-      ],
-      "capturedAt": "2026-11-14T23:26:19.859Z",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "capturedAt": "2026-11-18T23:23:52.875Z",
       "file": "multiple-shadows-dev.png"
     },
     "multi-part-czml": {
@@ -2115,13 +2096,9 @@
     },
     "pick-from-ray-dev": {
       "status": "ok",
-      "consoleErrors": [
-        "RequestErrorEvent",
-        "RequestErrorEvent",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
-      ],
+      "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-14T23:27:47.327Z",
+      "capturedAt": "2026-11-19T08:31:50.195Z",
       "file": "pick-from-ray-dev.png"
     },
     "picking": {
@@ -2445,15 +2422,9 @@
     },
     "terrain-clipping-planes": {
       "status": "ok",
-      "consoleErrors": [
-        "RequestErrorEvent",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
-        "RequestErrorEvent",
-        "RequestErrorEvent",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
-      ],
+      "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-14T23:30:31.514Z",
+      "capturedAt": "2026-11-19T07:47:19.587Z",
       "file": "terrain-clipping-planes.png"
     },
     "terrain-exaggeration": {

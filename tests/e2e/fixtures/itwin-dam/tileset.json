@@ -1,0 +1,67 @@
+{
+  "asset": {
+    "version": "1.1",
+    "extras": {
+      "ion": {
+        "georeferenced": true
+      }
+    }
+  },
+  "geometricError": 1000,
+  "root": {
+    "boundingVolume": {
+      "box": [
+        -0.2615222930908203,
+        -1.29364013671875,
+        235.49237060546875,
+        30.049789428710938,
+        0,
+        0,
+        0,
+        24.236751556396484,
+        0,
+        0,
+        0,
+        18.11029052734375
+      ]
+    },
+    "geometricError": 0,
+    "refine": "REPLACE",
+    "transform": [
+      0.9928103146536268,
+      0.11969828368596644,
+      7.258083023486962e-15,
+      0,
+      -0.07718691144195622,
+      0.6402093620395752,
+      0.7643128635964017,
+      0,
+      0.0914869379715908,
+      -0.7588176946009592,
+      0.6448455989933315,
+      0,
+      584330.0896094159,
+      -4846593.637454798,
+      4091078.295728766,
+      1
+    ],
+    "content": {
+      "uri": "0/0.glb"
+    }
+  },
+  "extensionsUsed": [
+    "3DTILES_content_gltf"
+  ],
+  "extensions": {
+    "3DTILES_content_gltf": {
+      "extensionsUsed": [
+        "KHR_gaussian_splatting",
+        "KHR_gaussian_splatting_compression_spz_2"
+      ],
+      "extensionsRequired": [
+        "KHR_gaussian_splatting",
+        "KHR_gaussian_splatting_compression_spz_2"
+      ]
+    }
+  }
+}

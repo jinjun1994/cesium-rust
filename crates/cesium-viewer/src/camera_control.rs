@@ -40,7 +40,7 @@ impl LookOffset {
             || !self.pitch.is_finite()
             || !(-std::f64::consts::FRAC_PI_2..=0.).contains(&self.pitch)
             || !self.range.is_finite()
-            || !(10.0..=30000000.).contains(&self.range)
+            || !(0.1..=30000000.).contains(&self.range)
         {
             return Err(RenderError(
                 "bounded heading/pitch(-pi/2..0)/range required".into(),
@@ -53,7 +53,7 @@ impl LookOffset {
         let c = Cartographic::from_ecef(target).map_err(|e| RenderError(e.to_string()))?;
         let mut orbit = Orbit::new(target, self.range / 4.);
         orbit.distance = self.range;
-        orbit.minimum_distance = 10.;
+        orbit.minimum_distance = 0.1;
         orbit.basis = DMat3::from_cols(
             c.enu_to_ecef().x_axis.truncate(),
             c.enu_to_ecef().y_axis.truncate(),
@@ -64,9 +64,9 @@ impl LookOffset {
         let height = Cartographic::from_ecef(orbit.camera(1, 1).eye)
             .map_err(|e| RenderError(e.to_string()))?
             .height;
-        if height < 9.999 {
+        if height < 0.1 {
             return Err(RenderError(
-                "lookAt camera requires 10m ellipsoid clearance".into(),
+                "lookAt camera requires 0.1m ellipsoid clearance".into(),
             ));
         }
         Ok(orbit)
@@ -459,7 +459,7 @@ impl Scene {
                     return Ok(());
                 }
                 if offset.range <= 0. {
-                    offset.range = self.orbit.distance.clamp(10., 30000000.);
+                    offset.range = self.orbit.distance.clamp(0.1, 30000000.);
                 }
                 let orbit = offset.orbit(self.orbit.target)?;
                 self.release_camera();

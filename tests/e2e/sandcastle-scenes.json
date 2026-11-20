@@ -2892,12 +2892,14 @@
     "uiHtml": "<div style=\"width:205px;font-size:11px;line-height:1.8\"><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Exaggeration</span><input type=\"range\" value=\"3\" max=\"5\" style=\"width:95px\"><input type=\"text\" value=\"3\" style=\"width:24px\"></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Relative Height</span><input type=\"range\" value=\"50\" max=\"100\" style=\"width:95px\"><input type=\"text\" value=\"0\" style=\"width:24px\"></div></div>"
   },
   "aec-architectural-design": {
-    "postProcess": {
-      "ambientOcclusion": true
+    "globe": {
+      "show": false,
+      "skyAtmosphereShow": true
     },
     "tileset": {
       "ionAssetId": 2275207
     },
+    "uiHtml": "<div class=\"stratakit-mimic-field\" data-kiwi-label-placement=\"after\" data-kiwi-control-type=\"checkable\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked style=\"pointer-events:none\"><label class=\"stratakit-mimic-label\" style=\"pointer-events:none\">Architecture</label></div><div class=\"stratakit-mimic-field\" data-kiwi-label-placement=\"after\" data-kiwi-control-type=\"checkable\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked style=\"pointer-events:none\"><label class=\"stratakit-mimic-label\" style=\"pointer-events:none\">Facade</label></div><div class=\"stratakit-mimic-field\" data-kiwi-label-placement=\"after\" data-kiwi-control-type=\"checkable\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" style=\"pointer-events:none\"><label class=\"stratakit-mimic-label\" style=\"pointer-events:none\">Structural</label></div><div class=\"stratakit-mimic-field\" data-kiwi-label-placement=\"after\" data-kiwi-control-type=\"checkable\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked style=\"pointer-events:none\"><label class=\"stratakit-mimic-label\" style=\"pointer-events:none\">Electrical</label></div><div class=\"stratakit-mimic-field\" data-kiwi-label-placement=\"after\" data-kiwi-control-type=\"checkable\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked style=\"pointer-events:none\"><label class=\"stratakit-mimic-label\" style=\"pointer-events:none\">HVAC</label></div><div class=\"stratakit-mimic-field\" data-kiwi-label-placement=\"after\" data-kiwi-control-type=\"checkable\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked style=\"pointer-events:none\"><label class=\"stratakit-mimic-label\" style=\"pointer-events:none\">Plumbing</label></div><div class=\"stratakit-mimic-field\" data-kiwi-label-placement=\"after\" data-kiwi-control-type=\"checkable\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked style=\"pointer-events:none\"><label class=\"stratakit-mimic-label\" style=\"pointer-events:none\">Site</label></div>",
     "camera": {
       "setView": {
         "destinationDegrees": [
@@ -2909,6 +2911,119 @@
         "pitch": -0.3490658503988659,
         "roll": 0.0
       }
+    },
+    "entities": [
+      {
+        "id": "snowdon-site",
+        "name": "Snowdon Site",
+        "show": true,
+        "modelMatrix": [
+          0.8351817467169128,
+          0.43548865233747436,
+          0.33588849881497423,
+          0.0,
+          -0.5332815384062783,
+          0.4919273329386023,
+          0.688199316988143,
+          0.0,
+          0.13447025970793558,
+          -0.7538946430325684,
+          0.6430867876584594,
+          0.0,
+          858886.9724836268,
+          -4815267.620752987,
+          4080019.619566742,
+          1.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/e2e/fixtures/snowdon_site_root.glb"
+        }
+      },
+      {
+        "id": "snowdon-arch",
+        "name": "Snowdon Architecture",
+        "show": true,
+        "modelMatrix": [
+          0.8351817467169128,
+          0.43548865233747436,
+          0.33588849881497423,
+          0.0,
+          -0.5332815384062783,
+          0.4919273329386023,
+          0.688199316988143,
+          0.0,
+          0.13447025970793558,
+          -0.7538946430325684,
+          0.6430867876584594,
+          0.0,
+          858886.9724836268,
+          -4815267.620752987,
+          4080019.619566742,
+          1.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/e2e/fixtures/snowdon_arch_root.glb"
+        }
+      },
+      {
+        "id": "snowdon-facade",
+        "name": "Snowdon Facade",
+        "show": true,
+        "modelMatrix": [
+          0.8351817467169128,
+          0.43548865233747436,
+          0.33588849881497423,
+          0.0,
+          -0.5332815384062783,
+          0.4919273329386023,
+          0.688199316988143,
+          0.0,
+          0.13447025970793558,
+          -0.7538946430325684,
+          0.6430867876584594,
+          0.0,
+          858886.9724836268,
+          -4815267.620752987,
+          4080019.619566742,
+          1.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/e2e/fixtures/snowdon_facade_root.glb"
+        }
+      }
+    ],
+    "clippingPlanes": {
+      "polygonDegrees": [
+        [
+          -79.887735,
+          40.022564
+        ],
+        [
+          -79.886341,
+          40.023087
+        ],
+        [
+          -79.886161,
+          40.023087
+        ],
+        [
+          -79.885493,
+          40.022032
+        ],
+        [
+          -79.88703,
+          40.021456
+        ],
+        [
+          -79.887735,
+          40.022564
+        ]
+      ],
+      "target": "tileset",
+      "union": false
     }
   },
   "aec-clipping": {
@@ -2946,11 +3061,9 @@
     "postProcess": {
       "ambientOcclusion": true
     },
+    "uiHtml": "<div style=\"background:rgba(42,42,42,0.8);padding:4px;border-radius:4px;color:#fff;font-size:12px;font-family:sans-serif;width:150px\"><div style=\"margin-bottom:5px\"><label style=\"display:block;margin-bottom:2px\">Min Value: <span id=\"minValue\">5</span></label><input type=\"range\" min=\"0\" max=\"39\" value=\"5\" style=\"width:100%\"></div><div><label style=\"display:block;margin-bottom:2px\">Max Value: <span id=\"maxValue\">10</span></label><input type=\"range\" min=\"1\" max=\"40\" value=\"10\" style=\"width:100%\"></div></div>",
     "tileset": {
-      "ionAssetId": 2275207,
-      "style": {
-        "color": "color('lightblue', 0.05)"
-      }
+      "ionAssetId": 2275207
     },
     "camera": {
       "setView": {
@@ -4047,7 +4160,26 @@
     "uiHtml": "<div style=\"position:fixed;left:50%;top:0;height:100%;width:5px;background:#d3d3d3;pointer-events:none;z-index:9999\"></div><div style=\"position:fixed;left:0;top:50%;transform:translateY(-50%);background:rgba(42,42,42,0.8);color:#fff;padding:8px;border-radius:4px;font-size:large;font-weight:bold;text-align:center;font-family:sans-serif\">Earth at Night</div><div style=\"position:fixed;right:0;top:50%;transform:translateY(-50%);background:rgba(42,42,42,0.8);color:#fff;padding:8px;border-radius:4px;font-size:large;font-weight:bold;text-align:center;font-family:sans-serif\">Arc GIS World<br />Street Map</div>"
   },
   "imodel-mesh-export-service": {
-    "terrain": true
+    "terrain": true,
+    "globe": {
+      "exposure": 1.12
+    },
+    "uiHtml": "<div style=\"background:rgba(42,42,42,0.8);padding:6px;border-radius:4px;color:#fff;font-family:sans-serif;font-size:12px;width:458px;box-sizing:border-box\"><div style=\"margin-bottom:6px\"><label style=\"display:flex;align-items:center;gap:6px\"><input type=\"checkbox\" style=\"margin:0\"> Feature selection on hover</label></div><div style=\"margin-bottom:6px\"><button style=\"background:#303336;border:1px solid #444;color:#eee;padding:4px 8px;border-radius:4px;font-size:12px;margin-right:4px\">Toggle Surrounding Area</button><button style=\"background:#303336;border:1px solid #444;color:#eee;padding:4px 8px;border-radius:4px;font-size:12px;margin-right:4px\">Toggle Station Model</button><button style=\"background:#303336;border:1px solid #444;color:#eee;padding:4px 8px;border-radius:4px;font-size:12px\">Toggle Reality Mesh</button></div><div style=\"margin-bottom:6px\"><button style=\"background:#303336;border:1px solid #444;color:#eee;padding:4px 8px;border-radius:4px;font-size:12px;margin-right:4px\">Birdseye view</button><button style=\"background:#303336;border:1px solid #444;color:#eee;padding:4px 8px;border-radius:4px;font-size:12px\">Focus station</button></div><div><button style=\"background:#303336;border:1px solid #444;color:#eee;padding:4px 8px;border-radius:4px;font-size:12px;margin-right:4px\">Station Platform</button><button style=\"background:#303336;border:1px solid #444;color:#eee;padding:4px 8px;border-radius:4px;font-size:12px;margin-right:4px\">Station Atrium</button><button style=\"background:#303336;border:1px solid #444;color:#eee;padding:4px 8px;border-radius:4px;font-size:12px\">Station Roof</button></div></div>",
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -75.139964,
+          39.945884,
+          82.84
+        ],
+        "heading": 5.646322,
+        "pitch": -0.473644,
+        "roll": 1.7e-05
+      }
+    },
+    "tileset": {
+      "url": "/tests/e2e/fixtures/itwin-station/tileset.json"
+    }
   },
   "ion-snapping-dev": {
     "terrain": true

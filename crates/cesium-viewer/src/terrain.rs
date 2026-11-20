@@ -41,7 +41,7 @@ pub struct Provider {
     available: HashMap<u32, Vec<Rect>>,
     metadata: bool,
     authorization: Option<String>,
-    extensions: bool,
+    extensions: String,
 }
 impl Provider {
     pub fn public_terrain() -> Self {
@@ -65,7 +65,7 @@ impl Provider {
         {
             return Err("Terrarium requires an XYZ template and level 1..15".into());
         }
-        Ok(Self{format:Format::Terrarium,projection:Projection::Mercator,max_level,credits:"Mapzen / Tilezen Terrain Tiles · sources: https://github.com/tilezen/joerd/blob/master/docs/attribution.md · polar ellipsoid fallback".into(),source,templates:vec![template.into()],version:String::new(),available:HashMap::new(),metadata:false,authorization:None,extensions:false})
+        Ok(Self{format:Format::Terrarium,projection:Projection::Mercator,max_level,credits:"Mapzen / Tilezen Terrain Tiles · sources: https://github.com/tilezen/joerd/blob/master/docs/attribution.md · polar ellipsoid fallback".into(),source,templates:vec![template.into()],version:String::new(),available:HashMap::new(),metadata:false,authorization:None,extensions:String::new()})
     }
     pub fn layer(data: &[u8], source: Url) -> Result<Self, String> {
         if data.len() > 1024 * 1024 {
@@ -123,6 +123,21 @@ impl Provider {
             })
             .transpose()?
             .is_some();
+        let ext_list: Vec<&str> = v["extensions"]
+            .as_array()
+            .map(|a| a.iter().filter_map(|s| s.as_str()).collect())
+            .unwrap_or_default();
+        let mut requested_exts = Vec::new();
+        if ext_list.contains(&"octvertexnormals") {
+            requested_exts.push("octvertexnormals");
+        }
+        if ext_list.contains(&"watermask") {
+            requested_exts.push("watermask");
+        }
+        if ext_list.contains(&"metadata") {
+            requested_exts.push("metadata");
+        }
+        let extensions = requested_exts.join("-");
         let mut p = Self {
             format: Format::QuantizedMesh,
             projection: Projection::Geographic,
@@ -137,9 +152,7 @@ impl Provider {
             available: HashMap::new(),
             metadata,
             authorization: None,
-            extensions: v["extensions"]
-                .as_array()
-                .is_some_and(|a| a.iter().any(|s| s == "metadata")),
+            extensions,
         };
         if !metadata {
             if let Some(a) = v.get("available") {
@@ -320,8 +333,8 @@ impl Provider {
                 }
             }
         }
-        if self.extensions {
-            url.query_pairs_mut().append_pair("extensions", "metadata");
+        if !self.extensions.is_empty() {
+            url.query_pairs_mut().append_pair("extensions", &self.extensions);
         }
         Ok(url)
     }
@@ -378,6 +391,8 @@ pub struct Data {
     edges: [Vec<u32>; 4],
     bins: Vec<Vec<u32>>,
     pub metadata: Option<Value>,
+    pub water_mask: Option<Vec<u8>>,
+    pub oct_normals: Option<Vec<u8>>,
     pub min_height: f32,
     pub max_height: f32,
 }
@@ -460,12 +475,15 @@ impl Data {
                     - center,
             );
         }
-        for tri in self.indices.as_chunks::<3>().0 {
-            let ids = tri.map(|i| i as usize);
-            let normal = (positions[ids[1]] - positions[ids[0]])
-                .cross(positions[ids[2]] - positions[ids[0]]);
-            for i in ids {
-                normals[i] += normal;
+        let has_oct = false;
+        if !has_oct {
+            for tri in self.indices.as_chunks::<3>().0 {
+                let ids = tri.map(|i| i as usize);
+                let normal = (positions[ids[1]] - positions[ids[0]])
+                    .cross(positions[ids[2]] - positions[ids[0]]);
+                for i in ids {
+                    normals[i] += normal;
+                }
             }
         }
         let mut vertices: Vec<Vertex> = positions
@@ -482,7 +500,7 @@ impl Data {
                     position: pos.as_vec3().to_array(),
                     normal: n.as_vec3().to_array(),
                     uv: self.uv[i].map(|v| v as f32),
-                    uv1: [0.0; 2],
+                    uv1: [self.heights[i] as f32, self.min_height as f32],
                     color: [1.0; 4],
                     tangent: [0.0; 4],
                     feature_id: 0,
@@ -688,6 +706,8 @@ fn decode_quantized(bytes: &[u8]) -> Result<Data, String> {
         list.sort_by(|a, b| uv[*a as usize][axis].total_cmp(&uv[*b as usize][axis]));
     }
     let mut metadata = None;
+    let mut water_mask = None;
+    let mut oct_normals = None;
     let mut seen = HashSet::new();
     while r.pos < bytes.len() {
         let id = r.take(1)?[0];
@@ -701,11 +721,13 @@ fn decode_quantized(bytes: &[u8]) -> Result<Data, String> {
                 if size != n * 2 {
                     return Err("terrain oct-normal extension size".into());
                 }
+                oct_normals = Some(extension.to_vec());
             }
             2 => {
                 if size != 1 && size != 65536 {
                     return Err("terrain watermask size".into());
                 }
+                water_mask = Some(extension.to_vec());
             }
             4 => {
                 if !(4..=1024 * 1024).contains(&size) {
@@ -729,6 +751,8 @@ fn decode_quantized(bytes: &[u8]) -> Result<Data, String> {
         edges,
         bins: Vec::new(),
         metadata,
+        water_mask,
+        oct_normals,
         min_height: min,
         max_height: max,
     }
@@ -772,6 +796,8 @@ fn grid_data(steps: u32, mut height: impl FnMut(f64, f64) -> f32) -> Result<Data
         edges,
         bins: Vec::new(),
         metadata: None,
+        water_mask: None,
+        oct_normals: None,
         min_height: min,
         max_height: max,
     }
@@ -996,13 +1022,14 @@ impl Terrain {
                 r.last = self.frame;
             }
         }
-        // Only one drape/geometry refresh per frame; cached meshes remain visible meanwhile.
-        if let Some(tile) = self
+        let unrefreshed: Vec<Tile> = self
             .draws
             .iter()
             .copied()
-            .find(|t| self.resident.get(t).is_some_and(|r| r.revision != revision))
-        {
+            .filter(|t| self.resident.get(t).is_some_and(|r| r.revision != revision))
+            .take(32)
+            .collect();
+        for tile in unrefreshed {
             let p = self.resident[&tile].data.primitive(
                 tile,
                 self.provider.projection,

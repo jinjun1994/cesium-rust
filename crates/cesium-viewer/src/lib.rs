@@ -875,7 +875,22 @@ impl Scene {
             .fold(1.0_f64, f64::max);
         let resolution = estimated_point_resolution(&cloud);
         let style = self.point_cloud_options.style(None, resolution, 1.0)?;
-        let primitive = point_primitive(&cloud)?;
+        let mut primitive = point_primitive(&cloud)?;
+        if let Some(style) = &self.tileset_style {
+            let mut feature_cache: HashMap<u32, (bool, Option<[f32; 4]>)> = HashMap::new();
+            for v in &mut primitive.vertices {
+                let (visible, color) = *feature_cache
+                    .entry(v.feature_id)
+                    .or_insert_with(|| style.evaluate_feature_with_hierarchy(v.feature_id, &cloud.metadata, None));
+                if !visible {
+                    v.color = [0.0, 0.0, 0.0, 0.0];
+                    v.position = [f32::NAN, f32::NAN, f32::NAN];
+                } else if let Some(c) = color {
+                    v.color = [c[0], c[1], c[2], c[3]];
+                }
+            }
+            primitive.indices.retain(|&idx| !primitive.vertices[idx as usize].position[0].is_nan());
+        }
         let mut cache = Residency::new(1024 * 1024 * 1024);
         cache
             .make_room(primitive.gpu_bytes())
@@ -930,7 +945,22 @@ impl Scene {
         let style =
             self.point_cloud_options
                 .style(Some(tile_error), resolution, self.max_sse as f32)?;
-        let primitive = point_primitive(&cloud)?;
+        let mut primitive = point_primitive(&cloud)?;
+        if let Some(style) = &self.tileset_style {
+            let mut feature_cache: HashMap<u32, (bool, Option<[f32; 4]>)> = HashMap::new();
+            for v in &mut primitive.vertices {
+                let (visible, color) = *feature_cache
+                    .entry(v.feature_id)
+                    .or_insert_with(|| style.evaluate_feature_with_hierarchy(v.feature_id, &cloud.metadata, None));
+                if !visible {
+                    v.color = [0.0, 0.0, 0.0, 0.0];
+                    v.position = [f32::NAN, f32::NAN, f32::NAN];
+                } else if let Some(c) = color {
+                    v.color = [c[0], c[1], c[2], c[3]];
+                }
+            }
+            primitive.indices.retain(|&idx| !primitive.vertices[idx as usize].position[0].is_nan());
+        }
         let evicted = self
             .cache
             .make_room(primitive.gpu_bytes())
@@ -967,19 +997,44 @@ impl Scene {
         model: DMat4,
     ) -> Result<(), RenderError> {
         if let Some(style) = &self.tileset_style {
+            let bth = content
+                .metadata
+                .get("extensions")
+                .and_then(|e| e.get("3DTILES_batch_table_hierarchy"))
+                .and_then(|ext| cesium_renderer::batch_table_hierarchy::BatchTableHierarchy::new(Some(ext), None).ok());
             for p in &mut content.primitives {
                 let mut feature_cache: HashMap<u32, (bool, Option<[f32; 4]>)> = HashMap::new();
                 for v in &mut p.vertices {
                     let (visible, color) = *feature_cache
                         .entry(v.feature_id)
-                        .or_insert_with(|| style.evaluate_feature(v.feature_id, &content.metadata));
+                        .or_insert_with(|| style.evaluate_feature_with_hierarchy(v.feature_id, &content.metadata, bth.as_ref()));
                     if !visible {
                         v.color = [0.0, 0.0, 0.0, 0.0];
+                        v.position = [f32::NAN, f32::NAN, f32::NAN];
                     } else if let Some(c) = color {
                         v.color = [c[0], c[1], c[2], c[3]];
                     }
                 }
+                if !p.indices.is_empty() {
+                    let step = match p.material.topology {
+                        cesium_formats::PrimitiveTopology::Lines => 2,
+                        cesium_formats::PrimitiveTopology::Points => 1,
+                        _ => 3,
+                    };
+                    let mut filtered = Vec::with_capacity(p.indices.len());
+                    for chunk in p.indices.chunks_exact(step) {
+                        let all_visible = chunk.iter().all(|&idx| {
+                            let f_id = p.vertices[idx as usize].feature_id;
+                            feature_cache.get(&f_id).map(|(v, _)| *v).unwrap_or(true)
+                        });
+                        if all_visible {
+                            filtered.extend_from_slice(chunk);
+                        }
+                    }
+                    p.indices = filtered;
+                }
             }
+            content.primitives.retain(|p| !p.indices.is_empty() && !p.vertices.is_empty());
         }
         let estimate = content
             .primitives
@@ -998,7 +1053,7 @@ impl Scene {
         }
         let mut meshes = Vec::new();
         for p in &content.primitives {
-            meshes.push(renderer.upload(p, model * p.transform, true)?);
+            meshes.push(renderer.upload_tileset(p, model * p.transform, true)?);
         }
         let bytes = meshes.iter().map(|m| m.bytes).sum();
         self.cache
@@ -1303,24 +1358,20 @@ impl Scene {
                 }
             }
         }
-        let camera = self.orbit.camera(renderer.width, renderer.height);
-        if let Ok(position) = cesium_math::Cartographic::from_ecef(camera.eye) {
-            let height = terrain
-                .height_at(position.longitude, position.latitude)
-                .unwrap_or(0.0)
-                * terrain.exaggeration;
-            if position.height < height + 10.0 {
-                let outward = DVec3::new(
-                    position.latitude.cos() * position.longitude.cos(),
-                    position.latitude.cos() * position.longitude.sin(),
-                    position.latitude.sin(),
-                );
-                let direction = (camera.eye - self.orbit.target).normalize();
-                if let Some(view) = &mut self.orbit.view {
-                    let mut c = position;
-                    c.height = height + 10.;
-                    view.eye = c.to_ecef();
-                } else {
+        if self.orbit.view.is_none() {
+            let camera = self.orbit.camera(renderer.width, renderer.height);
+            if let Ok(position) = cesium_math::Cartographic::from_ecef(camera.eye) {
+                let height = terrain
+                    .height_at(position.longitude, position.latitude)
+                    .unwrap_or(0.0)
+                    * terrain.exaggeration;
+                if position.height < height + 10.0 {
+                    let outward = DVec3::new(
+                        position.latitude.cos() * position.longitude.cos(),
+                        position.latitude.cos() * position.longitude.sin(),
+                        position.latitude.sin(),
+                    );
+                    let direction = (camera.eye - self.orbit.target).normalize();
                     self.orbit.distance +=
                         (height + 10.0 - position.height) / direction.dot(outward).max(0.1);
                 }

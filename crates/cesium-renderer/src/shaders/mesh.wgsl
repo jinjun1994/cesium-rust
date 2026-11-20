@@ -1,4 +1,4 @@
-struct GlobalUniform { projection:mat4x4<f32>, sun_direction_eye:vec4<f32>, viewport_exposure:vec4<f32>, sky_zenith_eye:vec4<f32>, eye_to_ecef_x:vec4<f32>, eye_to_ecef_y:vec4<f32>, eye_to_ecef_z:vec4<f32>, globe_limit_rect:vec4<f32>, globe_color_to_alpha:vec4<f32>, globe_base_color:vec4<f32>, globe_translucency:vec4<f32>, globe_translucency2:vec4<f32>, globe_imagery_adj:vec4<f32>, globe_imagery_adj2:vec4<f32>, shadow_matrix:mat4x4<f32>, shadow_params:vec4<f32> };
+struct GlobalUniform { projection:mat4x4<f32>, sun_direction_eye:vec4<f32>, viewport_exposure:vec4<f32>, sky_zenith_eye:vec4<f32>, eye_to_ecef_x:vec4<f32>, eye_to_ecef_y:vec4<f32>, eye_to_ecef_z:vec4<f32>, globe_limit_rect:vec4<f32>, globe_color_to_alpha:vec4<f32>, globe_base_color:vec4<f32>, globe_translucency:vec4<f32>, globe_translucency2:vec4<f32>, globe_imagery_adj:vec4<f32>, globe_imagery_adj2:vec4<f32>, shadow_matrix:mat4x4<f32>, shadow_params:vec4<f32>, clipping_params:vec4<f32>, clipping_edge_style:vec4<f32>, clipping_planes:array<vec4<f32>, 32> };
 struct ObjectUniform { model_view_relative:mat4x4<f32>, normal_col0:vec4<f32>, normal_col1:vec4<f32>, normal_col2:vec4<f32>, feature_params:vec4<u32>, screen_params:vec4<f32> };
 struct MaterialUniform {base_color:vec4<f32>,factors:vec4<f32>,emissive_normal:vec4<f32>,params:vec4<f32>,uv_sets:vec4<u32>,extras:vec4<u32>,secondary:vec4<f32>,pattern:vec4<f32>};
 @group(0) @binding(0) var<uniform> global:GlobalUniform;
@@ -168,7 +168,58 @@ fn surface_normal(v:VertexOutput,sample:vec3<f32>)->vec3<f32> {
  if length(mapped)<0.000001 {return n;}
  return normalize(mat3x3<f32>(t,b,n)*mapped);
 }
+struct ClipResult {
+ clipped: bool,
+ edge_tint: bool,
+};
+fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
+ var res: ClipResult;
+ res.clipped = false;
+ res.edge_tint = false;
+ let count = i32(global.clipping_params.x);
+ if count <= 0 { return res; }
+ let mode = global.clipping_params.w;
+ let is_earth = factors_w > 0.5 && factors_w < 1.5;
+ let is_tileset = factors_w > 1.5;
+ let applies = (mode < 1.5) || (mode < 2.5 && is_earth) || (mode > 2.5 && is_tileset);
+ if !applies { return res; }
+ let is_union = global.clipping_params.y > 0.5;
+ let mpp = 2.0 * max(-eye_pos.z, 0.1) / (max(global.projection[1][1], 0.001) * max(global.viewport_exposure.y, 1.0));
+ var min_dist_px = 1e10;
+ var max_dist_px = -1e10;
+ var all_outside = true;
+ for (var i = 0; i < 32; i = i + 1) {
+  if i >= count { break; }
+  let plane = global.clipping_planes[i];
+  let dist = dot(plane.xyz, eye_pos) + plane.w;
+  let dist_px = dist / mpp;
+  if is_union {
+   min_dist_px = min(min_dist_px, dist_px);
+   if dist <= 0.0 {
+    res.clipped = true;
+    return res;
+   }
+  } else {
+   max_dist_px = max(max_dist_px, dist_px);
+   all_outside = all_outside && (dist <= 0.0);
+  }
+ }
+ if !is_union && all_outside {
+  res.clipped = true;
+  return res;
+ }
+ let edge_w = global.clipping_params.z;
+ if edge_w > 0.0 {
+  let clip_dist = select(max_dist_px, min_dist_px, is_union);
+  if clip_dist > 0.0 && clip_dist < edge_w {
+   res.edge_tint = true;
+  }
+ }
+ return res;
+}
 @fragment fn fs_color(v:VertexOutput,@builtin(front_facing) front:bool)->@location(0) vec4<f32> {
+ let clip_res = evaluate_clipping(v.eye_position, material.factors.w);
+ if clip_res.clipped { discard; }
  let base=base_color(v);
  if (object.feature_params.w==2u || object.feature_params.w==3u) && base.a<0.0039215686 {discard;}
  if material.extras.z!=0u {
@@ -178,6 +229,7 @@ fn surface_normal(v:VertexOutput,sample:vec3<f32>)->vec3<f32> {
    color*=0.65+0.35*max(dot(normalize(v.normal),normalize(global.sun_direction_eye.xyz)),0.0);
   }
   if object.feature_params.y==v.feature_id {color=mix(color,vec3<f32>(1.0,0.7,0.05),0.7);}
+  if clip_res.edge_tint {color=global.clipping_edge_style.rgb;}
   return vec4<f32>(color*global.viewport_exposure.z,select(1.0,base.a,material.factors.z>=0.0 || material.factors.z== -2.0));
  }
  let mr=textureSample(mr_texture,mr_sampler,tex_uv(v,material.uv_sets.y));
@@ -189,6 +241,7 @@ fn surface_normal(v:VertexOutput,sample:vec3<f32>)->vec3<f32> {
   let diffuse=max(dot(n,normalize(global.sun_direction_eye.xyz)),0.0)*shadow_factor(v.eye_position);
   var color=base.rgb*(0.65+0.35*diffuse);
   if object.feature_params.y==v.feature_id {color=mix(color,vec3<f32>(1.0,0.7,0.05),0.7);}
+  if clip_res.edge_tint {color=global.clipping_edge_style.rgb;}
   return vec4<f32>(color*global.viewport_exposure.z,select(1.0,base.a,material.factors.z== -2.0));
  }
  if material.factors.z>=0.0 && base.a<material.factors.z {discard;}
@@ -204,7 +257,7 @@ fn surface_normal(v:VertexOutput,sample:vec3<f32>)->vec3<f32> {
  let ao=mix(1.0,occ,material.params.x);
  var color: vec3<f32>;
  var out_alpha = select(1.0,base.a,material.factors.z>=0.0 || material.factors.z== -2.0);
- if material.factors.w>0.5 {
+ if material.factors.w > 0.5 && material.factors.w < 1.5 {
   if global.globe_limit_rect.z > global.globe_limit_rect.x {
    let cam_ecef = vec3<f32>(global.eye_to_ecef_x.w, global.eye_to_ecef_y.w, global.eye_to_ecef_z.w);
    let world_ecef = cam_ecef + global.eye_to_ecef_x.xyz * v.eye_position.x + global.eye_to_ecef_y.xyz * v.eye_position.y + global.eye_to_ecef_z.xyz * v.eye_position.z;
@@ -314,12 +367,27 @@ fn surface_normal(v:VertexOutput,sample:vec3<f32>)->vec3<f32> {
    globe_rgb = pow(clamp(ramp, vec3<f32>(0.0), vec3<f32>(1.0)), vec3<f32>(2.2));
   }
   if global.globe_imagery_adj2.y > 0.5 {
-   let sun_dot = dot(normalize(n), normalize(global.sun_direction_eye.xyz));
-   let light = smoothstep(-0.08, 0.25, sun_dot);
-   globe_rgb = globe_rgb * mix(0.03, 1.25, light) + vec3<f32>(0.02, 0.06, 0.14) * light;
+   let sun_dot = max(dot(normalize(n), normalize(global.sun_direction_eye.xyz)), 0.0);
+   let diffuse_intensity = clamp(sun_dot * 0.9 + 0.3, 0.0, 1.0);
+   let light = pow(diffuse_intensity, 2.2);
+   globe_rgb = globe_rgb * light;
+   let is_water = (v.uv1.x < -27.0) && (base.b >= base.r * 0.95 || base.g >= base.r);
+   if is_water {
+    let view_dir = normalize(-v.eye_position);
+    let l_dir = normalize(global.sun_direction_eye.xyz);
+    let to_refl = reflect(-l_dir, normalize(n));
+    let spec = pow(max(dot(to_refl, view_dir), 0.0), 10.0) * 0.14;
+    let wave_highlight = vec3<f32>(0.065, 0.13, 0.19) * (diffuse_intensity * 0.7 + 0.3);
+    globe_rgb = mix(globe_rgb, vec3<f32>(0.01, 0.02, 0.03), 0.6) + wave_highlight + vec3<f32>(spec);
+   }
   }
   let fresnel=1.0-nv;
   let dist=length(v.eye_position);
+  if global.globe_imagery_adj2.y > 0.5 && dist > 2000.0 {
+   let fog_t = 1.0 - exp(-pow((dist - 2000.0) * 0.00004, 1.2));
+   let fog_color = vec3<f32>(0.014, 0.014, 0.009);
+   globe_rgb = mix(globe_rgb, fog_color, clamp(fog_t * 0.85, 0.0, 0.85));
+  }
   let space_t=smoothstep(6000000.0,16000000.0,dist);
   if global.viewport_exposure.w >= 0.0 {
    let base_atmo=vec3<f32>(0.002,0.012,0.038)*space_t;
@@ -339,12 +407,15 @@ fn surface_normal(v:VertexOutput,sample:vec3<f32>)->vec3<f32> {
   }
  } else {
   let sh=shadow_factor(v.eye_position);
-  color=(diffuse+specular)*nl*2.0*sh+base.rgb*vec3<f32>(0.09,0.10,0.13)*ao+emissive;
+  color=(diffuse+specular)*nl*2.0*sh+base.rgb*vec3<f32>(0.3545,0.3545,0.3545)*ao+emissive;
  }
  if object.feature_params.y==v.feature_id {color=mix(color,vec3<f32>(1.0,0.7,0.05),0.7);}
+ if clip_res.edge_tint {color=global.clipping_edge_style.rgb;}
  return vec4<f32>(color*global.viewport_exposure.z,out_alpha);
 }
 @fragment fn fs_pick(v:VertexOutput)->@location(0) u32 {
+ let clip_res = evaluate_clipping(v.eye_position, material.factors.w);
+ if clip_res.clipped { discard; }
  let base=base_color(v);if (object.feature_params.w==2u || object.feature_params.w==3u) && base.a<0.0039215686 {discard;}if material.factors.z== -2.0 && base.a<=0.0 {discard;}if material.factors.z>=0.0 && base.a<material.factors.z {discard;}
  if object.feature_params.z==0u {return 0u;}return object.feature_params.x+v.feature_id;
 }

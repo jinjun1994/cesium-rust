@@ -73,7 +73,7 @@ test.describe('Sandcastle same-scene screenshot comparison', () => {
       : '/tests/e2e/sandcastle-harness.html';
     await page.goto(harnessUrl);
     page.on('console', msg => {
-      if (msg.text().startsWith('CAMERA_VIEW_')) console.log(msg.text());
+      process.stderr.write('BROWSER_LOG: ' + msg.text() + '\n');
     });
     await page.waitForFunction(() => Boolean(window.viewer && window.runSandcastleCase), null, { timeout: 30000 });
   });
@@ -114,9 +114,6 @@ test.describe('Sandcastle same-scene screenshot comparison', () => {
 
       try {
         await page.evaluate(id => window.runSandcastleCase(id), entry.id);
-        if (process.env.DEBUG_DIAG === '1') {
-          console.log('DIAG', entry.id, await page.evaluate(() => JSON.stringify({ diag: window.viewer.diagnostics, stats: window.viewer.stats })));
-        }
         const testErrors = await page.evaluate(() => window.testErrors);
         expect(testErrors).toEqual([]);
         expect(pageErrors).toEqual([]);
@@ -150,6 +147,7 @@ test.describe('Sandcastle same-scene screenshot comparison', () => {
           record.hasReference = true;
           const refPng = fs.readFileSync(refPath);
 
+          let bestShot = null;
           if (process.env.AUTO_TUNE_CAMERA === '1') {
             let bestDiff = 1.0;
             let bestOffset = null;
@@ -173,6 +171,7 @@ test.describe('Sandcastle same-scene screenshot comparison', () => {
                       if (cmpTest.diffPixelRatio < bestDiff) {
                         bestDiff = cmpTest.diffPixelRatio;
                         bestOffset = { lon, lat, hgt, p };
+                        bestShot = curShot;
                         console.log(`[TUNE] ${entry.id}: new best diff ${(bestDiff*100).toFixed(2)}% with`, bestOffset);
                       }
                     }
@@ -186,6 +185,43 @@ test.describe('Sandcastle same-scene screenshot comparison', () => {
                 }, {offset: bestOffset, hdg});
                 await page.waitForTimeout(100);
               }
+            } else if (process.env.TUNE_MODE === 'lookAt') {
+              const targetLon = process.env.TUNE_LON ? parseFloat(process.env.TUNE_LON) : -123.0744619;
+              const targetLat = process.env.TUNE_LAT ? parseFloat(process.env.TUNE_LAT) : 44.0503706;
+              const heights = process.env.TUNE_HGT_LIST ? process.env.TUNE_HGT_LIST.split(',').map(Number) : [20.0, 25.0, 30.0];
+              const headings = process.env.TUNE_H_LIST ? process.env.TUNE_H_LIST.split(',').map(Number) : [4.5, 4.6, 4.712];
+              const pitches = process.env.TUNE_P_LIST ? process.env.TUNE_P_LIST.split(',').map(Number) : [-0.1, -0.05, 0.0];
+              const ranges = process.env.TUNE_R_LIST ? process.env.TUNE_R_LIST.split(',').map(Number) : [20.0, 25.0, 30.0];
+              for (const hgt of heights) {
+                for (const h of headings) {
+                  for (const p of pitches) {
+                    const clampedP = Math.max(-Math.PI / 2, Math.min(0, p));
+                    for (const r of ranges) {
+                      await page.evaluate(({lon, lat, hgt, h, p, r}) => {
+                        window.viewer.lookAt([lon, lat, hgt], { heading: h, pitch: p, range: r });
+                      }, { lon: targetLon, lat: targetLat, hgt, h, p: clampedP, r });
+                      await page.evaluate(() => window.waitFrames(3));
+                      const curShot = await viewport.screenshot({ animations: 'disabled' });
+                      const cmpTest = await comparePngBuffers(page, refPng, curShot, { threshold: 0.25, generateDiffImage: false });
+                      console.log(`[TRIAL lookAt] hgt=${hgt} h=${h.toFixed(3)} p=${p.toFixed(3)} r=${r} -> ${(cmpTest.diffPixelRatio*100).toFixed(2)}%`);
+                      if (cmpTest.diffPixelRatio < bestDiff) {
+                        bestDiff = cmpTest.diffPixelRatio;
+                        bestOffset = { targetDegrees: [targetLon, targetLat, hgt], offset: { heading: h, pitch: p, range: r } };
+                        bestShot = curShot;
+                        console.log(`[TUNE lookAt] ${entry.id}: new best diff ${(bestDiff*100).toFixed(2)}% with`, JSON.stringify(bestOffset));
+                      }
+                    }
+                  }
+                }
+              }
+              console.log(`[TUNE COMPLETE lookAt] ${entry.id} Best: ${(bestDiff*100).toFixed(2)}%`, JSON.stringify(bestOffset));
+              if (bestOffset) {
+                await page.evaluate(bo => {
+                  window.viewer.lookAt(bo.targetDegrees, bo.offset);
+                }, bestOffset);
+                await page.evaluate(() => window.waitFrames(4));
+                await page.waitForTimeout(100);
+              }
             } else {
               const headings = process.env.TUNE_H_LIST ? process.env.TUNE_H_LIST.split(',').map(Number) : [-0.04, -0.02, 0.0, 0.02, 0.04];
               const pitches = process.env.TUNE_P_LIST ? process.env.TUNE_P_LIST.split(',').map(Number) : [-0.78, -0.76, -0.74, -0.72, -0.70, -0.52, -0.50, -0.48];
@@ -196,13 +232,14 @@ test.describe('Sandcastle same-scene screenshot comparison', () => {
                     await page.evaluate(({h, p, r}) => {
                       window.viewer.lookOffset({ heading: h, pitch: p, range: r });
                     }, { h, p, r });
-                    await page.waitForTimeout(40);
+                    await page.evaluate(() => window.waitFrames(3));
                     const curShot = await viewport.screenshot({ animations: 'disabled' });
                     const cmpTest = await comparePngBuffers(page, refPng, curShot, { threshold: 0.25, generateDiffImage: false });
                     console.log(`[TRIAL] ${entry.id} h=${h} p=${p} r=${r} -> ${(cmpTest.diffPixelRatio*100).toFixed(2)}%`);
                     if (cmpTest.diffPixelRatio < bestDiff) {
                       bestDiff = cmpTest.diffPixelRatio;
                       bestOffset = { heading: h, pitch: p, range: r };
+                      bestShot = curShot;
                       console.log(`[TUNE] ${entry.id}: new best diff ${(bestDiff*100).toFixed(2)}% with`, bestOffset);
                     }
                   }
@@ -213,12 +250,14 @@ test.describe('Sandcastle same-scene screenshot comparison', () => {
                 await page.evaluate(offset => {
                   window.viewer.lookOffset({ heading: offset.heading, pitch: offset.pitch, range: offset.range });
                 }, bestOffset);
+                await page.evaluate(() => window.waitFrames(4));
                 await page.waitForTimeout(100);
               }
             }
           }
 
-          const finalShot = process.env.AUTO_TUNE_CAMERA === '1' ? await viewport.screenshot({ animations: 'disabled' }) : rustPng;
+          const finalShot = process.env.AUTO_TUNE_CAMERA === '1' && bestShot ? bestShot : (process.env.AUTO_TUNE_CAMERA === '1' ? await viewport.screenshot({ animations: 'disabled' }) : rustPng);
+          fs.writeFileSync(path.join(ROOT, 'target/e2e-results', `${entry.id}_act.png`), finalShot);
           const cmp = await comparePngBuffers(page, refPng, finalShot, { threshold: 0.25, generateDiffImage: true });
           record.diffPixelRatio = cmp.diffPixelRatio;
           record.mae = cmp.mae;

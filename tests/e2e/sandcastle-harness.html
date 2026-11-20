@@ -2,6 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
+<link rel="stylesheet" href="/tests/sandcastle/styles/stratakit-mimic/styles.css">
 <style>
   html, body { margin: 0; padding: 0; width: 960px; height: 540px; overflow: hidden; background: #000; }
   #viewport { position: relative; width: 960px; height: 540px; }
@@ -9,14 +10,15 @@
   #htmlOverlay { position: absolute; pointer-events: none; }
   #toolbar {
     position: absolute; top: 0; left: 0; margin: 5px; padding: 8px;
-    background: rgba(38, 38, 38, 0.78); color: #eee; font-family: sans-serif; font-size: 9pt;
+    background: #1f2023; color: #eee; font-family: sans-serif; font-size: 9pt;
     border-radius: 4px; z-index: 10;
     color-scheme: dark;
   }
   #toolbar:empty { display: none; }
-  #toolbar input { vertical-align: middle; accent-color: #2ea44f; }
+  #toolbar input { vertical-align: middle; accent-color: #188166; }
   #toolbar .demo-container { background-color: #303336; border-radius: 5px; padding: 5px; margin: 5px 3px; }
   #toolbar select, #toolbar button { background: #303336; color: #eee; border: 1px solid #444; border-radius: 3px; padding: 3px 6px; font-size: 9pt; }
+  .infoPanel { background: rgba(42, 42, 42, 0.8); padding: 4px; border: 1px solid #444; border-radius: 4px; }
 </style>
 </head>
 <body>
@@ -93,10 +95,16 @@ window.waitSettled = async (maxWaitMs = 4500) => {
   await window.waitFrames(5);
   while (performance.now() - start < maxWaitMs) {
     const d = viewer.diagnostics;
-    if (d.imageryPending === 0 && d.tilePending === 0 && d.terrainPending === 0) {
+    const d2 = window.viewer2 ? window.viewer2.diagnostics : null;
+    const pending1 = d.imageryPending === 0 && d.tilePending === 0 && d.terrainPending === 0;
+    const pending2 = !d2 || (d2.imageryPending === 0 && d2.tilePending === 0 && d2.terrainPending === 0);
+    if (pending1 && pending2) {
       await window.waitFrames(4);
-      const d2 = viewer.diagnostics;
-      if (d2.imageryPending === 0 && d2.tilePending === 0 && d2.terrainPending === 0) break;
+      const da = viewer.diagnostics;
+      const db = window.viewer2 ? window.viewer2.diagnostics : null;
+      const pa = da.imageryPending === 0 && da.tilePending === 0 && da.terrainPending === 0;
+      const pb = !db || (db.imageryPending === 0 && db.tilePending === 0 && db.terrainPending === 0);
+      if (pa && pb) break;
     }
     await new Promise(r => setTimeout(r, 60));
   }
@@ -113,6 +121,7 @@ window.runSandcastleCase = async (id) => {
   viewer.clearTerrain();
   viewer.setPostProcess(null);
   viewer.setGlobeRender(null);
+  viewer.setClippingPlanes(null);
   viewer.setParticleSystems(null);
   viewer.setSceneMode('3D');
   viewer.setOrthographic(false);
@@ -141,10 +150,13 @@ window.runSandcastleCase = async (id) => {
   if (override?.globe) {
     viewer.setGlobeRender(override.globe);
   }
+  if (override?.clippingPlanes) {
+    viewer.setClippingPlanes(override.clippingPlanes);
+  }
   if (override && override.imagery) {
     const im = override.imagery;
     if (im.ionAssetId) {
-      await viewer.loadIonImagery(im.ionAssetId, ionToken);
+      await viewer.loadIonImagery(im.ionAssetId, ionToken, im.options);
     } else {
       viewer.setImageryTemplate(im.template, im.geographic !== false, im.maxLevel ?? 2, im.credit || 'Configured imagery');
     }
@@ -238,6 +250,66 @@ window.runSandcastleCase = async (id) => {
     toolbar.style.margin = '';
   }
 
+  if (override?.dualView) {
+    canvas.style.position = 'absolute';
+    canvas.style.left = '0';
+    canvas.style.top = '0';
+    canvas.style.width = '480px';
+    canvas.style.height = '540px';
+    viewer.resize();
+
+    let canvas2 = document.getElementById('canvas2');
+    if (!canvas2) {
+      canvas2 = document.createElement('canvas');
+      canvas2.id = 'canvas2';
+      canvas2.width = 480;
+      canvas2.height = 540;
+      canvas2.style.position = 'absolute';
+      canvas2.style.left = '480px';
+      canvas2.style.top = '0';
+      canvas2.style.width = '480px';
+      canvas2.style.height = '540px';
+      canvas2.style.display = 'block';
+      document.getElementById('viewport').appendChild(canvas2);
+    }
+    const viewer2 = await attachCanvas(canvas2, {
+      terrain: false,
+      onError: error => window.testErrors.push(String(error)),
+      onRenderError: error => window.testErrors.push(String(error)),
+    });
+    window.viewer2 = viewer2;
+
+    if (override.dualView.right?.sceneMode) {
+      viewer2.setSceneMode(override.dualView.right.sceneMode);
+    }
+    if (ionToken) {
+      await viewer2.loadWorldImagery(ionToken);
+    } else {
+      viewer2.setImageryTemplate('/assets/NaturalEarthII/{z}/{x}/{reverseY}.jpg', true, 2, 'Natural Earth II');
+    }
+    if (override.dualView.right?.camera?.setView) {
+      const [lon, lat, h] = override.dualView.right.camera.setView.destinationDegrees || [0, 0, 20000000];
+      viewer2.setView2D(lon, lat, h, override.dualView.right.camera.setView.heading || 0);
+    }
+
+    const prevCleanup = cleanup;
+    cleanup = () => {
+      prevCleanup();
+      if (window.viewer2) {
+        window.viewer2.destroy();
+        window.viewer2 = null;
+      }
+      const c2 = document.getElementById('canvas2');
+      if (c2) c2.remove();
+      canvas.style.position = '';
+      canvas.style.left = '';
+      canvas.style.top = '';
+      canvas.style.width = '960px';
+      canvas.style.height = '540px';
+      viewer.resize();
+    };
+  }
+
   const replacesRecipeContent = override && (override.tileset || override.entities || override.geojson || override.czml);
   if (replacesRecipeContent) {
     if (override.tileset) {
@@ -254,6 +326,9 @@ window.runSandcastleCase = async (id) => {
       }
       if (override.tileset.style) {
         viewer.setTilesetStyle(override.tileset.style);
+      }
+      if (override.tileset.pointCloudShading || override.tileset.pointCloudOptions) {
+        viewer.setPointCloudOptions(override.tileset.pointCloudShading || override.tileset.pointCloudOptions);
       }
     }
     let geoId = null;
@@ -272,8 +347,13 @@ window.runSandcastleCase = async (id) => {
     if (override.particles) {
       viewer.setParticleSystems(override.particles);
     }
+    if (override.clippingPlanes) {
+      viewer.setClippingPlanes(override.clippingPlanes);
+    }
     applyOverrideCamera(override.camera, geoId, !override.tileset);
-    await window.waitSettled(override.tileset?.ionAssetId ? 25000 : override.tileset ? 12000 : 5500);
+    await window.waitSettled(override.imagery?.ionAssetId === 3830184 ? 20000 : (override.tileset?.ionAssetId ? 35000 : override.tileset ? 30000 : 5500));
+    applyOverrideCamera(override.camera, geoId, !override.tileset);
+    await window.waitFrames(4);
     return {
       id: entry.id,
       format: entry.format,

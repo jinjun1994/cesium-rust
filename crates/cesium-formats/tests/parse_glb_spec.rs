@@ -171,3 +171,29 @@ fn test_glb_2_loads_binary_gltf() {
     remove_pipeline_extras(&mut parsed_gltf);
     assert_eq!(parsed_gltf, gltf);
 }
+
+#[test]
+fn test_snowdon_glbs() {
+    let base = std::path::Path::new("../../tests/SampleData/models/snowdon");
+    for name in &["site_root.glb", "arch_root.glb", "pipes_root.glb"] {
+        let p = base.join(name);
+        if let Ok(data) = std::fs::read(&p) {
+            match cesium_formats::decode_content(&data, &cesium_formats::DecodeLimits::default()) {
+                Ok(content) => {
+                    println!("{}: OK, primitives={}", name, content.primitives.len());
+                    if !content.primitives.is_empty() {
+                        let p0 = &content.primitives[0];
+                        println!("  vertices={}, indices={}", p0.vertices.len(), p0.indices.len());
+                        if !p0.vertices.is_empty() {
+                            println!("  v[0]: pos={:?}, norm={:?}, col={:?}", p0.vertices[0].position, p0.vertices[0].normal, p0.vertices[0].color);
+                        }
+                    }
+                }
+                Err(e) => {
+                    println!("{}: ERR {:?}", name, e);
+                    panic!("{}: ERR {:?}", name, e);
+                }
+            }
+        }
+    }
+}

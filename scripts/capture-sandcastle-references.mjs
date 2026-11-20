@@ -153,7 +153,7 @@ async function main() {
   }
 
   const executablePath = process.env.CHROMIUM_PATH || (fs.existsSync('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome') ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' : undefined);
-  const browser = await chromium.launch({ executablePath, args: ['--use-angle=gl'] });
+  const browser = await chromium.launch({ executablePath, args: ['--use-angle=gl', '--enable-unsafe-webgpu'] });
 
   let nextIdx = 0;
   let completed = 0;

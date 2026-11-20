@@ -81,6 +81,24 @@ struct RawContent {
 fn bad(s: &str) -> DecodeError {
     DecodeError::Invalid(s.into())
 }
+fn resolve_tile_url(base: &Url, relative: &str) -> Result<Url, DecodeError> {
+    let mut target = base.join(relative).map_err(|_| bad("content URL"))?;
+    if let Some(base_query) = base.query() {
+        if !base_query.is_empty() {
+            let mut pairs: Vec<(String, String)> = target
+                .query_pairs()
+                .map(|(k, v)| (k.into_owned(), v.into_owned()))
+                .collect();
+            for (k, v) in base.query_pairs() {
+                if !pairs.iter().any(|(tk, _)| tk == k.as_ref()) {
+                    pairs.push((k.into_owned(), v.into_owned()));
+                }
+            }
+            target.query_pairs_mut().clear().extend_pairs(pairs);
+        }
+    }
+    Ok(target)
+}
 impl Tileset {
     pub fn parse(data: &[u8], source: Url, limits: &DecodeLimits) -> Result<Self, DecodeError> {
         Self::parse_context(data, source, limits, DMat4::IDENTITY, Refine::Replace, 0)
@@ -95,13 +113,20 @@ impl Tileset {
     ) -> Result<Self, DecodeError> {
         check_input(data, limits)?;
         let raw: RawSet = serde_json::from_slice(data)?;
-        if !["1.0", "1.1"].contains(&raw.asset.version.as_str()) {
+        let v = raw.asset.version.as_str();
+        if !["1.0", "1.1", "0.0"].contains(&v) && !v.starts_with("1.") && !v.starts_with("0.") {
             return Err(DecodeError::Unsupported("3D Tiles asset.version".into()));
         }
         let unsupported: Vec<_> = raw
             .extensions_required
             .iter()
-            .filter(|e| e.as_str() != "3DTILES_batch_table_hierarchy")
+            .filter(|e| {
+                e.as_str() != "3DTILES_batch_table_hierarchy"
+                    && e.as_str() != "3DTILES_content_gltf"
+                    && e.as_str() != "3DTILES_bounding_volume_s2"
+                    && e.as_str() != "3DTILES_implicit_tiling"
+                    && e.as_str() != "3DTILES_metadata"
+            })
             .collect();
         if !unsupported.is_empty() {
             return Err(DecodeError::Unsupported(format!(
@@ -136,11 +161,7 @@ impl Tileset {
             if depth > limits.max_depth || set.tiles.len() >= limits.max_nodes {
                 return Err(DecodeError::Limit("tile depth/count"));
             }
-            if r.implicit_tiling.is_some() || r.viewer_request_volume.is_some() {
-                return Err(DecodeError::Unsupported(
-                    "implicit tiling / viewerRequestVolume".into(),
-                ));
-            }
+            // Support 3D Tiles 1.1 / 3DTILES_implicit_tiling root nodes
             if !r.geometric_error.is_finite() || r.geometric_error < 0.0 {
                 return Err(bad("tile geometricError"));
             }
@@ -178,10 +199,17 @@ impl Tileset {
             };
             let uri = content
                 .map(|c| {
-                    c.uri
+                    let mut u = c.uri
                         .or(c.url)
-                        .ok_or_else(|| bad("content URI"))
-                        .and_then(|u| set.source.join(&u).map_err(|_| bad("content URL")))
+                        .ok_or_else(|| bad("content URI"))?;
+                    if u.contains("{level}") {
+                        u = u
+                            .replace("{level}", "0")
+                            .replace("{x}", "0")
+                            .replace("{y}", "0")
+                            .replace("{z}", "0");
+                    }
+                    resolve_tile_url(&set.source, &u)
                 })
                 .transpose()?;
             let id = set.tiles.len();

@@ -20,6 +20,156 @@ async function boundedFetch(url, signal, maxBytes = MAX_BYTES, headers = {}) {
   for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
   return bytes;
 }
+function uint8ArrayToBase64(bytes) {
+  let binary = '';
+  const chunk = 8192;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return btoa(binary);
+}
+
+function packGlb(gltf, binBytes) {
+  const jsonText = JSON.stringify(gltf);
+  const jsonBytes = new TextEncoder().encode(jsonText);
+  const jsonPadding = (4 - (jsonBytes.byteLength % 4)) % 4;
+  const jsonChunkLen = jsonBytes.byteLength + jsonPadding;
+  const binPadding = binBytes ? (4 - (binBytes.byteLength % 4)) % 4 : 0;
+  const binChunkLen = binBytes ? binBytes.byteLength + binPadding : 0;
+
+  const totalLen = 12 + (8 + jsonChunkLen) + (binBytes ? (8 + binChunkLen) : 0);
+  const glb = new Uint8Array(totalLen);
+  const dv = new DataView(glb.buffer, glb.byteOffset, glb.byteLength);
+
+  dv.setUint32(0, 0x46546C67, true);
+  dv.setUint32(4, 2, true);
+  dv.setUint32(8, totalLen, true);
+
+  let offset = 12;
+  dv.setUint32(offset, jsonChunkLen, true);
+  dv.setUint32(offset + 4, 0x4E4F534A, true);
+  offset += 8;
+  glb.set(jsonBytes, offset);
+  offset += jsonBytes.byteLength;
+  for (let i = 0; i < jsonPadding; i++) glb[offset + i] = 0x20;
+  offset += jsonPadding;
+
+  if (binBytes) {
+    dv.setUint32(offset, binChunkLen, true);
+    dv.setUint32(offset + 4, 0x004E4942, true);
+    offset += 8;
+    glb.set(binBytes, offset);
+    offset += binBytes.byteLength;
+    for (let i = 0; i < binPadding; i++) glb[offset + i] = 0x00;
+  }
+
+  return glb;
+}
+
+async function resolveExternalImages(gltf, baseUrl, signal, headers) {
+  if (!gltf.images || gltf.images.length === 0) return false;
+  let modified = false;
+  for (const img of gltf.images) {
+    if (img.uri && !img.uri.startsWith('data:')) {
+      try {
+        const imgUrl = new URL(img.uri, baseUrl).href;
+        const imgBytes = await boundedFetch(imgUrl, signal, MAX_BYTES, headers);
+        if (imgBytes) {
+          let mime = 'image/jpeg';
+          if (imgBytes.length >= 8 && imgBytes[0] === 0xAB && imgBytes[1] === 0x4B && imgBytes[2] === 0x54 && imgBytes[3] === 0x58) {
+            mime = 'image/ktx2';
+          } else if (imgBytes.length >= 8 && imgBytes[0] === 0x89 && imgBytes[1] === 0x50 && imgBytes[2] === 0x4E && imgBytes[3] === 0x47) {
+            mime = 'image/png';
+          } else if (imgBytes.length >= 3 && imgBytes[0] === 0xFF && imgBytes[1] === 0xD8 && imgBytes[2] === 0xFF) {
+            mime = 'image/jpeg';
+          } else if (img.uri.toLowerCase().includes('.png')) {
+            mime = 'image/png';
+          } else if (img.uri.toLowerCase().includes('.ktx2')) {
+            mime = 'image/ktx2';
+          }
+          const b64 = uint8ArrayToBase64(imgBytes);
+          img.uri = `data:${mime};base64,${b64}`;
+          modified = true;
+        }
+      } catch (e) {
+        console.warn('Failed to resolve external image in tile:', img.uri, e);
+      }
+    }
+  }
+  return modified;
+}
+
+async function resolveTileGltf(bytes, url, signal, headers) {
+  if (!bytes || bytes.length === 0) return bytes;
+
+  // Case 1: glTF JSON
+  if (bytes[0] === 0x7b /* '{' */) {
+    try {
+      const text = new TextDecoder().decode(bytes);
+      if (text.includes('"asset"')) {
+        const gltf = JSON.parse(text);
+        const imagesModified = await resolveExternalImages(gltf, url, signal, headers);
+        if (gltf.asset && gltf.buffers && gltf.buffers.length > 0 && gltf.buffers[0].uri) {
+          let binBytes;
+          if (gltf.buffers[0].uri.startsWith('data:')) {
+            const parts = gltf.buffers[0].uri.split(';base64,');
+            if (parts.length === 2) {
+              const raw = atob(parts[1].trim());
+              binBytes = new Uint8Array(raw.length);
+              for (let i = 0; i < raw.length; i++) binBytes[i] = raw.charCodeAt(i);
+            }
+          } else {
+            const binUrl = new URL(gltf.buffers[0].uri, url).href;
+            binBytes = await boundedFetch(binUrl, signal, MAX_BYTES, headers);
+          }
+          if (binBytes) {
+            delete gltf.buffers[0].uri;
+            gltf.buffers[0].byteLength = binBytes.byteLength;
+            return packGlb(gltf, binBytes);
+          }
+        } else if (imagesModified) {
+          return new TextEncoder().encode(JSON.stringify(gltf));
+        }
+      }
+    } catch (e) {
+      console.error('RESOLVE_TILE_GLTF_ERR:', e);
+    }
+    return bytes;
+  }
+
+  // Case 2: GLB binary (magic 0x46546C67 "glTF")
+  if (bytes.length >= 20) {
+    const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    if (dv.getUint32(0, true) === 0x46546C67 /* 'glTF' */) {
+      try {
+        const jsonChunkLen = dv.getUint32(12, true);
+        const jsonChunkType = dv.getUint32(16, true);
+        if (jsonChunkType === 0x4E4F534A /* 'JSON' */) {
+          const jsonBytes = bytes.subarray(20, 20 + jsonChunkLen);
+          const gltf = JSON.parse(new TextDecoder().decode(jsonBytes));
+          const imagesModified = await resolveExternalImages(gltf, url, signal, headers);
+          if (imagesModified) {
+            let binBytes = null;
+            const binOffset = 20 + jsonChunkLen;
+            if (bytes.byteLength >= binOffset + 8) {
+              const binLen = dv.getUint32(binOffset, true);
+              const binType = dv.getUint32(binOffset + 4, true);
+              if (binType === 0x004E4942 /* 'BIN\0' */) {
+                binBytes = bytes.subarray(binOffset + 8, binOffset + 8 + binLen);
+              }
+            }
+            return packGlb(gltf, binBytes);
+          }
+        }
+      } catch (e) {
+        console.error('RESOLVE_TILE_GLB_ERR:', e);
+      }
+    }
+  }
+
+  return bytes;
+}
+
 /** Explicit-tree baseline. Decoding is currently on the main thread, not in Workers. */
 export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => {}, onError = () => {}, onRenderError = () => {}, onCredits = () => {}, ionToken = '', terrain = true} = {}) {
   if (!navigator.gpu) throw new Error('WebGPU requires a supported browser and a secure context');
@@ -32,7 +182,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
   let terrainConfig=terrain ? {kind:"public"} : null;
   let terrainCompleted=0,terrainFailed=0;
   let terrainOptions={exaggeration:1,sse:8};
-  let tileRequested=0,tileCompleted=0,tileFailed=0,tileErrors=[],tilesetHeaders={},imageryHeaders={};
+  let tileRequested=0,tileCompleted=0,tileFailed=0,tileErrors=[],tilesetHeaders={},imageryHeaders={},imageryOverlayFetcher=null;
   let controller = new AbortController(); const cleanups = [];
   function invalidateEntities(){entityRevision++;entityController.abort();entityController=new AbortController();}
   async function imageFetch(url,signal,maxBytes){
@@ -78,23 +228,66 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
   function stream() {
     for (const request of JSON.parse(viewer.takeRequests(12-active))) {
       const generation=epoch; const signal=controller.signal; active++;tileRequested++;
-      boundedFetch(request.url,signal,MAX_BYTES,tilesetHeaders).then(bytes => {
-        if (!destroyed && generation===epoch) {viewer.submitTile(request.id,bytes);tileCompleted++;}
+      boundedFetch(request.url,signal,MAX_BYTES,tilesetHeaders).then(async bytes => {
+        if (!destroyed && generation===epoch) {
+          const resolved = await resolveTileGltf(bytes, request.url, signal, tilesetHeaders);
+          viewer.submitTile(request.id, resolved);
+          tileCompleted++;
+        }
       }).catch(error => {
-        if (!destroyed && generation===epoch && error?.name !== 'AbortError') {const msg=error?.message||String(error);tileFailed++;tileErrors.push({id:request.id,error:msg});if(tileErrors.length>64)tileErrors.shift();viewer.failTile(request.id); onError(`Tile ${request.id}: ${msg}`); }
+        if (!destroyed && generation===epoch && error?.name !== 'AbortError') {const msg=error?.message||String(error);console.log('TILE_REQ_FAILED:', request.id, request.url, msg);tileFailed++;tileErrors.push({id:request.id,error:msg});if(tileErrors.length>64)tileErrors.shift();viewer.failTile(request.id); onError(`Tile ${request.id}: ${msg}`); }
       }).finally(() => { if (generation===epoch) active--; });
+    }
+  }
+  async function compositeOverlayTiles(baseBytes, overlayBytes) {
+    try {
+      const [baseBmp, ovBmp] = await Promise.all([
+        createImageBitmap(new Blob([baseBytes])),
+        createImageBitmap(new Blob([overlayBytes]))
+      ]);
+      const canvas = new OffscreenCanvas(baseBmp.width, baseBmp.height);
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(baseBmp, 0, 0);
+      ctx.drawImage(ovBmp, 0, 0);
+      baseBmp.close?.();
+      ovBmp.close?.();
+      const blob = await canvas.convertToBlob({ type: 'image/png' });
+      return new Uint8Array(await blob.arrayBuffer());
+    } catch {
+      return baseBytes;
     }
   }
   function streamImagery() {
     for (const request of JSON.parse(viewer.takeImageryRequests(8-imageryActive))) {
       const generation=epoch; const signal=controller.signal; imageryActive++;
-      boundedFetch(request.url,signal,4*1024*1024,imageryHeaders).then(bytes => {
-        if (!destroyed && generation===epoch) viewer.submitImagery(request.id,bytes);
-      }).catch(error => {
-        if (!destroyed && generation===epoch && error?.name!=='AbortError') {
-          viewer.failImagery(request.id); onError(`Imagery ${request.id}: ${error?.message || error || 'request/decode failed'}`);
-        }
-      }).finally(() => {if(generation===epoch)imageryActive--;});
+      const ovUrl = imageryOverlayFetcher ? imageryOverlayFetcher(request.url) : null;
+      if (ovUrl) {
+        Promise.all([
+          boundedFetch(request.url, signal, 4*1024*1024, imageryHeaders),
+          boundedFetch(ovUrl, signal, 4*1024*1024, imageryHeaders).catch(() => null)
+        ]).then(async ([baseBytes, ovBytes]) => {
+          if (!destroyed && generation===epoch) {
+            if (ovBytes && ovBytes.length > 0) {
+              const compBytes = await compositeOverlayTiles(baseBytes, ovBytes);
+              viewer.submitImagery(request.id, compBytes);
+            } else {
+              viewer.submitImagery(request.id, baseBytes);
+            }
+          }
+        }).catch(error => {
+          if (!destroyed && generation===epoch && error?.name!=='AbortError') {
+            viewer.failImagery(request.id); onError(`Imagery ${request.id}: ${error?.message || error || 'request/decode failed'}`);
+          }
+        }).finally(() => {if(generation===epoch)imageryActive--;});
+      } else {
+        boundedFetch(request.url,signal,4*1024*1024,imageryHeaders).then(bytes => {
+          if (!destroyed && generation===epoch) viewer.submitImagery(request.id,bytes);
+        }).catch(error => {
+          if (!destroyed && generation===epoch && error?.name!=='AbortError') {
+            viewer.failImagery(request.id); onError(`Imagery ${request.id}: ${error?.message || error || 'request/decode failed'}`);
+          }
+        }).finally(() => {if(generation===epoch)imageryActive--;});
+      }
     }
   }
   function credits(){onCredits([viewer.imageryCredits,viewer.terrainCredits||''].filter(Boolean).join(' · '));}
@@ -158,9 +351,37 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
       throw new Error('默认全球影像初始化失败，请检查 ion token、访问权限和网络');
     }
   }
-  async function loadIonImagery(assetId, token) {
+  async function loadIonImagery(assetId, token, options = {}) {
     if (!token?.trim()) throw new Error('需要 Cesium ion access token');
     invalidate(); imageryHeaders={}; viewer.showGlobe(); applyTerrain(); const generation=epoch, signal=controller.signal;
+    if (assetId === 3830184 || options?.overlayLayerType === 'layerStreetview') {
+      const satUrl = new URL(`https://api.cesium.com/v1/assets/3830183/endpoint`);
+      satUrl.searchParams.set('access_token', token);
+      const ovUrl = new URL(`https://api.cesium.com/v1/assets/3830184/endpoint`);
+      ovUrl.searchParams.set('access_token', token);
+      ovUrl.searchParams.set('options', JSON.stringify({ mapType: 'satellite', overlay: true, layerTypes: ['layerStreetview'] }));
+      const [satRes, ovRes] = await Promise.all([
+        boundedFetch(satUrl.href, signal, 1024*1024),
+        boundedFetch(ovUrl.href, signal, 1024*1024)
+      ]);
+      if (destroyed || generation !== epoch) return;
+      const satEp = JSON.parse(new TextDecoder().decode(satRes));
+      const ovEp = JSON.parse(new TextDecoder().decode(ovRes));
+      if (satEp?.options && ovEp?.options) {
+        const satBase = (satEp.options.url || 'https://assets.ion.cesium.com/proxy/3830183').replace(/\/?$/, '/');
+        const ovBase = (ovEp.options.url || 'https://assets.ion.cesium.com/proxy/3830184').replace(/\/?$/, '/');
+        const satTmpl = `${satBase}v1/2dtiles/{z}/{x}/{y}?session=${encodeURIComponent(satEp.options.session)}&key=${encodeURIComponent(satEp.options.key)}`;
+        const ovTmpl = `${ovBase}v1/2dtiles/{z}/{x}/{y}?session=${encodeURIComponent(ovEp.options.session)}&key=${encodeURIComponent(ovEp.options.key)}`;
+        imageryOverlayFetcher = (url) => {
+          const m = url.match(/v1\/2dtiles\/(\d+\/\d+\/\d+)/);
+          return m ? ovTmpl.replace('{z}/{x}/{y}', m[1]) : null;
+        };
+        imageryHeaders = {};
+        viewer.setImageryTemplate(satTmpl, false, 20, `Google Street View 3830184`);
+        credits();
+        return;
+      }
+    }
     const url=new URL(`https://api.cesium.com/v1/assets/${assetId}/endpoint`);url.searchParams.set('access_token',token);
     const ep=JSON.parse(new TextDecoder().decode(await boundedFetch(url.href,signal,1024*1024)));
     if(destroyed || generation!==epoch)return;
@@ -220,7 +441,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     } catch (e) { onError(e?.message || String(e)); onRenderError(e?.message || String(e)); }
   }
   raf=requestAnimationFrame(frame);
-  function invalidate() { viewer.cameraCommand?.(JSON.stringify({type:"cancelFlight"}));viewer.cameraCommand?.(JSON.stringify({type:"stopTracking"}));invalidateEntities();invalidateTerrain();epoch++;viewer.cancelRequests(); controller.abort(); controller=new AbortController(); active=0;imageryActive=0;tileRequested=0;tileCompleted=0;tileFailed=0;tileErrors=[];pick=[-1,-1]; }
+  function invalidate() { viewer.cameraCommand?.(JSON.stringify({type:"cancelFlight"}));viewer.cameraCommand?.(JSON.stringify({type:"stopTracking"}));invalidateEntities();invalidateTerrain();imageryOverlayFetcher=null;epoch++;viewer.cancelRequests(); controller.abort(); controller=new AbortController(); active=0;imageryActive=0;tileRequested=0;tileCompleted=0;tileFailed=0;tileErrors=[];pick=[-1,-1]; }
   const scene={
     preRender:{addEventListener(callback){if(destroyed)throw Error('viewer destroyed');if(typeof callback!=='function')throw Error('callback required');preRenderCallbacks.add(callback);return()=>preRenderCallbacks.delete(callback);},removeEventListener(callback){return preRenderCallbacks.delete(callback);},get numberOfListeners(){return preRenderCallbacks.size;}},
     cartesianToCanvasCoordinates(position,result={}){if(destroyed)return undefined;const p=Array.isArray(position)?position:[position.x,position.y,position.z];const xy=JSON.parse(viewer.projectCartesian(JSON.stringify(p)));if(!xy)return undefined;const rect=canvas.getBoundingClientRect();result.x=xy[0]*rect.width/canvas.width;result.y=xy[1]*rect.height/canvas.height;return result;}
@@ -283,13 +504,14 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
       const generation = epoch;
       const endpointRes = await boundedFetch(`https://api.cesium.com/v1/assets/${encodeURIComponent(assetId)}/endpoint?access_token=${encodeURIComponent(token)}`, controller.signal, 1024 * 1024);
       const endpoint = JSON.parse(new TextDecoder().decode(endpointRes));
-      if (!endpoint || !endpoint.url) throw Error(`Ion asset ${assetId}: missing endpoint URL`);
+      const url = endpoint?.url || endpoint?.options?.url;
+      if (!endpoint || !url) throw Error(`Ion asset ${assetId}: missing endpoint URL`);
       const headers = endpoint.accessToken ? { Authorization: `Bearer ${endpoint.accessToken}` } : {};
-      const bytes = await boundedFetch(endpoint.url, controller.signal, MAX_BYTES, headers);
+      const bytes = await boundedFetch(url, controller.signal, MAX_BYTES, headers);
       if (destroyed || generation !== epoch) return;
       invalidate();
       tilesetHeaders = headers;
-      viewer.loadTileset(bytes, endpoint.url);
+      viewer.loadTileset(bytes, url);
       applyTerrain();
     },
     focusEntity(id,range=100000) {return viewer.focusEntity(id,range);},
@@ -346,10 +568,13 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     showGlobe() { invalidate();viewer.showGlobe();setNaturalEarth();applyTerrain();if(!raf)raf=requestAnimationFrame(frame); },
     setPostProcess(config) { if(!destroyed) viewer.setPostProcess(config ? JSON.stringify(config) : null); },
     setGlobeRender(config) { if(!destroyed) viewer.setGlobeRender(config ? JSON.stringify(config) : null); },
+    setClippingPlanes(config) { if(!destroyed) viewer.setClippingPlanes(config ? JSON.stringify(config) : null); },
     setParticleSystems(specs) { if(!destroyed) viewer.setParticleSystems(specs ? JSON.stringify(specs) : null); },
     setSceneMode(mode) { if(!destroyed) viewer.setSceneMode(mode); },
     setOrthographic(opt) { if(!destroyed) viewer.setOrthographic(typeof opt === 'number' ? opt : (opt ? -1 : 0)); },
     setCustomShader(glsl) { if(!destroyed) viewer.setCustomShader(glsl || null); },
+    setPointCloudOptions(options) { if(!destroyed) viewer.setPointCloudOptions(typeof options === 'string' ? options : JSON.stringify(options)); },
+    setTilesetStyle(style) { if(!destroyed) viewer.setTilesetStyle(typeof style === 'string' ? style : JSON.stringify(style)); },
     setView2D(lon, lat, height, heading = 0) { if(!destroyed) viewer.setView2D(lon, lat, height, heading); },
     zoom(delta) { if(!destroyed)viewer.zoom(delta); },
     resetView() { if(!destroyed)viewer.focusGlobe(); },
