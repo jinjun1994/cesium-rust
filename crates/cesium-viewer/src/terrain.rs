@@ -958,28 +958,43 @@ impl Terrain {
                 .acos()
                 <= horizon + angle + 0.04
     }
-    fn select(&mut self, t: Tile, c: Camera) {
-        if !self.visible(t, c) {
-            return;
+    fn select_all(&mut self, c: Camera) {
+        let mut leaves: Vec<(f64, Tile)> = self
+            .provider
+            .roots()
+            .into_iter()
+            .filter(|&t| self.visible(t, c))
+            .map(|t| {
+                let (b, angle) = self.bounds(t);
+                (c.sse(b, WGS84_A * angle / 128.0), t)
+            })
+            .collect();
+        for &(_, t) in &leaves {
+            self.wanted.insert(t);
         }
-        self.wanted.insert(t);
-        let (b, angle) = self.bounds(t);
-        let ready = self.resident.contains_key(&t);
-        if ready
-            && t.z < self.provider.max_level
-            && self.draws.len() + 4 < MAX_DRAWS
-            && self.wanted.len() < 512
-            && c.sse(b, WGS84_A * angle / 128.0) > self.max_sse
-        {
-            let children: Vec<_> = (0..4)
+        while leaves.len() + self.draws.len() + 3 < MAX_DRAWS && self.wanted.len() < 512 {
+            let Some((best_i, _)) = leaves
+                .iter()
+                .enumerate()
+                .filter(|(_, (sse, t))| {
+                    t.z < self.provider.max_level
+                        && *sse > self.max_sse
+                        && self.resident.contains_key(t)
+                })
+                .max_by(|a, b| a.1 .0.total_cmp(&b.1 .0))
+            else {
+                break;
+            };
+            let (_, t) = leaves.swap_remove(best_i);
+            let children: Vec<Tile> = (0..4)
                 .map(|i| Tile {
                     z: t.z + 1,
                     x: t.x * 2 + i % 2,
                     y: t.y * 2 + i / 2,
                 })
-                .filter(|child| self.visible(*child, c))
+                .filter(|&child| self.visible(child, c))
                 .collect();
-            let mut all = true;
+            let mut all = !children.is_empty();
             for &child in &children {
                 if !self.provider.available(child) || !self.resident.contains_key(&child) {
                     all = false;
@@ -988,21 +1003,18 @@ impl Terrain {
                     self.wanted.insert(child);
                 }
             }
-            if all && !children.is_empty() {
-                let mut children = children;
-                children.sort_by(|&a, &b_tile| {
-                    let (ba, aa) = self.bounds(a);
-                    let (bb, ab) = self.bounds(b_tile);
-                    c.sse(bb, WGS84_A * ab / 128.0)
-                        .total_cmp(&c.sse(ba, WGS84_A * aa / 128.0))
-                });
+            if all {
                 for child in children {
-                    self.select(child, c);
+                    let (b, angle) = self.bounds(child);
+                    leaves.push((c.sse(b, WGS84_A * angle / 128.0), child));
                 }
-                return;
+            } else {
+                self.draws.push(t);
             }
         }
-        self.draws.push(t);
+        for (_, t) in leaves {
+            self.draws.push(t);
+        }
     }
     pub fn update(
         &mut self,
@@ -1013,9 +1025,7 @@ impl Terrain {
         self.frame = self.frame.wrapping_add(1);
         self.wanted.clear();
         self.draws.clear();
-        for root in self.provider.roots() {
-            self.select(root, c);
-        }
+        self.select_all(c);
         let revision = (self.revision, imagery.map_or(0, |i| i.revision()));
         for &t in &self.wanted {
             if let Some(r) = self.resident.get_mut(&t) {
@@ -1039,8 +1049,8 @@ impl Terrain {
             let mesh = renderer.upload_terrain(
                 &p,
                 &BaseColorTexture {
-                    width: 256,
-                    height: 256,
+                    width: image.width(),
+                    height: image.height(),
                     rgba: image.as_raw(),
                 },
             )?;
@@ -1057,7 +1067,7 @@ impl Terrain {
         order.sort_unstable();
         let mut out = Vec::new();
         for t in order {
-            if out.len() >= max.min(4) {
+            if out.len() >= max.min(8) {
                 break;
             }
             if self.resident.contains_key(&t) || !self.provider.available(t) {

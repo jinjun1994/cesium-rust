@@ -2324,8 +2324,8 @@
     "camera": {
       "setView": {
         "destinationDegrees": [
-          -75.04,
-          39.988,
+          -75.052,
+          40.0,
           45000.0
         ],
         "heading": 0.0,
@@ -2333,6 +2333,25 @@
         "roll": 0.0
       }
     }
+  },
+  "3d-tiles-nga-gpm-visualization": {
+    "entities": [],
+    "tileset": {
+      "ionAssetId": 2772481
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -80.58949607075476,
+          28.411316275826778,
+          377.0966594479978
+        ],
+        "heading": 4.316957618964909,
+        "pitch": -0.36573164980955686,
+        "roll": 6.283174173076164
+      }
+    },
+    "uiHtml": "<div style=\"width:375px;font-size:12px;line-height:1.45;color:#eee\"><div style=\"margin-bottom:8px\">Cesium GPM Visualization</div><div style=\"display:flex;align-items:center;gap:8px;margin-bottom:6px\"><span style=\"width:125px\">Data set</span><select style=\"width:115px\"><option>Port Canaveral</option></select><button>Zoom</button></div><div style=\"display:flex;align-items:center;gap:8px;margin-bottom:6px\"><span style=\"width:125px\">Anchor point ellipsoid</span><input type=\"range\" value=\"25\" style=\"width:120px\"><input type=\"text\" value=\"100\" style=\"width:44px\"><label><input type=\"checkbox\"> Labels</label></div><div style=\"display:flex;align-items:center;gap:8px;margin-bottom:6px\"><span style=\"width:125px\">Shader mode</span><select style=\"width:165px\"><option>Default Shading</option></select></div><div style=\"display:flex;align-items:center;gap:8px;margin-bottom:10px\"><span style=\"width:125px\">Texture threshold (m)</span><input type=\"range\" value=\"25\" style=\"width:120px\"><input type=\"text\" value=\"3\" style=\"width:44px\"></div><p style=\"margin:6px 0\">Uncertainty information is stored as GPM metadata in the tiles.</p><p style=\"margin:6px 0\">The <i>anchor points</i> provide information about the low-frequency error. This error is visualized as ellipsoids.</p><p style=\"margin:6px 0\">The high-frequency error is represented as <i>Per-Point Error</i> textures. This error can be visualized with custom shaders. The 'uncertainty' shaders visualize the horizontal or vertical uncertainty with a color scale. The 'threshold' shaders highlight areas where the selected error threshold is exceeded. Picking a point on the tileset will show a label with the actual error values.</p></div>"
   },
   "imagery-adjustment": {
     "camera": "default",
@@ -3286,7 +3305,19 @@
     ]
   },
   "aec-snapping": {
-    "terrain": true
+    "terrain": true,
+    "entities": [],
+    "tileset": {
+      "ionAssetId": 5161569
+    },
+    "camera": {
+      "lookOffset": {
+        "heading": 0.0,
+        "pitch": -0.45,
+        "range": 650.0
+      }
+    },
+    "uiHtml": "<div style=\"max-width:305px;font-size:12px;line-height:1.4;color:#eee\">Move to preview in cyan, then click for an immediate lime client snap refined by the server (red=edge, orange=surface).</div><div style=\"position:fixed;top:48px;right:16px;background:rgba(24,26,28,0.85);padding:10px 14px;border-radius:6px;font-size:12px;line-height:1.8;color:#eee\"><b>Legend</b><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:cyan;border:1.5px solid #fff;margin-right:6px\"></span>Hover snap (edge, client)</div><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:yellow;border:1.5px solid #fff;margin-right:6px\"></span>Hover snap (surface, client)</div><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:gray;border:1.5px solid #fff;margin-right:6px\"></span>Hover (terrain, not snappable)</div><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:lime;border:1.5px solid #fff;margin-right:6px\"></span>Committed client snap</div><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:red;border:1.5px solid #fff;margin-right:6px\"></span>Server snap (edge)</div><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:orange;border:1.5px solid #fff;margin-right:6px\"></span>Server snap (surface)</div></div>"
   },
   "aec-tileset-metadata-filtering": {
     "terrain": true
@@ -4482,7 +4513,19 @@
     }
   },
   "ion-snapping-dev": {
-    "terrain": true
+    "terrain": true,
+    "entities": [],
+    "tileset": {
+      "ionAssetId": 5161569
+    },
+    "camera": {
+      "lookOffset": {
+        "heading": 0.0,
+        "pitch": -0.45,
+        "range": 650.0
+      }
+    },
+    "uiHtml": "<div><select style=\"min-width:210px\"><option>Snap mode: NEAREST</option></select></div><div style=\"margin-top:6px;font-size:12px;color:#eee\">Snap aperture: 12 px <input type=\"range\" value=\"25\" style=\"width:110px;vertical-align:middle\"></div><div style=\"position:fixed;top:16px;right:16px;background:rgba(24,26,28,0.85);padding:10px 14px;border-radius:6px;font-size:12px;line-height:1.8;color:#eee\"><b>Legend</b><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:#00ff00;border:1.5px solid #fff;margin-right:6px\"></span>Picked position (cursor)</div><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff0000;border:1.5px solid #fff;margin-right:6px\"></span>Snap point (edge/keypoint)</div><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:#ffa500;border:1.5px solid #fff;margin-right:6px\"></span>Snap point (surface)</div><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:#ffc0cb;border:1.5px solid #fff;margin-right:6px\"></span>Hit point (ring)</div></div>"
   },
   "itwin-gaussian-splats": {
     "terrain": true,
