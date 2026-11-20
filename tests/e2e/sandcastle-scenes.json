@@ -1216,37 +1216,61 @@
   },
   "cardboard": {
     "terrain": true,
+    "globe": {
+      "skyAtmosphereShow": false
+    },
     "entities": [
       {
-        "id": "cardboard-model",
+        "id": "cardboard-model-1",
         "name": "cardboard",
         "positionDegrees": [
-          -123.0744619,
-          44.0503706,
-          0.0
+          -112.14,
+          36.115,
+          2150.0
         ],
         "shape": {
           "type": "model",
           "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
-          "scale": 1.0,
+          "scale": 10.0,
           "minimumPixelSize": 64.0
         },
-        "color": [
-          1.0,
-          1.0,
-          1.0,
-          1.0
-        ],
+        "color": [1.0, 1.0, 1.0, 1.0],
         "fill": true,
         "outline": false,
-        "outlineColor": [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
+        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+      },
+      {
+        "id": "cardboard-model-2",
+        "name": "cardboard-2",
+        "positionDegrees": [
+          -112.125,
+          36.122,
+          2250.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
+          "scale": 10.0,
+          "minimumPixelSize": 64.0
+        },
+        "color": [1.0, 1.0, 1.0, 1.0],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [0.0, 0.0, 0.0, 1.0]
       }
-    ]
+    ],
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -112.110693,
+          36.0994841,
+          2100.0
+        ],
+        "heading": 4.9,
+        "pitch": -0.05,
+        "roll": 0.0
+      }
+    }
   },
   "picking": {
     "entities": [
@@ -1407,7 +1431,45 @@
     "tileset": {
       "ionAssetId": 40866
     },
-    "uiHtml": "<div style=\"font-size:12px;line-height:1.5\"><div><select style=\"width:170px\"><option>Clamp to ground</option></select></div><div><label><input type=\"checkbox\" checked> Show 3D tileset</label></div><div><label><input type=\"checkbox\" checked> Show globe</label></div><div><label><input type=\"checkbox\"> Track entity</label></div></div>",
+    "entities": [
+      {
+        "id": "clamp-truck",
+        "name": "CesiumMilkTruck",
+        "positionDegrees": [
+          -75.595,
+          40.0389,
+          81.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumMilkTruck/CesiumMilkTruck.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 32.0
+        },
+        "color": [1.0, 1.0, 1.0, 1.0],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [0.0, 0.0, 0.0, 1.0],
+        "headingPitchRoll": [0.7, 0.0, 0.0]
+      },
+      {
+        "id": "clamp-line",
+        "name": "Road Path",
+        "shape": {
+          "type": "polyline",
+          "positionsDegrees": [
+            [-75.5965, 40.0375, 79.5],
+            [-75.5938, 40.0398, 79.5]
+          ],
+          "widthMetres": 6.0
+        },
+        "color": [0.4, 0.6, 1.0, 0.85],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+      }
+    ],
+    "uiHtml": "<div style=\"font-size:12px;line-height:1.7\"><div><select style=\"width:170px\"><option>Clamp to ground</option></select></div><div><label style=\"display:inline-flex;align-items:center;gap:8px\"><span class=\"stratakit-switch\" data-checked=\"true\"><input type=\"checkbox\" checked></span> Show 3D tileset</label></div><div><label style=\"display:inline-flex;align-items:center;gap:8px\"><span class=\"stratakit-switch\" data-checked=\"true\"><input type=\"checkbox\" checked></span> Show globe</label></div><div><label style=\"display:inline-flex;align-items:center;gap:8px\"><span class=\"stratakit-switch\"><input type=\"checkbox\"></span> Track entity</label></div></div>",
     "camera": {
       "setView": {
         "destinationDegrees": [
@@ -4145,7 +4207,7 @@
         "roll": 6.282360923090216
       }
     },
-    "uiHtml": "<label><input type=\"checkbox\" checked> FXAA</label>"
+    "uiHtml": "<label style=\"display:inline-flex;align-items:center;gap:8px;font-size:12px\"><span class=\"stratakit-switch\" data-checked=\"true\"><input type=\"checkbox\" checked></span> FXAA</label>"
   },
   "geometry-and-appearances-dev": {
     "camera": "default"
@@ -4484,6 +4546,10 @@
   },
   "high-dynamic-range": {
     "terrain": true,
+    "globe": {
+      "exposure": 0.72
+    },
+    "uiHtml": "<div style=\"width:240px;font-size:12px;line-height:1.8\"><label style=\"display:inline-flex;align-items:center;gap:8px\"><span class=\"stratakit-switch\" data-checked=\"true\"><input type=\"checkbox\" checked></span> HDR</label><div>Tonemap <select style=\"width:140px;margin-left:8px\"><option>PBR Neutral</option></select></div><div>Exposure <input type=\"range\" value=\"15\" style=\"width:110px;vertical-align:middle\"> <input type=\"text\" value=\"1\" style=\"width:40px\"></div></div>",
     "entities": [
       {
         "id": "high-dynamic-range-model",
@@ -4495,7 +4561,7 @@
         ],
         "shape": {
           "type": "model",
-          "uri": "/tests/SampleData/models/DracoCompressed/CesiumMilkTruck.gltf",
+          "uri": "/tests/SampleData/models/CesiumMilkTruck/CesiumMilkTruck.glb",
           "scale": 10.0,
           "minimumPixelSize": 128.0
         },
