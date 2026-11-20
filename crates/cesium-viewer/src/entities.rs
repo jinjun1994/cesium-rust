@@ -510,6 +510,19 @@ impl Entity {
         None
     }
 
+    /// Returns true if this is an unextruded `CLAMP_TO_GROUND` polygon that should drape onto terrain.
+    pub fn is_ground_draped_polygon(&self) -> bool {
+        matches!(
+            &self.shape,
+            Shape::Polygon {
+                height: None,
+                extruded_height: None,
+                height_reference: Some(HeightReference::ClampToGround),
+                ..
+            }
+        )
+    }
+
     /// Returns a copy with polygon `height` and `extruded_height` resolved against `ground`.
     pub fn with_ground_height(&self, ground: f64) -> Self {
         let mut out = self.clone();

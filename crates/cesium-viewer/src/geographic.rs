@@ -305,6 +305,7 @@ fn surface(
     extruded: Option<f64>,
     origin: DVec3,
     color: [f32; 4],
+    step: f64,
 ) -> Result<(), String> {
     let decode = |rings: &Vec<Vec<[f64; 3]>>| {
         let bytes = serde_json::to_vec(&json!({"type":"Polygon","coordinates":rings}))
@@ -314,7 +315,7 @@ fn surface(
             &crate::geojson::Style {
                 fill_color: [color[0], color[1], color[2], 1.],
                 surface_offset: OFFSET,
-                segment_degrees: STEP,
+                segment_degrees: step,
                 ..Default::default()
             },
             &Default::default(),
@@ -490,7 +491,7 @@ pub fn primitive(e: &Entity) -> Result<Primitive, String> {
             let bottom = extruded_height
                 .filter(|h| *h != *height)
                 .map(|h| h.min(*height));
-            surface(&mut out, vec![ring], bottom, origin, e.color)?;
+            surface(&mut out, vec![ring], bottom, origin, e.color, STEP)?;
         }
         Shape::PolygonSurface { data } => return crate::polygon_surface::primitive(e, data),
         Shape::LineSet { .. } => {
@@ -520,6 +521,7 @@ pub fn primitive(e: &Entity) -> Result<Primitive, String> {
             positions,
             holes,
             height,
+            height_reference,
             extruded_height,
             ..
         } => {
@@ -546,7 +548,24 @@ pub fn primitive(e: &Entity) -> Result<Primitive, String> {
                 }
                 rings.push(ring(&h_pos)?);
             }
-            surface(&mut out, rings, *extruded_height, origin, e.color)?;
+            let step = if extruded_height.is_none()
+                && height.is_none()
+                && *height_reference == Some(crate::entities::HeightReference::ClampToGround)
+                && !positions.is_empty()
+            {
+                let (mut min_lon, mut max_lon) = (positions[0][0], positions[0][0]);
+                let (mut min_lat, mut max_lat) = (positions[0][1], positions[0][1]);
+                for p in positions {
+                    min_lon = min_lon.min(p[0]);
+                    max_lon = max_lon.max(p[0]);
+                    min_lat = min_lat.min(p[1]);
+                    max_lat = max_lat.max(p[1]);
+                }
+                ((max_lon - min_lon).max(max_lat - min_lat) / 18.0).clamp(0.001, STEP)
+            } else {
+                STEP
+            };
+            surface(&mut out, rings, *extruded_height, origin, e.color, step)?;
             if extruded_height.is_some() {
                 out.material.unlit = false;
                 out.material.lambert = true;
@@ -554,6 +573,8 @@ pub fn primitive(e: &Entity) -> Result<Primitive, String> {
                     out.material.double_sided = false;
                     out.material.two_pass = true;
                 }
+            } else if e.color[3] < 1.0 {
+                out.material.alpha_blend = true;
             }
         }
         Shape::Rectangle {
@@ -576,6 +597,7 @@ pub fn primitive(e: &Entity) -> Result<Primitive, String> {
                     *extruded_height,
                     origin,
                     e.color,
+                    STEP,
                 )?;
             }
         }

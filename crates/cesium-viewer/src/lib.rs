@@ -399,9 +399,42 @@ fn upload_entity(
     spec: entities::Entity,
     current_time: f64,
     ground_height: Option<f64>,
+    terrain: Option<&terrain::Terrain>,
 ) -> Result<ResidentEntity, RenderError> {
-    let resolved = ground_height.map_or_else(|| spec.clone(), |g| spec.with_ground_height(g));
+    let draped = spec.is_ground_draped_polygon();
+    let resolved = if draped {
+        spec.clone()
+    } else {
+        ground_height.map_or_else(|| spec.clone(), |g| spec.with_ground_height(g))
+    };
     let mut prims = resolved.primitives().map_err(RenderError)?;
+    let model = spec.model(current_time);
+    let base_model = model.unwrap_or(DMat4::IDENTITY);
+    if draped {
+        if let Some(t) = terrain {
+            let inv_base = base_model.inverse();
+            for p in &mut prims {
+                let to_world = base_model * p.transform;
+                let inv_full = p.transform.inverse() * inv_base;
+                for v in &mut p.vertices {
+                    let world =
+                        to_world.transform_point3(DVec3::from_array(v.position.map(f64::from)));
+                    if let Ok(c) = cesium_math::Cartographic::from_ecef(world) {
+                        if let Some(h) = t.height_at(c.longitude, c.latitude) {
+                            if let Ok(cart) = cesium_math::Cartographic::radians(
+                                c.longitude,
+                                c.latitude,
+                                h * t.exaggeration + 12.0,
+                            ) {
+                                let local = inv_full.transform_point3(cart.to_ecef());
+                                v.position = local.to_array().map(|x| x as f32);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
     let mut min = DVec3::splat(f64::INFINITY);
     let mut max = DVec3::splat(f64::NEG_INFINITY);
     let mut any = false;
@@ -583,7 +616,13 @@ impl Scene {
                 spec.polygon_ground_point()
                     .and_then(|(lon, lat)| t.height_at(lon, lat).map(|h| h * t.exaggeration))
             });
-            let resident = upload_entity(renderer, spec, self.clock.current_time, ground)?;
+            let resident = upload_entity(
+                renderer,
+                spec,
+                self.clock.current_time,
+                ground,
+                self.terrain.as_ref(),
+            )?;
             residents.insert(resident.spec.id.clone(), resident);
         }
         self.stop_tracking();
@@ -620,7 +659,13 @@ impl Scene {
                 spec.polygon_ground_point()
                     .and_then(|(lon, lat)| t.height_at(lon, lat).map(|h| h * t.exaggeration))
             });
-            residents.push(upload_entity(renderer, spec, self.clock.current_time, ground)?);
+            residents.push(upload_entity(
+                renderer,
+                spec,
+                self.clock.current_time,
+                ground,
+                self.terrain.as_ref(),
+            )?);
         }
         for resident in residents {
             self.entities.insert(resident.spec.id.clone(), resident);
@@ -1566,8 +1611,13 @@ impl Scene {
                 continue;
             };
             if resident.ground_height.is_none_or(|prev| (prev - h).abs() > 0.5) {
-                let mut rebuilt =
-                    upload_entity(renderer, resident.spec.clone(), self.clock.current_time, Some(h))?;
+                let mut rebuilt = upload_entity(
+                    renderer,
+                    resident.spec.clone(),
+                    self.clock.current_time,
+                    Some(h),
+                    Some(terrain),
+                )?;
                 rebuilt.visible = resident.visible;
                 *resident = rebuilt;
                 reclamped = true;

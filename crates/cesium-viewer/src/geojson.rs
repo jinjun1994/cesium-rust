@@ -47,7 +47,7 @@ impl Style {
             || !self.surface_offset.is_finite()
             || !(0.0..=100000.0).contains(&self.surface_offset)
             || !self.segment_degrees.is_finite()
-            || !(0.05..=0.5).contains(&self.segment_degrees)
+            || !(0.001..=0.5).contains(&self.segment_degrees)
         {
             return Err("invalid GeoJSON style dimensions".into());
         }
