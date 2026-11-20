@@ -3268,17 +3268,34 @@
   },
   "aec-elements-api-query": {
     "terrain": true,
-    "globe": {
-      "translucencyEnabled": true
-    }
+    "entities": [],
+    "tileset": {
+      "ionAssetId": 4823245
+    },
+    "camera": {
+      "lookOffset": {
+        "heading": -0.35,
+        "pitch": -0.55,
+        "range": 145.0
+      }
+    },
+    "uiHtml": "<select style=\"width:170px;margin-right:6px\"><option>Select a query...</option></select><button>Clear</button>"
   },
   "aec-isolate-by-category": {
-    "postProcess": {
-      "ambientOcclusion": true
+    "globe": {
+      "show": false,
+      "skyAtmosphereShow": true,
+      "lightDirection": [
+        0.0573,
+        -0.9367,
+        -0.3453
+      ]
     },
+    "entities": [],
     "tileset": {
       "ionAssetId": 2275207
     },
+    "uiHtml": "<div style=\"display:flex;flex-direction:column;gap:6px;width:120px\"><button>Show All</button><button>Isolate Walls</button><button>Isolate Floors</button><button>Isolate Stairs</button><button>Isolate Doors</button><button>Isolate Lighting</button></div>",
     "camera": {
       "setView": {
         "destinationDegrees": [
@@ -3290,6 +3307,30 @@
         "pitch": -0.3490658503988659,
         "roll": 0.0
       }
+    },
+    "clippingPlanes": {
+      "polygonDegrees": [
+        [-79.887735, 40.022564],
+        [-79.886341, 40.023087],
+        [-79.886161, 40.023087],
+        [-79.885493, 40.022032],
+        [-79.88703, 40.021456],
+        [-79.887735, 40.022564]
+      ],
+      "target": "tileset",
+      "union": false
+    },
+    "extraTilesets": [
+      { "title": "Architecture", "ionAssetId": 2887123, "show": true, "clip": false },
+      { "title": "Facade", "ionAssetId": 2887125, "show": true, "clip": false },
+      { "title": "Structural", "ionAssetId": 2887130, "show": false, "clip": false },
+      { "title": "Electrical", "ionAssetId": 2887124, "show": true, "clip": false },
+      { "title": "HVAC", "ionAssetId": 2887126, "show": true, "clip": false },
+      { "title": "Plumbing", "ionAssetId": 2887127, "show": true, "clip": false },
+      { "title": "Site", "ionAssetId": 2887129, "show": true, "clip": false }
+    ],
+    "clock": {
+      "currentTime": 64800
     }
   },
   "aec-metadata-styling": {
