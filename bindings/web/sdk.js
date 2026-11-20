@@ -66,6 +66,65 @@ function packGlb(gltf, binBytes) {
   return glb;
 }
 
+let basisModulePromise = null;
+async function getBasisModule() {
+  if (!basisModulePromise) {
+    basisModulePromise = (async () => {
+      if (!globalThis.BASIS) {
+        const res = await fetch('/bindings/web/thirdparty/basis_transcoder.js');
+        if (!res.ok) throw Error(`basis_transcoder.js HTTP ${res.status}`);
+        const code = await res.text();
+        (0, eval)(code);
+      }
+      const mod = await globalThis.BASIS({
+        locateFile: (file) => `/bindings/web/thirdparty/${file}`,
+      });
+      mod.initializeBasis();
+      return mod;
+    })();
+  }
+  return basisModulePromise;
+}
+
+async function transcodeKtx2ToPng(ktx2Bytes) {
+  const mod = await getBasisModule();
+  const ktx2File = new mod.KTX2File(ktx2Bytes);
+  try {
+    const w = ktx2File.getWidth();
+    const h = ktx2File.getHeight();
+    if (!(w > 0) || !(h > 0) || !ktx2File.startTranscoding()) {
+      return null;
+    }
+    const fmt = mod.transcoder_texture_format.cTFRGBA32.value;
+    const dstSize = ktx2File.getImageTranscodedSizeInBytes(0, 0, 0, fmt);
+    const dst = new Uint8Array(dstSize);
+    if (!ktx2File.transcodeImage(dst, 0, 0, 0, fmt, 0, -1, -1)) {
+      return null;
+    }
+    const canvas = new OffscreenCanvas(w, h);
+    const ctx = canvas.getContext('2d');
+    const imgData = new ImageData(new Uint8ClampedArray(dst.buffer, dst.byteOffset, dst.byteLength), w, h);
+    ctx.putImageData(imgData, 0, 0);
+    const maxDim = 256;
+    let outCanvas = canvas;
+    if (w > maxDim || h > maxDim) {
+      const scale = Math.min(maxDim / w, maxDim / h);
+      const sw = Math.max(1, Math.round(w * scale));
+      const sh = Math.max(1, Math.round(h * scale));
+      outCanvas = new OffscreenCanvas(sw, sh);
+      const octx = outCanvas.getContext('2d');
+      octx.drawImage(canvas, 0, 0, sw, sh);
+    }
+    const blob = await outCanvas.convertToBlob({ type: 'image/png' });
+    return new Uint8Array(await blob.arrayBuffer());
+  } finally {
+    ktx2File.close();
+    ktx2File.delete();
+  }
+}
+
+const externalImageCache = new Map();
+
 async function resolveExternalImages(gltf, baseUrl, signal, headers) {
   if (!gltf.images || gltf.images.length === 0) return false;
   let modified = false;
@@ -73,23 +132,45 @@ async function resolveExternalImages(gltf, baseUrl, signal, headers) {
     if (img.uri && !img.uri.startsWith('data:')) {
       try {
         const imgUrl = new URL(img.uri, baseUrl).href;
-        const imgBytes = await boundedFetch(imgUrl, signal, MAX_BYTES, headers);
-        if (imgBytes) {
-          let mime = 'image/jpeg';
-          if (imgBytes.length >= 8 && imgBytes[0] === 0xAB && imgBytes[1] === 0x4B && imgBytes[2] === 0x54 && imgBytes[3] === 0x58) {
-            mime = 'image/ktx2';
-          } else if (imgBytes.length >= 8 && imgBytes[0] === 0x89 && imgBytes[1] === 0x50 && imgBytes[2] === 0x4E && imgBytes[3] === 0x47) {
-            mime = 'image/png';
-          } else if (imgBytes.length >= 3 && imgBytes[0] === 0xFF && imgBytes[1] === 0xD8 && imgBytes[2] === 0xFF) {
-            mime = 'image/jpeg';
-          } else if (img.uri.toLowerCase().includes('.png')) {
-            mime = 'image/png';
-          } else if (img.uri.toLowerCase().includes('.ktx2')) {
-            mime = 'image/ktx2';
-          }
-          const b64 = uint8ArrayToBase64(imgBytes);
-          img.uri = `data:${mime};base64,${b64}`;
+        let promise = externalImageCache.get(imgUrl);
+        if (!promise) {
+          promise = (async () => {
+            let imgBytes = await boundedFetch(imgUrl, signal, MAX_BYTES, headers);
+            if (!imgBytes) return null;
+            let mime = 'image/jpeg';
+            if (imgBytes.length >= 8 && imgBytes[0] === 0xAB && imgBytes[1] === 0x4B && imgBytes[2] === 0x54 && imgBytes[3] === 0x58) {
+              mime = 'image/ktx2';
+            } else if (imgBytes.length >= 8 && imgBytes[0] === 0x89 && imgBytes[1] === 0x50 && imgBytes[2] === 0x4E && imgBytes[3] === 0x47) {
+              mime = 'image/png';
+            } else if (imgBytes.length >= 3 && imgBytes[0] === 0xFF && imgBytes[1] === 0xD8 && imgBytes[2] === 0xFF) {
+              mime = 'image/jpeg';
+            } else if (img.uri.toLowerCase().includes('.png')) {
+              mime = 'image/png';
+            } else if (img.uri.toLowerCase().includes('.ktx2')) {
+              mime = 'image/ktx2';
+            }
+            if (mime === 'image/ktx2') {
+              try {
+                const pngBytes = await transcodeKtx2ToPng(imgBytes);
+                if (pngBytes) {
+                  imgBytes = pngBytes;
+                  mime = 'image/png';
+                }
+              } catch (e) {
+                console.warn('KTX2 transcode failed:', img.uri, e);
+              }
+            }
+            const b64 = uint8ArrayToBase64(imgBytes);
+            return `data:${mime};base64,${b64}`;
+          })();
+          externalImageCache.set(imgUrl, promise);
+        }
+        const dataUri = await promise;
+        if (dataUri) {
+          img.uri = dataUri;
           modified = true;
+        } else {
+          externalImageCache.delete(imgUrl);
         }
       } catch (e) {
         console.warn('Failed to resolve external image in tile:', img.uri, e);
@@ -182,7 +263,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
   let terrainConfig=terrain ? {kind:"public"} : null;
   let terrainCompleted=0,terrainFailed=0;
   let terrainOptions={exaggeration:1,sse:8};
-  let tileRequested=0,tileCompleted=0,tileFailed=0,tileErrors=[],tilesetHeaders={},imageryHeaders={},imageryOverlayFetcher=null;
+  let tileRequested=0,tileCompleted=0,tileFailed=0,tileErrors=[],tilesetHeaders={},tilesetHeadersMap={},imageryHeaders={},imageryOverlayFetcher=null;
   let controller = new AbortController(); const cleanups = [];
   function invalidateEntities(){entityRevision++;entityController.abort();entityController=new AbortController();}
   async function imageFetch(url,signal,maxBytes){
@@ -226,11 +307,14 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     pick:(x,y)=>{pick=[x,y];},reset:()=>viewer.focusGlobe(),
   }));
   function stream() {
-    for (const request of JSON.parse(viewer.takeRequests(12-active))) {
+    const budget = Math.max(0, 16 - active);
+    if (!budget) return;
+    for (const request of JSON.parse(viewer.takeRequests(budget))) {
       const generation=epoch; const signal=controller.signal; active++;tileRequested++;
-      boundedFetch(request.url,signal,MAX_BYTES,tilesetHeaders).then(async bytes => {
+      const headers = (request.tilesetIndex && tilesetHeadersMap[request.tilesetIndex]) || tilesetHeaders;
+      boundedFetch(request.url,signal,MAX_BYTES,headers).then(async bytes => {
         if (!destroyed && generation===epoch) {
-          const resolved = await resolveTileGltf(bytes, request.url, signal, tilesetHeaders);
+          const resolved = await resolveTileGltf(bytes, request.url, signal, headers);
           viewer.submitTile(request.id, resolved);
           tileCompleted++;
         }
@@ -354,12 +438,14 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
   async function loadIonImagery(assetId, token, options = {}) {
     if (!token?.trim()) throw new Error('需要 Cesium ion access token');
     invalidate(); imageryHeaders={}; viewer.showGlobe(); applyTerrain(); const generation=epoch, signal=controller.signal;
-    if (assetId === 3830184 || options?.overlayLayerType === 'layerStreetview') {
+    if (assetId === 3830184 || options?.overlayLayerType) {
       const satUrl = new URL(`https://api.cesium.com/v1/assets/3830183/endpoint`);
       satUrl.searchParams.set('access_token', token);
       const ovUrl = new URL(`https://api.cesium.com/v1/assets/3830184/endpoint`);
       ovUrl.searchParams.set('access_token', token);
-      ovUrl.searchParams.set('options', JSON.stringify({ mapType: 'satellite', overlay: true, layerTypes: ['layerStreetview'] }));
+      const ovOpts = { mapType: 'satellite', overlay: true, layerTypes: [options?.overlayLayerType || 'layerStreetview'] };
+      if (options?.styles) ovOpts.styles = options.styles;
+      ovUrl.searchParams.set('options', JSON.stringify(ovOpts));
       const [satRes, ovRes] = await Promise.all([
         boundedFetch(satUrl.href, signal, 1024*1024),
         boundedFetch(ovUrl.href, signal, 1024*1024)
@@ -496,7 +582,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     setClock(options) {if(destroyed)throw Error('viewer destroyed');viewer.setClock(JSON.stringify({...JSON.parse(viewer.clockState),...options}));},
     removeEntity(id) {return viewer.removeEntity(id);},
     clearEntities() {if(!destroyed){invalidateEntities();viewer.clearEntities();}},
-    clearTileset() {if(!destroyed){invalidate();tilesetHeaders={};viewer.clearTileset();}},
+    clearTileset() {if(!destroyed){invalidate();tilesetHeaders={};tilesetHeadersMap={};viewer.clearTileset();}},
     setTilesetStyle(style) {if(!destroyed)viewer.setTilesetStyle(style ? JSON.stringify(style) : null);},
     async loadIonTileset(assetId, token = ionToken) {
       if (destroyed) throw Error('viewer destroyed');
@@ -511,8 +597,41 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
       if (destroyed || generation !== epoch) return;
       invalidate();
       tilesetHeaders = headers;
+      tilesetHeadersMap = {};
       viewer.loadTileset(bytes, url);
       applyTerrain();
+    },
+    async addIonTileset(assetId, token = ionToken, options = {}) {
+      if (destroyed) throw Error('viewer destroyed');
+      if (!token) throw Error('Cesium Ion token required');
+      const generation = epoch;
+      const endpointRes = await boundedFetch(`https://api.cesium.com/v1/assets/${encodeURIComponent(assetId)}/endpoint?access_token=${encodeURIComponent(token)}`, controller.signal, 1024 * 1024);
+      const endpoint = JSON.parse(new TextDecoder().decode(endpointRes));
+      const url = endpoint?.url || endpoint?.options?.url;
+      if (!endpoint || !url) throw Error(`Ion asset ${assetId}: missing endpoint URL`);
+      const headers = endpoint.accessToken ? { Authorization: `Bearer ${endpoint.accessToken}` } : {};
+      const bytes = await boundedFetch(url, controller.signal, MAX_BYTES, headers);
+      if (destroyed || generation !== epoch) return;
+      const tsIdx = viewer.addTileset(bytes, url, Boolean(options.clip));
+      tilesetHeadersMap[tsIdx] = headers;
+      if (options.style) {
+        viewer.setExtraTilesetStyle(tsIdx, JSON.stringify(options.style));
+      }
+      if (!raf) raf = requestAnimationFrame(frame);
+      return tsIdx;
+    },
+    async addTilesetUrl(url, options = {}) {
+      if (destroyed) throw Error('viewer destroyed');
+      const generation = epoch;
+      const absolute = new URL(url, location.href).href;
+      const bytes = await boundedFetch(absolute, controller.signal, MAX_BYTES);
+      if (destroyed || generation !== epoch) return;
+      const tsIdx = viewer.addTileset(bytes, absolute, Boolean(options.clip));
+      if (options.style) {
+        viewer.setExtraTilesetStyle(tsIdx, JSON.stringify(options.style));
+      }
+      if (!raf) raf = requestAnimationFrame(frame);
+      return tsIdx;
     },
     focusEntity(id,range=100000) {return viewer.focusEntity(id,range);},
     async load(url) {

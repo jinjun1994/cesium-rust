@@ -338,9 +338,13 @@ window.runSandcastleCase = async (id) => {
       await Promise.all(override.extraTilesets.map(async (extra) => {
         if (extra && extra.show !== false && extra.ionAssetId) {
           try {
-            await viewer.addIonTileset(extra.ionAssetId, ionToken, { clip: extra.clip ?? false, style: extra.style });
+            if (extra.url) {
+              await viewer.addTilesetUrl(extra.url, { clip: extra.clip ?? false, style: extra.style });
+            } else {
+              await viewer.addIonTileset(extra.ionAssetId, ionToken, { clip: extra.clip ?? false, style: extra.style });
+            }
           } catch (err) {
-            console.warn('Extra Ion tileset fallback:', extra.ionAssetId, err?.message || err);
+            console.warn('Extra tileset fallback:', extra.ionAssetId || extra.url, err?.message || err);
           }
         }
       }));

@@ -2818,12 +2818,26 @@
   },
   "3d-tiles-photogrammetry-classification": {
     "terrain": true,
+    "entities": [],
     "tileset": {
-      "ionAssetId": 40866,
-      "style": {
-        "color": "rgba(255, 0, 0, 0.5)"
+      "ionAssetId": 40866
+    },
+    "extraTilesets": [
+      {
+        "url": "/tests/SampleData/Cesium3DTiles/Classification/Photogrammetry/tileset.json",
+        "style": {
+          "color": "rgba(255, 0, 0, 0.5)"
+        }
       }
-    }
+    ],
+    "camera": {
+      "lookOffset": {
+        "heading": 0.0,
+        "pitch": -0.5,
+        "range": 850.0
+      }
+    },
+    "uiHtml": "<label style=\"display:inline-flex;align-items:center;gap:8px;font-size:12px\"><span class=\"stratakit-switch\" data-checked=\"true\"><input type=\"checkbox\" checked></span> Show classification</label>"
   },
   "3d-tiles-picking-dev": {
     "entities": [],
@@ -3048,10 +3062,18 @@
   },
   "3d-tiles-terrain-classification": {
     "terrain": true,
+    "entities": [],
     "tileset": {
       "ionAssetId": 5737,
       "style": {
         "color": "rgba(255, 255, 255, 0.5)"
+      }
+    },
+    "camera": {
+      "lookOffset": {
+        "heading": 0.0,
+        "pitch": -0.95,
+        "range": 0.0
       }
     }
   },
@@ -3451,7 +3473,60 @@
     "terrain": true,
     "tileset": {
       "ionAssetId": 40866
-    }
+    },
+    "entities": [
+      {
+        "id": "ct-poly",
+        "name": "Classification Polygon",
+        "shape": {
+          "type": "polygon",
+          "positionsDegrees": [
+            [-75.598169, 40.038649, 0.0],
+            [-75.595801, 40.038816, 0.0],
+            [-75.595659, 40.035061, 0.0],
+            [-75.598106, 40.035265, 0.0]
+          ],
+          "heightReference": "CLAMP_TO_GROUND"
+        },
+        "color": [1.0, 0.0, 0.0, 0.5],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+      },
+      {
+        "id": "ct-line",
+        "name": "Classification Polyline",
+        "shape": {
+          "type": "polyline",
+          "positionsDegrees": [
+            [-75.60217330403601, 40.04102882709425, 75.0],
+            [-75.59968252414251, 40.04093615560871, 75.0],
+            [-75.598020153828, 40.04079437042357, 75.0],
+            [-75.59674934074435, 40.040816173283304, 75.0],
+            [-75.59630042791713, 40.03986900370842, 75.0],
+            [-75.59563636849978, 40.03930996506271, 75.0],
+            [-75.59492397899098, 40.03873932846581, 75.0],
+            [-75.59457991226778, 40.038392701955786, 75.0],
+            [-75.59424838652453, 40.03775403572295, 75.0],
+            [-75.59387104290336, 40.03677022167725, 75.0],
+            [-75.59355000490342, 40.03588760913535, 75.0]
+          ],
+          "widthMetres": 8.0
+        },
+        "color": [1.0, 1.0, 0.0, 1.0],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+      }
+    ],
+    "camera": {
+      "lookOffset": {
+        "heading": 0.0,
+        "pitch": -0.5,
+        "range": 850.0
+      }
+    },
+    "uiHtml": "<select style=\"margin-right:6px\"><option>Classify Both</option></select><select><option>Red Material</option></select>"
   },
   "client-side-snapping-dev": {
     "tileset": {
