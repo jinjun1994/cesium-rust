@@ -283,6 +283,7 @@ struct GeoLayer {
 }
 struct ResidentEntity {
     spec: entities::Entity,
+    ground_height: Option<f64>,
     mesh: GpuMesh,
     local_transform: DMat4,
     extra_meshes: Vec<(GpuMesh, DMat4)>,
@@ -291,12 +292,116 @@ struct ResidentEntity {
     visible: bool,
 }
 
+#[allow(clippy::too_many_arguments)]
+fn commit_content_to_slot(
+    renderer: &mut Renderer,
+    id: usize,
+    mut content: Content,
+    model: DMat4,
+    clip_enabled: bool,
+    style: Option<&tile_style::TileStyle>,
+    cache: &mut Residency<usize>,
+    contents: &mut HashMap<usize, ResidentContent>,
+    tileset: Option<&mut Tileset>,
+) -> Result<(), RenderError> {
+    if let Some(style) = style {
+        let bth = content
+            .metadata
+            .get("extensions")
+            .and_then(|e| e.get("3DTILES_batch_table_hierarchy"))
+            .and_then(|ext| {
+                cesium_renderer::batch_table_hierarchy::BatchTableHierarchy::new(Some(ext), None)
+                    .ok()
+            });
+        for p in &mut content.primitives {
+            let mut feature_cache: HashMap<u32, (bool, Option<[f32; 4]>)> = HashMap::new();
+            for v in &mut p.vertices {
+                let (visible, color) = *feature_cache.entry(v.feature_id).or_insert_with(|| {
+                    style.evaluate_feature_with_hierarchy(
+                        v.feature_id,
+                        &content.metadata,
+                        bth.as_ref(),
+                    )
+                });
+                if !visible {
+                    v.color = [0.0, 0.0, 0.0, 0.0];
+                    v.position = [f32::NAN, f32::NAN, f32::NAN];
+                } else if let Some(c) = color {
+                    v.color = [c[0], c[1], c[2], c[3]];
+                    if c[3] < 1.0 {
+                        p.material.alpha_blend = true;
+                    }
+                }
+            }
+            if !p.indices.is_empty() {
+                let step = match p.material.topology {
+                    cesium_formats::PrimitiveTopology::Lines => 2,
+                    cesium_formats::PrimitiveTopology::Points => 1,
+                    _ => 3,
+                };
+                let mut filtered = Vec::with_capacity(p.indices.len());
+                for chunk in p.indices.chunks_exact(step) {
+                    let all_visible = chunk.iter().all(|&idx| {
+                        let f_id = p.vertices[idx as usize].feature_id;
+                        feature_cache.get(&f_id).map(|(v, _)| *v).unwrap_or(true)
+                    });
+                    if all_visible {
+                        filtered.extend_from_slice(chunk);
+                    }
+                }
+                p.indices = filtered;
+            }
+        }
+        content
+            .primitives
+            .retain(|p| !p.indices.is_empty() && !p.vertices.is_empty());
+    }
+    let mut meshes = Vec::new();
+    for p in &content.primitives {
+        if clip_enabled {
+            meshes.push(renderer.upload_tileset(p, model * p.transform, true)?);
+        } else {
+            meshes.push(renderer.upload(p, model * p.transform, true)?);
+        }
+    }
+    let bytes: usize = meshes.iter().map(|m| m.bytes).sum();
+    let evicted = cache
+        .make_room(bytes)
+        .map_err(|e| RenderError(e.to_string()))?;
+    if !evicted.is_empty() {
+        if let Some(t) = tileset {
+            for key in evicted {
+                contents.remove(&key);
+                t.tiles[key].state = ContentState::Unrequested;
+            }
+        } else {
+            for key in evicted {
+                contents.remove(&key);
+            }
+        }
+    }
+    cache
+        .insert(id, bytes)
+        .map_err(|e| RenderError(e.to_string()))?;
+    contents.insert(
+        id,
+        ResidentContent {
+            meshes,
+            metadata: content.metadata,
+            point_resolution: None,
+        },
+    );
+    Ok(())
+}
+
 fn upload_entity(
     renderer: &mut Renderer,
     spec: entities::Entity,
     current_time: f64,
+    ground_height: Option<f64>,
 ) -> Result<ResidentEntity, RenderError> {
-    let mut prims = spec.primitives().map_err(RenderError)?;
+    let resolved = ground_height.map_or_else(|| spec.clone(), |g| spec.with_ground_height(g));
+    let mut prims = resolved.primitives().map_err(RenderError)?;
     let mut min = DVec3::splat(f64::INFINITY);
     let mut max = DVec3::splat(f64::NEG_INFINITY);
     let mut any = false;
@@ -336,7 +441,7 @@ fn upload_entity(
         m.z_index = spec.z_index;
         extra_meshes.push((m, local));
     }
-    let mut outline = crate::outline::primitive(&spec)
+    let mut outline = crate::outline::primitive(&resolved)
         .map_err(RenderError)?
         .map(|p| renderer.upload_lines(&p, base_model, true))
         .transpose()?;
@@ -345,6 +450,7 @@ fn upload_entity(
     }
     Ok(ResidentEntity {
         spec,
+        ground_height,
         mesh,
         local_transform,
         extra_meshes,
@@ -353,11 +459,40 @@ fn upload_entity(
         visible: model.is_some(),
     })
 }
+pub struct ExtraTileset {
+    pub tileset: Tileset,
+    pub style: Option<tile_style::TileStyle>,
+    pub contents: HashMap<usize, ResidentContent>,
+    pub cache: Residency<usize>,
+    pub draws: Vec<usize>,
+    pub last_selection: Option<Selection>,
+    pub clip_enabled: bool,
+}
+
+impl ExtraTileset {
+    pub fn new(tileset: Tileset, clip_enabled: bool) -> Self {
+        let style = tileset
+            .default_style
+            .as_ref()
+            .and_then(|v| tile_style::TileStyle::from_json(v).ok());
+        Self {
+            tileset,
+            style,
+            contents: HashMap::new(),
+            cache: Residency::new(1024 * 1024 * 1024),
+            draws: Vec::new(),
+            last_selection: None,
+            clip_enabled,
+        }
+    }
+}
+
 pub struct Scene {
     pub clock: clock::Clock,
     entities: BTreeMap<String, ResidentEntity>,
     entity_groups: Vec<entity_groups::EntityGroup>,
     pub tileset: Option<Tileset>,
+    pub extra_tilesets: Vec<ExtraTileset>,
     pub orbit: Orbit,
     pub max_sse: f64,
     point_cloud_options: PointCloudOptions,
@@ -408,6 +543,7 @@ impl Scene {
             entities: BTreeMap::new(),
             entity_groups: vec![],
             tileset,
+            extra_tilesets: Vec::new(),
             orbit,
             max_sse: 16.0,
             point_cloud_options: PointCloudOptions::default(),
@@ -443,7 +579,11 @@ impl Scene {
         let specs = entities::decode(&encoded).map_err(RenderError)?;
         let mut residents = BTreeMap::new();
         for spec in specs {
-            let resident = upload_entity(renderer, spec, self.clock.current_time)?;
+            let ground = self.terrain.as_ref().and_then(|t| {
+                spec.polygon_ground_point()
+                    .and_then(|(lon, lat)| t.height_at(lon, lat).map(|h| h * t.exaggeration))
+            });
+            let resident = upload_entity(renderer, spec, self.clock.current_time, ground)?;
             residents.insert(resident.spec.id.clone(), resident);
         }
         self.stop_tracking();
@@ -476,7 +616,11 @@ impl Scene {
         entities::decode(&bytes).map_err(RenderError)?;
         let mut residents = Vec::new();
         for spec in updates {
-            residents.push(upload_entity(renderer, spec, self.clock.current_time)?);
+            let ground = self.terrain.as_ref().and_then(|t| {
+                spec.polygon_ground_point()
+                    .and_then(|(lon, lat)| t.height_at(lon, lat).map(|h| h * t.exaggeration))
+            });
+            residents.push(upload_entity(renderer, spec, self.clock.current_time, ground)?);
         }
         for resident in residents {
             self.entities.insert(resident.spec.id.clone(), resident);
@@ -709,6 +853,12 @@ impl Scene {
         self.contents.clear();
         self.draws.clear();
         self.cache = Residency::new(1024 * 1024 * 1024);
+        self.extra_tilesets.clear();
+    }
+    pub fn add_tileset(&mut self, t: Tileset, clip_enabled: bool) -> usize {
+        self.extra_tilesets.push(ExtraTileset::new(t, clip_enabled));
+        self.request_render();
+        self.extra_tilesets.len()
     }
     pub fn set_tileset_style(&mut self, style_json: Option<&str>) -> Result<(), RenderError> {
         let parsed = match style_json {
@@ -729,6 +879,37 @@ impl Scene {
                     if tile.state == ContentState::GpuReady {
                         tile.state = ContentState::Unrequested;
                     }
+                }
+            }
+        }
+        self.request_render();
+        Ok(())
+    }
+    pub fn set_extra_tileset_style(
+        &mut self,
+        ts_idx: usize,
+        style_json: Option<&str>,
+    ) -> Result<(), RenderError> {
+        let parsed = match style_json {
+            Some(s) if !s.trim().is_empty() && s.trim() != "null" => {
+                let v: serde_json::Value =
+                    serde_json::from_str(s).map_err(|e| RenderError(e.to_string()))?;
+                Some(tile_style::TileStyle::from_json(&v).map_err(RenderError)?)
+            }
+            _ => None,
+        };
+        let extra = self
+            .extra_tilesets
+            .get_mut(ts_idx)
+            .ok_or_else(|| RenderError("no extra tileset".into()))?;
+        extra.style = parsed;
+        if !extra.contents.is_empty() {
+            extra.contents.clear();
+            extra.draws.clear();
+            extra.cache = Residency::new(1024 * 1024 * 1024);
+            for tile in &mut extra.tileset.tiles {
+                if tile.state == ContentState::GpuReady {
+                    tile.state = ContentState::Unrequested;
                 }
             }
         }
@@ -812,6 +993,38 @@ impl Scene {
         }
         Ok(())
     }
+    pub fn commit_extra_tile(
+        &mut self,
+        renderer: &mut Renderer,
+        ts_idx: usize,
+        id: usize,
+        content: Content,
+    ) -> Result<(), RenderError> {
+        let extra = self
+            .extra_tilesets
+            .get_mut(ts_idx)
+            .ok_or_else(|| RenderError("no extra tileset".into()))?;
+        let world = extra
+            .tileset
+            .tiles
+            .get(id)
+            .ok_or_else(|| RenderError("stale extra tile key".into()))?
+            .world_transform;
+        let model = world * DMat4::from_translation(content.rtc_center) * gltf_y_up_to_z_up();
+        commit_content_to_slot(
+            renderer,
+            id,
+            content,
+            model,
+            extra.clip_enabled,
+            extra.style.as_ref(),
+            &mut extra.cache,
+            &mut extra.contents,
+            Some(&mut extra.tileset),
+        )?;
+        extra.tileset.tiles[id].state = ContentState::GpuReady;
+        Ok(())
+    }
     /// Current point cloud shading options, including settings for future tiles.
     pub fn point_cloud_options(&self) -> PointCloudOptions {
         self.point_cloud_options
@@ -887,6 +1100,9 @@ impl Scene {
                     v.position = [f32::NAN, f32::NAN, f32::NAN];
                 } else if let Some(c) = color {
                     v.color = [c[0], c[1], c[2], c[3]];
+                    if c[3] < 1.0 {
+                        primitive.material.alpha_blend = true;
+                    }
                 }
             }
             primitive.indices.retain(|&idx| !primitive.vertices[idx as usize].position[0].is_nan());
@@ -957,6 +1173,9 @@ impl Scene {
                     v.position = [f32::NAN, f32::NAN, f32::NAN];
                 } else if let Some(c) = color {
                     v.color = [c[0], c[1], c[2], c[3]];
+                    if c[3] < 1.0 {
+                        primitive.material.alpha_blend = true;
+                    }
                 }
             }
             primitive.indices.retain(|&idx| !primitive.vertices[idx as usize].position[0].is_nan());
@@ -993,86 +1212,35 @@ impl Scene {
         &mut self,
         renderer: &mut Renderer,
         id: usize,
-        mut content: Content,
+        content: Content,
         model: DMat4,
     ) -> Result<(), RenderError> {
-        if let Some(style) = &self.tileset_style {
-            let bth = content
-                .metadata
-                .get("extensions")
-                .and_then(|e| e.get("3DTILES_batch_table_hierarchy"))
-                .and_then(|ext| cesium_renderer::batch_table_hierarchy::BatchTableHierarchy::new(Some(ext), None).ok());
-            for p in &mut content.primitives {
-                let mut feature_cache: HashMap<u32, (bool, Option<[f32; 4]>)> = HashMap::new();
-                for v in &mut p.vertices {
-                    let (visible, color) = *feature_cache
-                        .entry(v.feature_id)
-                        .or_insert_with(|| style.evaluate_feature_with_hierarchy(v.feature_id, &content.metadata, bth.as_ref()));
-                    if !visible {
-                        v.color = [0.0, 0.0, 0.0, 0.0];
-                        v.position = [f32::NAN, f32::NAN, f32::NAN];
-                    } else if let Some(c) = color {
-                        v.color = [c[0], c[1], c[2], c[3]];
-                    }
-                }
-                if !p.indices.is_empty() {
-                    let step = match p.material.topology {
-                        cesium_formats::PrimitiveTopology::Lines => 2,
-                        cesium_formats::PrimitiveTopology::Points => 1,
-                        _ => 3,
-                    };
-                    let mut filtered = Vec::with_capacity(p.indices.len());
-                    for chunk in p.indices.chunks_exact(step) {
-                        let all_visible = chunk.iter().all(|&idx| {
-                            let f_id = p.vertices[idx as usize].feature_id;
-                            feature_cache.get(&f_id).map(|(v, _)| *v).unwrap_or(true)
-                        });
-                        if all_visible {
-                            filtered.extend_from_slice(chunk);
-                        }
-                    }
-                    p.indices = filtered;
-                }
-            }
-            content.primitives.retain(|p| !p.indices.is_empty() && !p.vertices.is_empty());
-        }
-        let estimate = content
-            .primitives
-            .iter()
-            .try_fold(0usize, |n, p| n.checked_add(p.gpu_bytes()))
-            .ok_or_else(|| RenderError("GPU size overflow".into()))?;
-        let evicted = self
-            .cache
-            .make_room(estimate)
-            .map_err(|e| RenderError(e.to_string()))?;
-        for key in evicted {
-            self.contents.remove(&key);
-            if let Some(t) = &mut self.tileset {
-                t.tiles[key].state = ContentState::Unrequested;
-            }
-        }
-        let mut meshes = Vec::new();
-        for p in &content.primitives {
-            meshes.push(renderer.upload_tileset(p, model * p.transform, true)?);
-        }
-        let bytes = meshes.iter().map(|m| m.bytes).sum();
-        self.cache
-            .insert(id, bytes)
-            .map_err(|e| RenderError(e.to_string()))?;
-        self.contents.insert(
+        commit_content_to_slot(
+            renderer,
             id,
-            ResidentContent {
-                meshes,
-                metadata: content.metadata,
-                point_resolution: None,
-            },
-        );
-        Ok(())
+            content,
+            model,
+            true,
+            self.tileset_style.as_ref(),
+            &mut self.cache,
+            &mut self.contents,
+            self.tileset.as_mut(),
+        )
     }
     pub fn select(&mut self, w: u32, h: u32) -> Vec<usize> {
+        let cam = self.orbit.camera(w, h);
+        for extra in &mut self.extra_tilesets {
+            extra.cache.begin_frame();
+            let sel = extra.tileset.select(cam, self.max_sse);
+            extra.draws = sel.draws.clone();
+            for &id in &sel.retain {
+                extra.cache.pin(id);
+            }
+            extra.last_selection = Some(sel);
+        }
         self.cache.begin_frame();
         if let Some(t) = &self.tileset {
-            let selection = t.select(self.orbit.camera(w, h), self.max_sse);
+            let selection = t.select(cam, self.max_sse);
             self.draws = selection.draws.clone();
             for &id in &selection.retain {
                 self.cache.pin(id);
@@ -1126,6 +1294,13 @@ impl Scene {
         for id in &self.draws {
             if let Some(c) = self.contents.get(id) {
                 meshes.extend(c.meshes.iter());
+            }
+        }
+        for extra in &self.extra_tilesets {
+            for id in &extra.draws {
+                if let Some(c) = extra.contents.get(id) {
+                    meshes.extend(c.meshes.iter());
+                }
             }
         }
         if let Some(pm) = self.particles.mesh() {
@@ -1381,7 +1556,27 @@ impl Scene {
             renderer,
             self.orbit.camera(renderer.width, renderer.height),
             self.imagery.as_ref(),
-        )
+        )?;
+        let mut reclamped = false;
+        for resident in self.entities.values_mut() {
+            let Some((lon, lat)) = resident.spec.polygon_ground_point() else {
+                continue;
+            };
+            let Some(h) = terrain.height_at(lon, lat).map(|h| h * terrain.exaggeration) else {
+                continue;
+            };
+            if resident.ground_height.is_none_or(|prev| (prev - h).abs() > 0.5) {
+                let mut rebuilt =
+                    upload_entity(renderer, resident.spec.clone(), self.clock.current_time, Some(h))?;
+                rebuilt.visible = resident.visible;
+                *resident = rebuilt;
+                reclamped = true;
+            }
+        }
+        if reclamped {
+            renderer.invalidate_pick();
+        }
+        Ok(())
     }
     pub fn focus_globe(&mut self) {
         if self.globe.is_some() {

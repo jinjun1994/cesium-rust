@@ -331,6 +331,20 @@ window.runSandcastleCase = async (id) => {
         viewer.setPointCloudOptions(override.tileset.pointCloudShading || override.tileset.pointCloudOptions);
       }
     }
+    if (override.camera) {
+      applyOverrideCamera(override.camera, null, !override.tileset);
+    }
+    if (Array.isArray(override.extraTilesets)) {
+      await Promise.all(override.extraTilesets.map(async (extra) => {
+        if (extra && extra.show !== false && extra.ionAssetId) {
+          try {
+            await viewer.addIonTileset(extra.ionAssetId, ionToken, { clip: extra.clip ?? false, style: extra.style });
+          } catch (err) {
+            console.warn('Extra Ion tileset fallback:', extra.ionAssetId, err?.message || err);
+          }
+        }
+      }));
+    }
     let geoId = null;
     if (override.geojson) {
       geoId = await viewer.loadGeoJson(override.geojson.url, override.geojson.style || {});
@@ -339,7 +353,23 @@ window.runSandcastleCase = async (id) => {
       await viewer.loadCzml(override.czml.url);
     }
     if (override.entities) {
-      await viewer.loadEntities(override.entities, { baseUrl: location.href });
+      const resolvedEntities = await Promise.all(override.entities.map(async (ent) => {
+        if (ent?.shape?.type === 'model' && ent.shape.ionAssetId && !ent.shape.uri) {
+          const { ionAssetId, ...restShape } = ent.shape;
+          const epRes = await fetch(`https://api.cesium.com/v1/assets/${ionAssetId}/endpoint?access_token=${encodeURIComponent(ionToken)}`);
+          if (epRes.ok) {
+            const ep = await epRes.json();
+            const glbRes = await fetch(ep.url, { headers: ep.accessToken ? { Authorization: `Bearer ${ep.accessToken}` } : {} });
+            if (glbRes.ok) {
+              const blobUrl = URL.createObjectURL(new Blob([await glbRes.arrayBuffer()]));
+              return { ...ent, shape: { ...restShape, uri: blobUrl } };
+            }
+          }
+          return { ...ent, shape: restShape };
+        }
+        return ent;
+      }));
+      await viewer.loadEntities(resolvedEntities, { baseUrl: location.href });
     }
     if (override.clock) {
       viewer.setClock({ ...override.clock, shouldAnimate: false });
@@ -351,7 +381,7 @@ window.runSandcastleCase = async (id) => {
       viewer.setClippingPlanes(override.clippingPlanes);
     }
     applyOverrideCamera(override.camera, geoId, !override.tileset);
-    await window.waitSettled(override.imagery?.ionAssetId === 3830184 ? 20000 : (override.tileset?.ionAssetId ? 35000 : override.tileset ? 30000 : 5500));
+    await window.waitSettled(override.extraTilesets ? 90000 : (override.imagery?.ionAssetId === 3830184 ? 20000 : (override.tileset?.ionAssetId ? 35000 : override.tileset ? 30000 : (override.terrain ? 20000 : 5500))));
     applyOverrideCamera(override.camera, geoId, !override.tileset);
     await window.waitFrames(4);
     return {

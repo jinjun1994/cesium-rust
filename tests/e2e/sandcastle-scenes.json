@@ -1777,7 +1777,169 @@
     }
   },
   "polylines-on-terrain-dev": {
-    "terrain": true
+    "terrain": true,
+    "uiHtml": "<div style=\"display:flex;flex-direction:column;gap:4px\"><div style=\"display:flex;align-items:center;gap:6px;color:#fff;font-size:12px\"><span>Width</span><input type=\"range\" min=\"1\" max=\"20\" value=\"4\" style=\"width:120px\"><input type=\"text\" value=\"4\" style=\"width:36px;background:#1e1f22;color:#fff;border:1px solid #444;border-radius:3px;padding:1px 4px;font-size:12px\"></div><div style=\"display:flex;gap:4px;flex-wrap:wrap\"><button class=\"stratakit-mimic-button\">Toggle instance show</button><button class=\"stratakit-mimic-button\">Show all</button><button class=\"stratakit-mimic-button\">Toggle debugShowShadowVolume</button><button class=\"stratakit-mimic-button\">Toggle z-index</button><button class=\"stratakit-mimic-button\">reset view</button><select class=\"stratakit-mimic-select\"><option>Per Instance Color</option></select></div></div>",
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          -112.08821010582645,
+          36.097804071380715,
+          0.0
+        ],
+        "offset": {
+          "heading": -2.356194490192345,
+          "pitch": -0.6154797086703873,
+          "range": 86602.54037844385
+        }
+      }
+    },
+    "entities": [
+      {
+        "id": "ground-rect",
+        "show": true,
+        "shape": {
+          "type": "rectangle",
+          "coordinatesDegrees": [
+            -112.1340164450331,
+            36.05494287836128,
+            -112.0840164450331,
+            36.10494287836128
+          ],
+          "height": 2100
+        },
+        "color": [
+          1.0,
+          0.0,
+          0.0,
+          0.65
+        ],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "polyline1",
+        "show": true,
+        "shape": {
+          "type": "widePolyline",
+          "data": {
+            "positions": [
+              [
+                -112.1340164450331,
+                36.05494287836128,
+                0
+              ],
+              [
+                -112.08821010582645,
+                36.097804071380715,
+                0
+              ],
+              [
+                -112.13296079730024,
+                36.168769146801104,
+                0
+              ],
+              [
+                -112.10828895143331,
+                36.20031318533197,
+                0
+              ],
+              [
+                -112.138548165717,
+                36.1691100215289,
+                0
+              ],
+              [
+                -112.11482556496543,
+                36.20127524083297,
+                0
+              ],
+              [
+                -112.15921333464016,
+                36.17876011207708,
+                0
+              ],
+              [
+                -112.14700151155604,
+                36.21683132404626,
+                0
+              ],
+              [
+                -112.20919883052926,
+                36.19475754001766,
+                0
+              ]
+            ],
+            "width": 4,
+            "arcType": "GEODESIC",
+            "clampToGround": true,
+            "material": {
+              "type": "solid"
+            }
+          }
+        },
+        "color": [
+          0.0,
+          0.502,
+          0.0,
+          0.7
+        ],
+        "fill": true
+      },
+      {
+        "id": "polyline2",
+        "show": true,
+        "shape": {
+          "type": "widePolyline",
+          "data": {
+            "positions": [
+              [
+                -111.94500779274114,
+                36.27638678884143,
+                0
+              ],
+              [
+                -111.90983004392696,
+                36.07985366173454,
+                0
+              ],
+              [
+                -111.80360100637773,
+                36.13694878292542,
+                0
+              ],
+              [
+                -111.85510122419183,
+                36.26029588763386,
+                0
+              ],
+              [
+                -111.69141601804614,
+                36.05128770351902,
+                0
+              ],
+              [
+                -111.94500779274114,
+                36.27638678884143,
+                0
+              ]
+            ],
+            "width": 8,
+            "arcType": "GEODESIC",
+            "clampToGround": true,
+            "material": {
+              "type": "solid"
+            }
+          }
+        },
+        "color": [
+          0.404,
+          0.678,
+          0.875,
+          0.7
+        ],
+        "fill": true
+      }
+    ]
   },
   "elevation-band-material": {
     "terrain": true,
@@ -2155,15 +2317,16 @@
   },
   "azure-2d-tiles": {
     "terrain": true,
+    "entities": [],
     "imagery": {
       "ionAssetId": 3891169
     },
     "camera": {
       "setView": {
         "destinationDegrees": [
-          -75.1,
-          40.02,
-          76000.0
+          -75.04,
+          39.988,
+          45000.0
         ],
         "heading": 0.0,
         "pitch": -1.5707963267948966,
@@ -2894,7 +3057,12 @@
   "aec-architectural-design": {
     "globe": {
       "show": false,
-      "skyAtmosphereShow": true
+      "skyAtmosphereShow": true,
+      "lightDirection": [
+        0.0573,
+        -0.9367,
+        -0.3453
+      ]
     },
     "tileset": {
       "ionAssetId": 2275207
@@ -2912,89 +3080,6 @@
         "roll": 0.0
       }
     },
-    "entities": [
-      {
-        "id": "snowdon-site",
-        "name": "Snowdon Site",
-        "show": true,
-        "modelMatrix": [
-          0.8351817467169128,
-          0.43548865233747436,
-          0.33588849881497423,
-          0.0,
-          -0.5332815384062783,
-          0.4919273329386023,
-          0.688199316988143,
-          0.0,
-          0.13447025970793558,
-          -0.7538946430325684,
-          0.6430867876584594,
-          0.0,
-          858886.9724836268,
-          -4815267.620752987,
-          4080019.619566742,
-          1.0
-        ],
-        "shape": {
-          "type": "model",
-          "uri": "/tests/e2e/fixtures/snowdon_site_root.glb"
-        }
-      },
-      {
-        "id": "snowdon-arch",
-        "name": "Snowdon Architecture",
-        "show": true,
-        "modelMatrix": [
-          0.8351817467169128,
-          0.43548865233747436,
-          0.33588849881497423,
-          0.0,
-          -0.5332815384062783,
-          0.4919273329386023,
-          0.688199316988143,
-          0.0,
-          0.13447025970793558,
-          -0.7538946430325684,
-          0.6430867876584594,
-          0.0,
-          858886.9724836268,
-          -4815267.620752987,
-          4080019.619566742,
-          1.0
-        ],
-        "shape": {
-          "type": "model",
-          "uri": "/tests/e2e/fixtures/snowdon_arch_root.glb"
-        }
-      },
-      {
-        "id": "snowdon-facade",
-        "name": "Snowdon Facade",
-        "show": true,
-        "modelMatrix": [
-          0.8351817467169128,
-          0.43548865233747436,
-          0.33588849881497423,
-          0.0,
-          -0.5332815384062783,
-          0.4919273329386023,
-          0.688199316988143,
-          0.0,
-          0.13447025970793558,
-          -0.7538946430325684,
-          0.6430867876584594,
-          0.0,
-          858886.9724836268,
-          -4815267.620752987,
-          4080019.619566742,
-          1.0
-        ],
-        "shape": {
-          "type": "model",
-          "uri": "/tests/e2e/fixtures/snowdon_facade_root.glb"
-        }
-      }
-    ],
     "clippingPlanes": {
       "polygonDegrees": [
         [
@@ -3024,6 +3109,53 @@
       ],
       "target": "tileset",
       "union": false
+    },
+    "extraTilesets": [
+      {
+        "title": "Architecture",
+        "ionAssetId": 2887123,
+        "show": true,
+        "clip": false
+      },
+      {
+        "title": "Facade",
+        "ionAssetId": 2887125,
+        "show": true,
+        "clip": false
+      },
+      {
+        "title": "Structural",
+        "ionAssetId": 2887130,
+        "show": false,
+        "clip": false
+      },
+      {
+        "title": "Electrical",
+        "ionAssetId": 2887124,
+        "show": true,
+        "clip": false
+      },
+      {
+        "title": "HVAC",
+        "ionAssetId": 2887126,
+        "show": true,
+        "clip": false
+      },
+      {
+        "title": "Plumbing",
+        "ionAssetId": 2887127,
+        "show": true,
+        "clip": false
+      },
+      {
+        "title": "Site",
+        "ionAssetId": 2887129,
+        "show": true,
+        "clip": false
+      }
+    ],
+    "clock": {
+      "currentTime": 64800
     }
   },
   "aec-clipping": {
@@ -3076,7 +3208,82 @@
         "pitch": -0.3490658503988659,
         "roll": 0.0
       }
-    }
+    },
+    "globe": {
+      "show": false,
+      "skyAtmosphereShow": true,
+      "lightDirection": [
+        0.0573,
+        -0.9367,
+        -0.3453
+      ]
+    },
+    "clippingPlanes": {
+      "polygonDegrees": [
+        [
+          -79.887735,
+          40.022564
+        ],
+        [
+          -79.886341,
+          40.023087
+        ],
+        [
+          -79.886161,
+          40.023087
+        ],
+        [
+          -79.885493,
+          40.022032
+        ],
+        [
+          -79.88703,
+          40.021456
+        ],
+        [
+          -79.887735,
+          40.022564
+        ]
+      ],
+      "target": "tileset",
+      "union": false
+    },
+    "clock": {
+      "currentTime": 64800
+    },
+    "extraTilesets": [
+      {
+        "title": "Architecture",
+        "ionAssetId": 2887123,
+        "show": true,
+        "clip": false,
+        "style": {
+          "color": "color('lightblue', 0.05)"
+        }
+      },
+      {
+        "title": "Site",
+        "ionAssetId": 2887129,
+        "show": true,
+        "clip": false
+      },
+      {
+        "title": "HVAC",
+        "ionAssetId": 2887126,
+        "show": true,
+        "clip": false,
+        "style": {
+          "color": {
+            "conditions": [
+              [
+                "(${length} !== undefined && ${length} >= 5) && (${length} <= 10)",
+                "color('red')"
+              ]
+            ]
+          }
+        }
+      }
+    ]
   },
   "aec-snapping": {
     "terrain": true
@@ -3970,7 +4177,87 @@
     }
   },
   "google-2d-tiles-with-custom-styles": {
-    "terrain": true
+    "terrain": true,
+    "entities": [],
+    "imagery": {
+      "ionAssetId": 3830184,
+      "options": {
+        "overlayLayerType": "layerRoadmap",
+        "styles": [
+          {
+            "stylers": [
+              {
+                "hue": "#00ffe6"
+              },
+              {
+                "saturation": -20
+              }
+            ]
+          },
+          {
+            "featureType": "road",
+            "elementType": "geometry",
+            "stylers": [
+              {
+                "lightness": 100
+              },
+              {
+                "visibility": "simplified"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -75.1180145,
+          40.002498,
+          42500.0
+        ],
+        "heading": 0.0,
+        "pitch": -1.5707963267948966,
+        "roll": 0.0
+      }
+    }
+  },
+  "pbr-lighting-dev": {
+    "terrain": true,
+    "entities": [
+      {
+        "id": "pbr-model",
+        "name": "Environment Test",
+        "positionDegrees": [
+          -123.0744619,
+          44.0503706,
+          200.0
+        ],
+        "shape": {
+          "type": "model",
+          "ionAssetId": 2681028,
+          "scale": 1.0
+        },
+        "color": [1.0, 1.0, 1.0, 1.0],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+      }
+    ],
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          -123.0744619,
+          44.0503706,
+          200.0
+        ],
+        "offset": {
+          "heading": 4.71238898,
+          "pitch": -0.05,
+          "range": 20.0
+        }
+      }
+    }
   },
   "google-photorealistic-3d-tiles": {
     "entities": [],
@@ -4077,7 +4364,20 @@
     "terrain": true
   },
   "i3s-3d-object-layer": {
-    "terrain": true
+    "terrain": true,
+    "entities": [],
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -122.43573184352681,
+          37.768632100908185,
+          5000.0
+        ],
+        "heading": 0.0,
+        "pitch": -1.5707963267948966,
+        "roll": 0.0
+      }
+    }
   },
   "i3s-feature-picking": {
     "terrain": true
@@ -4186,18 +4486,41 @@
   },
   "itwin-gaussian-splats": {
     "terrain": true,
+    "entities": [],
+    "imagery": {
+      "ionAssetId": 4
+    },
     "camera": {
-      "lookOffset": {
+      "setView": {
+        "destinationDegrees": [
+          -83.1165,
+          40.1575,
+          350.0
+        ],
         "heading": 0.0,
-        "pitch": -0.5,
-        "range": 100.0
+        "pitch": -1.5707963267948966,
+        "roll": 0.0
       }
     }
   },
   "japan-buildings": {
     "terrain": true,
+    "entities": [],
     "tileset": {
       "ionAssetId": 2602291
+    },
+    "uiHtml": "<select style=\"min-width:210px\"><option>Hiroshima | 広島</option></select>",
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          132.46935830718866,
+          34.384840693480356,
+          590.7824872247875
+        ],
+        "heading": 5.617735376775523,
+        "pitch": -0.41073919404869463,
+        "roll": 0.0
+      }
     }
   },
   "khr-mesh-primitive-restart-dev": {
@@ -6202,14 +6525,14 @@
     "camera": {
       "lookAt": {
         "targetDegrees": [
-          6.950615989890521,
-          45.79546589994886,
-          1500.0
+          6.9522,
+          45.7968,
+          1700.0
         ],
         "offset": {
           "heading": -1.5707963267948966,
           "pitch": -0.7853981633974483,
-          "range": 2000.0
+          "range": 550.0
         }
       }
     },

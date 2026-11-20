@@ -149,8 +149,11 @@ fn base_color(v:VertexOutput)->vec4<f32> {
  }
  return texel*color*v.color;
 }
-fn surface_normal(v:VertexOutput,sample:vec3<f32>)->vec3<f32> {
- let n=normalize(v.normal);let uv=tex_uv(v,material.uv_sets.z);
+fn surface_normal(v:VertexOutput,sample:vec3<f32>,flat_raw:vec3<f32>)->vec3<f32> {
+ let n_len=length(v.normal);
+ let flat_n=select(vec3<f32>(0.0,0.0,1.0),normalize(flat_raw),length(flat_raw)>0.000001);
+ let n=select(v.normal/max(n_len,0.000001),flat_n,n_len<0.001);
+ let uv=tex_uv(v,material.uv_sets.z);
  let p1=dpdx(v.eye_position);let p2=dpdy(v.eye_position);let u1=dpdx(uv);let u2=dpdy(uv);
  if (material.extras.y & 1u)==0u {return n;}
  var tangent=v.tangent.xyz;var handedness=v.tangent.w;
@@ -218,6 +221,7 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
  return res;
 }
 @fragment fn fs_color(v:VertexOutput,@builtin(front_facing) front:bool)->@location(0) vec4<f32> {
+ let flat_raw = -cross(dpdx(v.eye_position), dpdy(v.eye_position));
  let clip_res = evaluate_clipping(v.eye_position, material.factors.w);
  if clip_res.clipped { discard; }
  let base=base_color(v);
@@ -236,7 +240,7 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
  let norm=textureSample(normal_texture,normal_sampler,tex_uv(v,material.uv_sets.z)).xyz*2.0-1.0;
  let occ=textureSample(occlusion_texture,occlusion_sampler,tex_uv(v,material.uv_sets.w)).r;
  let emissive=textureSample(emissive_texture,emissive_sampler,tex_uv(v,material.extras.x)).rgb*material.emissive_normal.rgb;
- let n=surface_normal(v,norm)*select(1.0,select(-1.0,1.0,front),(material.extras.y & 2u)!=0u);
+ let n=surface_normal(v,norm,flat_raw)*select(1.0,select(-1.0,1.0,front),(material.extras.y & 2u)!=0u);
  if (material.extras.y & 4u)!=0u {
   let diffuse=max(dot(n,normalize(global.sun_direction_eye.xyz)),0.0)*shadow_factor(v.eye_position);
   var color=base.rgb*(0.65+0.35*diffuse);
@@ -407,7 +411,7 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
   }
  } else {
   let sh=shadow_factor(v.eye_position);
-  color=(diffuse+specular)*nl*2.0*sh+base.rgb*vec3<f32>(0.3545,0.3545,0.3545)*ao+emissive;
+  color=(diffuse+specular)*nl*1.1*sh+base.rgb*vec3<f32>(0.085,0.10,0.115)*ao+emissive;
  }
  if object.feature_params.y==v.feature_id {color=mix(color,vec3<f32>(1.0,0.7,0.05),0.7);}
  if clip_res.edge_tint {color=global.clipping_edge_style.rgb;}

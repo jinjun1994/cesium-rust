@@ -482,6 +482,63 @@ pub struct Entity {
     #[serde(default)]
     pub properties: Value,
 }
+impl Entity {
+    /// Returns the centroid `(lon_rad, lat_rad)` if this polygon uses a terrain height reference.
+    pub fn polygon_ground_point(&self) -> Option<(f64, f64)> {
+        if let Shape::Polygon {
+            positions,
+            height_reference,
+            extruded_height_reference,
+            ..
+        } = &self.shape
+        {
+            let uses_ground = |r: Option<HeightReference>| {
+                matches!(
+                    r,
+                    Some(HeightReference::ClampToGround | HeightReference::RelativeToGround)
+                )
+            };
+            if (uses_ground(*height_reference) || uses_ground(*extruded_height_reference))
+                && !positions.is_empty()
+            {
+                let n = positions.len() as f64;
+                let lon = positions.iter().map(|p| p[0]).sum::<f64>() / n;
+                let lat = positions.iter().map(|p| p[1]).sum::<f64>() / n;
+                return Some((lon.to_radians(), lat.to_radians()));
+            }
+        }
+        None
+    }
+
+    /// Returns a copy with polygon `height` and `extruded_height` resolved against `ground`.
+    pub fn with_ground_height(&self, ground: f64) -> Self {
+        let mut out = self.clone();
+        if let Shape::Polygon {
+            height,
+            height_reference,
+            extruded_height,
+            extruded_height_reference,
+            ..
+        } = &mut out.shape
+        {
+            match height_reference {
+                Some(HeightReference::ClampToGround) => *height = Some(ground),
+                Some(HeightReference::RelativeToGround) => {
+                    *height = Some(ground + height.unwrap_or(0.0));
+                }
+                Some(HeightReference::None) | None => {}
+            }
+            match extruded_height_reference {
+                Some(HeightReference::ClampToGround) => *extruded_height = Some(ground),
+                Some(HeightReference::RelativeToGround) => {
+                    *extruded_height = Some(ground + extruded_height.unwrap_or(0.0));
+                }
+                Some(HeightReference::None) | None => {}
+            }
+        }
+        out
+    }
+}
 fn is_zero_i32(v: &i32) -> bool {
     *v == 0
 }
