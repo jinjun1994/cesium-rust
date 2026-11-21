@@ -3158,9 +3158,9 @@
     "camera": {
       "setView": {
         "destinationDegrees": [
-          -75.052,
-          40.0,
-          45000.0
+          -75.1180145,
+          40.002498,
+          43000.0
         ],
         "heading": 0.0,
         "pitch": -1.5707963267948966,
@@ -4290,7 +4290,19 @@
     "uiHtml": "<div style=\"max-width:305px;font-size:12px;line-height:1.4;color:#eee\">Move to preview in cyan, then click for an immediate lime client snap refined by the server (red=edge, orange=surface).</div><div style=\"position:fixed;top:48px;right:16px;background:rgba(24,26,28,0.85);padding:10px 14px;border-radius:6px;font-size:12px;line-height:1.8;color:#eee\"><b>Legend</b><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:cyan;border:1.5px solid #fff;margin-right:6px\"></span>Hover snap (edge, client)</div><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:yellow;border:1.5px solid #fff;margin-right:6px\"></span>Hover snap (surface, client)</div><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:gray;border:1.5px solid #fff;margin-right:6px\"></span>Hover (terrain, not snappable)</div><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:lime;border:1.5px solid #fff;margin-right:6px\"></span>Committed client snap</div><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:red;border:1.5px solid #fff;margin-right:6px\"></span>Server snap (edge)</div><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:orange;border:1.5px solid #fff;margin-right:6px\"></span>Server snap (surface)</div></div>"
   },
   "aec-tileset-metadata-filtering": {
-    "terrain": true
+    "terrain": true,
+    "entities": [],
+    "tileset": {
+      "ionAssetId": 4892649
+    },
+    "camera": {
+      "lookOffset": {
+        "heading": 0.0,
+        "pitch": -0.45,
+        "range": 110.0
+      }
+    },
+    "uiHtml": "<div style=\"width:280px;max-height:460px;overflow:hidden;font-size:11px;line-height:1.65;color:#eee\"><div style=\"color:#68b0ff;margin-bottom:6px\">Categories</div><div style=\"display:flex;gap:8px;margin-bottom:6px\"><button style=\"flex:1;text-align:left\">Hide by Pick</button><button style=\"flex:1;text-align:left\">Reset</button></div><div style=\"color:#ccc;margin-bottom:6px\">CTRL+click a checkbox to isolate that category.</div><div><label><input type=\"checkbox\" checked> OST_Areas</label></div><div><label><input type=\"checkbox\" checked> ▸ OST_AreaSchemes</label></div><div><label><input type=\"checkbox\" checked> ▸ OST_Casework</label></div><div><label><input type=\"checkbox\" checked> OST_Ceilings</label></div><div><label><input type=\"checkbox\" checked> OST_Columns</label></div><div><label><input type=\"checkbox\" checked> ▸ OST_Cornices</label></div><div><label><input type=\"checkbox\" checked> OST_CurtainWallMullions</label></div><div><label><input type=\"checkbox\" checked> OST_CurtainWallPanels</label></div><div><label><input type=\"checkbox\" checked> ▸ OST_Doors</label></div><div><label><input type=\"checkbox\" checked> OST_EdgeSlab</label></div><div><label><input type=\"checkbox\" checked> OST_Entourage</label></div><div><label><input type=\"checkbox\" checked> OST_Floors</label></div><div><label><input type=\"checkbox\" checked> OST_FoodServiceEquipment</label></div><div><label><input type=\"checkbox\" checked> ▸ OST_Furniture</label></div><div><label><input type=\"checkbox\" checked> ▸ OST_GenericModel</label></div></div>"
   },
   "aerometrex-san-francisco": {
     "terrain": true,
@@ -4562,12 +4574,20 @@
       "ionAssetId": 4665927
     },
     "camera": {
-      "lookOffset": {
-        "heading": 0.0,
-        "pitch": -0.5,
-        "range": 0.0
+      "lookAt": {
+        "targetDegrees": [
+          -95.08935,
+          29.73535,
+          5.0
+        ],
+        "offset": {
+          "heading": 0.0,
+          "pitch": -0.5,
+          "range": 170.0
+        }
       }
-    }
+    },
+    "uiHtml": "<div style=\"display:flex;flex-direction:column;gap:6px;width:170px;font-size:12px\"><select><option>Edges Only</option></select><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\"> Show Tile Bounds</label></div>"
   },
   "clipping-performance-dev": {
     "tileset": {
