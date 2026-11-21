@@ -2284,9 +2284,7 @@
         "shape": {
           "type": "model",
           "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
-          "scale": 1.0,
-          "minimumPixelSize": 128.0,
-          "maximumScale": 20000.0
+          "scale": 1.0
         },
         "color": [1.0, 1.0, 1.0, 1.0],
         "fill": true,
@@ -2303,9 +2301,7 @@
         "shape": {
           "type": "model",
           "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
-          "scale": 1.0,
-          "minimumPixelSize": 128.0,
-          "maximumScale": 20000.0
+          "scale": 1.0
         },
         "color": [1.0, 1.0, 1.0, 1.0],
         "fill": true,
@@ -6979,14 +6975,14 @@
     "camera": {
       "lookAt": {
         "targetDegrees": [
-          6.9522,
-          45.7968,
-          1700.0
+          6.952,
+          45.7966,
+          1750.0
         ],
         "offset": {
           "heading": -1.5707963267948966,
           "pitch": -0.7853981633974483,
-          "range": 550.0
+          "range": 280.0
         }
       }
     },

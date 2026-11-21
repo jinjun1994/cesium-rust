@@ -21,6 +21,7 @@ struct Running {
 pub struct WebViewer {
     running: Option<Running>,
     last_pick: String,
+    rr_cursor: usize,
 }
 #[wasm_bindgen]
 pub async fn attach_canvas(canvas: HtmlCanvasElement) -> Result<WebViewer, JsValue> {
@@ -56,6 +57,7 @@ pub async fn attach_canvas(canvas: HtmlCanvasElement) -> Result<WebViewer, JsVal
             _instance: instance,
         }),
         last_pick: "null".into(),
+        rr_cursor: 0,
     })
 }
 #[wasm_bindgen]
@@ -476,6 +478,20 @@ impl WebViewer {
         self.last_pick = "null".into();
         Ok(())
     }
+    #[wasm_bindgen(js_name=addTileset)]
+    pub fn add_tileset(
+        &mut self,
+        bytes: &[u8],
+        base: &str,
+        clip_enabled: bool,
+    ) -> Result<u32, JsValue> {
+        let t = Tileset::parse(bytes, Url::parse(base).map_err(js)?, &limits()).map_err(js)?;
+        let r = self
+            .running
+            .as_mut()
+            .ok_or_else(|| js("viewer destroyed"))?;
+        Ok(r.scene.add_tileset(t, clip_enabled) as u32)
+    }
     #[wasm_bindgen(js_name=clearTileset)]
     pub fn clear_tileset(&mut self) {
         if let Some(r) = &mut self.running {
@@ -492,6 +508,24 @@ impl WebViewer {
             .ok_or_else(|| js("viewer destroyed"))?;
         r.scene
             .set_tileset_style(style_json.as_deref())
+            .map_err(js)
+    }
+    #[wasm_bindgen(js_name=setExtraTilesetStyle)]
+    pub fn set_extra_tileset_style(
+        &mut self,
+        ts_index: u32,
+        style_json: Option<String>,
+    ) -> Result<(), JsValue> {
+        let r = self
+            .running
+            .as_mut()
+            .ok_or_else(|| js("viewer destroyed"))?;
+        let idx = usize::try_from(ts_index)
+            .ok()
+            .and_then(|v| v.checked_sub(1))
+            .ok_or_else(|| js("invalid extra tileset index"))?;
+        r.scene
+            .set_extra_tileset_style(idx, style_json.as_deref())
             .map_err(js)
     }
     #[wasm_bindgen(js_name=setPostProcess)]
@@ -716,7 +750,7 @@ impl WebViewer {
         };
         let authorization = layer.provider.authorization().map(str::to_owned);
         let accept = layer.provider.accept().to_owned();
-        let requests:Vec<_>=layer.take_requests(max.min(4) as usize).into_iter().map(|(tile,url)|serde_json::json!({"id":tile.key(),"url":url.as_str(),"authorization":authorization,"accept":accept})).collect();
+        let requests:Vec<_>=layer.take_requests(max.min(8) as usize).into_iter().map(|(tile,url)|serde_json::json!({"id":tile.key(),"url":url.as_str(),"authorization":authorization,"accept":accept})).collect();
         serde_json::to_string(&requests).map_err(js)
     }
     #[wasm_bindgen(js_name=submitTerrain)]
@@ -861,32 +895,91 @@ impl WebViewer {
         }
         let requested = r.scene.select(r.renderer.width, r.renderer.height);
         let mut result = Vec::new();
-        if let Some(t) = &mut r.scene.tileset {
-            for id in requested.into_iter().take(max.min(4) as usize) {
-                if let Some(url) = t.tiles[id].uri.as_ref() {
-                    result.push(serde_json::json!({"id":id,"url":url.as_str()}));
-                    t.tiles[id].state = ContentState::Downloading;
+        let cap = (max.max(1) as usize).min(12);
+        let mut extra_iters: Vec<(usize, std::vec::IntoIter<usize>)> = r
+            .scene
+            .extra_tilesets
+            .iter()
+            .enumerate()
+            .map(|(idx, extra)| {
+                let reqs = extra
+                    .last_selection
+                    .as_ref()
+                    .map(|s| s.requests.clone())
+                    .unwrap_or_default();
+                (idx, reqs.into_iter())
+            })
+            .collect();
+        let mut main_iter = requested.into_iter();
+        let n_extras = extra_iters.len();
+        let start = if n_extras > 0 { self.rr_cursor % n_extras } else { 0 };
+        self.rr_cursor = self.rr_cursor.wrapping_add(1);
+        while result.len() < cap {
+            let mut progressed = false;
+            if let Some(t) = &mut r.scene.tileset {
+                let mut main_taken = 0;
+                while main_taken < 4 && result.len() < cap {
+                    let Some(id) = main_iter.next() else { break; };
+                    if t.tiles[id].state == ContentState::Unrequested {
+                        if let Some(url) = t.tiles[id].uri.as_ref() {
+                            result.push(serde_json::json!({"id":id,"url":url.as_str(),"tilesetIndex":0}));
+                            t.tiles[id].state = ContentState::Downloading;
+                            progressed = true;
+                            main_taken += 1;
+                        }
+                    }
                 }
+            }
+            for step in 0..n_extras {
+                if result.len() >= cap {
+                    break;
+                }
+                let slot = (start + step) % n_extras;
+                let (idx, iter) = &mut extra_iters[slot];
+                let extra = &mut r.scene.extra_tilesets[*idx];
+                let ts_index = *idx + 1;
+                while let Some(id) = iter.next() {
+                    if extra.tileset.tiles[id].state == ContentState::Unrequested {
+                        if let Some(url) = extra.tileset.tiles[id].uri.as_ref() {
+                            let packed = ((ts_index as u32) << 24) | (id as u32 & 0x00FF_FFFF);
+                            result.push(serde_json::json!({"id":packed,"url":url.as_str(),"tilesetIndex":ts_index}));
+                            extra.tileset.tiles[id].state = ContentState::Downloading;
+                            progressed = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            if !progressed {
+                break;
             }
         }
         Ok(serde_json::Value::Array(result).to_string())
     }
     #[wasm_bindgen(js_name=submitTile)]
-    pub fn submit_tile(&mut self, id: u32, bytes: &[u8]) -> Result<(), JsValue> {
+    pub fn submit_tile(&mut self, packed_id: u32, bytes: &[u8]) -> Result<(), JsValue> {
         let r = self
             .running
             .as_mut()
             .ok_or_else(|| js("viewer destroyed"))?;
         r.scene.select(r.renderer.width, r.renderer.height);
+        let ts_index = (packed_id >> 24) as usize;
+        let id = (packed_id & 0x00FF_FFFF) as usize;
         if bytes.iter().find(|v| !v.is_ascii_whitespace()) == Some(&b'{') {
             if let Ok(val) = serde_json::from_slice::<serde_json::Value>(bytes) {
                 if val.get("root").is_some() || val.get("geometricError").is_some() {
-                    return r
-                        .scene
-                        .tileset
-                        .as_mut()
-                        .ok_or_else(|| js("no tileset"))?
-                        .attach_external(id as usize, bytes, &limits())
+                    let tileset = if ts_index == 0 {
+                        r.scene.tileset.as_mut().ok_or_else(|| js("no tileset"))?
+                    } else {
+                        &mut r
+                            .scene
+                            .extra_tilesets
+                            .get_mut(ts_index - 1)
+                            .ok_or_else(|| js("no extra tileset"))?
+                            .tileset
+                    };
+                    return tileset
+                        .attach_external(id, bytes, &limits())
                         .map_err(js);
                 }
             }
@@ -894,20 +987,35 @@ impl WebViewer {
         if bytes.starts_with(b"pnts") {
             let cloud = cesium_formats::decode_point_cloud(bytes, &limits()).map_err(js)?;
             r.scene
-                .commit_point_tile(&mut r.renderer, id as usize, cloud)
+                .commit_point_tile(&mut r.renderer, id, cloud)
                 .map_err(js)
         } else {
             let c = decode_content(bytes, &limits()).map_err(js)?;
-            r.scene
-                .commit_tile(&mut r.renderer, id as usize, c)
-                .map_err(js)
+            if ts_index == 0 {
+                r.scene
+                    .commit_tile(&mut r.renderer, id, c)
+                    .map_err(js)
+            } else {
+                r.scene
+                    .commit_extra_tile(&mut r.renderer, ts_index - 1, id, c)
+                    .map_err(js)
+            }
         }
     }
     #[wasm_bindgen(js_name=failTile)]
-    pub fn fail_tile(&mut self, id: u32) {
+    pub fn fail_tile(&mut self, packed_id: u32) {
         if let Some(r) = &mut self.running {
-            if let Some(t) = &mut r.scene.tileset {
-                if let Some(tile) = t.tiles.get_mut(id as usize) {
+            let ts_index = (packed_id >> 24) as usize;
+            let id = (packed_id & 0x00FF_FFFF) as usize;
+            if ts_index == 0 {
+                if let Some(t) = &mut r.scene.tileset {
+                    if let Some(tile) = t.tiles.get_mut(id) {
+                        tile.state = ContentState::PermanentFailure;
+                        r.scene.errors += 1;
+                    }
+                }
+            } else if let Some(extra) = r.scene.extra_tilesets.get_mut(ts_index - 1) {
+                if let Some(tile) = extra.tileset.tiles.get_mut(id) {
                     tile.state = ContentState::PermanentFailure;
                     r.scene.errors += 1;
                 }

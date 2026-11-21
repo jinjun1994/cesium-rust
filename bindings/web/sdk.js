@@ -342,7 +342,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     }
   }
   function streamImagery() {
-    for (const request of JSON.parse(viewer.takeImageryRequests(8-imageryActive))) {
+    for (const request of JSON.parse(viewer.takeImageryRequests(12-imageryActive))) {
       const generation=epoch; const signal=controller.signal; imageryActive++;
       const ovUrl = imageryOverlayFetcher ? imageryOverlayFetcher(request.url) : null;
       if (ovUrl) {
