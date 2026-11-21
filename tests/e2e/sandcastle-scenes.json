@@ -862,16 +862,40 @@
     "tileset": {
       "ionAssetId": 2275207
     },
+    "entities": [
+      {
+        "id": "clamp-point",
+        "positionDegrees": [-122.1965, 46.1915, 2180.0],
+        "shape": {
+          "type": "point",
+          "pixelSize": 18.0
+        },
+        "color": [0.392, 0.584, 0.929, 1.0],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "clamp-label",
+        "positionDegrees": [-122.1965, 46.1915, 2180.0],
+        "shape": {
+          "type": "label",
+          "text": "Clamped to ground",
+          "fontSize": 18.0,
+          "showBackground": true
+        },
+        "color": [0.973, 0.973, 1.0, 1.0],
+        "fill": true,
+        "outline": false
+      }
+    ],
     "camera": {
-      "setView": {
-        "destinationDegrees": [
-          -122.1965,
-          46.1788,
-          3414.0
-        ],
-        "heading": 0.0,
-        "pitch": -0.7853981633974483,
-        "roll": 0.0
+      "lookAt": {
+        "targetDegrees": [-122.1965, 46.1915, 2180.0],
+        "offset": {
+          "heading": 0.0,
+          "pitch": -1.1,
+          "range": 250.0
+        }
       }
     },
     "uiHtml": "<select style=\"margin-right:4px\"><option>3D Tiles</option><option>Terrain</option></select><select><option>Draw Point with Label</option><option>Draw Billboard</option></select>"
@@ -1400,37 +1424,9 @@
     }
   },
   "picking": {
-    "entities": [
-      {
-        "id": "picking-model",
-        "name": "picking",
-        "positionDegrees": [
-          -75.59777,
-          40.03883,
-          0.0
-        ],
-        "shape": {
-          "type": "model",
-          "uri": "/tests/SampleData/models/CesiumMilkTruck/CesiumMilkTruck.glb",
-          "scale": 1.0,
-          "minimumPixelSize": 128.0
-        },
-        "color": [
-          1.0,
-          1.0,
-          1.0,
-          1.0
-        ],
-        "fill": true,
-        "outline": false,
-        "outlineColor": [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      }
-    ]
+    "camera": "default",
+    "entities": [],
+    "uiHtml": "<div style=\"display:flex;gap:4px;white-space:nowrap\"><button type=\"button\">Show Cartographic Position on Mouse Over</button><button type=\"button\">Pick Entity</button><button type=\"button\">Drill-Down Picking</button><button type=\"button\">Pick position</button></div>"
   },
   "callback-position-property": {
     "terrain": true,
