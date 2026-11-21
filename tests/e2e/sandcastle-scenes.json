@@ -3189,10 +3189,15 @@
       }
     },
     "camera": {
-      "lookOffset": {
+      "setView": {
+        "destinationDegrees": [
+          16.3738,
+          48.2082,
+          35000.0
+        ],
         "heading": 0.0,
-        "pitch": -0.95,
-        "range": 0.0
+        "pitch": -1.5707963267948966,
+        "roll": 0.0
       }
     }
   },
@@ -5059,11 +5064,37 @@
     "tileset": {
       "ionAssetId": 4665927
     },
+    "entities": [
+      {
+        "id": "near-edge-visibility",
+        "positionDegrees": [
+          -95.08932,
+          29.71981,
+          448.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/e2e/models/EdgeVisibility/EdgeVisibility.glb",
+          "scale": 1.8
+        },
+        "color": [0.83, 0.83, 0.83, 1.0],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+      }
+    ],
     "camera": {
-      "lookOffset": {
-        "heading": 0.0,
-        "pitch": -0.25,
-        "range": 1800.0
+      "lookAt": {
+        "targetDegrees": [
+          -95.08935,
+          29.73535,
+          5.0
+        ],
+        "offset": {
+          "heading": 0.0,
+          "pitch": -0.25,
+          "range": 1800.0
+        }
       }
     },
     "uiHtml": "<div style=\"display:flex;flex-direction:column;gap:6px;width:320px;font-size:12px\"><div style=\"display:flex;gap:6px\"><select><option>Surfaces + Edges</option></select><select><option>farToNearRatio: 100</option></select></div><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\"> Log depth (1 frustum)</label><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\"> Show frustums</label><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\"> World terrain</label></div><div style=\"position:fixed;top:8px;right:8px;background:rgba(38,38,38,0.85);color:#eee;padding:4px 8px;border-radius:4px;font-family:monospace;font-size:12px\">snap: (move mouse)</div>"
