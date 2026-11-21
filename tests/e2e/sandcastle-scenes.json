@@ -3421,21 +3421,29 @@
     }
   },
   "3d-tiles-compare": {
+    "splitPosition": 0.5,
     "tileset": {
-      "ionAssetId": 96188
+      "ionAssetId": 69380,
+      "splitDirection": "LEFT"
     },
+    "extraTilesets": [
+      {
+        "ionAssetId": 96188,
+        "splitDirection": "RIGHT"
+      }
+    ],
     "uiHtml": "<div style=\"position:fixed;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:#d3d3d3;pointer-events:none\"></div><div style=\"position:fixed;left:0;top:52%;transform:translateY(-50%);background:rgba(38,38,38,0.85);color:#fff;padding:10px 14px;border-radius:4px;font-size:15px;font-weight:bold;text-align:center\">3D Tiles<br>Mesh</div><div style=\"position:fixed;right:0;top:52%;transform:translateY(-50%);background:rgba(38,38,38,0.85);color:#fff;padding:10px 14px;border-radius:4px;font-size:15px;font-weight:bold;text-align:center\">3D Tiles<br>OSM buildings</div>",
     "camera": {
       "lookAt": {
         "targetDegrees": [
-          144.955,
-          -37.82,
+          144.938,
+          -37.818,
           0.0
         ],
         "offset": {
           "heading": 0.0,
-          "pitch": -0.55,
-          "range": 3200.0
+          "pitch": -0.5,
+          "range": 4200.0
         }
       }
     }

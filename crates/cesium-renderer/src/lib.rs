@@ -1320,6 +1320,7 @@ pub struct GpuMesh {
     feature_count: u32,
     pub earth: bool,
     pub z_index: i32,
+    pub split_direction: i8,
 }
 
 impl GpuMesh {
@@ -1503,6 +1504,7 @@ pub struct Renderer {
     pub post_process: PostProcessConfig,
     pub globe_render: GlobeRenderConfig,
     pub clipping_planes: Option<ClippingPlanesConfig>,
+    pub split_position: f32,
     post_layout: wgpu::BindGroupLayout,
     post_pipeline: wgpu::RenderPipeline,
     post_uniform: wgpu::Buffer,
@@ -1945,6 +1947,7 @@ impl Renderer {
             post_process: PostProcessConfig::default(),
             globe_render: GlobeRenderConfig::default(),
             clipping_planes: None,
+            split_position: 0.5,
             post_layout,
             post_pipeline,
             post_uniform,
@@ -2490,6 +2493,7 @@ impl Renderer {
             feature_count,
             earth,
             z_index: 0,
+            split_direction: 0,
         })
     }
 
@@ -3149,9 +3153,27 @@ impl Renderer {
             pass.set_pipeline(&self.sky_pipeline);
             pass.draw(0..3, 0..1);
         }
+        let split_x = ((self.split_position.clamp(0.0, 1.0) * self.width as f32).round() as u32)
+            .min(self.width);
         for (i, m) in draws.iter().enumerate() {
             if m.earth && !self.globe_render.show {
                 continue;
+            }
+            if scissor.is_none() {
+                if m.split_direction < 0 {
+                    if split_x == 0 {
+                        continue;
+                    }
+                    pass.set_scissor_rect(0, 0, split_x, self.height);
+                } else if m.split_direction > 0 {
+                    let w = self.width.saturating_sub(split_x);
+                    if w == 0 {
+                        continue;
+                    }
+                    pass.set_scissor_rect(split_x, 0, w, self.height);
+                } else {
+                    pass.set_scissor_rect(0, 0, self.width, self.height);
+                }
             }
             let blend = m.alpha_blend || (m.earth && self.globe_render.translucency_enabled);
             let key = PipelineKey {

@@ -544,6 +544,39 @@ impl WebViewer {
         r.scene.request_render();
         Ok(())
     }
+    #[wasm_bindgen(js_name=setSplitPosition)]
+    pub fn set_split_position(&mut self, position: f32) -> Result<(), JsValue> {
+        let r = self
+            .running
+            .as_mut()
+            .ok_or_else(|| js("viewer destroyed"))?;
+        r.renderer.split_position = position.clamp(0.0, 1.0);
+        r.scene.request_render();
+        Ok(())
+    }
+    #[wasm_bindgen(js_name=setTilesetSplitDirection)]
+    pub fn set_tileset_split_direction(&mut self, dir: i8) -> Result<(), JsValue> {
+        let r = self
+            .running
+            .as_mut()
+            .ok_or_else(|| js("viewer destroyed"))?;
+        r.scene.set_tileset_split_direction(dir);
+        Ok(())
+    }
+    #[wasm_bindgen(js_name=setExtraTilesetSplitDirection)]
+    pub fn set_extra_tileset_split_direction(&mut self, ts_index: u32, dir: i8) -> Result<(), JsValue> {
+        let r = self
+            .running
+            .as_mut()
+            .ok_or_else(|| js("viewer destroyed"))?;
+        let idx = usize::try_from(ts_index)
+            .ok()
+            .and_then(|v| v.checked_sub(1))
+            .ok_or_else(|| js("invalid extra tileset index"))?;
+        r.scene
+            .set_extra_tileset_split_direction(idx, dir)
+            .map_err(js)
+    }
     #[wasm_bindgen(js_name=setPostProcess)]
     pub fn set_post_process(&mut self, config_json: Option<String>) -> Result<(), JsValue> {
         let r = self

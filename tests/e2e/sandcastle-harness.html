@@ -330,9 +330,15 @@ window.runSandcastleCase = async (id) => {
       if (override.tileset.edgeDisplayMode) {
         viewer.setEdgeDisplayMode(override.tileset.edgeDisplayMode);
       }
+      if (override.tileset.splitDirection != null) {
+        viewer.setTilesetSplitDirection(override.tileset.splitDirection);
+      }
       if (override.tileset.pointCloudShading || override.tileset.pointCloudOptions) {
         viewer.setPointCloudOptions(override.tileset.pointCloudShading || override.tileset.pointCloudOptions);
       }
+    }
+    if (override.splitPosition != null) {
+      viewer.setSplitPosition(override.splitPosition);
     }
     if (override.camera) {
       applyOverrideCamera(override.camera, null, !override.tileset);
@@ -342,9 +348,9 @@ window.runSandcastleCase = async (id) => {
         if (extra && extra.show !== false && (extra.ionAssetId || extra.url)) {
           try {
             if (extra.url) {
-              await viewer.addTilesetUrl(extra.url, { clip: extra.clip ?? false, style: extra.style });
+              await viewer.addTilesetUrl(extra.url, { clip: extra.clip ?? false, style: extra.style, splitDirection: extra.splitDirection });
             } else {
-              await viewer.addIonTileset(extra.ionAssetId, ionToken, { clip: extra.clip ?? false, style: extra.style });
+              await viewer.addIonTileset(extra.ionAssetId, ionToken, { clip: extra.clip ?? false, style: extra.style, splitDirection: extra.splitDirection });
             }
           } catch (err) {
             console.warn('Extra tileset fallback:', extra.ionAssetId || extra.url, err?.message || err);

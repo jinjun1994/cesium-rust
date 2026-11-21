@@ -506,6 +506,7 @@ pub struct ExtraTileset {
     pub draws: Vec<usize>,
     pub last_selection: Option<Selection>,
     pub clip_enabled: bool,
+    pub split_direction: i8,
 }
 
 impl ExtraTileset {
@@ -522,6 +523,7 @@ impl ExtraTileset {
             draws: Vec::new(),
             last_selection: None,
             clip_enabled,
+            split_direction: 0,
         }
     }
 }
@@ -537,6 +539,7 @@ pub struct Scene {
     point_cloud_options: PointCloudOptions,
     tileset_style: Option<tile_style::TileStyle>,
     pub edge_display_mode: cesium_renderer::EdgeDisplayMode,
+    pub tileset_split_direction: i8,
     contents: HashMap<usize, ResidentContent>,
     cache: Residency<usize>,
     globe: Option<GpuMesh>,
@@ -589,6 +592,7 @@ impl Scene {
             point_cloud_options: PointCloudOptions::default(),
             tileset_style: None,
             edge_display_mode: cesium_renderer::EdgeDisplayMode::SurfacesOnly,
+            tileset_split_direction: 0,
             contents: HashMap::new(),
             cache: Residency::new(1024 * 1024 * 1024),
             globe,
@@ -913,6 +917,35 @@ impl Scene {
         self.request_render();
         self.extra_tilesets.len()
     }
+    pub fn set_tileset_split_direction(&mut self, dir: i8) {
+        self.tileset_split_direction = dir;
+        for c in self.contents.values_mut() {
+            for m in &mut c.meshes {
+                m.split_direction = dir;
+            }
+            for m in &mut c.edge_meshes {
+                m.split_direction = dir;
+            }
+        }
+        self.request_render();
+    }
+    pub fn set_extra_tileset_split_direction(&mut self, idx: usize, dir: i8) -> Result<(), RenderError> {
+        let extra = self
+            .extra_tilesets
+            .get_mut(idx)
+            .ok_or_else(|| RenderError("no extra tileset".into()))?;
+        extra.split_direction = dir;
+        for c in extra.contents.values_mut() {
+            for m in &mut c.meshes {
+                m.split_direction = dir;
+            }
+            for m in &mut c.edge_meshes {
+                m.split_direction = dir;
+            }
+        }
+        self.request_render();
+        Ok(())
+    }
     pub fn set_tileset_style(&mut self, style_json: Option<&str>) -> Result<(), RenderError> {
         let parsed = match style_json {
             Some(s) if !s.trim().is_empty() && s.trim() != "null" => {
@@ -1041,6 +1074,14 @@ impl Scene {
             .world_transform;
         let model = world * DMat4::from_translation(content.rtc_center) * gltf_y_up_to_z_up();
         self.commit(renderer, id, content, model)?;
+        if let Some(c) = self.contents.get_mut(&id) {
+            for m in &mut c.meshes {
+                m.split_direction = self.tileset_split_direction;
+            }
+            for m in &mut c.edge_meshes {
+                m.split_direction = self.tileset_split_direction;
+            }
+        }
         if let Some(t) = &mut self.tileset {
             t.tiles[id].state = ContentState::GpuReady;
         }
@@ -1075,6 +1116,14 @@ impl Scene {
             &mut extra.contents,
             Some(&mut extra.tileset),
         )?;
+        if let Some(c) = extra.contents.get_mut(&id) {
+            for m in &mut c.meshes {
+                m.split_direction = extra.split_direction;
+            }
+            for m in &mut c.edge_meshes {
+                m.split_direction = extra.split_direction;
+            }
+        }
         extra.tileset.tiles[id].state = ContentState::GpuReady;
         Ok(())
     }
@@ -1798,6 +1847,7 @@ mod earth_tests {
             point_cloud_options: PointCloudOptions::default(),
             tileset_style: None,
             edge_display_mode: cesium_renderer::EdgeDisplayMode::SurfacesOnly,
+            tileset_split_direction: 0,
             contents: HashMap::new(),
             cache: Residency::new(1024),
             globe: None,

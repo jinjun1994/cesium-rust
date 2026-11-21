@@ -585,6 +585,12 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     clearTileset() {if(!destroyed){invalidate();tilesetHeaders={};tilesetHeadersMap={};viewer.clearTileset();}},
     setTilesetStyle(style) {if(!destroyed)viewer.setTilesetStyle(style ? JSON.stringify(style) : null);},
     setEdgeDisplayMode(mode) {if(!destroyed && typeof viewer.setEdgeDisplayMode==='function')viewer.setEdgeDisplayMode(mode || 'SURFACES_ONLY');},
+    setSplitPosition(pos) {if(!destroyed && typeof viewer.setSplitPosition==='function')viewer.setSplitPosition(Number(pos));},
+    setTilesetSplitDirection(dir) {
+      if(destroyed || typeof viewer.setTilesetSplitDirection!=='function') return;
+      const d = dir === 'LEFT' || dir === -1 ? -1 : (dir === 'RIGHT' || dir === 1 ? 1 : 0);
+      viewer.setTilesetSplitDirection(d);
+    },
     async loadIonTileset(assetId, token = ionToken) {
       if (destroyed) throw Error('viewer destroyed');
       if (!token) throw Error('Cesium Ion token required');
@@ -618,6 +624,10 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
       if (options.style) {
         viewer.setExtraTilesetStyle(tsIdx, JSON.stringify(options.style));
       }
+      if (options.splitDirection != null && typeof viewer.setExtraTilesetSplitDirection === 'function') {
+        const d = options.splitDirection === 'LEFT' || options.splitDirection === -1 ? -1 : (options.splitDirection === 'RIGHT' || options.splitDirection === 1 ? 1 : 0);
+        viewer.setExtraTilesetSplitDirection(tsIdx, d);
+      }
       if (!raf) raf = requestAnimationFrame(frame);
       return tsIdx;
     },
@@ -630,6 +640,10 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
       const tsIdx = viewer.addTileset(bytes, absolute, Boolean(options.clip));
       if (options.style) {
         viewer.setExtraTilesetStyle(tsIdx, JSON.stringify(options.style));
+      }
+      if (options.splitDirection != null && typeof viewer.setExtraTilesetSplitDirection === 'function') {
+        const d = options.splitDirection === 'LEFT' || options.splitDirection === -1 ? -1 : (options.splitDirection === 'RIGHT' || options.splitDirection === 1 ? 1 : 0);
+        viewer.setExtraTilesetSplitDirection(tsIdx, d);
       }
       if (!raf) raf = requestAnimationFrame(frame);
       return tsIdx;
