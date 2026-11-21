@@ -590,15 +590,14 @@
         "id": "manually-controlled-animation-model",
         "name": "manually-controlled-animation",
         "positionDegrees": [
-          -123.0744619,
-          44.0503706,
+          -117.0229208,
+          34.8916408,
           0.0
         ],
         "shape": {
           "type": "model",
           "uri": "/tests/SampleData/models/CesiumMan/Cesium_Man.glb",
-          "scale": 4.0,
-          "minimumPixelSize": 128.0
+          "scale": 4.0
         },
         "color": [
           1.0,
@@ -614,8 +613,44 @@
           0.0,
           1.0
         ]
+      },
+      {
+        "id": "manually-controlled-animation-label",
+        "positionDegrees": [
+          -117.0229208,
+          34.8916408,
+          8.5
+        ],
+        "shape": {
+          "type": "label",
+          "text": "10 km/hr",
+          "fontSize": 20.0,
+          "showBackground": true
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false
       }
-    ]
+    ],
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          -117.0229208,
+          34.8916408,
+          3.5
+        ],
+        "offset": {
+          "heading": 2.05,
+          "pitch": -0.28,
+          "range": 30.0
+        }
+      }
+    }
   },
   "localtofixedframe": {
     "entities": [
