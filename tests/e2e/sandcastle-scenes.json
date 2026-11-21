@@ -4178,8 +4178,22 @@
   },
   "aec-clipping": {
     "tileset": {
-      "ionAssetId": 2275207
-    }
+      "ionAssetId": 2533124
+    },
+    "extraTilesets": [
+      {
+        "ionAssetId": 2275207,
+        "clip": false
+      }
+    ],
+    "camera": {
+      "lookOffset": {
+        "heading": 1.6580627893946132,
+        "pitch": -1.3089969389957472,
+        "range": 800.0
+      }
+    },
+    "uiHtml": "<div style=\"width:175px;font-size:11px;line-height:1.9\"><div><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked> Show proposed design</label></div><div><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked> Show footprint</label></div><div><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked> Clip target location</label></div><div><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\"> Inverse clip</label></div></div>"
   },
   "aec-elements-api-query": {
     "terrain": true,
@@ -4714,15 +4728,95 @@
     "uiHtml": "<div style=\"display:flex;flex-direction:column;gap:6px;width:170px;font-size:12px\"><select><option>Edges Only</option></select><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\"> Show Tile Bounds</label></div>"
   },
   "clipping-performance-dev": {
-    "tileset": {
-      "ionAssetId": 2275207
-    }
+    "terrain": true,
+    "entities": [
+      {
+        "id": "clip-perf-0",
+        "shape": {
+          "type": "polygon",
+          "positionsDegrees": [
+            [-75.152408, 40.046975, 0.0], [-75.114140, 40.039363, 0.0], [-75.081697, 40.017686, 0.0], [-75.060020, 39.985243, 0.0],
+            [-75.052408, 39.946975, 0.0], [-75.060020, 39.908707, 0.0], [-75.081697, 39.876264, 0.0], [-75.114140, 39.854587, 0.0],
+            [-75.152408, 39.846975, 0.0], [-75.190676, 39.854587, 0.0], [-75.223119, 39.876264, 0.0], [-75.244796, 39.908707, 0.0],
+            [-75.252408, 39.946975, 0.0], [-75.244796, 39.985243, 0.0], [-75.223119, 40.017686, 0.0], [-75.190676, 40.039363, 0.0]
+          ],
+          "heightReference": "CLAMP_TO_GROUND"
+        },
+        "color": [1.0, 1.0, 0.4, 1.0],
+        "fill": true,
+        "outline": true,
+        "outlineColor": [1.0, 1.0, 0.0, 1.0]
+      },
+      {
+        "id": "clip-perf-1",
+        "shape": {
+          "type": "polygon",
+          "positionsDegrees": [
+            [-74.942408, 40.046975, 0.0], [-74.904140, 40.039363, 0.0], [-74.871697, 40.017686, 0.0], [-74.850020, 39.985243, 0.0],
+            [-74.842408, 39.946975, 0.0], [-74.850020, 39.908707, 0.0], [-74.871697, 39.876264, 0.0], [-74.904140, 39.854587, 0.0],
+            [-74.942408, 39.846975, 0.0], [-74.980676, 39.854587, 0.0], [-75.013119, 39.876264, 0.0], [-75.034796, 39.908707, 0.0],
+            [-75.042408, 39.946975, 0.0], [-75.034796, 39.985243, 0.0], [-75.013119, 40.017686, 0.0], [-74.980676, 40.039363, 0.0]
+          ],
+          "heightReference": "CLAMP_TO_GROUND"
+        },
+        "color": [1.0, 1.0, 0.4, 1.0],
+        "fill": true,
+        "outline": true,
+        "outlineColor": [1.0, 1.0, 0.0, 1.0]
+      }
+    ],
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [-74.942408, 39.946975, 0.0],
+        "offset": {
+          "heading": 0.0,
+          "pitch": -0.7853981633974483,
+          "range": 50000.0
+        }
+      }
+    },
+    "uiHtml": "<div style=\"width:240px;font-size:11px;line-height:1.6\"><div>Number of polygons <input type=\"range\" value=\"10\" style=\"width:60px\"> <input type=\"text\" value=\"2\" style=\"width:28px\"></div><div>Number of points <input type=\"range\" value=\"20\" style=\"width:65px\"> <input type=\"text\" value=\"16\" style=\"width:28px\"></div><div>Spacing <input type=\"range\" value=\"21\" style=\"width:80px\"> <input type=\"text\" value=\"0.21\" style=\"width:36px\"></div><div>Scale <input type=\"range\" value=\"20\" style=\"width:90px\"> <input type=\"text\" value=\"1\" style=\"width:28px\"></div><div>Quality <input type=\"range\" value=\"50\" style=\"width:85px\"> <input type=\"text\" value=\"1\" style=\"width:28px\"></div><div>Show Shapes <input type=\"checkbox\" checked></div><div><button>Update ClippingPolygons</button></div><div><label style=\"display:inline-flex;align-items:center;gap:6px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\"> Debug DistanceTexture</label></div><div><select><option>Terrain</option></select></div></div>"
   },
   "clipping-regions": {
-    "terrain": true,
     "tileset": {
       "ionAssetId": 2275207
-    }
+    },
+    "extraTilesets": [
+      {
+        "ionAssetId": 1670818,
+        "clip": false
+      }
+    ],
+    "clippingPlanes": {
+      "polygonDegrees": [
+        [-105.0077102972673, 39.75198671798765],
+        [-105.0095858062031, 39.75049417970743],
+        [-105.00969000114443, 39.75035082687128],
+        [-105.00972838875393, 39.75013579705808],
+        [-105.00971742086537, 39.74997136204101],
+        [-105.00962967775735, 39.749768979944236],
+        [-105.00932806082336, 39.74928832007956],
+        [-105.00887837739427, 39.749444324087904],
+        [-105.00854934073887, 39.749663572365904],
+        [-105.00822578802776, 39.749967145754084],
+        [-105.00715641889735, 39.751312128419926],
+        [-105.00715641889735, 39.75135429046085]
+      ],
+      "unionClippingRegions": false,
+      "edgeColor": [1.0, 1.0, 1.0, 1.0],
+      "edgeWidth": 1.0
+    },
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [-105.0085, 39.7505, 1600.0],
+        "offset": {
+          "heading": 1.6580627893946132,
+          "pitch": -0.3141592653589793,
+          "range": 600.0
+        }
+      }
+    },
+    "uiHtml": "<div style=\"width:255px;font-size:11px;line-height:1.5\"><div>Left click to add a vertex.</div><div style=\"margin-bottom:4px\">Right click to add the polygon to the clipping collection.</div><div><select><option>3D Tiles</option></select></div><div><label style=\"display:inline-flex;align-items:center;gap:6px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked> Show building</label></div><div><label style=\"display:inline-flex;align-items:center;gap:6px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked> Enable clipping</label></div><div><label style=\"display:inline-flex;align-items:center;gap:6px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\"> Inverse clip</label></div><div><button>Remove last polygon</button></div></div>"
   },
   "custom-datasource": {
     "camera": "default"
