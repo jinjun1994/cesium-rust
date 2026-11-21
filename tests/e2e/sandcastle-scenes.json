@@ -1358,6 +1358,9 @@
   },
   "callback-position-property": {
     "terrain": true,
+    "clock": {
+      "currentTime": 1427313600.0
+    },
     "globe": {
       "enableLighting": true
     },
@@ -1365,9 +1368,9 @@
       {
         "id": "callback-drone",
         "positionDegrees": [
-          -112.84086,
-          36.27739,
-          638.81
+          -112.8395,
+          36.2782,
+          645.0
         ],
         "shape": {
           "type": "model",
@@ -1390,6 +1393,11 @@
           "type": "polyline",
           "positionsDegrees": [
             [
+              -112.85551,
+              36.27967,
+              625.54
+            ],
+            [
               -112.848,
               36.27732,
               628.9
@@ -1410,7 +1418,7 @@
               643.31
             ]
           ],
-          "widthMetres": 4.0
+          "widthMetres": 1.5
         },
         "color": [
           1.0,
@@ -1467,12 +1475,12 @@
         "targetDegrees": [
           -112.84086,
           36.27739,
-          638.81
+          650.0
         ],
         "offset": {
-          "heading": 1.5,
-          "pitch": -0.2,
-          "range": 100.0
+          "heading": 1.25,
+          "pitch": -0.25,
+          "range": 350.0
         }
       }
     }
