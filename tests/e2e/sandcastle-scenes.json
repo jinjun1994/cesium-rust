@@ -3420,7 +3420,7 @@
         }
       }
     },
-    "uiHtml": "<div style=\"width:205px;font-size:11px;line-height:1.8\"><div><select style=\"width:100%\"><option>Edges Only</option></select></div><div><label><input type=\"checkbox\"> Show Tile Bounds</label></div><div style=\"display:flex;gap:4px;margin-top:4px;white-space:nowrap\"><button type=\"button\">Zoom to Pipes</button><button type=\"button\">Zoom to Tileset</button></div></div>"
+    "uiHtml": "<div style=\"width:205px;font-size:11px;line-height:1.8\"><div><select style=\"width:100%\"><option>Edges Only</option></select></div><div><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\"> Show Tile Bounds</label></div><div style=\"display:flex;gap:4px;margin-top:4px;white-space:nowrap\"><button type=\"button\">Zoom to Pipes</button><button type=\"button\">Zoom to Tileset</button></div></div>"
   },
   "3d-tiles-feature-picking": {
     "terrain": true,
