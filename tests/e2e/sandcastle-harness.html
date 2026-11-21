@@ -349,13 +349,6 @@ window.runSandcastleCase = async (id) => {
         }
       }));
     }
-    let geoId = null;
-    if (override.geojson) {
-      geoId = await viewer.loadGeoJson(override.geojson.url, override.geojson.style || {});
-    }
-    if (override.czml) {
-      await viewer.loadCzml(override.czml.url);
-    }
     if (override.entities) {
       const resolvedEntities = await Promise.all(override.entities.map(async (ent) => {
         if (ent?.shape?.type === 'model' && ent.shape.ionAssetId && !ent.shape.uri) {
@@ -378,6 +371,13 @@ window.runSandcastleCase = async (id) => {
         return ent;
       }));
       await viewer.loadEntities(resolvedEntities, { baseUrl: location.href });
+    }
+    let geoId = null;
+    if (override.geojson) {
+      geoId = await viewer.loadGeoJson(override.geojson.url, override.geojson.style || {});
+    }
+    if (override.czml) {
+      await viewer.loadCzml(override.czml.url);
     }
     if (override.clock) {
       viewer.setClock({ ...override.clock, shouldAnimate: false });

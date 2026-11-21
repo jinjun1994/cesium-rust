@@ -658,6 +658,49 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
       try {
         const bytes=await boundedFetch(new URL(url,location.href).href,signal,8*1024*1024);
         if(destroyed || generation!==epoch)return null;
+        let parsed=null;
+        try{parsed=JSON.parse(new TextDecoder().decode(bytes));}catch{}
+        if(parsed?.type==='FeatureCollection'&&Array.isArray(parsed.features)){
+          const pinFeatures=parsed.features.filter(f=>f?.geometry?.type==='Point'&&Array.isArray(f.geometry.coordinates)&&f.properties&&(f.properties['marker-color']||f.properties['marker-symbol']||f.properties['marker-size']));
+          if(pinFeatures.length>0){
+            const pinCache=new Map();
+            const makePin=async(color,symbol,size)=>{
+              const key=`${color}|${symbol}|${size}`;
+              if(pinCache.has(key))return pinCache.get(key);
+              const s=size==='small'?28:size==='large'?42:34, h=Math.round(s*1.24);
+              const oc=new OffscreenCanvas(s,h), ctx=oc.getContext('2d');
+              const pad=2, bw=s-pad*2, bh=bw, r=6;
+              ctx.beginPath();
+              ctx.moveTo(pad+r,pad);ctx.lineTo(pad+bw-r,pad);ctx.quadraticCurveTo(pad+bw,pad,pad+bw,pad+r);
+              ctx.lineTo(pad+bw,pad+bh-r);ctx.quadraticCurveTo(pad+bw,pad+bh,pad+bw-r,pad+bh);
+              ctx.lineTo(s/2+4,pad+bh);ctx.lineTo(s/2,h-2);ctx.lineTo(s/2-4,pad+bh);
+              ctx.lineTo(pad+r,pad+bh);ctx.quadraticCurveTo(pad,pad+bh,pad,pad+bh-r);
+              ctx.lineTo(pad,pad+r);ctx.quadraticCurveTo(pad,pad,pad+r,pad);ctx.closePath();
+              ctx.fillStyle=color||'#7e7e7e';ctx.fill();
+              ctx.lineWidth=1.5;ctx.strokeStyle='rgba(0,0,0,0.45)';ctx.stroke();
+              if(symbol){
+                const label=String(symbol).slice(0,2).toUpperCase();
+                ctx.fillStyle='#ffffff';ctx.font=`bold ${Math.round(bw*0.52)}px sans-serif`;
+                ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,s/2,pad+bh/2+1);
+              }
+              const buf=new Uint8Array(await(await oc.convertToBlob({type:'image/png'})).arrayBuffer());
+              let bin='';for(let i=0;i<buf.length;i+=8192)bin+=String.fromCharCode(...buf.subarray(i,i+8192));
+              const uri=`data:image/png;base64,${btoa(bin)}`;
+              pinCache.set(key,uri);return uri;
+            };
+            const pinEntities=await Promise.all(pinFeatures.map(async(f,i)=>({
+              id:`geojson-pin-${i}`,
+              positionDegrees:[f.geometry.coordinates[0],f.geometry.coordinates[1],f.geometry.coordinates[2]||5000],
+              shape:{type:'billboard',image:await makePin(f.properties['marker-color'],f.properties['marker-symbol'],f.properties['marker-size'])},
+              color:[1,1,1,1],fill:true,outline:false,outlineColor:[0,0,0,1],
+            })));
+            if(destroyed||generation!==epoch)return null;
+            await importEntities(pinEntities,location.href,true);
+            const rest=parsed.features.filter(f=>!pinFeatures.includes(f));
+            if(rest.length===0)return 0;
+            return viewer.addGeoJson(new TextEncoder().encode(JSON.stringify({...parsed,features:rest})),JSON.stringify(style));
+          }
+        }
         return viewer.addGeoJson(bytes,JSON.stringify(style));
       } catch(error) {if(destroyed || generation!==epoch || error?.name==='AbortError')return null;throw error;}
       finally {geoActive--;}

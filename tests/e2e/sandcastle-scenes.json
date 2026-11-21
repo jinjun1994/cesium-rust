@@ -1590,8 +1590,21 @@
     "camera": "default"
   },
   "geojson-simplestyle": {
+    "entities": [],
     "geojson": {
       "url": "/tests/SampleData/simplestyles.geojson"
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          0.69,
+          -0.53,
+          197000.0
+        ],
+        "heading": 0.0,
+        "pitch": -1.5707963267948966,
+        "roll": 0.0
+      }
     }
   },
   "kml": {
