@@ -1470,7 +1470,7 @@
         "outlineColor": [0.0, 0.0, 0.0, 1.0]
       }
     ],
-    "uiHtml": "<div style=\"font-size:12px;line-height:1.7\"><div><select style=\"width:170px\"><option>Clamp to ground</option></select></div><div><label style=\"display:inline-flex;align-items:center;gap:8px\"><span class=\"stratakit-switch\" data-checked=\"true\"><input type=\"checkbox\" checked></span> Show 3D tileset</label></div><div><label style=\"display:inline-flex;align-items:center;gap:8px\"><span class=\"stratakit-switch\" data-checked=\"true\"><input type=\"checkbox\" checked></span> Show globe</label></div><div><label style=\"display:inline-flex;align-items:center;gap:8px\"><span class=\"stratakit-switch\"><input type=\"checkbox\"></span> Track entity</label></div></div>",
+    "uiHtml": "<div style=\"font-size:12px;line-height:1.7\"><div><select style=\"width:170px\"><option>Clamp to ground</option></select></div><div><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked> Show 3D tileset</label></div><div><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked> Show globe</label></div><div><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\"> Track entity</label></div></div>",
     "camera": {
       "setView": {
         "destinationDegrees": [
@@ -4307,7 +4307,7 @@
         "roll": 6.282360923090216
       }
     },
-    "uiHtml": "<label style=\"display:inline-flex;align-items:center;gap:8px;font-size:12px\"><span class=\"stratakit-switch\" data-checked=\"true\"><input type=\"checkbox\" checked></span> FXAA</label>"
+    "uiHtml": "<label style=\"display:inline-flex;align-items:center;gap:8px;font-size:12px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked> FXAA</label>"
   },
   "geometry-and-appearances-dev": {
     "camera": "default"
@@ -4650,7 +4650,7 @@
     "globe": {
       "exposure": 0.72
     },
-    "uiHtml": "<div style=\"width:240px;font-size:12px;line-height:1.8\"><label style=\"display:inline-flex;align-items:center;gap:8px\"><span class=\"stratakit-switch\" data-checked=\"true\"><input type=\"checkbox\" checked></span> HDR</label><div>Tonemap <select style=\"width:140px;margin-left:8px\"><option>PBR Neutral</option></select></div><div>Exposure <input type=\"range\" value=\"15\" style=\"width:110px;vertical-align:middle\"> <input type=\"text\" value=\"1\" style=\"width:40px\"></div></div>",
+    "uiHtml": "<div style=\"width:240px;font-size:12px;line-height:1.8\"><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked> HDR</label><div>Tonemap <select style=\"width:140px;margin-left:8px\"><option>PBR Neutral</option></select></div><div>Exposure <input type=\"range\" value=\"15\" style=\"width:110px;vertical-align:middle\"> <input type=\"text\" value=\"1\" style=\"width:40px\"></div></div>",
     "entities": [
       {
         "id": "high-dynamic-range-model",
@@ -5055,7 +5055,7 @@
     "uiHtml": "<div style=\"display:flex;gap:6px\"><select><option>Statue of Liberty</option></select><select><option>MSAA 8x</option></select></div>"
   },
   "multifrustum-snapping-dev": {
-    "terrain": true,
+    "terrain": false,
     "tileset": {
       "ionAssetId": 4665927
     },
@@ -5063,9 +5063,10 @@
       "lookOffset": {
         "heading": 0.0,
         "pitch": -0.25,
-        "range": 0.0
+        "range": 1800.0
       }
-    }
+    },
+    "uiHtml": "<div style=\"display:flex;flex-direction:column;gap:6px;width:320px;font-size:12px\"><div style=\"display:flex;gap:6px\"><select><option>Surfaces + Edges</option></select><select><option>farToNearRatio: 100</option></select></div><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\"> Log depth (1 frustum)</label><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\"> Show frustums</label><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\"> World terrain</label></div><div style=\"position:fixed;top:8px;right:8px;background:rgba(38,38,38,0.85);color:#eee;padding:4px 8px;border-radius:4px;font-family:monospace;font-size:12px\">snap: (move mouse)</div>"
   },
   "multiple-shadows-dev": {
     "terrain": true,
