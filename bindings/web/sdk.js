@@ -438,7 +438,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
   async function loadIonImagery(assetId, token, options = {}) {
     if (!token?.trim()) throw new Error('需要 Cesium ion access token');
     invalidate(); imageryHeaders={}; viewer.showGlobe(); applyTerrain(); const generation=epoch, signal=controller.signal;
-    if (assetId === 3830184 || options?.overlayLayerType) {
+    if (options?.overlayLayerType) {
       const satUrl = new URL(`https://api.cesium.com/v1/assets/3830183/endpoint`);
       satUrl.searchParams.set('access_token', token);
       const ovUrl = new URL(`https://api.cesium.com/v1/assets/3830184/endpoint`);
