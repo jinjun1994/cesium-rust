@@ -1772,6 +1772,7 @@ mod earth_tests {
             entities: BTreeMap::new(),
             entity_groups: vec![],
             tileset: None,
+            extra_tilesets: Vec::new(),
             orbit: Orbit::earth(),
             max_sse: 16.0,
             point_cloud_options: PointCloudOptions::default(),
@@ -2033,5 +2034,59 @@ mod point_cloud_render_tests {
         }
         assert!(p.material.unlit);
         assert_eq!(p.transform, DMat4::IDENTITY);
+    }
+
+    #[test]
+    fn scene_2d_renders_globe_2d() {
+        pollster::block_on(async {
+            let inst = cesium_renderer::instance();
+            let (_, device, queue) = cesium_renderer::device(&inst, None).await.unwrap();
+            let mut renderer =
+                Renderer::new(device, queue, wgpu::TextureFormat::Rgba8UnormSrgb, 64, 64).unwrap();
+            let mut scene = Scene::new(&mut renderer, None).unwrap();
+            scene.set_scene_mode(&mut renderer, cesium_math::SceneMode::Scene2D).unwrap();
+            scene.set_view_2d(-95.0, 38.0, 11_000_000.0, 0.0).unwrap();
+            let target = cesium_renderer::attachment(
+                &renderer.device,
+                64,
+                64,
+                renderer.format(),
+                wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::COPY_SRC,
+            );
+            scene
+                .render(
+                    &mut renderer,
+                    &target.create_view(&Default::default()),
+                    None,
+                )
+                .unwrap();
+            let buf = renderer.device.create_buffer(&wgpu::BufferDescriptor {
+                label: None,
+                size: 64 * 64 * 4,
+                usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ,
+                mapped_at_creation: false,
+            });
+            let mut enc = renderer.device.create_command_encoder(&Default::default());
+            enc.copy_texture_to_buffer(
+                target.as_image_copy(),
+                wgpu::TexelCopyBufferInfo {
+                    buffer: &buf,
+                    layout: wgpu::TexelCopyBufferLayout {
+                        offset: 0,
+                        bytes_per_row: Some(64 * 4),
+                        rows_per_image: Some(64),
+                    },
+                },
+                wgpu::Extent3d { width: 64, height: 64, depth_or_array_layers: 1 },
+            );
+            renderer.queue.submit([enc.finish()]);
+            let slice = buf.slice(..);
+            slice.map_async(wgpu::MapMode::Read, |_| {});
+            renderer.device.poll(wgpu::PollType::wait_indefinitely()).unwrap();
+            let data = slice.get_mapped_range().unwrap();
+            let center = &data[(32 * 64 + 32) * 4..(32 * 64 + 32) * 4 + 4];
+            println!("2D center pixel: {:?}", center);
+            assert!(center[0] > 0 || center[1] > 0 || center[2] > 0, "2D globe center was black: {:?}", center);
+        });
     }
 }

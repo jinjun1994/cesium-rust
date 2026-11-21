@@ -279,13 +279,13 @@ window.runSandcastleCase = async (id) => {
     });
     window.viewer2 = viewer2;
 
-    if (override.dualView.right?.sceneMode) {
-      viewer2.setSceneMode(override.dualView.right.sceneMode);
-    }
     if (ionToken) {
       await viewer2.loadWorldImagery(ionToken);
     } else {
       viewer2.setImageryTemplate('/assets/NaturalEarthII/{z}/{x}/{reverseY}.jpg', true, 2, 'Natural Earth II');
+    }
+    if (override.dualView.right?.sceneMode) {
+      viewer2.setSceneMode(override.dualView.right.sceneMode);
     }
     if (override.dualView.right?.camera?.setView) {
       const [lon, lat, h] = override.dualView.right.camera.setView.destinationDegrees || [0, 0, 20000000];
