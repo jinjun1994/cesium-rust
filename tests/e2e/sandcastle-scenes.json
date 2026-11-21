@@ -1235,10 +1235,20 @@
           "scale": 10.0,
           "minimumPixelSize": 64.0
         },
-        "color": [1.0, 1.0, 1.0, 1.0],
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
         "fill": true,
         "outline": false,
-        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
       },
       {
         "id": "cardboard-model-2",
@@ -1254,10 +1264,20 @@
           "scale": 10.0,
           "minimumPixelSize": 64.0
         },
-        "color": [1.0, 1.0, 1.0, 1.0],
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
         "fill": true,
         "outline": false,
-        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
       }
     ],
     "camera": {
@@ -1447,11 +1467,25 @@
           "scale": 1.0,
           "minimumPixelSize": 32.0
         },
-        "color": [1.0, 1.0, 1.0, 1.0],
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
         "fill": true,
         "outline": false,
-        "outlineColor": [0.0, 0.0, 0.0, 1.0],
-        "headingPitchRoll": [0.7, 0.0, 0.0]
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "headingPitchRoll": [
+          0.7,
+          0.0,
+          0.0
+        ]
       },
       {
         "id": "clamp-line",
@@ -1459,15 +1493,33 @@
         "shape": {
           "type": "polyline",
           "positionsDegrees": [
-            [-75.5965, 40.0375, 79.5],
-            [-75.5938, 40.0398, 79.5]
+            [
+              -75.5965,
+              40.0375,
+              79.5
+            ],
+            [
+              -75.5938,
+              40.0398,
+              79.5
+            ]
           ],
           "widthMetres": 6.0
         },
-        "color": [0.4, 0.6, 1.0, 0.85],
+        "color": [
+          0.4,
+          0.6,
+          1.0,
+          0.85
+        ],
         "fill": true,
         "outline": false,
-        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
       }
     ],
     "uiHtml": "<div style=\"font-size:12px;line-height:1.7\"><div><select style=\"width:170px\"><option>Clamp to ground</option></select></div><div><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked> Show 3D tileset</label></div><div><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked> Show globe</label></div><div><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\"> Track entity</label></div></div>",
@@ -1611,7 +1663,658 @@
     "camera": "default"
   },
   "gpx": {
-    "terrain": true
+    "terrain": true,
+    "uiHtml": "<select style=\"width:200px\"><option>Track with Waypoints</option></select>",
+    "entities": [
+      {
+        "id": "gpx-track",
+        "shape": {
+          "type": "polyline",
+          "positionsDegrees": [
+            [
+              0.540144,
+              42.593266,
+              0.0
+            ],
+            [
+              0.54089,
+              42.593824,
+              0.0
+            ],
+            [
+              0.542002,
+              42.594305,
+              0.0
+            ],
+            [
+              0.543141,
+              42.593909,
+              0.0
+            ],
+            [
+              0.544181,
+              42.593524,
+              0.0
+            ],
+            [
+              0.545179,
+              42.593138,
+              0.0
+            ],
+            [
+              0.545584,
+              42.592348,
+              0.0
+            ],
+            [
+              0.545254,
+              42.591306,
+              0.0
+            ],
+            [
+              0.545799,
+              42.590496,
+              0.0
+            ],
+            [
+              0.54661,
+              42.589869,
+              0.0
+            ],
+            [
+              0.547625,
+              42.589054,
+              0.0
+            ],
+            [
+              0.549331,
+              42.587986,
+              0.0
+            ],
+            [
+              0.550806,
+              42.587652,
+              0.0
+            ],
+            [
+              0.551912,
+              42.587989,
+              0.0
+            ],
+            [
+              0.553277,
+              42.587612,
+              0.0
+            ],
+            [
+              0.554262,
+              42.587203,
+              0.0
+            ],
+            [
+              0.555771,
+              42.586624,
+              0.0
+            ],
+            [
+              0.556695,
+              42.586701,
+              0.0
+            ],
+            [
+              0.557424,
+              42.586959,
+              0.0
+            ],
+            [
+              0.558512,
+              42.586996,
+              0.0
+            ],
+            [
+              0.559366,
+              42.586967,
+              0.0
+            ],
+            [
+              0.560098,
+              42.587322,
+              0.0
+            ],
+            [
+              0.561021,
+              42.58752,
+              0.0
+            ],
+            [
+              0.561839,
+              42.58777,
+              0.0
+            ],
+            [
+              0.562452,
+              42.58806,
+              0.0
+            ],
+            [
+              0.563032,
+              42.588444,
+              0.0
+            ],
+            [
+              0.563882,
+              42.588452,
+              0.0
+            ],
+            [
+              0.564464,
+              42.588618,
+              0.0
+            ],
+            [
+              0.564786,
+              42.588759,
+              0.0
+            ],
+            [
+              0.564644,
+              42.58845,
+              0.0
+            ],
+            [
+              0.563617,
+              42.587874,
+              0.0
+            ],
+            [
+              0.562776,
+              42.587306,
+              0.0
+            ],
+            [
+              0.561943,
+              42.586722,
+              0.0
+            ],
+            [
+              0.561244,
+              42.586245,
+              0.0
+            ],
+            [
+              0.561004,
+              42.585744,
+              0.0
+            ],
+            [
+              0.561223,
+              42.585427,
+              0.0
+            ],
+            [
+              0.560566,
+              42.584941,
+              0.0
+            ],
+            [
+              0.561317,
+              42.58332,
+              0.0
+            ],
+            [
+              0.560893,
+              42.581905,
+              0.0
+            ],
+            [
+              0.561304,
+              42.580905,
+              0.0
+            ],
+            [
+              0.562237,
+              42.579992,
+              0.0
+            ],
+            [
+              0.562831,
+              42.578937,
+              0.0
+            ],
+            [
+              0.563129,
+              42.577969,
+              0.0
+            ],
+            [
+              0.563265,
+              42.577041,
+              0.0
+            ],
+            [
+              0.563842,
+              42.576194,
+              0.0
+            ],
+            [
+              0.564522,
+              42.575341,
+              0.0
+            ],
+            [
+              0.564845,
+              42.574496,
+              0.0
+            ],
+            [
+              0.565124,
+              42.573531,
+              0.0
+            ],
+            [
+              0.566507,
+              42.573261,
+              0.0
+            ],
+            [
+              0.567022,
+              42.572519,
+              0.0
+            ],
+            [
+              0.566851,
+              42.571591,
+              0.0
+            ],
+            [
+              0.567507,
+              42.57182,
+              0.0
+            ],
+            [
+              0.568373,
+              42.572146,
+              0.0
+            ],
+            [
+              0.568278,
+              42.57301,
+              0.0
+            ],
+            [
+              0.568388,
+              42.574074,
+              0.0
+            ],
+            [
+              0.569274,
+              42.5749,
+              0.0
+            ],
+            [
+              0.56937,
+              42.575579,
+              0.0
+            ],
+            [
+              0.56945,
+              42.576441,
+              0.0
+            ],
+            [
+              0.568877,
+              42.577254,
+              0.0
+            ],
+            [
+              0.568735,
+              42.578168,
+              0.0
+            ],
+            [
+              0.568947,
+              42.579117,
+              0.0
+            ],
+            [
+              0.569449,
+              42.579954,
+              0.0
+            ],
+            [
+              0.569191,
+              42.580842,
+              0.0
+            ],
+            [
+              0.568521,
+              42.581923,
+              0.0
+            ],
+            [
+              0.567648,
+              42.582875,
+              0.0
+            ],
+            [
+              0.567166,
+              42.583876,
+              0.0
+            ],
+            [
+              0.566725,
+              42.584823,
+              0.0
+            ],
+            [
+              0.567287,
+              42.585577,
+              0.0
+            ],
+            [
+              0.568642,
+              42.586563,
+              0.0
+            ],
+            [
+              0.570449,
+              42.586466,
+              0.0
+            ],
+            [
+              0.571869,
+              42.585794,
+              0.0
+            ],
+            [
+              0.572763,
+              42.584742,
+              0.0
+            ],
+            [
+              0.574069,
+              42.584465,
+              0.0
+            ],
+            [
+              0.575527,
+              42.58417,
+              0.0
+            ],
+            [
+              0.576878,
+              42.583608,
+              0.0
+            ],
+            [
+              0.578544,
+              42.583262,
+              0.0
+            ],
+            [
+              0.580218,
+              42.583562,
+              0.0
+            ],
+            [
+              0.57936,
+              42.584268,
+              0.0
+            ],
+            [
+              0.578541,
+              42.585174,
+              0.0
+            ],
+            [
+              0.577752,
+              42.585943,
+              0.0
+            ],
+            [
+              0.577168,
+              42.586739,
+              0.0
+            ],
+            [
+              0.576979,
+              42.587593,
+              0.0
+            ],
+            [
+              0.57615,
+              42.588236,
+              0.0
+            ],
+            [
+              0.576926,
+              42.589029,
+              0.0
+            ],
+            [
+              0.577718,
+              42.589908,
+              0.0
+            ],
+            [
+              0.576635,
+              42.590322,
+              0.0
+            ],
+            [
+              0.576826,
+              42.590093,
+              0.0
+            ],
+            [
+              0.575596,
+              42.589678,
+              0.0
+            ],
+            [
+              0.574558,
+              42.589667,
+              0.0
+            ],
+            [
+              0.572811,
+              42.589478,
+              0.0
+            ],
+            [
+              0.572593,
+              42.590375,
+              0.0
+            ],
+            [
+              0.57115,
+              42.590781,
+              0.0
+            ],
+            [
+              0.569729,
+              42.591315,
+              0.0
+            ],
+            [
+              0.568207,
+              42.59209,
+              0.0
+            ],
+            [
+              0.567174,
+              42.592228,
+              0.0
+            ],
+            [
+              0.565498,
+              42.592055,
+              0.0
+            ],
+            [
+              0.563103,
+              42.592007,
+              0.0
+            ],
+            [
+              0.56011,
+              42.592652,
+              0.0
+            ],
+            [
+              0.557957,
+              42.593274,
+              0.0
+            ],
+            [
+              0.556451,
+              42.594298,
+              0.0
+            ],
+            [
+              0.555098,
+              42.59566,
+              0.0
+            ],
+            [
+              0.554559,
+              42.597032,
+              0.0
+            ],
+            [
+              0.552479,
+              42.596963,
+              0.0
+            ],
+            [
+              0.551395,
+              42.596408,
+              0.0
+            ],
+            [
+              0.550251,
+              42.597207,
+              0.0
+            ],
+            [
+              0.548847,
+              42.598038,
+              0.0
+            ],
+            [
+              0.547658,
+              42.597944,
+              0.0
+            ],
+            [
+              0.546801,
+              42.598582,
+              0.0
+            ],
+            [
+              0.54532,
+              42.59958,
+              0.0
+            ],
+            [
+              0.54456,
+              42.599105,
+              0.0
+            ],
+            [
+              0.544375,
+              42.599878,
+              0.0
+            ],
+            [
+              0.543688,
+              42.597511,
+              0.0
+            ],
+            [
+              0.542869,
+              42.59803,
+              0.0
+            ],
+            [
+              0.542016,
+              42.597223,
+              0.0
+            ],
+            [
+              0.541707,
+              42.595953,
+              0.0
+            ],
+            [
+              0.539403,
+              42.595795,
+              0.0
+            ],
+            [
+              0.538704,
+              42.59512,
+              0.0
+            ],
+            [
+              0.538891,
+              42.59349,
+              0.0
+            ],
+            [
+              0.539074,
+              42.592366,
+              0.0
+            ],
+            [
+              0.540252,
+              42.591821,
+              0.0
+            ],
+            [
+              0.541273,
+              42.592017,
+              0.0
+            ],
+            [
+              0.540787,
+              42.593124,
+              0.0
+            ]
+          ],
+          "widthMetres": 35.0
+        },
+        "color": [
+          0.9,
+          0.1,
+          0.1,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "heightReference": "CLAMP_TO_GROUND"
+      }
+    ],
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          0.5595,
+          42.5857,
+          1800.0
+        ],
+        "offset": {
+          "heading": 0.0,
+          "pitch": -0.65,
+          "range": 12000.0
+        }
+      }
+    }
   },
   "kml-tours": {
     "camera": "default"
@@ -2286,10 +2989,20 @@
           "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
           "scale": 1.0
         },
-        "color": [1.0, 1.0, 1.0, 1.0],
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
         "fill": true,
         "outline": false,
-        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
       },
       {
         "id": "balloon1",
@@ -2303,10 +3016,20 @@
           "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
           "scale": 1.0
         },
-        "color": [1.0, 1.0, 1.0, 1.0],
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
         "fill": true,
         "outline": false,
-        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
       }
     ],
     "camera": {
@@ -2931,8 +3654,16 @@
   },
   "3d-tiles-photogrammetry": {
     "terrain": true,
+    "entities": [],
     "tileset": {
       "ionAssetId": 40866
+    },
+    "camera": {
+      "lookOffset": {
+        "heading": 0.0,
+        "pitch": -0.5,
+        "range": 520.0
+      }
     }
   },
   "3d-tiles-photogrammetry-classification": {
@@ -3372,24 +4103,77 @@
     },
     "clippingPlanes": {
       "polygonDegrees": [
-        [-79.887735, 40.022564],
-        [-79.886341, 40.023087],
-        [-79.886161, 40.023087],
-        [-79.885493, 40.022032],
-        [-79.88703, 40.021456],
-        [-79.887735, 40.022564]
+        [
+          -79.887735,
+          40.022564
+        ],
+        [
+          -79.886341,
+          40.023087
+        ],
+        [
+          -79.886161,
+          40.023087
+        ],
+        [
+          -79.885493,
+          40.022032
+        ],
+        [
+          -79.88703,
+          40.021456
+        ],
+        [
+          -79.887735,
+          40.022564
+        ]
       ],
       "target": "tileset",
       "union": false
     },
     "extraTilesets": [
-      { "title": "Architecture", "ionAssetId": 2887123, "show": true, "clip": false },
-      { "title": "Facade", "ionAssetId": 2887125, "show": true, "clip": false },
-      { "title": "Structural", "ionAssetId": 2887130, "show": false, "clip": false },
-      { "title": "Electrical", "ionAssetId": 2887124, "show": true, "clip": false },
-      { "title": "HVAC", "ionAssetId": 2887126, "show": true, "clip": false },
-      { "title": "Plumbing", "ionAssetId": 2887127, "show": true, "clip": false },
-      { "title": "Site", "ionAssetId": 2887129, "show": true, "clip": false }
+      {
+        "title": "Architecture",
+        "ionAssetId": 2887123,
+        "show": true,
+        "clip": false
+      },
+      {
+        "title": "Facade",
+        "ionAssetId": 2887125,
+        "show": true,
+        "clip": false
+      },
+      {
+        "title": "Structural",
+        "ionAssetId": 2887130,
+        "show": false,
+        "clip": false
+      },
+      {
+        "title": "Electrical",
+        "ionAssetId": 2887124,
+        "show": true,
+        "clip": false
+      },
+      {
+        "title": "HVAC",
+        "ionAssetId": 2887126,
+        "show": true,
+        "clip": false
+      },
+      {
+        "title": "Plumbing",
+        "ionAssetId": 2887127,
+        "show": true,
+        "clip": false
+      },
+      {
+        "title": "Site",
+        "ionAssetId": 2887129,
+        "show": true,
+        "clip": false
+      }
     ],
     "clock": {
       "currentTime": 64800
@@ -3647,17 +4431,43 @@
         "shape": {
           "type": "polygon",
           "positionsDegrees": [
-            [-75.598169, 40.038649, 0.0],
-            [-75.595801, 40.038816, 0.0],
-            [-75.595659, 40.035061, 0.0],
-            [-75.598106, 40.035265, 0.0]
+            [
+              -75.598169,
+              40.038649,
+              0.0
+            ],
+            [
+              -75.595801,
+              40.038816,
+              0.0
+            ],
+            [
+              -75.595659,
+              40.035061,
+              0.0
+            ],
+            [
+              -75.598106,
+              40.035265,
+              0.0
+            ]
           ],
           "heightReference": "CLAMP_TO_GROUND"
         },
-        "color": [1.0, 0.0, 0.0, 0.5],
+        "color": [
+          1.0,
+          0.0,
+          0.0,
+          0.5
+        ],
         "fill": true,
         "outline": false,
-        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
       },
       {
         "id": "ct-line",
@@ -3665,24 +4475,78 @@
         "shape": {
           "type": "polyline",
           "positionsDegrees": [
-            [-75.60217330403601, 40.04102882709425, 75.0],
-            [-75.59968252414251, 40.04093615560871, 75.0],
-            [-75.598020153828, 40.04079437042357, 75.0],
-            [-75.59674934074435, 40.040816173283304, 75.0],
-            [-75.59630042791713, 40.03986900370842, 75.0],
-            [-75.59563636849978, 40.03930996506271, 75.0],
-            [-75.59492397899098, 40.03873932846581, 75.0],
-            [-75.59457991226778, 40.038392701955786, 75.0],
-            [-75.59424838652453, 40.03775403572295, 75.0],
-            [-75.59387104290336, 40.03677022167725, 75.0],
-            [-75.59355000490342, 40.03588760913535, 75.0]
+            [
+              -75.60217330403601,
+              40.04102882709425,
+              75.0
+            ],
+            [
+              -75.59968252414251,
+              40.04093615560871,
+              75.0
+            ],
+            [
+              -75.598020153828,
+              40.04079437042357,
+              75.0
+            ],
+            [
+              -75.59674934074435,
+              40.040816173283304,
+              75.0
+            ],
+            [
+              -75.59630042791713,
+              40.03986900370842,
+              75.0
+            ],
+            [
+              -75.59563636849978,
+              40.03930996506271,
+              75.0
+            ],
+            [
+              -75.59492397899098,
+              40.03873932846581,
+              75.0
+            ],
+            [
+              -75.59457991226778,
+              40.038392701955786,
+              75.0
+            ],
+            [
+              -75.59424838652453,
+              40.03775403572295,
+              75.0
+            ],
+            [
+              -75.59387104290336,
+              40.03677022167725,
+              75.0
+            ],
+            [
+              -75.59355000490342,
+              40.03588760913535,
+              75.0
+            ]
           ],
           "widthMetres": 8.0
         },
-        "color": [1.0, 1.0, 0.0, 1.0],
+        "color": [
+          1.0,
+          1.0,
+          0.0,
+          1.0
+        ],
         "fill": true,
         "outline": false,
-        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
       }
     ],
     "camera": {
@@ -4511,10 +5375,20 @@
           "ionAssetId": 2681028,
           "scale": 1.0
         },
-        "color": [1.0, 1.0, 1.0, 1.0],
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
         "fill": true,
         "outline": false,
-        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
       }
     ],
     "camera": {
@@ -4585,17 +5459,43 @@
         "shape": {
           "type": "polygon",
           "positionsDegrees": [
-            [-122.204061, 46.186842, 0.0],
-            [-122.187003, 46.181479, 0.0],
-            [-122.178447, 46.20131, 0.0],
-            [-122.197442, 46.197913, 0.0]
+            [
+              -122.204061,
+              46.186842,
+              0.0
+            ],
+            [
+              -122.187003,
+              46.181479,
+              0.0
+            ],
+            [
+              -122.178447,
+              46.20131,
+              0.0
+            ],
+            [
+              -122.197442,
+              46.197913,
+              0.0
+            ]
           ],
           "heightReference": "CLAMP_TO_GROUND"
         },
-        "color": [1.0, 0.0, 0.0, 0.5],
+        "color": [
+          1.0,
+          0.0,
+          0.0,
+          0.5
+        ],
         "fill": true,
         "outline": false,
-        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
       },
       {
         "id": "gp-green",
@@ -4603,17 +5503,43 @@
         "shape": {
           "type": "polygon",
           "positionsDegrees": [
-            [-122.194061, 46.196842, 0.0],
-            [-122.177003, 46.191479, 0.0],
-            [-122.168447, 46.21131, 0.0],
-            [-122.187442, 46.207913, 0.0]
+            [
+              -122.194061,
+              46.196842,
+              0.0
+            ],
+            [
+              -122.177003,
+              46.191479,
+              0.0
+            ],
+            [
+              -122.168447,
+              46.21131,
+              0.0
+            ],
+            [
+              -122.187442,
+              46.207913,
+              0.0
+            ]
           ],
           "heightReference": "CLAMP_TO_GROUND"
         },
-        "color": [0.0, 0.5, 0.0, 0.5],
+        "color": [
+          0.0,
+          0.5,
+          0.0,
+          0.5
+        ],
         "fill": true,
         "outline": false,
-        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
       },
       {
         "id": "gp-blue",
@@ -4621,22 +5547,52 @@
         "shape": {
           "type": "polygon",
           "positionsDegrees": [
-            [-122.214061, 46.176842, 0.0],
-            [-122.197003, 46.171479, 0.0],
-            [-122.188447, 46.19131, 0.0],
-            [-122.207442, 46.187913, 0.0]
+            [
+              -122.214061,
+              46.176842,
+              0.0
+            ],
+            [
+              -122.197003,
+              46.171479,
+              0.0
+            ],
+            [
+              -122.188447,
+              46.19131,
+              0.0
+            ],
+            [
+              -122.207442,
+              46.187913,
+              0.0
+            ]
           ],
           "heightReference": "CLAMP_TO_GROUND"
         },
-        "color": [0.0, 0.0, 1.0, 0.5],
+        "color": [
+          0.0,
+          0.0,
+          1.0,
+          0.5
+        ],
         "fill": true,
         "outline": false,
-        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
       }
     ],
     "camera": {
       "lookAt": {
-        "targetDegrees": [-122.176509, 46.215772, 0.0],
+        "targetDegrees": [
+          -122.176509,
+          46.215772,
+          0.0
+        ],
         "offset": {
           "heading": 0.34906585,
           "pitch": -0.61086524,
@@ -4866,7 +5822,7 @@
     "tileset": {
       "ionAssetId": 2602291
     },
-    "uiHtml": "<select style=\"min-width:210px\"><option>Hiroshima | 広島</option></select>",
+    "uiHtml": "<select style=\"min-width:210px\"><option>Hiroshima | \u5e83\u5cf6</option></select>",
     "camera": {
       "setView": {
         "destinationDegrees": [
@@ -5077,10 +6033,20 @@
           "uri": "/tests/e2e/models/EdgeVisibility/EdgeVisibility.glb",
           "scale": 1.8
         },
-        "color": [0.83, 0.83, 0.83, 1.0],
+        "color": [
+          0.83,
+          0.83,
+          0.83,
+          1.0
+        ],
         "fill": true,
         "outline": false,
-        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
       }
     ],
     "camera": {
@@ -5145,7 +6111,7 @@
           236.68
         ],
         "heading": 5.41052,
-        "pitch": -0.26180,
+        "pitch": -0.2618,
         "roll": 0.0
       }
     }
@@ -6413,7 +7379,7 @@
         "range": 8000.0
       }
     },
-    "uiHtml": "<div style=\"display:flex;flex-direction:column;gap:8px;width:185px;font-size:12px\"><select style=\"width:100%\"><option>Color by Construction Year</option></select><div style=\"display:flex;flex-direction:column;gap:5px;padding-top:4px\"><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:grey;display:inline-block\"></span>Unknown</div><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:#4b0082;display:inline-block\"></span>Before 1900</div><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:#0000cd;display:inline-block\"></span>1900–1939</div><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:#008080;display:inline-block\"></span>1940–1969</div><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:#228b22;display:inline-block\"></span>1970–1989</div><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:#ffd700;display:inline-block\"></span>1990–1999</div><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:#ff8c00;display:inline-block\"></span>2000–2009</div><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:#ff3300;display:inline-block\"></span>2010–present</div></div></div>"
+    "uiHtml": "<div style=\"display:flex;flex-direction:column;gap:8px;width:185px;font-size:12px\"><select style=\"width:100%\"><option>Color by Construction Year</option></select><div style=\"display:flex;flex-direction:column;gap:5px;padding-top:4px\"><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:grey;display:inline-block\"></span>Unknown</div><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:#4b0082;display:inline-block\"></span>Before 1900</div><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:#0000cd;display:inline-block\"></span>1900\u20131939</div><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:#008080;display:inline-block\"></span>1940\u20131969</div><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:#228b22;display:inline-block\"></span>1970\u20131989</div><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:#ffd700;display:inline-block\"></span>1990\u20131999</div><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:#ff8c00;display:inline-block\"></span>2000\u20132009</div><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:#ff3300;display:inline-block\"></span>2010\u2013present</div></div></div>"
   },
   "viewerless": {
     "camera": "default",
