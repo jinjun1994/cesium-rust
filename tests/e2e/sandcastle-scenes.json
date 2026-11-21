@@ -884,6 +884,7 @@
     "camera": "default"
   },
   "bloom": {
+    "uiHtml": "<div style=\"width:170px;font-size:11px;line-height:1.7\"><div><label><input type=\"checkbox\" checked> Bloom</label></div><div><label><input type=\"checkbox\"> Glow only</label></div><div>Contrast <input type=\"range\" value=\"75\" style=\"width:75px\"></div><div>Brightness <input type=\"range\" value=\"35\" style=\"width:70px\"></div><div>Delta <input type=\"range\" value=\"10\" style=\"width:88px\"></div><div>Sigma <input type=\"range\" value=\"35\" style=\"width:86px\"></div><div>Step Size <input type=\"range\" value=\"75\" style=\"width:72px\"></div></div>",
     "postProcess": {
       "bloom": true,
       "bloomIntensity": 1.0,
@@ -6078,6 +6079,31 @@
         ]
       }
     ],
+    "clippingPlanes": {
+      "targetDegrees": [
+        -123.07442,
+        44.05039,
+        300.0
+      ],
+      "polygonDegrees": [
+        [-123.07440, 44.05039],
+        [-123.074403, 44.05040],
+        [-123.07441, 44.050407],
+        [-123.07442, 44.05041],
+        [-123.07443, 44.050407],
+        [-123.074437, 44.05040],
+        [-123.07444, 44.05039],
+        [-123.074437, 44.05038],
+        [-123.07443, 44.050373],
+        [-123.07442, 44.05037],
+        [-123.07441, 44.050373],
+        [-123.074403, 44.05038]
+      ],
+      "unionClippingRegions": false,
+      "edgeColor": [1.0, 1.0, 1.0, 1.0],
+      "edgeWidth": 2.0,
+      "modelClippingOnly": true
+    },
     "camera": {
       "lookAt": {
         "targetDegrees": [
@@ -6087,12 +6113,12 @@
         ],
         "offset": {
           "heading": 0.0,
-          "pitch": -1.45,
-          "range": 42.0
+          "pitch": -0.95,
+          "range": 38.0
         }
       }
     },
-    "uiHtml": "\n<div style=\"font-size:8.5pt;line-height:1.35\">\n  <div>Distance <input type=\"range\" min=\"-100\" max=\"100\" value=\"-20\" style=\"width:70px\"> -20 Plane Count <input type=\"range\" min=\"1\" max=\"128\" value=\"32\" style=\"width:70px\"> 32</div>\n  <div><select><option>model</option></select></div>\n  <div><label><input type=\"checkbox\"> union</label></div>\n  <div><label><input type=\"checkbox\" checked> enabled</label></div>\n</div>\n"
+    "uiHtml": "<div style=\"width:300px;font-size:11px;line-height:1.5\"><div>Distance <input type=\"range\" min=\"-100\" max=\"100\" value=\"-20\" style=\"width:70px\"> <input type=\"text\" value=\"-20\" style=\"width:28px\"> Plane Count <input type=\"range\" min=\"1\" max=\"128\" value=\"32\" style=\"width:70px\"> <input type=\"text\" value=\"32\" style=\"width:28px\"></div><div><select><option>model</option></select></div><div><label style=\"display:inline-flex;align-items:center;gap:6px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\"> union</label></div><div><label style=\"display:inline-flex;align-items:center;gap:6px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked> enabled</label></div></div>"
   },
   "mars": {
     "globe": {
