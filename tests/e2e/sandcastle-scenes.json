@@ -50,7 +50,8 @@
           0.0
         ]
       }
-    ]
+    ],
+    "uiHtml": "<select style=\"width:200px\"><option>Aircraft</option></select>"
   },
   "3d-models-coloring": {
     "entities": [
@@ -2823,12 +2824,18 @@
       "ionAssetId": 75343
     },
     "camera": {
-      "lookOffset": {
-        "heading": 0.0,
-        "pitch": -0.5,
-        "range": 0.0
+      "setView": {
+        "destinationDegrees": [
+          -73.988,
+          40.668,
+          2100.0
+        ],
+        "heading": -0.35,
+        "pitch": -0.32,
+        "roll": 0.0
       }
-    }
+    },
+    "uiHtml": "<div style=\"position:fixed;top:52px;right:12px;width:300px;background:rgba(38,38,38,0.88);border:1px solid #555;border-radius:5px;color:#eee;font-size:12px;padding:10px 12px;box-sizing:border-box\"><div style=\"text-align:center;font-size:13px;padding-bottom:8px;border-bottom:1px solid #888;margin-bottom:8px\">3D Tiles Inspector</div><div style=\"padding:6px 0;font-weight:bold\">+ Tileset</div><div style=\"padding:6px 0;font-weight:bold\">+ Display</div><div style=\"padding:6px 0;font-weight:bold\">+ Update</div><div style=\"padding:6px 0;font-weight:bold\">+ Logging</div><div style=\"padding:6px 0;font-weight:bold\">+ Tile Debug Labels</div><div style=\"padding:6px 0;font-weight:bold\">+ Style</div><div style=\"padding:6px 0;font-weight:bold\">+ Optimization</div></div>"
   },
   "3d-tiles-interactivity": {
     "terrain": true,
@@ -2896,10 +2903,10 @@
       "lookOffset": {
         "heading": 0.0,
         "pitch": -0.5,
-        "range": 850.0
+        "range": 520.0
       }
     },
-    "uiHtml": "<label style=\"display:inline-flex;align-items:center;gap:8px;font-size:12px\"><span class=\"stratakit-switch\" data-checked=\"true\"><input type=\"checkbox\" checked></span> Show classification</label>"
+    "uiHtml": "<label style=\"display:inline-flex;align-items:center;gap:8px;font-size:12px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked> Show classification</label>"
   },
   "3d-tiles-picking-dev": {
     "entities": [],
@@ -5567,43 +5574,23 @@
   },
   "physically-based-materials": {
     "terrain": true,
-    "entities": [
-      {
-        "id": "physically-based-materials-model",
-        "name": "physically-based-materials",
-        "positionDegrees": [
-          -123.0744619,
-          44.0503706,
-          0.0
+    "globe": {
+      "skyAtmosphereShow": false
+    },
+    "entities": [],
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -103.97788284552922,
+          27.231138958469792,
+          1780.6253511626273
         ],
-        "shape": {
-          "type": "model",
-          "uri": "/tests/SampleData/models/GroundVehicle/GroundVehicle.glb",
-          "scale": 8.0,
-          "minimumPixelSize": 128.0,
-          "maximumScale": 20.0
-        },
-        "color": [
-          1.0,
-          1.0,
-          1.0,
-          1.0
-        ],
-        "fill": true,
-        "outline": false,
-        "outlineColor": [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ],
-        "headingPitchRoll": [
-          3.141592653589793,
-          0.03490658503988659,
-          -0.10471975511965977
-        ]
+        "heading": 1.4056083646441007,
+        "pitch": -0.2699337211395636,
+        "roll": 0.0
       }
-    ]
+    },
+    "uiHtml": "<div style=\"display:flex;flex-direction:column;gap:8px;width:190px\"><label style=\"display:inline-flex;align-items:center;gap:8px;font-size:12px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\"> Shadows</label><select style=\"width:100%\"><option>Front reflection</option></select></div>"
   },
   "pick-from-ray-dev": {
     "tileset": {

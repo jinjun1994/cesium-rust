@@ -336,7 +336,7 @@ window.runSandcastleCase = async (id) => {
     }
     if (Array.isArray(override.extraTilesets)) {
       await Promise.all(override.extraTilesets.map(async (extra) => {
-        if (extra && extra.show !== false && extra.ionAssetId) {
+        if (extra && extra.show !== false && (extra.ionAssetId || extra.url)) {
           try {
             if (extra.url) {
               await viewer.addTilesetUrl(extra.url, { clip: extra.clip ?? false, style: extra.style });
