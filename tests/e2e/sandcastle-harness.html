@@ -365,8 +365,12 @@ window.runSandcastleCase = async (id) => {
             const ep = await epRes.json();
             const glbRes = await fetch(ep.url, { headers: ep.accessToken ? { Authorization: `Bearer ${ep.accessToken}` } : {} });
             if (glbRes.ok) {
-              const blobUrl = URL.createObjectURL(new Blob([await glbRes.arrayBuffer()]));
-              return { ...ent, shape: { ...restShape, uri: blobUrl } };
+              const bytes = new Uint8Array(await glbRes.arrayBuffer());
+              let bin = '';
+              for (let i = 0; i < bytes.length; i += 8192) {
+                bin += String.fromCharCode(...bytes.subarray(i, i + 8192));
+              }
+              return { ...ent, shape: { ...restShape, uri: `data:model/gltf-binary;base64,${btoa(bin)}` } };
             }
           }
           return { ...ent, shape: restShape };

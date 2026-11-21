@@ -3477,6 +3477,7 @@
   },
   "arcticdem": {
     "terrain": true,
+    "uiHtml": "<select style=\"width:140px\"><option>Denali</option></select>",
     "camera": {
       "setView": {
         "destinationDegrees": [
@@ -4225,6 +4226,7 @@
     }
   },
   "drape-imagery-on-3d-tiles": {
+    "uiHtml": "<label style=\"display:inline-flex;align-items:center;gap:8px;font-size:12px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked> Show labels</label>",
     "camera": {
       "setView": {
         "destinationDegrees": [
@@ -4473,7 +4475,8 @@
           "range": 20.0
         }
       }
-    }
+    },
+    "uiHtml": "<div style=\"display:flex;flex-direction:column;gap:5px;width:320px;font-size:11px\"><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Model</span><select style=\"width:175px\"><option>Environment Test</option></select></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Height</span><div style=\"display:flex;gap:4px;align-items:center\"><input type=\"range\" min=\"0\" max=\"280000\" value=\"200\" style=\"width:120px\"><input type=\"text\" value=\"200\" style=\"width:44px;background:#222;color:#eee;border:1px solid #555;padding:1px 4px\"></div></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Directional Light Intensity</span><div style=\"display:flex;gap:4px;align-items:center\"><input type=\"range\" min=\"0\" max=\"3\" step=\"0.5\" value=\"2\" style=\"width:120px\"><input type=\"text\" value=\"2\" style=\"width:44px;background:#222;color:#eee;border:1px solid #555;padding:1px 4px\"></div></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Atmospheric Intensity</span><div style=\"display:flex;gap:4px;align-items:center\"><input type=\"range\" min=\"0\" max=\"5\" step=\"0.5\" value=\"2\" style=\"width:120px\"><input type=\"text\" value=\"2\" style=\"width:44px;background:#222;color:#eee;border:1px solid #555;padding:1px 4px\"></div></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Gamma</span><div style=\"display:flex;gap:4px;align-items:center\"><input type=\"range\" min=\"0\" max=\"3\" step=\"0.1\" value=\"1\" style=\"width:120px\"><input type=\"text\" value=\"1\" style=\"width:44px;background:#222;color:#eee;border:1px solid #555;padding:1px 4px\"></div></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Brightness</span><div style=\"display:flex;gap:4px;align-items:center\"><input type=\"range\" min=\"0\" max=\"3\" step=\"0.1\" value=\"1\" style=\"width:120px\"><input type=\"text\" value=\"1\" style=\"width:44px;background:#222;color:#eee;border:1px solid #555;padding:1px 4px\"></div></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Saturation</span><div style=\"display:flex;gap:4px;align-items:center\"><input type=\"range\" min=\"0\" max=\"3\" step=\"0.1\" value=\"1\" style=\"width:120px\"><input type=\"text\" value=\"1\" style=\"width:44px;background:#222;color:#eee;border:1px solid #555;padding:1px 4px\"></div></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Ground Albedo</span><div style=\"display:flex;gap:4px;align-items:center\"><input type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0.31\" style=\"width:120px\"><input type=\"text\" value=\"0.31\" style=\"width:44px;background:#222;color:#eee;border:1px solid #555;padding:1px 4px\"></div></div><select style=\"width:100%\"><option>Dynamic environment maps - Diffuse and specular</option></select><div style=\"display:flex;gap:6px\"><button>Random Ground Color</button><button>Reset Lighting</button></div><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked> Dynamic lighting</label><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\"> Shadows</label><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked> HDR</label></div>"
   },
   "google-photorealistic-3d-tiles": {
     "entities": [],
@@ -5049,7 +5052,21 @@
     ]
   },
   "pamap-terrain": {
-    "terrain": true
+    "terrain": true,
+    "entities": [],
+    "uiHtml": "<select style=\"width:160px\"><option>Pinnacle</option></select>",
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -76.34328,
+          39.84477,
+          236.68
+        ],
+        "heading": 5.41052,
+        "pitch": -0.26180,
+        "roll": 0.0
+      }
+    }
   },
   "particle-system": {
     "globe": {
@@ -6511,6 +6528,7 @@
     }
   },
   "styled-gltf-points-dev": {
+    "terrain": true,
     "entities": [
       {
         "id": "styled-gltf-points-model",
