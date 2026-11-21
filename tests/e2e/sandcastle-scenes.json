@@ -6316,9 +6316,9 @@
     "camera": {
       "setView": {
         "destinationDegrees": [
-          172.6335,
+          172.6378,
           -43.532,
-          480.0
+          420.0
         ],
         "heading": 0.0,
         "pitch": -1.57,
@@ -7563,8 +7563,16 @@
     }
   },
   "polylines-on-3d-tiles": {
+    "clock": {
+      "currentTime": 1659312000.0,
+      "multiplier": 1,
+      "shouldAnimate": false
+    },
     "tileset": {
-      "ionAssetId": 2464651
+      "ionAssetId": 2464651,
+      "style": {
+        "show": "${element} !== 114082 && ${element} !== '114082'"
+      }
     },
     "camera": {
       "setView": {
@@ -7577,7 +7585,8 @@
         "pitch": -1.0786797635545216,
         "roll": 6.27892466154778
       }
-    }
+    },
+    "uiHtml": "<select style=\"background:#303336;color:#edffff;border:1px solid #555;border-radius:4px;padding:6px 10px;font-size:12px;width:130px;\"><option>BIM</option></select>"
   },
   "post-processing": {
     "entities": [
