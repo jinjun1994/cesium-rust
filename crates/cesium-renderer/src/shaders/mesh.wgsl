@@ -411,7 +411,20 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
   }
  } else {
   let sh=shadow_factor(v.eye_position);
-  color=(diffuse+specular)*nl*1.1*sh+base.rgb*vec3<f32>(0.085,0.10,0.115)*ao+emissive;
+  let zenith=normalize(global.sky_zenith_eye.xyz);
+  let refl=reflect(-view,n);
+  let refl_up=dot(refl,zenith);
+  let n_up=dot(n,zenith);
+  let sky_zen=vec3<f32>(0.24,0.46,0.78);
+  let sky_hor=vec3<f32>(0.55,0.74,0.92);
+  let sky_col=mix(sky_hor,sky_zen,pow(clamp(refl_up,0.0,1.0),0.65));
+  let ground_col=vec3<f32>(0.22,0.19,0.14);
+  let band=0.04+rough*0.28;
+  let env_spec_col=mix(ground_col,sky_col,smoothstep(-band,band,refl_up));
+  let f_env=f0+(max(vec3<f32>(1.0-rough),f0)-f0)*pow(1.0-nv,5.0);
+  let env_spec=env_spec_col*f_env*(1.0-rough*0.65)*0.85*ao;
+  let hemi_amb=mix(vec3<f32>(0.075,0.08,0.085),vec3<f32>(0.12,0.15,0.19),n_up*0.5+0.5);
+  color=(diffuse+specular)*nl*1.1*sh+base.rgb*(1.0-metal*0.85)*hemi_amb*ao+env_spec+emissive;
  }
  if object.feature_params.y==v.feature_id {color=mix(color,vec3<f32>(1.0,0.7,0.05),0.7);}
  if clip_res.edge_tint {color=global.clipping_edge_style.rgb;}
