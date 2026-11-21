@@ -192,6 +192,7 @@ impl Orbit {
 }
 struct ResidentContent {
     meshes: Vec<GpuMesh>,
+    edge_meshes: Vec<GpuMesh>,
     metadata: serde_json::Value,
     point_resolution: Option<f64>,
 }
@@ -364,6 +365,10 @@ fn commit_content_to_slot(
             meshes.push(renderer.upload(p, model * p.transform, true)?);
         }
     }
+    let mut edge_meshes = Vec::with_capacity(content.edge_primitives.len());
+    for p in &content.edge_primitives {
+        edge_meshes.push(renderer.upload_tileset(p, model * p.transform, false)?);
+    }
     let bytes: usize = meshes.iter().map(|m| m.bytes).sum();
     let evicted = cache
         .make_room(bytes)
@@ -387,6 +392,7 @@ fn commit_content_to_slot(
         id,
         ResidentContent {
             meshes,
+            edge_meshes,
             metadata: content.metadata,
             point_resolution: None,
         },
@@ -530,6 +536,7 @@ pub struct Scene {
     pub max_sse: f64,
     point_cloud_options: PointCloudOptions,
     tileset_style: Option<tile_style::TileStyle>,
+    pub edge_display_mode: cesium_renderer::EdgeDisplayMode,
     contents: HashMap<usize, ResidentContent>,
     cache: Residency<usize>,
     globe: Option<GpuMesh>,
@@ -581,6 +588,7 @@ impl Scene {
             max_sse: 16.0,
             point_cloud_options: PointCloudOptions::default(),
             tileset_style: None,
+            edge_display_mode: cesium_renderer::EdgeDisplayMode::SurfacesOnly,
             contents: HashMap::new(),
             cache: Residency::new(1024 * 1024 * 1024),
             globe,
@@ -1176,6 +1184,7 @@ impl Scene {
             0,
             ResidentContent {
                 meshes: vec![mesh],
+                edge_meshes: Vec::new(),
                 metadata: cloud.metadata,
                 point_resolution: Some(resolution),
             },
@@ -1244,6 +1253,7 @@ impl Scene {
             id,
             ResidentContent {
                 meshes: vec![mesh],
+                edge_meshes: Vec::new(),
                 metadata: cloud.metadata,
                 point_resolution: Some(resolution),
             },
@@ -1338,13 +1348,23 @@ impl Scene {
         }
         for id in &self.draws {
             if let Some(c) = self.contents.get(id) {
-                meshes.extend(c.meshes.iter());
+                if self.edge_display_mode != cesium_renderer::EdgeDisplayMode::EdgesOnly {
+                    meshes.extend(c.meshes.iter());
+                }
+                if self.edge_display_mode != cesium_renderer::EdgeDisplayMode::SurfacesOnly {
+                    meshes.extend(c.edge_meshes.iter());
+                }
             }
         }
         for extra in &self.extra_tilesets {
             for id in &extra.draws {
                 if let Some(c) = extra.contents.get(id) {
-                    meshes.extend(c.meshes.iter());
+                    if self.edge_display_mode != cesium_renderer::EdgeDisplayMode::EdgesOnly {
+                        meshes.extend(c.meshes.iter());
+                    }
+                    if self.edge_display_mode != cesium_renderer::EdgeDisplayMode::SurfacesOnly {
+                        meshes.extend(c.edge_meshes.iter());
+                    }
                 }
             }
         }
@@ -1777,6 +1797,7 @@ mod earth_tests {
             max_sse: 16.0,
             point_cloud_options: PointCloudOptions::default(),
             tileset_style: None,
+            edge_display_mode: cesium_renderer::EdgeDisplayMode::SurfacesOnly,
             contents: HashMap::new(),
             cache: Residency::new(1024),
             globe: None,

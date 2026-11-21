@@ -3434,7 +3434,8 @@
   },
   "3d-tiles-edge-visibility": {
     "tileset": {
-      "ionAssetId": 4665927
+      "ionAssetId": 4665927,
+      "edgeDisplayMode": "EDGES_ONLY"
     },
     "camera": {
       "lookAt": {
@@ -4601,7 +4602,8 @@
   },
   "client-side-snapping-dev": {
     "tileset": {
-      "ionAssetId": 4665927
+      "ionAssetId": 4665927,
+      "edgeDisplayMode": "EDGES_ONLY"
     },
     "camera": {
       "lookAt": {
@@ -6067,7 +6069,8 @@
   "multifrustum-snapping-dev": {
     "terrain": false,
     "tileset": {
-      "ionAssetId": 4665927
+      "ionAssetId": 4665927,
+      "edgeDisplayMode": "SURFACES_AND_EDGES"
     },
     "entities": [
       {

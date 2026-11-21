@@ -584,6 +584,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     clearEntities() {if(!destroyed){invalidateEntities();viewer.clearEntities();}},
     clearTileset() {if(!destroyed){invalidate();tilesetHeaders={};tilesetHeadersMap={};viewer.clearTileset();}},
     setTilesetStyle(style) {if(!destroyed)viewer.setTilesetStyle(style ? JSON.stringify(style) : null);},
+    setEdgeDisplayMode(mode) {if(!destroyed && typeof viewer.setEdgeDisplayMode==='function')viewer.setEdgeDisplayMode(mode || 'SURFACES_ONLY');},
     async loadIonTileset(assetId, token = ionToken) {
       if (destroyed) throw Error('viewer destroyed');
       if (!token) throw Error('Cesium Ion token required');

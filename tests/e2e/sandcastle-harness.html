@@ -327,6 +327,9 @@ window.runSandcastleCase = async (id) => {
       if (override.tileset.style) {
         viewer.setTilesetStyle(override.tileset.style);
       }
+      if (override.tileset.edgeDisplayMode) {
+        viewer.setEdgeDisplayMode(override.tileset.edgeDisplayMode);
+      }
       if (override.tileset.pointCloudShading || override.tileset.pointCloudOptions) {
         viewer.setPointCloudOptions(override.tileset.pointCloudShading || override.tileset.pointCloudOptions);
       }

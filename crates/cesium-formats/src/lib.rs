@@ -523,6 +523,7 @@ pub struct Primitive {
 pub struct Content {
     pub tile_frame: bool,
     pub primitives: Vec<Primitive>,
+    pub edge_primitives: Vec<Primitive>,
     pub rtc_center: DVec3,
     pub metadata: Value,
     pub decoded_bytes: usize,
@@ -674,6 +675,7 @@ fn decode_cmpt(data: &[u8], limits: &DecodeLimits, depth: usize) -> Result<Conte
     let mut combined = Content {
         tile_frame: true,
         primitives: Vec::new(),
+        edge_primitives: Vec::new(),
         rtc_center: DVec3::ZERO,
         metadata: Value::Null,
         decoded_bytes: 0,
@@ -710,6 +712,9 @@ fn decode_cmpt(data: &[u8], limits: &DecodeLimits, depth: usize) -> Result<Conte
             for prim in &mut child.primitives {
                 prim.transform = offset * prim.transform;
             }
+            for prim in &mut child.edge_primitives {
+                prim.transform = offset * prim.transform;
+            }
         }
         combined.decoded_bytes = combined
             .decoded_bytes
@@ -722,6 +727,7 @@ fn decode_cmpt(data: &[u8], limits: &DecodeLimits, depth: usize) -> Result<Conte
             combined.metadata = child.metadata;
         }
         combined.primitives.extend(child.primitives);
+        combined.edge_primitives.extend(child.edge_primitives);
     }
     Ok(combined)
 }
@@ -966,6 +972,7 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
         return Ok(Content {
             tile_frame: true,
             primitives: vec![],
+            edge_primitives: vec![],
             rtc_center: DVec3::ZERO,
             metadata: Value::Object(Default::default()),
             decoded_bytes: data.len(),
@@ -1025,6 +1032,7 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
             return Ok(Content {
                 tile_frame: true,
                 primitives: vec![],
+                edge_primitives: vec![],
                 rtc_center: rtc,
                 metadata: Value::Object(Default::default()),
                 decoded_bytes: 0,
@@ -1186,6 +1194,7 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
         return Ok(Content {
             tile_frame: data.starts_with(b"b3dm") || data.starts_with(b"i3dm"),
             primitives,
+            edge_primitives: vec![],
             rtc_center,
             metadata,
             decoded_bytes,
@@ -1251,6 +1260,7 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
         .map(|n| (n, DMat4::IDENTITY, 0usize, Vec::<usize>::new()))
         .collect();
     let mut primitives = Vec::new();
+    let mut edge_primitives = Vec::new();
     let mut total_vertices = 0usize;
     let mut total_indices = 0usize;
     let mut decoded_bytes = 0usize;
@@ -1631,7 +1641,7 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                     alpha_mask: (mat.alpha_mode() == gltf::material::AlphaMode::Mask)
                         .then(|| mat.alpha_cutoff().unwrap_or(0.5)),
                 };
-                let vertices = positions
+                let vertices: Vec<Vertex> = positions
                     .into_iter()
                     .enumerate()
                     .map(|(i, position)| Vertex {
@@ -1644,6 +1654,19 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                         tangent: tangents[i],
                     })
                     .collect();
+                if let Some(edge_prim) = extract_edge_primitive(
+                    &g,
+                    container.binary,
+                    &container.json,
+                    mesh.index(),
+                    primitive.index(),
+                    topology,
+                    &indices,
+                    &vertices,
+                    transform,
+                ) {
+                    edge_primitives.push(edge_prim);
+                }
                 primitives.push(Primitive {
                     vertices,
                     indices,
@@ -1662,8 +1685,8 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
     if !instance_positions.is_empty() && !primitives.is_empty() {
         let base = primitives;
         let mut expanded = Vec::with_capacity((base.len() * instance_positions.len()).min(4096));
-        for pos in instance_positions {
-            let xform = DMat4::from_translation(pos);
+        for pos in &instance_positions {
+            let xform = DMat4::from_translation(*pos);
             for p in &base {
                 if expanded.len() >= limits.max_nodes {
                     break;
@@ -1674,10 +1697,24 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
             }
         }
         primitives = expanded;
+        let mut expanded_edges = Vec::with_capacity((edge_primitives.len() * instance_positions.len()).min(4096));
+        for pos in &instance_positions {
+            let xform = DMat4::from_translation(*pos);
+            for p in &edge_primitives {
+                if expanded_edges.len() >= limits.max_nodes {
+                    break;
+                }
+                let mut inst = p.clone();
+                inst.transform = xform * p.transform;
+                expanded_edges.push(inst);
+            }
+        }
+        edge_primitives = expanded_edges;
     }
     Ok(Content {
         tile_frame: data.starts_with(b"b3dm") || data.starts_with(b"i3dm"),
         primitives,
+        edge_primitives,
         rtc_center,
         metadata,
         decoded_bytes,
@@ -1767,6 +1804,188 @@ fn expand_primitive_indices(
     }
     Ok((topology, out))
 }
+fn read_scalar_u8(accessor: &gltf::Accessor<'_>, bin: Option<&[u8]>) -> Option<Vec<u8>> {
+    if accessor.dimensions() != gltf::accessor::Dimensions::Scalar
+        || accessor.data_type() != gltf::accessor::DataType::U8
+    {
+        return None;
+    }
+    let view = accessor.view()?;
+    if view.buffer().index() != 0 {
+        return None;
+    }
+    let bin = bin?;
+    let stride = view.stride().unwrap_or(1);
+    let base = view.offset() + accessor.offset();
+    let count = accessor.count();
+    let mut out = Vec::with_capacity(count);
+    for i in 0..count {
+        let off = base + i * stride;
+        out.push(*bin.get(off)?);
+    }
+    Some(out)
+}
+
+fn read_scalar_u32(accessor: &gltf::Accessor<'_>, bin: Option<&[u8]>) -> Option<Vec<u32>> {
+    use gltf::accessor::DataType;
+    if accessor.dimensions() != gltf::accessor::Dimensions::Scalar {
+        return None;
+    }
+    let view = accessor.view()?;
+    if view.buffer().index() != 0 {
+        return None;
+    }
+    let bin = bin?;
+    let comp_size = match accessor.data_type() {
+        DataType::U8 => 1usize,
+        DataType::U16 => 2usize,
+        DataType::U32 => 4usize,
+        _ => return None,
+    };
+    let stride = view.stride().unwrap_or(comp_size);
+    let base = view.offset() + accessor.offset();
+    let count = accessor.count();
+    let mut out = Vec::with_capacity(count);
+    for i in 0..count {
+        let off = base + i * stride;
+        let s = bin.get(off..off + comp_size)?;
+        let v = match accessor.data_type() {
+            DataType::U8 => s[0] as u32,
+            DataType::U16 => u16::from_le_bytes([s[0], s[1]]) as u32,
+            DataType::U32 => u32::from_le_bytes([s[0], s[1], s[2], s[3]]),
+            _ => return None,
+        };
+        out.push(v);
+    }
+    Some(out)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn extract_edge_primitive(
+    g: &gltf::Gltf,
+    bin: Option<&[u8]>,
+    json: &Value,
+    mesh_idx: usize,
+    prim_idx: usize,
+    topology: PrimitiveTopology,
+    indices: &[u32],
+    vertices: &[Vertex],
+    transform: DMat4,
+) -> Option<Primitive> {
+    let exts = json
+        .get("meshes")?
+        .get(mesh_idx)?
+        .get("primitives")?
+        .get(prim_idx)?
+        .get("extensions")?;
+    let mut edge_indices = Vec::new();
+    let mut edge_color = [1.0f32, 1.0, 1.0, 1.0];
+
+    if let Some(ev) = exts.get("EXT_mesh_primitive_edge_visibility") {
+        if let Some(cf) = ev
+            .get("material")
+            .and_then(|m| m.get("colorFactor"))
+            .and_then(Value::as_array)
+            .filter(|a| a.len() >= 3)
+        {
+            edge_color = [
+                cf[0].as_f64().unwrap_or(1.0) as f32,
+                cf[1].as_f64().unwrap_or(1.0) as f32,
+                cf[2].as_f64().unwrap_or(1.0) as f32,
+                cf.get(3).and_then(Value::as_f64).unwrap_or(1.0) as f32,
+            ];
+        }
+        if topology == PrimitiveTopology::Triangles {
+            if let Some(vis_acc_idx) = ev.get("visibility").and_then(Value::as_u64) {
+                if let Some(vis_acc) = g.accessors().nth(vis_acc_idx as usize) {
+                    if let Some(vis_bytes) = read_scalar_u8(&vis_acc, bin) {
+                        let mut seen = std::collections::HashSet::new();
+                        let mut edge_index = 0usize;
+                        for tri in indices.chunks_exact(3) {
+                            let [v0, v1, v2] = [tri[0], tri[1], tri[2]];
+                            for (a, b) in [(v0, v1), (v1, v2), (v2, v0)] {
+                                let byte_idx = edge_index / 4;
+                                let shift = (edge_index % 4) * 2;
+                                edge_index += 1;
+                                if byte_idx >= vis_bytes.len() {
+                                    break;
+                                }
+                                let vis_type = (vis_bytes[byte_idx] >> shift) & 0x3;
+                                if vis_type >= 2 {
+                                    let key = (a.min(b), a.max(b));
+                                    if seen.insert(key) {
+                                        edge_indices.push(a);
+                                        edge_indices.push(b);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if let Some(line_strings) = ev.get("lineStrings").and_then(Value::as_array) {
+            for ls in line_strings {
+                let Some(idx_acc) = ls
+                    .get("indices")
+                    .and_then(Value::as_u64)
+                    .and_then(|i| g.accessors().nth(i as usize))
+                else {
+                    continue;
+                };
+                let Some(raw) = read_scalar_u32(&idx_acc, bin) else {
+                    continue;
+                };
+                let restart = ls.get("restartIndex").and_then(Value::as_u64).map(|v| v as u32);
+                let mut prev: Option<u32> = None;
+                for curr in raw {
+                    if restart == Some(curr) || (curr as usize) >= vertices.len() {
+                        prev = None;
+                        continue;
+                    }
+                    if let Some(p) = prev {
+                        edge_indices.push(p);
+                        edge_indices.push(curr);
+                    }
+                    prev = Some(curr);
+                }
+            }
+        }
+    }
+
+    if let Some(outline) = exts.get("CESIUM_primitive_outline") {
+        if let Some(idx_acc) = outline
+            .get("indices")
+            .and_then(Value::as_u64)
+            .and_then(|i| g.accessors().nth(i as usize))
+        {
+            if let Some(raw) = read_scalar_u32(&idx_acc, bin) {
+                for pair in raw.chunks_exact(2) {
+                    if (pair[0] as usize) < vertices.len() && (pair[1] as usize) < vertices.len() {
+                        edge_indices.push(pair[0]);
+                        edge_indices.push(pair[1]);
+                    }
+                }
+            }
+        }
+    }
+
+    if edge_indices.is_empty() {
+        return None;
+    }
+    Some(Primitive {
+        vertices: vertices.to_vec(),
+        indices: edge_indices,
+        transform,
+        material: Material {
+            base_color: edge_color,
+            unlit: true,
+            topology: PrimitiveTopology::Lines,
+            ..Material::default()
+        },
+    })
+}
+
 fn read_accessor_vec3(accessor: &gltf::Accessor<'_>, bin: Option<&[u8]>) -> Option<Vec<[f32; 3]>> {
     use gltf::accessor::DataType;
     if accessor.dimensions() != gltf::accessor::Dimensions::Vec3 {

@@ -528,6 +528,22 @@ impl WebViewer {
             .set_extra_tileset_style(idx, style_json.as_deref())
             .map_err(js)
     }
+    #[wasm_bindgen(js_name=setEdgeDisplayMode)]
+    pub fn set_edge_display_mode(&mut self, mode: &str) -> Result<(), JsValue> {
+        let r = self
+            .running
+            .as_mut()
+            .ok_or_else(|| js("viewer destroyed"))?;
+        r.scene.edge_display_mode = match mode {
+            "EDGES_ONLY" | "EdgesOnly" | "edges_only" => cesium_renderer::EdgeDisplayMode::EdgesOnly,
+            "SURFACES_AND_EDGES" | "SurfacesAndEdges" | "surfaces_and_edges" => {
+                cesium_renderer::EdgeDisplayMode::SurfacesAndEdges
+            }
+            _ => cesium_renderer::EdgeDisplayMode::SurfacesOnly,
+        };
+        r.scene.request_render();
+        Ok(())
+    }
     #[wasm_bindgen(js_name=setPostProcess)]
     pub fn set_post_process(&mut self, config_json: Option<String>) -> Result<(), JsValue> {
         let r = self
