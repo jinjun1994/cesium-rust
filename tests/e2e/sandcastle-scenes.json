@@ -865,32 +865,54 @@
     "entities": [
       {
         "id": "clamp-point",
-        "positionDegrees": [-122.1965, 46.1915, 2180.0],
+        "positionDegrees": [
+          -122.1965,
+          46.1915,
+          2180.0
+        ],
         "shape": {
           "type": "point",
           "pixelSize": 18.0
         },
-        "color": [0.392, 0.584, 0.929, 1.0],
+        "color": [
+          0.392,
+          0.584,
+          0.929,
+          1.0
+        ],
         "fill": true,
         "outline": false
       },
       {
         "id": "clamp-label",
-        "positionDegrees": [-122.1965, 46.1915, 2180.0],
+        "positionDegrees": [
+          -122.1965,
+          46.1915,
+          2180.0
+        ],
         "shape": {
           "type": "label",
           "text": "Clamped to ground",
           "fontSize": 18.0,
           "showBackground": true
         },
-        "color": [0.973, 0.973, 1.0, 1.0],
+        "color": [
+          0.973,
+          0.973,
+          1.0,
+          1.0
+        ],
         "fill": true,
         "outline": false
       }
     ],
     "camera": {
       "lookAt": {
-        "targetDegrees": [-122.1965, 46.1915, 2180.0],
+        "targetDegrees": [
+          -122.1965,
+          46.1915,
+          2180.0
+        ],
         "offset": {
           "heading": 0.0,
           "pitch": -1.1,
@@ -4428,7 +4450,7 @@
         "range": 110.0
       }
     },
-    "uiHtml": "<div style=\"width:280px;max-height:460px;overflow:hidden;font-size:11px;line-height:1.65;color:#eee\"><div style=\"color:#68b0ff;margin-bottom:6px\">Categories</div><div style=\"display:flex;gap:8px;margin-bottom:6px\"><button style=\"flex:1;text-align:left\">Hide by Pick</button><button style=\"flex:1;text-align:left\">Reset</button></div><div style=\"color:#ccc;margin-bottom:6px\">CTRL+click a checkbox to isolate that category.</div><div><label><input type=\"checkbox\" checked> OST_Areas</label></div><div><label><input type=\"checkbox\" checked> ▸ OST_AreaSchemes</label></div><div><label><input type=\"checkbox\" checked> ▸ OST_Casework</label></div><div><label><input type=\"checkbox\" checked> OST_Ceilings</label></div><div><label><input type=\"checkbox\" checked> OST_Columns</label></div><div><label><input type=\"checkbox\" checked> ▸ OST_Cornices</label></div><div><label><input type=\"checkbox\" checked> OST_CurtainWallMullions</label></div><div><label><input type=\"checkbox\" checked> OST_CurtainWallPanels</label></div><div><label><input type=\"checkbox\" checked> ▸ OST_Doors</label></div><div><label><input type=\"checkbox\" checked> OST_EdgeSlab</label></div><div><label><input type=\"checkbox\" checked> OST_Entourage</label></div><div><label><input type=\"checkbox\" checked> OST_Floors</label></div><div><label><input type=\"checkbox\" checked> OST_FoodServiceEquipment</label></div><div><label><input type=\"checkbox\" checked> ▸ OST_Furniture</label></div><div><label><input type=\"checkbox\" checked> ▸ OST_GenericModel</label></div></div>"
+    "uiHtml": "<div style=\"width:280px;max-height:460px;overflow:hidden;font-size:11px;line-height:1.65;color:#eee\"><div style=\"color:#68b0ff;margin-bottom:6px\">Categories</div><div style=\"display:flex;gap:8px;margin-bottom:6px\"><button style=\"flex:1;text-align:left\">Hide by Pick</button><button style=\"flex:1;text-align:left\">Reset</button></div><div style=\"color:#ccc;margin-bottom:6px\">CTRL+click a checkbox to isolate that category.</div><div><label><input type=\"checkbox\" checked> OST_Areas</label></div><div><label><input type=\"checkbox\" checked> \u25b8 OST_AreaSchemes</label></div><div><label><input type=\"checkbox\" checked> \u25b8 OST_Casework</label></div><div><label><input type=\"checkbox\" checked> OST_Ceilings</label></div><div><label><input type=\"checkbox\" checked> OST_Columns</label></div><div><label><input type=\"checkbox\" checked> \u25b8 OST_Cornices</label></div><div><label><input type=\"checkbox\" checked> OST_CurtainWallMullions</label></div><div><label><input type=\"checkbox\" checked> OST_CurtainWallPanels</label></div><div><label><input type=\"checkbox\" checked> \u25b8 OST_Doors</label></div><div><label><input type=\"checkbox\" checked> OST_EdgeSlab</label></div><div><label><input type=\"checkbox\" checked> OST_Entourage</label></div><div><label><input type=\"checkbox\" checked> OST_Floors</label></div><div><label><input type=\"checkbox\" checked> OST_FoodServiceEquipment</label></div><div><label><input type=\"checkbox\" checked> \u25b8 OST_Furniture</label></div><div><label><input type=\"checkbox\" checked> \u25b8 OST_GenericModel</label></div></div>"
   },
   "aerometrex-san-francisco": {
     "terrain": true,
@@ -4547,42 +4569,126 @@
       {
         "id": "tree-1",
         "name": "tree 1",
-        "positionDegrees": [-75.59607150086372, 40.03940221129264, 87.43402012716979],
-        "shape": { "type": "ellipsoid", "radii": [3.25, 5.0, 4.0] },
-        "color": [0.949, 0.392, 0.098, 0.5],
+        "positionDegrees": [
+          -75.59607150086372,
+          40.03940221129264,
+          87.43402012716979
+        ],
+        "shape": {
+          "type": "ellipsoid",
+          "radii": [
+            3.25,
+            5.0,
+            4.0
+          ]
+        },
+        "color": [
+          0.949,
+          0.392,
+          0.098,
+          0.5
+        ],
         "fill": true,
         "outline": false,
-        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
       },
       {
         "id": "tree-2",
         "name": "tree 2",
-        "positionDegrees": [-75.59612758320205, 40.03937955343275, 87.95263528637588],
-        "shape": { "type": "ellipsoid", "radii": [3.25, 5.0, 4.0] },
-        "color": [0.941, 0.227, 0.278, 0.5],
+        "positionDegrees": [
+          -75.59612758320205,
+          40.03937955343275,
+          87.95263528637588
+        ],
+        "shape": {
+          "type": "ellipsoid",
+          "radii": [
+            3.25,
+            5.0,
+            4.0
+          ]
+        },
+        "color": [
+          0.941,
+          0.227,
+          0.278,
+          0.5
+        ],
         "fill": true,
         "outline": false,
-        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
       },
       {
         "id": "tree-3",
         "name": "tree 3",
-        "positionDegrees": [-75.5962044980561, 40.03934490264319, 86.22990700230002],
-        "shape": { "type": "ellipsoid", "radii": [2.45, 2.45, 3.0] },
-        "color": [0.0, 0.31, 1.0, 0.5],
+        "positionDegrees": [
+          -75.5962044980561,
+          40.03934490264319,
+          86.22990700230002
+        ],
+        "shape": {
+          "type": "ellipsoid",
+          "radii": [
+            2.45,
+            2.45,
+            3.0
+          ]
+        },
+        "color": [
+          0.0,
+          0.31,
+          1.0,
+          0.5
+        ],
         "fill": true,
         "outline": false,
-        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
       },
       {
         "id": "tree-4",
         "name": "tree 4",
-        "positionDegrees": [-75.59626853413401, 40.0393185230505, 85.32117344997823],
-        "shape": { "type": "ellipsoid", "radii": [2.0, 2.0, 2.0] },
-        "color": [0.333, 0.867, 0.878, 0.5],
+        "positionDegrees": [
+          -75.59626853413401,
+          40.0393185230505,
+          85.32117344997823
+        ],
+        "shape": {
+          "type": "ellipsoid",
+          "radii": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        "color": [
+          0.333,
+          0.867,
+          0.878,
+          0.5
+        ],
         "fill": true,
         "outline": false,
-        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
       }
     ],
     "camera": {
@@ -4767,39 +4873,215 @@
         "shape": {
           "type": "polygon",
           "positionsDegrees": [
-            [-75.152408, 40.046975, 0.0], [-75.114140, 40.039363, 0.0], [-75.081697, 40.017686, 0.0], [-75.060020, 39.985243, 0.0],
-            [-75.052408, 39.946975, 0.0], [-75.060020, 39.908707, 0.0], [-75.081697, 39.876264, 0.0], [-75.114140, 39.854587, 0.0],
-            [-75.152408, 39.846975, 0.0], [-75.190676, 39.854587, 0.0], [-75.223119, 39.876264, 0.0], [-75.244796, 39.908707, 0.0],
-            [-75.252408, 39.946975, 0.0], [-75.244796, 39.985243, 0.0], [-75.223119, 40.017686, 0.0], [-75.190676, 40.039363, 0.0]
+            [
+              -75.152408,
+              40.046975,
+              0.0
+            ],
+            [
+              -75.11414,
+              40.039363,
+              0.0
+            ],
+            [
+              -75.081697,
+              40.017686,
+              0.0
+            ],
+            [
+              -75.06002,
+              39.985243,
+              0.0
+            ],
+            [
+              -75.052408,
+              39.946975,
+              0.0
+            ],
+            [
+              -75.06002,
+              39.908707,
+              0.0
+            ],
+            [
+              -75.081697,
+              39.876264,
+              0.0
+            ],
+            [
+              -75.11414,
+              39.854587,
+              0.0
+            ],
+            [
+              -75.152408,
+              39.846975,
+              0.0
+            ],
+            [
+              -75.190676,
+              39.854587,
+              0.0
+            ],
+            [
+              -75.223119,
+              39.876264,
+              0.0
+            ],
+            [
+              -75.244796,
+              39.908707,
+              0.0
+            ],
+            [
+              -75.252408,
+              39.946975,
+              0.0
+            ],
+            [
+              -75.244796,
+              39.985243,
+              0.0
+            ],
+            [
+              -75.223119,
+              40.017686,
+              0.0
+            ],
+            [
+              -75.190676,
+              40.039363,
+              0.0
+            ]
           ],
           "heightReference": "CLAMP_TO_GROUND"
         },
-        "color": [1.0, 1.0, 0.4, 1.0],
+        "color": [
+          1.0,
+          1.0,
+          0.4,
+          1.0
+        ],
         "fill": true,
         "outline": true,
-        "outlineColor": [1.0, 1.0, 0.0, 1.0]
+        "outlineColor": [
+          1.0,
+          1.0,
+          0.0,
+          1.0
+        ]
       },
       {
         "id": "clip-perf-1",
         "shape": {
           "type": "polygon",
           "positionsDegrees": [
-            [-74.942408, 40.046975, 0.0], [-74.904140, 40.039363, 0.0], [-74.871697, 40.017686, 0.0], [-74.850020, 39.985243, 0.0],
-            [-74.842408, 39.946975, 0.0], [-74.850020, 39.908707, 0.0], [-74.871697, 39.876264, 0.0], [-74.904140, 39.854587, 0.0],
-            [-74.942408, 39.846975, 0.0], [-74.980676, 39.854587, 0.0], [-75.013119, 39.876264, 0.0], [-75.034796, 39.908707, 0.0],
-            [-75.042408, 39.946975, 0.0], [-75.034796, 39.985243, 0.0], [-75.013119, 40.017686, 0.0], [-74.980676, 40.039363, 0.0]
+            [
+              -74.942408,
+              40.046975,
+              0.0
+            ],
+            [
+              -74.90414,
+              40.039363,
+              0.0
+            ],
+            [
+              -74.871697,
+              40.017686,
+              0.0
+            ],
+            [
+              -74.85002,
+              39.985243,
+              0.0
+            ],
+            [
+              -74.842408,
+              39.946975,
+              0.0
+            ],
+            [
+              -74.85002,
+              39.908707,
+              0.0
+            ],
+            [
+              -74.871697,
+              39.876264,
+              0.0
+            ],
+            [
+              -74.90414,
+              39.854587,
+              0.0
+            ],
+            [
+              -74.942408,
+              39.846975,
+              0.0
+            ],
+            [
+              -74.980676,
+              39.854587,
+              0.0
+            ],
+            [
+              -75.013119,
+              39.876264,
+              0.0
+            ],
+            [
+              -75.034796,
+              39.908707,
+              0.0
+            ],
+            [
+              -75.042408,
+              39.946975,
+              0.0
+            ],
+            [
+              -75.034796,
+              39.985243,
+              0.0
+            ],
+            [
+              -75.013119,
+              40.017686,
+              0.0
+            ],
+            [
+              -74.980676,
+              40.039363,
+              0.0
+            ]
           ],
           "heightReference": "CLAMP_TO_GROUND"
         },
-        "color": [1.0, 1.0, 0.4, 1.0],
+        "color": [
+          1.0,
+          1.0,
+          0.4,
+          1.0
+        ],
         "fill": true,
         "outline": true,
-        "outlineColor": [1.0, 1.0, 0.0, 1.0]
+        "outlineColor": [
+          1.0,
+          1.0,
+          0.0,
+          1.0
+        ]
       }
     ],
     "camera": {
       "lookAt": {
-        "targetDegrees": [-74.942408, 39.946975, 0.0],
+        "targetDegrees": [
+          -74.942408,
+          39.946975,
+          0.0
+        ],
         "offset": {
           "heading": 0.0,
           "pitch": -0.7853981633974483,
@@ -4821,26 +5103,71 @@
     ],
     "clippingPlanes": {
       "polygonDegrees": [
-        [-105.0077102972673, 39.75198671798765],
-        [-105.0095858062031, 39.75049417970743],
-        [-105.00969000114443, 39.75035082687128],
-        [-105.00972838875393, 39.75013579705808],
-        [-105.00971742086537, 39.74997136204101],
-        [-105.00962967775735, 39.749768979944236],
-        [-105.00932806082336, 39.74928832007956],
-        [-105.00887837739427, 39.749444324087904],
-        [-105.00854934073887, 39.749663572365904],
-        [-105.00822578802776, 39.749967145754084],
-        [-105.00715641889735, 39.751312128419926],
-        [-105.00715641889735, 39.75135429046085]
+        [
+          -105.0077102972673,
+          39.75198671798765
+        ],
+        [
+          -105.0095858062031,
+          39.75049417970743
+        ],
+        [
+          -105.00969000114443,
+          39.75035082687128
+        ],
+        [
+          -105.00972838875393,
+          39.75013579705808
+        ],
+        [
+          -105.00971742086537,
+          39.74997136204101
+        ],
+        [
+          -105.00962967775735,
+          39.749768979944236
+        ],
+        [
+          -105.00932806082336,
+          39.74928832007956
+        ],
+        [
+          -105.00887837739427,
+          39.749444324087904
+        ],
+        [
+          -105.00854934073887,
+          39.749663572365904
+        ],
+        [
+          -105.00822578802776,
+          39.749967145754084
+        ],
+        [
+          -105.00715641889735,
+          39.751312128419926
+        ],
+        [
+          -105.00715641889735,
+          39.75135429046085
+        ]
       ],
       "unionClippingRegions": false,
-      "edgeColor": [1.0, 1.0, 1.0, 1.0],
+      "edgeColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
       "edgeWidth": 1.0
     },
     "camera": {
       "lookAt": {
-        "targetDegrees": [-105.0085, 39.7505, 1600.0],
+        "targetDegrees": [
+          -105.0085,
+          39.7505,
+          1600.0
+        ],
         "offset": {
           "heading": 1.6580627893946132,
           "pitch": -0.3141592653589793,
@@ -5727,14 +6054,14 @@
         "destinationDegrees": [
           -118.485,
           34.015,
-          4500.0
+          5600.0
         ],
         "heading": 0.0,
-        "pitch": -1.5707963267948966,
+        "pitch": -1.57,
         "roll": 0.0
       }
     },
-    "uiHtml": "<div style=\"position:absolute;top:8px;left:8px;background:rgba(38,38,38,0.9);padding:8px 10px;border-radius:4px;z-index:10;\"><select style=\"background:#303336;color:#edffff;border:1px solid #555;border-radius:4px;padding:6px 10px;font-size:13px;\"><option>Select City</option></select></div><div style=\"position:absolute;top:74px;left:50%;transform:translateX(-50%);background:rgba(20,20,20,0.8);color:#edffff;padding:12px 18px;border-radius:6px;font-family:sans-serif;font-size:15px;max-width:560px;box-shadow:0 4px 12px rgba(0,0,0,0.4);z-index:10;\">Highlighted locations indicate available Street View imagery. Click to select.</div>"
+    "uiHtml": "<div style=\"background:rgba(38,38,38,0.9);padding:8px 10px;border-radius:4px;\"><select style=\"background:#303336;color:#edffff;border:1px solid #555;border-radius:4px;padding:6px 10px;font-size:13px;\"><option>Select City</option></select></div><div style=\"position:fixed;top:42px;left:240px;width:480px;background:rgba(20,20,20,0.8);color:#edffff;padding:12px 18px;border-radius:6px;font-family:sans-serif;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,0.4);box-sizing:border-box;\">Highlighted locations indicate available Street View imagery. Click to select.</div>"
   },
   "ground-primitive-dev": {
     "terrain": true,
@@ -5948,7 +6275,24 @@
     }
   },
   "hybrid-snapping-dev": {
-    "terrain": true
+    "tileset": {
+      "ionAssetId": 5161569
+    },
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          -95.08935,
+          29.73535,
+          5.0
+        ],
+        "offset": {
+          "heading": 0.0,
+          "pitch": -0.5,
+          "range": 170.0
+        }
+      }
+    },
+    "uiHtml": "<div style=\"display:flex;gap:6px;align-items:center;\"><select style=\"background:#303336;color:#edffff;border:1px solid #555;border-radius:4px;padding:6px 10px;font-size:12px;\"><option>Surfaces + Edges</option></select><button style=\"background:#303336;color:#edffff;border:1px solid #555;border-radius:4px;padding:6px 10px;font-size:12px;\">Reset average</button></div><div style=\"position:fixed;top:8px;right:8px;background:rgba(20,20,20,0.85);color:#edffff;padding:10px 12px;border-radius:6px;font-family:sans-serif;font-size:12px;line-height:1.8;\"><b>Legend</b><br>Hover snap (edge, client)<br>Hover snap (surface, client)<br>Hover (terrain, not snappable)<br>Committed client snap<br>Server snap (edge)<br>Server snap (surface)</div>"
   },
   "i3s-3d-object-layer": {
     "terrain": true,
@@ -5965,6 +6309,23 @@
         "roll": 0.0
       }
     }
+  },
+  "i3s-building-scene-layer": {
+    "terrain": true,
+    "entities": [],
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          172.6335,
+          -43.532,
+          480.0
+        ],
+        "heading": 0.0,
+        "pitch": -1.57,
+        "roll": 0.0
+      }
+    },
+    "uiHtml": "<div style=\"background:rgba(38,38,38,0.9);color:#edffff;padding:10px 12px;border-radius:4px;font-family:sans-serif;font-size:12px;width:190px;\"><div style=\"margin-bottom:6px;\">Building explorer</div><select style=\"width:100%;background:#303336;color:#edffff;border:1px solid #555;border-radius:4px;padding:6px 10px;\"><option>Overview</option></select></div>"
   },
   "i3s-feature-picking": {
     "terrain": true
@@ -6229,21 +6590,62 @@
         300.0
       ],
       "polygonDegrees": [
-        [-123.07440, 44.05039],
-        [-123.074403, 44.05040],
-        [-123.07441, 44.050407],
-        [-123.07442, 44.05041],
-        [-123.07443, 44.050407],
-        [-123.074437, 44.05040],
-        [-123.07444, 44.05039],
-        [-123.074437, 44.05038],
-        [-123.07443, 44.050373],
-        [-123.07442, 44.05037],
-        [-123.07441, 44.050373],
-        [-123.074403, 44.05038]
+        [
+          -123.0744,
+          44.05039
+        ],
+        [
+          -123.074403,
+          44.0504
+        ],
+        [
+          -123.07441,
+          44.050407
+        ],
+        [
+          -123.07442,
+          44.05041
+        ],
+        [
+          -123.07443,
+          44.050407
+        ],
+        [
+          -123.074437,
+          44.0504
+        ],
+        [
+          -123.07444,
+          44.05039
+        ],
+        [
+          -123.074437,
+          44.05038
+        ],
+        [
+          -123.07443,
+          44.050373
+        ],
+        [
+          -123.07442,
+          44.05037
+        ],
+        [
+          -123.07441,
+          44.050373
+        ],
+        [
+          -123.074403,
+          44.05038
+        ]
       ],
       "unionClippingRegions": false,
-      "edgeColor": [1.0, 1.0, 1.0, 1.0],
+      "edgeColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
       "edgeWidth": 2.0,
       "modelClippingOnly": true
     },
@@ -6381,18 +6783,45 @@
     "terrain": true,
     "entities": [
       {
-        "id": "multiple-shadows-dev-model",
-        "name": "multiple-shadows-dev",
+        "id": "multiple-shadows-dev-model-1",
+        "name": "multiple-shadows-dev-1",
         "positionDegrees": [
-          -123.0744619,
-          44.0503706,
-          0.0
+          -76.34040842177996,
+          39.84476940933349,
+          200.0
         ],
         "shape": {
           "type": "model",
           "uri": "/tests/SampleData/models/ShadowTester/Shadow_Tester_Point.glb",
-          "scale": 1.0,
-          "minimumPixelSize": 128.0
+          "scale": 1.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "multiple-shadows-dev-model-2",
+        "name": "multiple-shadows-dev-2",
+        "positionDegrees": [
+          -76.34613800718928,
+          39.84476940933349,
+          200.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/ShadowTester/Shadow_Tester_Point.glb",
+          "scale": 1.0
         },
         "color": [
           1.0,
@@ -6409,7 +6838,22 @@
           1.0
         ]
       }
-    ]
+    ],
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          -76.34613800718928,
+          39.84476940933349,
+          200.0
+        ],
+        "offset": {
+          "heading": 0.785,
+          "pitch": -0.7,
+          "range": 46.37
+        }
+      }
+    },
+    "uiHtml": "<button style=\"background:#303336;color:#edffff;border:1px solid #555;border-radius:4px;padding:6px 12px;font-size:12px;\">Debug Toggle</button><div style=\"position:fixed;right:0;bottom:0;width:162px;height:162px;background:#000;\"><div style=\"position:absolute;left:0;bottom:0;width:60px;height:98px;background:#fff;\"></div></div>"
   },
   "pamap-terrain": {
     "terrain": true,
@@ -6978,7 +7422,89 @@
         },
         "color": "rgba(255, 255, 255, ${alpha})"
       }
-    }
+    },
+    "entities": [
+      {
+        "id": "ray-red-sphere",
+        "name": "redSphere",
+        "positionDegrees": [
+          -75.61162766,
+          40.04489352,
+          30.0
+        ],
+        "shape": {
+          "type": "ellipsoid",
+          "radii": [
+            10.0,
+            10.0,
+            10.0
+          ]
+        },
+        "color": [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "ray-arrow",
+        "name": "arrow",
+        "shape": {
+          "type": "polyline",
+          "positionsDegrees": [
+            [
+              -75.61245706,
+              40.04119918,
+              30.0
+            ],
+            [
+              -75.61162766,
+              40.04489352,
+              30.0
+            ]
+          ],
+          "widthMetres": 6.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          -75.6121,
+          40.0428,
+          70.0
+        ],
+        "offset": {
+          "heading": 0.2,
+          "pitch": -0.45,
+          "range": 350.0
+        }
+      }
+    },
+    "uiHtml": "<div style=\"background:rgba(38,38,38,0.9);color:#edffff;padding:8px 12px;border-radius:4px;font-family:sans-serif;font-size:13px;\"><label style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:30px;height:16px;background:#fff;border-radius:999px;display:inline-flex;align-items:center;padding:2px;box-sizing:border-box;\"><span style=\"width:12px;height:12px;background:#26282b;border-radius:50%;\"></span></span>Drill pick</label></div>"
   },
   "picking-dev": {
     "entities": [
@@ -8378,5 +8904,6512 @@
         "roll": 0.0
       }
     }
+  },
+  "video": {
+    "entities": [
+      {
+        "id": "video-sphere",
+        "name": "video-sphere",
+        "positionDegrees": [
+          -79.0,
+          39.0,
+          1000.0
+        ],
+        "shape": {
+          "type": "ellipsoid",
+          "radii": [
+            1000.0,
+            1000.0,
+            1000.0
+          ]
+        },
+        "color": [
+          0.96,
+          0.96,
+          0.96,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -79.0,
+          38.9824,
+          1000.0
+        ],
+        "heading": 0.0,
+        "pitch": 0.04,
+        "roll": 0.0
+      }
+    },
+    "uiHtml": "<div style=\"background:rgba(38,38,38,0.9);color:#edffff;padding:10px 12px;border-radius:4px;font-family:sans-serif;font-size:13px;display:flex;flex-direction:column;gap:10px;min-width:170px;\"><label style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:30px;height:16px;background:#fff;border-radius:999px;display:inline-flex;align-items:center;padding:2px;box-sizing:border-box;\"><span style=\"width:12px;height:12px;background:#26282b;border-radius:50%;\"></span></span>Clock synchronization</label><label style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:30px;height:16px;background:#1eb87e;border-radius:999px;display:inline-flex;align-items:center;justify-content:flex-end;padding:2px;box-sizing:border-box;\"><span style=\"width:12px;height:12px;background:#fff;border-radius:50%;\"></span></span>Image Repeat</label><label style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:30px;height:16px;background:#1eb87e;border-radius:999px;display:inline-flex;align-items:center;justify-content:flex-end;padding:2px;box-sizing:border-box;\"><span style=\"width:12px;height:12px;background:#fff;border-radius:50%;\"></span></span>Video Overlay</label></div><div style=\"position:fixed;top:75px;right:0;width:320px;height:180px;background:#ffffff;\"></div><div style=\"position:fixed;bottom:75px;right:0;width:320px;height:180px;background:#262626;display:flex;align-items:flex-end;padding:12px;box-sizing:border-box;color:#ddd;font-family:sans-serif;font-size:13px;\"><div style=\"width:100%;border-bottom:3px solid #555;padding-bottom:8px;display:flex;justify-content:space-between;\"><span>&#9654; &nbsp; 0:00</span><span>&#128263; &nbsp; &#9974; &nbsp; &#8942;</span></div></div>"
+  },
+  "volumecloud": {
+    "entities": [
+      {
+        "id": "vc-0",
+        "name": "vc-0",
+        "positionDegrees": [
+          0.0,
+          0.0,
+          25000000.0
+        ],
+        "shape": {
+          "type": "ellipsoid",
+          "radii": [
+            2200000,
+            2200000,
+            2200000
+          ]
+        },
+        "color": [
+          0.85,
+          0.88,
+          0.92,
+          0.25
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vc-1",
+        "name": "vc-1",
+        "positionDegrees": [
+          0.0,
+          4.0,
+          25500000.0
+        ],
+        "shape": {
+          "type": "ellipsoid",
+          "radii": [
+            1400000,
+            1400000,
+            1400000
+          ]
+        },
+        "color": [
+          0.85,
+          0.88,
+          0.92,
+          0.22
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vc-2",
+        "name": "vc-2",
+        "positionDegrees": [
+          4.0,
+          1.0,
+          25250000.0
+        ],
+        "shape": {
+          "type": "ellipsoid",
+          "radii": [
+            1500000,
+            1500000,
+            1500000
+          ]
+        },
+        "color": [
+          0.85,
+          0.88,
+          0.92,
+          0.22
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vc-3",
+        "name": "vc-3",
+        "positionDegrees": [
+          -4.0,
+          1.5,
+          24750000.0
+        ],
+        "shape": {
+          "type": "ellipsoid",
+          "radii": [
+            1500000,
+            1500000,
+            1500000
+          ]
+        },
+        "color": [
+          0.85,
+          0.88,
+          0.92,
+          0.22
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vc-4",
+        "name": "vc-4",
+        "positionDegrees": [
+          1.0,
+          -4.0,
+          25125000.0
+        ],
+        "shape": {
+          "type": "ellipsoid",
+          "radii": [
+            1600000,
+            1600000,
+            1600000
+          ]
+        },
+        "color": [
+          0.85,
+          0.88,
+          0.92,
+          0.22
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vc-5",
+        "name": "vc-5",
+        "positionDegrees": [
+          -3.0,
+          -3.5,
+          25375000.0
+        ],
+        "shape": {
+          "type": "ellipsoid",
+          "radii": [
+            1400000,
+            1400000,
+            1400000
+          ]
+        },
+        "color": [
+          0.85,
+          0.88,
+          0.92,
+          0.2
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vc-6",
+        "name": "vc-6",
+        "positionDegrees": [
+          3.5,
+          -3.0,
+          24625000.0
+        ],
+        "shape": {
+          "type": "ellipsoid",
+          "radii": [
+            1300000,
+            1300000,
+            1300000
+          ]
+        },
+        "color": [
+          0.85,
+          0.88,
+          0.92,
+          0.2
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vc-7",
+        "name": "vc-7",
+        "positionDegrees": [
+          1.5,
+          6.0,
+          25000000.0
+        ],
+        "shape": {
+          "type": "ellipsoid",
+          "radii": [
+            1100000,
+            1100000,
+            1100000
+          ]
+        },
+        "color": [
+          0.85,
+          0.88,
+          0.92,
+          0.18
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vc-8",
+        "name": "vc-8",
+        "positionDegrees": [
+          -5.5,
+          0.0,
+          25000000.0
+        ],
+        "shape": {
+          "type": "ellipsoid",
+          "radii": [
+            1100000,
+            1100000,
+            1100000
+          ]
+        },
+        "color": [
+          0.85,
+          0.88,
+          0.92,
+          0.18
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          0.0,
+          0.0,
+          38000000.0
+        ],
+        "heading": 0.0,
+        "pitch": -1.57,
+        "roll": 0.0
+      }
+    },
+    "uiHtml": "<div style=\"background:rgba(38,38,38,0.9);color:#edffff;padding:10px 14px;border-radius:6px;font-family:sans-serif;font-size:13px;display:flex;flex-direction:column;gap:8px;width:230px;\"><div style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:64px;\">opacity</span><input type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0.25\" style=\"flex:1;accent-color:#1eb87e;\"><span>0.25</span></div><div style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:64px;\">range</span><input type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0.1\" style=\"flex:1;accent-color:#1eb87e;\"><span>0.1</span></div><div style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:64px;\">steps</span><input type=\"range\" min=\"10\" max=\"200\" value=\"100\" style=\"flex:1;accent-color:#1eb87e;\"><span>100</span></div><div style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:64px;\">threshold</span><input type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0.25\" style=\"flex:1;accent-color:#1eb87e;\"><span>0.25</span></div></div>"
+  },
+  "voxel-picking": {
+    "imagery": {
+      "template": "/assets/NaturalEarthII/{z}/{x}/{reverseY}.jpg",
+      "geographic": true,
+      "maxLevel": 2,
+      "credit": "Natural Earth II"
+    },
+    "entities": [
+      {
+        "id": "vp-0",
+        "name": "vp-0",
+        "positionDegrees": [
+          -135.0,
+          -35.264389682754654,
+          3564394.607471442
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.185,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-1",
+        "name": "vp-1",
+        "positionDegrees": [
+          -135.0,
+          -28.809559435299544,
+          2886642.1477467287
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.645,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-2",
+        "name": "vp-2",
+        "positionDegrees": [
+          -135.0,
+          -21.44674152103804,
+          2343834.169107247
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.104,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-3",
+        "name": "vp-3",
+        "positionDegrees": [
+          -135.0,
+          -13.262676008304851,
+          1962359.389317304
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.519,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-4",
+        "name": "vp-4",
+        "positionDegrees": [
+          -135.0,
+          -4.492353222313805,
+          1764923.2044288889
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.211,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-5",
+        "name": "vp-5",
+        "positionDegrees": [
+          -135.0,
+          13.262676008304844,
+          1962359.389317304
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.193,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-6",
+        "name": "vp-6",
+        "positionDegrees": [
+          -135.0,
+          28.809559435299537,
+          2886642.147746727
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.707,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-7",
+        "name": "vp-7",
+        "positionDegrees": [
+          -142.12501634890182,
+          38.28587557916588,
+          2886642.147746727
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.821,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-8",
+        "name": "vp-8",
+        "positionDegrees": [
+          -161.565051177078,
+          43.491519345091994,
+          1962359.389317304
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.22,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-9",
+        "name": "vp-9",
+        "positionDegrees": [
+          -173.6598082540901,
+          44.824244972594634,
+          1764923.2044288889
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.89,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-10",
+        "name": "vp-10",
+        "positionDegrees": [
+          173.6598082540901,
+          44.824244972594634,
+          1764923.2044288889
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.95,
+          0.068,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-11",
+        "name": "vp-11",
+        "positionDegrees": [
+          142.12501634890182,
+          38.28587557916589,
+          2886642.147746727
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.39,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-12",
+        "name": "vp-12",
+        "positionDegrees": [
+          135.0,
+          35.264389682754654,
+          3564394.607471442
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.391,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-13",
+        "name": "vp-13",
+        "positionDegrees": [
+          -127.87498365109822,
+          -38.28587557916589,
+          2886642.1477467287
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.195,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-14",
+        "name": "vp-14",
+        "positionDegrees": [
+          -127.87498365109822,
+          -31.54745390433632,
+          2155228.7221214026
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.669,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-15",
+        "name": "vp-15",
+        "positionDegrees": [
+          -127.87498365109822,
+          -23.67884501003002,
+          1562579.5272217058
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.31,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-16",
+        "name": "vp-16",
+        "positionDegrees": [
+          -127.87498365109822,
+          -14.741393218272204,
+          1141575.6215812871
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.532,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-17",
+        "name": "vp-17",
+        "positionDegrees": [
+          -127.87498365109822,
+          -5.012346376969024,
+          921974.4638002198
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.297,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-18",
+        "name": "vp-18",
+        "positionDegrees": [
+          -127.87498365109822,
+          14.741393218272197,
+          1141575.6215812871
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.481,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-19",
+        "name": "vp-19",
+        "positionDegrees": [
+          -127.87498365109822,
+          38.28587557916588,
+          2886642.147746727
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.217,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-20",
+        "name": "vp-20",
+        "positionDegrees": [
+          -135.0,
+          42.27514394872088,
+          2155228.7221214008
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.95,
+          0.249,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-21",
+        "name": "vp-21",
+        "positionDegrees": [
+          -156.80140948635182,
+          49.76220043858425,
+          1141575.6215812862
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.392,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-22",
+        "name": "vp-22",
+        "positionDegrees": [
+          -171.86989764584402,
+          51.84419346134041,
+          921974.4638002198
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.361,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-23",
+        "name": "vp-23",
+        "positionDegrees": [
+          156.80140948635182,
+          49.76220043858425,
+          1141575.6215812862
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.932,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-24",
+        "name": "vp-24",
+        "positionDegrees": [
+          144.46232220802563,
+          46.29421585554649,
+          1562579.5272217048
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.107,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-25",
+        "name": "vp-25",
+        "positionDegrees": [
+          135.00000000000003,
+          42.27514394872088,
+          2155228.7221214008
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.642,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-26",
+        "name": "vp-26",
+        "positionDegrees": [
+          127.87498365109822,
+          38.28587557916589,
+          2886642.147746727
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.899,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-27",
+        "name": "vp-27",
+        "positionDegrees": [
+          -119.05460409907714,
+          -41.158566756365715,
+          2343834.169107247
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.613,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-28",
+        "name": "vp-28",
+        "positionDegrees": [
+          -119.05460409907714,
+          -25.903199991077727,
+          921974.4638002198
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.404,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-29",
+        "name": "vp-29",
+        "positionDegrees": [
+          -119.05460409907714,
+          -5.547656273789922,
+          219459.21393449884
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.718,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-30",
+        "name": "vp-30",
+        "positionDegrees": [
+          -119.05460409907714,
+          5.547656273789914,
+          219459.21393449884
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.111,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-31",
+        "name": "vp-31",
+        "positionDegrees": [
+          -119.05460409907714,
+          16.24537058353315,
+          461652.9331327677
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.511,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-32",
+        "name": "vp-32",
+        "positionDegrees": [
+          -119.05460409907714,
+          25.903199991077727,
+          921974.4638002198
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.42,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-33",
+        "name": "vp-33",
+        "positionDegrees": [
+          -119.05460409907714,
+          41.158566756365715,
+          2343834.1691072453
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.431,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-34",
+        "name": "vp-34",
+        "positionDegrees": [
+          -125.53767779197437,
+          46.29421585554649,
+          1562579.5272217048
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.602,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-35",
+        "name": "vp-35",
+        "positionDegrees": [
+          -135.0,
+          51.84419346134041,
+          921974.4638002189
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.666,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-36",
+        "name": "vp-36",
+        "positionDegrees": [
+          -149.03624346792648,
+          57.06146200596173,
+          461652.93313276675
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.899,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-37",
+        "name": "vp-37",
+        "positionDegrees": [
+          135.0,
+          51.84419346134041,
+          921974.4638002189
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.727,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-38",
+        "name": "vp-38",
+        "positionDegrees": [
+          125.5376777919744,
+          46.2942158555465,
+          1562579.527221704
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.393,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-39",
+        "name": "vp-39",
+        "positionDegrees": [
+          119.05460409907717,
+          41.158566756365715,
+          2343834.1691072453
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.071,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-40",
+        "name": "vp-40",
+        "positionDegrees": [
+          -108.43494882292202,
+          -43.491519345092,
+          1962359.389317304
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.206,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-41",
+        "name": "vp-41",
+        "positionDegrees": [
+          -108.43494882292202,
+          -36.42230980353445,
+          1141575.6215812871
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.112,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-42",
+        "name": "vp-42",
+        "positionDegrees": [
+          -108.43494882292202,
+          -27.791305644779214,
+          461652.9331327677
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.131,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-43",
+        "name": "vp-43",
+        "positionDegrees": [
+          -108.43494882292202,
+          -17.548400613792303,
+          -31970.81285509374
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.409,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-44",
+        "name": "vp-44",
+        "positionDegrees": [
+          -108.43494882292202,
+          -6.017284864032034,
+          -293782.0836921269
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.652,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-45",
+        "name": "vp-45",
+        "positionDegrees": [
+          -108.43494882292202,
+          6.017284864032026,
+          -293782.0836921269
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.95,
+          0.7,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-46",
+        "name": "vp-46",
+        "positionDegrees": [
+          -108.43494882292202,
+          17.548400613792296,
+          -31970.81285509374
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.72,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-47",
+        "name": "vp-47",
+        "positionDegrees": [
+          -108.43494882292202,
+          27.791305644779214,
+          461652.9331327677
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.947,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-48",
+        "name": "vp-48",
+        "positionDegrees": [
+          -108.43494882292202,
+          43.491519345091994,
+          1962359.389317304
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.749,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-49",
+        "name": "vp-49",
+        "positionDegrees": [
+          -113.1985905136482,
+          49.76220043858425,
+          1141575.6215812862
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.2,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-50",
+        "name": "vp-50",
+        "positionDegrees": [
+          -120.96375653207355,
+          57.06146200596173,
+          461652.93313276675
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.875,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-51",
+        "name": "vp-51",
+        "positionDegrees": [
+          -135.0,
+          64.76059817932108,
+          -31970.81285509467
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.737,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-52",
+        "name": "vp-52",
+        "positionDegrees": [
+          -161.565051177078,
+          70.64035133887973,
+          -293782.0836921269
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.786,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-53",
+        "name": "vp-53",
+        "positionDegrees": [
+          135.00000000000003,
+          64.7605981793211,
+          -31970.812855095603
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.155,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-54",
+        "name": "vp-54",
+        "positionDegrees": [
+          120.96375653207355,
+          57.06146200596173,
+          461652.93313276675
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.705,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-55",
+        "name": "vp-55",
+        "positionDegrees": [
+          113.1985905136482,
+          49.76220043858426,
+          1141575.6215812853
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.189,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-56",
+        "name": "vp-56",
+        "positionDegrees": [
+          -96.3401917459099,
+          -44.824244972594634,
+          1764923.2044288898
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.336,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-57",
+        "name": "vp-57",
+        "positionDegrees": [
+          -96.3401917459099,
+          -28.905619441228147,
+          219459.21393449884
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.424,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-58",
+        "name": "vp-58",
+        "positionDegrees": [
+          -96.3401917459099,
+          -18.329753744074022,
+          -293782.0836921269
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.586,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-59",
+        "name": "vp-59",
+        "positionDegrees": [
+          -96.3401917459099,
+          6.301726373997187,
+          -567377.650281732
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.681,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-60",
+        "name": "vp-60",
+        "positionDegrees": [
+          -96.3401917459099,
+          18.32975374407401,
+          -293782.0836921269
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.739,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-61",
+        "name": "vp-61",
+        "positionDegrees": [
+          -96.3401917459099,
+          28.905619441228147,
+          219459.21393449884
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.706,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-62",
+        "name": "vp-62",
+        "positionDegrees": [
+          -96.3401917459099,
+          37.70476496632629,
+          921974.4638002189
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.392,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-63",
+        "name": "vp-63",
+        "positionDegrees": [
+          -98.13010235415598,
+          51.84419346134041,
+          921974.4638002198
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.076,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-64",
+        "name": "vp-64",
+        "positionDegrees": [
+          -101.30993247402021,
+          60.46594274953639,
+          219459.2139344979
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.95,
+          0.616,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-65",
+        "name": "vp-65",
+        "positionDegrees": [
+          -108.43494882292202,
+          70.64035133887973,
+          -293782.0836921269
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.703,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-66",
+        "name": "vp-66",
+        "positionDegrees": [
+          135.00000000000006,
+          81.0698581640985,
+          -567377.6502817329
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.473,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-67",
+        "name": "vp-67",
+        "positionDegrees": [
+          96.34019174590992,
+          44.82424497259464,
+          1764923.2044288889
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.614,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-68",
+        "name": "vp-68",
+        "positionDegrees": [
+          -83.65980825409011,
+          -44.824244972594634,
+          1764923.2044288889
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.808,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-69",
+        "name": "vp-69",
+        "positionDegrees": [
+          -83.65980825409011,
+          -18.329753744074022,
+          -293782.0836921269
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.693,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-70",
+        "name": "vp-70",
+        "positionDegrees": [
+          -83.65980825409011,
+          6.301726373997187,
+          -567377.6502817329
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.566,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-71",
+        "name": "vp-71",
+        "positionDegrees": [
+          -83.65980825409011,
+          18.32975374407401,
+          -293782.0836921269
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.687,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-72",
+        "name": "vp-72",
+        "positionDegrees": [
+          -83.65980825409011,
+          28.905619441228147,
+          219459.21393449884
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.822,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-73",
+        "name": "vp-73",
+        "positionDegrees": [
+          -83.65980825409011,
+          44.824244972594634,
+          1764923.2044288889
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.95,
+          0.537,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-74",
+        "name": "vp-74",
+        "positionDegrees": [
+          -81.86989764584403,
+          51.84419346134041,
+          921974.4638002189
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.387,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-75",
+        "name": "vp-75",
+        "positionDegrees": [
+          -78.6900675259798,
+          60.46594274953639,
+          219459.2139344979
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.136,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-76",
+        "name": "vp-76",
+        "positionDegrees": [
+          -45.00000000000004,
+          81.0698581640985,
+          -567377.6502817329
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.95,
+          0.082,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-77",
+        "name": "vp-77",
+        "positionDegrees": [
+          45.0,
+          81.0698581640985,
+          -567377.6502817329
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.507,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-78",
+        "name": "vp-78",
+        "positionDegrees": [
+          78.6900675259798,
+          60.46594274953639,
+          219459.2139344979
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.95,
+          0.528,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-79",
+        "name": "vp-79",
+        "positionDegrees": [
+          81.86989764584403,
+          51.84419346134041,
+          921974.463800218
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.501,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-80",
+        "name": "vp-80",
+        "positionDegrees": [
+          83.65980825409011,
+          44.82424497259464,
+          1764923.204428888
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.95,
+          0.643,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-81",
+        "name": "vp-81",
+        "positionDegrees": [
+          -71.56505117707799,
+          -43.49151934509201,
+          1962359.389317304
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.678,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-82",
+        "name": "vp-82",
+        "positionDegrees": [
+          -71.56505117707799,
+          -27.791305644779218,
+          461652.93313276675
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.935,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-83",
+        "name": "vp-83",
+        "positionDegrees": [
+          -71.56505117707799,
+          -17.548400613792307,
+          -31970.81285509467
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.448,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-84",
+        "name": "vp-84",
+        "positionDegrees": [
+          -71.56505117707799,
+          -6.017284864032035,
+          -293782.0836921269
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.948,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-85",
+        "name": "vp-85",
+        "positionDegrees": [
+          -71.56505117707799,
+          6.0172848640320264,
+          -293782.0836921269
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.696,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-86",
+        "name": "vp-86",
+        "positionDegrees": [
+          -71.56505117707799,
+          17.548400613792296,
+          -31970.81285509467
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.367,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-87",
+        "name": "vp-87",
+        "positionDegrees": [
+          -71.56505117707799,
+          27.791305644779218,
+          461652.93313276675
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.129,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-88",
+        "name": "vp-88",
+        "positionDegrees": [
+          -71.56505117707799,
+          36.422309803534446,
+          1141575.6215812853
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.684,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-89",
+        "name": "vp-89",
+        "positionDegrees": [
+          -71.56505117707799,
+          43.491519345092,
+          1962359.389317303
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.95,
+          0.534,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-90",
+        "name": "vp-90",
+        "positionDegrees": [
+          -66.80140948635183,
+          49.76220043858425,
+          1141575.6215812862
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.075,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-91",
+        "name": "vp-91",
+        "positionDegrees": [
+          -59.03624346792648,
+          57.06146200596173,
+          461652.93313276675
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.329,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-92",
+        "name": "vp-92",
+        "positionDegrees": [
+          -18.43494882292202,
+          70.64035133887973,
+          -293782.0836921269
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.219,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-93",
+        "name": "vp-93",
+        "positionDegrees": [
+          18.434948822921996,
+          70.64035133887974,
+          -293782.08369212784
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.722,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-94",
+        "name": "vp-94",
+        "positionDegrees": [
+          45.0,
+          64.7605981793211,
+          -31970.812855095603
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.359,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-95",
+        "name": "vp-95",
+        "positionDegrees": [
+          59.03624346792648,
+          57.06146200596173,
+          461652.93313276675
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.935,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-96",
+        "name": "vp-96",
+        "positionDegrees": [
+          66.80140948635182,
+          49.76220043858426,
+          1141575.6215812853
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.9,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-97",
+        "name": "vp-97",
+        "positionDegrees": [
+          71.56505117707799,
+          43.49151934509201,
+          1962359.389317303
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.483,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-98",
+        "name": "vp-98",
+        "positionDegrees": [
+          -60.94539590092286,
+          -34.211788083538714,
+          1562579.5272217058
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.096,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-99",
+        "name": "vp-99",
+        "positionDegrees": [
+          -60.94539590092286,
+          -5.547656273789922,
+          219459.21393449884
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.52,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-100",
+        "name": "vp-100",
+        "positionDegrees": [
+          -60.94539590092286,
+          5.547656273789914,
+          219459.21393449884
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.305,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-101",
+        "name": "vp-101",
+        "positionDegrees": [
+          -60.94539590092286,
+          16.24537058353315,
+          461652.9331327677
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.498,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-102",
+        "name": "vp-102",
+        "positionDegrees": [
+          -60.94539590092286,
+          25.903199991077727,
+          921974.4638002198
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.403,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-103",
+        "name": "vp-103",
+        "positionDegrees": [
+          -60.94539590092286,
+          41.158566756365715,
+          2343834.1691072453
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.561,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-104",
+        "name": "vp-104",
+        "positionDegrees": [
+          -54.46232220802562,
+          46.29421585554649,
+          1562579.5272217048
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.077,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-105",
+        "name": "vp-105",
+        "positionDegrees": [
+          -45.0,
+          51.84419346134041,
+          921974.4638002189
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.143,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-106",
+        "name": "vp-106",
+        "positionDegrees": [
+          -30.96375653207353,
+          57.06146200596173,
+          461652.93313276675
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.442,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-107",
+        "name": "vp-107",
+        "positionDegrees": [
+          -11.309932474020217,
+          60.46594274953639,
+          219459.2139344979
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.058,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-108",
+        "name": "vp-108",
+        "positionDegrees": [
+          11.3099324740202,
+          60.46594274953639,
+          219459.2139344979
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.446,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-109",
+        "name": "vp-109",
+        "positionDegrees": [
+          45.0,
+          51.84419346134041,
+          921974.4638002189
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.41,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-110",
+        "name": "vp-110",
+        "positionDegrees": [
+          54.46232220802561,
+          46.2942158555465,
+          1562579.527221704
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.702,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-111",
+        "name": "vp-111",
+        "positionDegrees": [
+          60.94539590092285,
+          41.158566756365715,
+          2343834.1691072453
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.902,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-112",
+        "name": "vp-112",
+        "positionDegrees": [
+          -52.12501634890181,
+          -38.2858755791659,
+          2886642.147746727
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.249,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-113",
+        "name": "vp-113",
+        "positionDegrees": [
+          -52.12501634890181,
+          -31.54745390433632,
+          2155228.7221214008
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.119,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-114",
+        "name": "vp-114",
+        "positionDegrees": [
+          -52.12501634890181,
+          -23.678845010030024,
+          1562579.5272217048
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.092,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-115",
+        "name": "vp-115",
+        "positionDegrees": [
+          -52.12501634890181,
+          -14.741393218272208,
+          1141575.6215812862
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.233,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-116",
+        "name": "vp-116",
+        "positionDegrees": [
+          -52.12501634890181,
+          -5.012346376969025,
+          921974.4638002189
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.38,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-117",
+        "name": "vp-117",
+        "positionDegrees": [
+          -52.12501634890181,
+          31.54745390433631,
+          2155228.7221214008
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.379,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-118",
+        "name": "vp-118",
+        "positionDegrees": [
+          -52.12501634890181,
+          38.28587557916589,
+          2886642.147746727
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.325,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-119",
+        "name": "vp-119",
+        "positionDegrees": [
+          -35.53767779197439,
+          46.2942158555465,
+          1562579.527221704
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.424,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-120",
+        "name": "vp-120",
+        "positionDegrees": [
+          -23.198590513648202,
+          49.76220043858426,
+          1141575.6215812853
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.561,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-121",
+        "name": "vp-121",
+        "positionDegrees": [
+          -8.130102354155985,
+          51.84419346134041,
+          921974.463800218
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.548,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-122",
+        "name": "vp-122",
+        "positionDegrees": [
+          8.130102354155971,
+          51.84419346134041,
+          921974.463800218
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.356,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-123",
+        "name": "vp-123",
+        "positionDegrees": [
+          35.53767779197439,
+          46.2942158555465,
+          1562579.527221704
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.21,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-124",
+        "name": "vp-124",
+        "positionDegrees": [
+          45.0,
+          42.27514394872089,
+          2155228.722121399
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.453,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-125",
+        "name": "vp-125",
+        "positionDegrees": [
+          52.12501634890181,
+          38.28587557916589,
+          2886642.147746725
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.95,
+          0.56,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-126",
+        "name": "vp-126",
+        "positionDegrees": [
+          -45.00000000000001,
+          -21.44674152103804,
+          2343834.1691072453
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.569,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-127",
+        "name": "vp-127",
+        "positionDegrees": [
+          -45.00000000000001,
+          -13.262676008304851,
+          1962359.389317304
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.943,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-128",
+        "name": "vp-128",
+        "positionDegrees": [
+          -45.00000000000001,
+          -4.492353222313805,
+          1764923.2044288889
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.85,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-129",
+        "name": "vp-129",
+        "positionDegrees": [
+          -45.00000000000001,
+          13.262676008304844,
+          1962359.389317304
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.595,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-130",
+        "name": "vp-130",
+        "positionDegrees": [
+          -45.00000000000001,
+          21.44674152103804,
+          2343834.1691072453
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.802,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-131",
+        "name": "vp-131",
+        "positionDegrees": [
+          -45.00000000000001,
+          28.809559435299537,
+          2886642.147746727
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.716,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-132",
+        "name": "vp-132",
+        "positionDegrees": [
+          -37.87498365109821,
+          -31.54745390433632,
+          2155228.7221214008
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.676,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-133",
+        "name": "vp-133",
+        "positionDegrees": [
+          -37.87498365109821,
+          -23.678845010030024,
+          1562579.5272217048
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.298,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-134",
+        "name": "vp-134",
+        "positionDegrees": [
+          -37.87498365109821,
+          -5.012346376969025,
+          921974.4638002189
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.781,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-135",
+        "name": "vp-135",
+        "positionDegrees": [
+          -37.87498365109821,
+          5.012346376969018,
+          921974.4638002189
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.828,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-136",
+        "name": "vp-136",
+        "positionDegrees": [
+          -37.87498365109821,
+          14.741393218272197,
+          1141575.6215812862
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.184,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-137",
+        "name": "vp-137",
+        "positionDegrees": [
+          -37.87498365109821,
+          23.678845010030024,
+          1562579.5272217048
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.056,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-138",
+        "name": "vp-138",
+        "positionDegrees": [
+          -37.87498365109821,
+          31.54745390433631,
+          2155228.7221214008
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.782,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-139",
+        "name": "vp-139",
+        "positionDegrees": [
+          -37.87498365109821,
+          38.28587557916589,
+          2886642.147746727
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.828,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-140",
+        "name": "vp-140",
+        "positionDegrees": [
+          -29.054604099077153,
+          -41.15856675636572,
+          2343834.1691072453
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.702,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-141",
+        "name": "vp-141",
+        "positionDegrees": [
+          -29.054604099077153,
+          -25.903199991077727,
+          921974.4638002189
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.814,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-142",
+        "name": "vp-142",
+        "positionDegrees": [
+          -29.054604099077153,
+          -5.547656273789923,
+          219459.21393449698
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.95,
+          0.736,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-143",
+        "name": "vp-143",
+        "positionDegrees": [
+          -29.054604099077153,
+          5.547656273789915,
+          219459.21393449698
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.745,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-144",
+        "name": "vp-144",
+        "positionDegrees": [
+          -29.054604099077153,
+          41.158566756365715,
+          2343834.1691072453
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.782,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-145",
+        "name": "vp-145",
+        "positionDegrees": [
+          -18.43494882292202,
+          -43.49151934509201,
+          1962359.389317304
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.343,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-146",
+        "name": "vp-146",
+        "positionDegrees": [
+          -18.43494882292202,
+          -36.42230980353446,
+          1141575.6215812862
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.95,
+          0.408,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-147",
+        "name": "vp-147",
+        "positionDegrees": [
+          -18.43494882292202,
+          -27.791305644779218,
+          461652.93313276675
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.754,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-148",
+        "name": "vp-148",
+        "positionDegrees": [
+          -18.43494882292202,
+          -17.548400613792307,
+          -31970.81285509467
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.673,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-149",
+        "name": "vp-149",
+        "positionDegrees": [
+          -18.43494882292202,
+          -6.017284864032035,
+          -293782.0836921269
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.886,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-150",
+        "name": "vp-150",
+        "positionDegrees": [
+          -18.43494882292202,
+          6.0172848640320264,
+          -293782.0836921269
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.416,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-151",
+        "name": "vp-151",
+        "positionDegrees": [
+          -18.43494882292202,
+          27.791305644779218,
+          461652.93313276675
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.384,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-152",
+        "name": "vp-152",
+        "positionDegrees": [
+          -18.43494882292202,
+          36.422309803534446,
+          1141575.6215812853
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.376,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-153",
+        "name": "vp-153",
+        "positionDegrees": [
+          -18.43494882292202,
+          43.491519345092,
+          1962359.389317303
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.95,
+          0.33,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-154",
+        "name": "vp-154",
+        "positionDegrees": [
+          -6.340191745909913,
+          -44.82424497259464,
+          1764923.2044288889
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.474,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-155",
+        "name": "vp-155",
+        "positionDegrees": [
+          -6.340191745909913,
+          -37.7047649663263,
+          921974.4638002198
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.059,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-156",
+        "name": "vp-156",
+        "positionDegrees": [
+          -6.340191745909913,
+          -28.905619441228147,
+          219459.2139344979
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.742,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-157",
+        "name": "vp-157",
+        "positionDegrees": [
+          -6.340191745909913,
+          -18.329753744074022,
+          -293782.0836921269
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.457,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-158",
+        "name": "vp-158",
+        "positionDegrees": [
+          -6.340191745909913,
+          -6.301726373997197,
+          -567377.6502817329
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.95,
+          0.217,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-159",
+        "name": "vp-159",
+        "positionDegrees": [
+          -6.340191745909913,
+          18.329753744074015,
+          -293782.0836921269
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.067,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-160",
+        "name": "vp-160",
+        "positionDegrees": [
+          -6.340191745909913,
+          28.905619441228147,
+          219459.2139344979
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.871,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-161",
+        "name": "vp-161",
+        "positionDegrees": [
+          -6.340191745909913,
+          37.70476496632629,
+          921974.463800218
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.228,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-162",
+        "name": "vp-162",
+        "positionDegrees": [
+          -6.340191745909913,
+          44.82424497259464,
+          1764923.2044288889
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.95,
+          0.455,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-163",
+        "name": "vp-163",
+        "positionDegrees": [
+          6.3401917459099035,
+          -44.82424497259464,
+          1764923.2044288889
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.253,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-164",
+        "name": "vp-164",
+        "positionDegrees": [
+          6.3401917459099035,
+          -28.905619441228147,
+          219459.21393449698
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.372,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-165",
+        "name": "vp-165",
+        "positionDegrees": [
+          6.3401917459099035,
+          -18.329753744074022,
+          -293782.0836921269
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.575,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-166",
+        "name": "vp-166",
+        "positionDegrees": [
+          6.3401917459099035,
+          -6.301726373997197,
+          -567377.6502817329
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.225,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-167",
+        "name": "vp-167",
+        "positionDegrees": [
+          6.3401917459099035,
+          6.301726373997188,
+          -567377.6502817329
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.052,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-168",
+        "name": "vp-168",
+        "positionDegrees": [
+          6.3401917459099035,
+          18.329753744074015,
+          -293782.08369212784
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.95,
+          0.571,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-169",
+        "name": "vp-169",
+        "positionDegrees": [
+          6.3401917459099035,
+          28.905619441228147,
+          219459.21393449698
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.115,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-170",
+        "name": "vp-170",
+        "positionDegrees": [
+          6.3401917459099035,
+          37.70476496632629,
+          921974.463800218
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.95,
+          0.638,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-171",
+        "name": "vp-171",
+        "positionDegrees": [
+          18.43494882292201,
+          -43.49151934509201,
+          1962359.389317303
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.584,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-172",
+        "name": "vp-172",
+        "positionDegrees": [
+          18.43494882292201,
+          -36.42230980353446,
+          1141575.6215812862
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.934,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-173",
+        "name": "vp-173",
+        "positionDegrees": [
+          18.43494882292201,
+          -17.54840061379231,
+          -31970.812855095603
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.232,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-174",
+        "name": "vp-174",
+        "positionDegrees": [
+          18.43494882292201,
+          -6.017284864032036,
+          -293782.08369212784
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.869,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-175",
+        "name": "vp-175",
+        "positionDegrees": [
+          18.43494882292201,
+          6.017284864032027,
+          -293782.08369212784
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.083,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-176",
+        "name": "vp-176",
+        "positionDegrees": [
+          29.054604099077153,
+          -41.15856675636572,
+          2343834.1691072453
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.861,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-177",
+        "name": "vp-177",
+        "positionDegrees": [
+          29.054604099077153,
+          -25.903199991077727,
+          921974.4638002189
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.249,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-178",
+        "name": "vp-178",
+        "positionDegrees": [
+          29.054604099077153,
+          -5.547656273789923,
+          219459.21393449698
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.95,
+          0.92,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-179",
+        "name": "vp-179",
+        "positionDegrees": [
+          29.054604099077153,
+          16.24537058353315,
+          461652.93313276675
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.08,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-180",
+        "name": "vp-180",
+        "positionDegrees": [
+          29.054604099077153,
+          25.903199991077727,
+          921974.4638002189
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.608,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-181",
+        "name": "vp-181",
+        "positionDegrees": [
+          29.054604099077153,
+          41.158566756365715,
+          2343834.1691072453
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.9,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-182",
+        "name": "vp-182",
+        "positionDegrees": [
+          37.8749836510982,
+          -38.2858755791659,
+          2886642.147746727
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.853,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-183",
+        "name": "vp-183",
+        "positionDegrees": [
+          37.8749836510982,
+          -14.741393218272208,
+          1141575.6215812853
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.95,
+          0.715,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-184",
+        "name": "vp-184",
+        "positionDegrees": [
+          37.8749836510982,
+          -5.012346376969026,
+          921974.463800218
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.055,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-185",
+        "name": "vp-185",
+        "positionDegrees": [
+          37.8749836510982,
+          5.012346376969019,
+          921974.463800218
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.435,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-186",
+        "name": "vp-186",
+        "positionDegrees": [
+          37.8749836510982,
+          14.7413932182722,
+          1141575.6215812853
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.636,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-187",
+        "name": "vp-187",
+        "positionDegrees": [
+          37.8749836510982,
+          23.678845010030024,
+          1562579.527221704
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.334,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-188",
+        "name": "vp-188",
+        "positionDegrees": [
+          37.8749836510982,
+          31.54745390433631,
+          2155228.722121399
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.935,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-189",
+        "name": "vp-189",
+        "positionDegrees": [
+          37.8749836510982,
+          38.28587557916589,
+          2886642.147746725
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.05,
+          0.605,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-190",
+        "name": "vp-190",
+        "positionDegrees": [
+          45.0,
+          -35.264389682754654,
+          3564394.607471442
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.95,
+          0.813,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-191",
+        "name": "vp-191",
+        "positionDegrees": [
+          45.0,
+          -28.80955943529955,
+          2886642.147746727
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.515,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-192",
+        "name": "vp-192",
+        "positionDegrees": [
+          45.0,
+          -21.44674152103804,
+          2343834.1691072453
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.585,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-193",
+        "name": "vp-193",
+        "positionDegrees": [
+          45.0,
+          -13.262676008304853,
+          1962359.389317303
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.266,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-194",
+        "name": "vp-194",
+        "positionDegrees": [
+          45.0,
+          -4.492353222313806,
+          1764923.204428888
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.95,
+          0.468,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-195",
+        "name": "vp-195",
+        "positionDegrees": [
+          45.0,
+          4.492353222313799,
+          1764923.204428888
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.383,
+          0.95,
+          0.05,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-196",
+        "name": "vp-196",
+        "positionDegrees": [
+          45.0,
+          13.262676008304846,
+          1962359.389317303
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.05,
+          0.733,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "vp-197",
+        "name": "vp-197",
+        "positionDegrees": [
+          45.0,
+          35.264389682754654,
+          3564394.607471442
+        ],
+        "shape": {
+          "type": "box",
+          "dimensions": [
+            1275627.4,
+            1275627.4,
+            1275627.4
+          ]
+        },
+        "color": [
+          0.265,
+          0.05,
+          0.95,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "offset": {
+          "heading": 0.35,
+          "pitch": -1.25,
+          "range": 20500000.0
+        }
+      }
+    },
+    "uiHtml": "<div style=\"background:rgba(38,38,38,0.9);color:#edffff;padding:10px 12px;border-radius:4px;font-family:sans-serif;font-size:13px;display:flex;flex-direction:column;gap:8px;width:200px;\"><div style=\"display:flex;align-items:center;gap:10px;\"><span>Sample center</span><span style=\"width:12px;height:12px;background:#fff;display:inline-block;\"></span></div><select style=\"background:#303336;color:#edffff;border:1px solid #555;border-radius:4px;padding:6px 8px;\"><option>Box - Procedural Tileset</option></select></div>"
   }
 }
