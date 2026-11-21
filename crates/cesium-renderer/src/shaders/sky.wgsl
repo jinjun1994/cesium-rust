@@ -45,6 +45,13 @@ struct SkyOut {
     let alt = global.sky_zenith_eye.w;
     let alt_fade = 1.0 - smoothstep(10000.0, 250000.0, alt);
 
+    let earth_r = 6378137.0;
+    let c_eye = -zenith * (earth_r + alt);
+    let t_closest = dot(c_eye, ray);
+    if global.globe_translucency.x > 0.5 && t_closest > 0.0 && length(ray * t_closest - c_eye) < earth_r {
+        return vec4<f32>(0.0, 0.0, 0.0, 1.0);
+    }
+
     var sky = vec3<f32>(0.0);
     if alt_fade > 0.001 && global.viewport_exposure.w >= 0.0 {
         let elev = clamp(dot(ray, zenith), -0.2, 1.0);

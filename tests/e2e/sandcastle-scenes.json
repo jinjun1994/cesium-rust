@@ -3336,39 +3336,32 @@
     "camera": "default"
   },
   "3d-tiles-1.1-cdb-yemen": {
+    "clock": {
+      "currentTime": 1636442857.016,
+      "multiplier": 1,
+      "shouldAnimate": false
+    },
     "tileset": {
-      "ionAssetId": 2389063,
-      "style": {
-        "color": {
-          "conditions": [
-            [
-              "${HGT} !== undefined && ${HGT} < 5",
-              "color('#f5fd2d')"
-            ],
-            [
-              "${HGT} !== undefined && ${HGT} >= 5 && ${HGT} < 10",
-              "color('#d3a34a')"
-            ],
-            [
-              "${HGT} !== undefined && ${HGT} >= 10 && ${HGT} < 15",
-              "color('#947e75')"
-            ],
-            [
-              "${HGT} !== undefined && ${HGT} >= 15 && ${HGT} < 20",
-              "color('#565a9f')"
-            ],
-            [
-              "${HGT} !== undefined && ${HGT} > 20",
-              "color('#223bc3')"
-            ],
-            [
-              "true",
-              "color('white')"
-            ]
-          ]
-        }
+      "ionAssetId": 2389063
+    },
+    "extraTilesets": [
+      {
+        "ionAssetId": 2389064
       }
-    }
+    ],
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          45.04232729005666,
+          12.739331580068788,
+          2223.8907387545332
+        ],
+        "heading": -0.25132875132441385,
+        "pitch": -0.4757227378313737,
+        "roll": 0.0
+      }
+    },
+    "uiHtml": "<div class=\"sandcastle-toolbar\" style=\"position:absolute;top:8px;left:8px;background:rgba(38,38,38,0.9);color:#edffff;padding:10px 12px;border-radius:4px;font-family:sans-serif;font-size:13px;display:flex;flex-direction:column;gap:8px;min-width:260px;\"><div style=\"display:flex;gap:8px;\"><select style=\"flex:1;background:#303336;color:#edffff;border:1px solid #555;border-radius:4px;padding:6px 10px;\"><option>No style</option></select><select style=\"background:#303336;color:#edffff;border:1px solid #555;border-radius:4px;padding:6px 10px;\"><option>Overview</option></select></div><label style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:30px;height:16px;background:#1eb87e;border-radius:999px;display:inline-flex;align-items:center;justify-content:flex-end;padding:2px;box-sizing:border-box;\"><span style=\"width:12px;height:12px;background:#fff;border-radius:50%;\"></span></span>Enable terrain picking</label></div>"
   },
   "3d-tiles-1.1-photogrammetry": {
     "terrain": true
@@ -4550,18 +4543,61 @@
     "tileset": {
       "ionAssetId": 40866
     },
+    "entities": [
+      {
+        "id": "tree-1",
+        "name": "tree 1",
+        "positionDegrees": [-75.59607150086372, 40.03940221129264, 87.43402012716979],
+        "shape": { "type": "ellipsoid", "radii": [3.25, 5.0, 4.0] },
+        "color": [0.949, 0.392, 0.098, 0.5],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+      },
+      {
+        "id": "tree-2",
+        "name": "tree 2",
+        "positionDegrees": [-75.59612758320205, 40.03937955343275, 87.95263528637588],
+        "shape": { "type": "ellipsoid", "radii": [3.25, 5.0, 4.0] },
+        "color": [0.941, 0.227, 0.278, 0.5],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+      },
+      {
+        "id": "tree-3",
+        "name": "tree 3",
+        "positionDegrees": [-75.5962044980561, 40.03934490264319, 86.22990700230002],
+        "shape": { "type": "ellipsoid", "radii": [2.45, 2.45, 3.0] },
+        "color": [0.0, 0.31, 1.0, 0.5],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+      },
+      {
+        "id": "tree-4",
+        "name": "tree 4",
+        "positionDegrees": [-75.59626853413401, 40.0393185230505, 85.32117344997823],
+        "shape": { "type": "ellipsoid", "radii": [2.0, 2.0, 2.0] },
+        "color": [0.333, 0.867, 0.878, 0.5],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+      }
+    ],
     "camera": {
       "setView": {
         "destinationDegrees": [
-          -75.59652147739315,
-          40.03819508225787,
-          93.99249932728708
+          -75.59586660605306,
+          40.03901486138726,
+          100.9651713501662
         ],
-        "heading": 0.018509338875732695,
-        "pitch": -0.09272999615872646,
+        "heading": 5.718380792746039,
+        "pitch": -0.3087010195266797,
         "roll": 0.0
       }
-    }
+    },
+    "uiHtml": "<div style=\"position:absolute;top:8px;left:8px;background:rgba(38,38,38,0.9);color:#edffff;padding:10px 12px;border-radius:4px;font-family:sans-serif;font-size:13px;display:flex;flex-direction:column;gap:8px;min-width:340px;\"><div><button style=\"background:#303336;color:#edffff;border:1px solid #555;border-radius:4px;padding:6px 12px;\">Highlight trees</button></div><div><button style=\"background:#303336;color:#edffff;border:1px solid #555;border-radius:4px;padding:6px 12px;\">Highlight building face</button></div><div style=\"display:flex;align-items:center;gap:12px;\"><span style=\"width:140px;\">invert classification</span><input type=\"checkbox\"></div><div style=\"display:flex;align-items:center;gap:12px;\"><span style=\"width:140px;\">inverted color alpha</span><input type=\"range\" min=\"0\" max=\"1\" step=\"0.05\" value=\"1\" style=\"width:110px;accent-color:#1eb87e;\"><input type=\"text\" value=\"1\" style=\"width:36px;background:#26282b;color:#edffff;border:1px solid #555;border-radius:4px;padding:4px 6px;\"></div></div>"
   },
   "classification-types": {
     "terrain": true,
@@ -5515,6 +5551,7 @@
       ],
       "frontFaceAlpha": 0.5
     },
+    "uiHtml": "<div style=\"position:absolute;top:8px;left:8px;background:rgba(38,38,38,0.9);color:#edffff;padding:10px 12px;border-radius:4px;font-family:sans-serif;font-size:13px;display:flex;flex-direction:column;gap:8px;min-width:300px;\"><div style=\"display:flex;align-items:center;gap:12px;\"><span style=\"width:120px;\">Translucency enabled</span><input type=\"checkbox\" checked style=\"accent-color:#1eb87e;\"></div><div style=\"display:flex;align-items:center;gap:12px;\"><span style=\"width:120px;\">Fade by distance</span><input type=\"checkbox\" checked style=\"accent-color:#1eb87e;\"></div><div style=\"display:flex;align-items:center;gap:12px;\"><span style=\"width:120px;\">Show vector data</span><input type=\"checkbox\" style=\"accent-color:#1eb87e;\"></div><div style=\"display:flex;align-items:center;gap:12px;\"><span style=\"width:120px;\">Alpha</span><input type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0.5\" style=\"width:110px;accent-color:#1eb87e;\"><input type=\"text\" value=\"0.5\" style=\"width:44px;background:#26282b;color:#edffff;border:1px solid #555;border-radius:4px;padding:4px 6px;\"></div></div>",
     "camera": {
       "setView": {
         "destinationDegrees": [
@@ -5679,9 +5716,25 @@
   },
   "google-streetview-panorama": {
     "terrain": true,
-    "tileset": {
-      "ionAssetId": 2275207
-    }
+    "imagery": {
+      "ionAssetId": 3830184,
+      "options": {
+        "overlayLayerType": "layerStreetview"
+      }
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -118.485,
+          34.015,
+          4500.0
+        ],
+        "heading": 0.0,
+        "pitch": -1.5707963267948966,
+        "roll": 0.0
+      }
+    },
+    "uiHtml": "<div style=\"position:absolute;top:8px;left:8px;background:rgba(38,38,38,0.9);padding:8px 10px;border-radius:4px;z-index:10;\"><select style=\"background:#303336;color:#edffff;border:1px solid #555;border-radius:4px;padding:6px 10px;font-size:13px;\"><option>Select City</option></select></div><div style=\"position:absolute;top:74px;left:50%;transform:translateX(-50%);background:rgba(20,20,20,0.8);color:#edffff;padding:12px 18px;border-radius:6px;font-family:sans-serif;font-size:15px;max-width:560px;box-shadow:0 4px 12px rgba(0,0,0,0.4);z-index:10;\">Highlighted locations indicate available Street View imagery. Click to select.</div>"
   },
   "ground-primitive-dev": {
     "terrain": true,
