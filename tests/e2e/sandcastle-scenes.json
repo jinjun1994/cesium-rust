@@ -2,6 +2,46 @@
   "points": {
     "camera": "default"
   },
+  "gltf-pbr-extensions": {
+    "uiHtml": "<div style=\"width:205px;font-size:11px;line-height:1.8\"><div style=\"margin-bottom:4px\"><select style=\"width:100%\"><option>Environment map lighting</option></select></div><div><select style=\"width:100%\"><option>Clear Coat Wicker</option></select></div></div>",
+    "entities": [
+      {
+        "id": "pbr-ext-model",
+        "positionDegrees": [
+          -123.0744619,
+          44.0503706,
+          20.0
+        ],
+        "shape": {
+          "type": "model",
+          "ionAssetId": 2584329,
+          "scale": 10.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false
+      }
+    ],
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          -123.0744619,
+          44.0503706,
+          25.0
+        ],
+        "offset": {
+          "heading": 4.71238898038469,
+          "pitch": 0.0,
+          "range": 18.0
+        }
+      }
+    }
+  },
   "multiple-synced-views": {
     "entities": [],
     "camera": {
