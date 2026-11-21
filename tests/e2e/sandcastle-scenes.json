@@ -2260,6 +2260,46 @@
     "tileset": {
       "ionAssetId": 96188
     },
+    "entities": [
+      {
+        "id": "balloon0",
+        "positionDegrees": [
+          -122.661,
+          45.524,
+          400.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0,
+          "maximumScale": 20000.0
+        },
+        "color": [1.0, 1.0, 1.0, 1.0],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+      },
+      {
+        "id": "balloon1",
+        "positionDegrees": [
+          -122.662,
+          45.517,
+          400.0
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/CesiumBalloon/CesiumBalloon.glb",
+          "scale": 1.0,
+          "minimumPixelSize": 128.0,
+          "maximumScale": 20000.0
+        },
+        "color": [1.0, 1.0, 1.0, 1.0],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [0.0, 0.0, 0.0, 1.0]
+      }
+    ],
     "camera": {
       "setView": {
         "destinationDegrees": [
@@ -2615,6 +2655,7 @@
     "tileset": {
       "ionAssetId": 96188
     },
+    "uiHtml": "<div style=\"position:fixed;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:#d3d3d3;pointer-events:none\"></div><div style=\"position:fixed;left:0;top:52%;transform:translateY(-50%);background:rgba(38,38,38,0.85);color:#fff;padding:10px 14px;border-radius:4px;font-size:15px;font-weight:bold;text-align:center\">3D Tiles<br>Mesh</div><div style=\"position:fixed;right:0;top:52%;transform:translateY(-50%);background:rgba(38,38,38,0.85);color:#fff;padding:10px 14px;border-radius:4px;font-size:15px;font-weight:bold;text-align:center\">3D Tiles<br>OSM buildings</div>",
     "camera": {
       "lookAt": {
         "targetDegrees": [
@@ -4471,8 +4512,8 @@
         ],
         "offset": {
           "heading": 4.71238898,
-          "pitch": -0.05,
-          "range": 20.0
+          "pitch": 0.0,
+          "range": 22.6
         }
       }
     },
@@ -6330,7 +6371,8 @@
         "pitch": -0.7853981633974483,
         "range": 8000.0
       }
-    }
+    },
+    "uiHtml": "<div style=\"display:flex;flex-direction:column;gap:8px;width:185px;font-size:12px\"><select style=\"width:100%\"><option>Color by Construction Year</option></select><div style=\"display:flex;flex-direction:column;gap:5px;padding-top:4px\"><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:grey;display:inline-block\"></span>Unknown</div><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:#4b0082;display:inline-block\"></span>Before 1900</div><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:#0000cd;display:inline-block\"></span>1900–1939</div><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:#008080;display:inline-block\"></span>1940–1969</div><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:#228b22;display:inline-block\"></span>1970–1989</div><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:#ffd700;display:inline-block\"></span>1990–1999</div><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:#ff8c00;display:inline-block\"></span>2000–2009</div><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:#ff3300;display:inline-block\"></span>2010–present</div></div></div>"
   },
   "viewerless": {
     "camera": "default",
