@@ -645,8 +645,8 @@
           3.5
         ],
         "offset": {
-          "heading": 2.05,
-          "pitch": -0.28,
+          "heading": 1.85,
+          "pitch": -0.25,
           "range": 30.0
         }
       }
@@ -1793,7 +1793,7 @@
         "destinationDegrees": [
           0.645,
           -0.51,
-          175000.0
+          215000.0
         ],
         "heading": 0.0,
         "pitch": -1.5707963267948966,
@@ -4052,6 +4052,9 @@
     }
   },
   "3d-tiles-vertical-exaggeration": {
+    "globe": {
+      "show": false
+    },
     "tileset": {
       "ionAssetId": 2275207
     },
@@ -6393,6 +6396,9 @@
   },
   "imagery-layers-split": {
     "camera": "default",
+    "globe": {
+      "exposure": 1.35
+    },
     "imagery": {
       "ionAssetId": 3812
     },
@@ -8343,7 +8349,7 @@
         "positionDegrees": [
           -123.0744619,
           44.0503706,
-          0.0
+          1.5
         ],
         "shape": {
           "type": "model",
@@ -8371,7 +8377,7 @@
         "positionDegrees": [
           -123.0740619,
           44.0503706,
-          0.0
+          1.5
         ],
         "shape": {
           "type": "model",
@@ -8399,7 +8405,7 @@
         "targetDegrees": [
           -123.0742619,
           44.0503706,
-          0.0
+          1.5
         ],
         "offset": {
           "heading": 4.014257279586958,
