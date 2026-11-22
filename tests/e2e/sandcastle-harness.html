@@ -287,7 +287,12 @@ window.runSandcastleCase = async (id) => {
     if (override.dualView.right?.sceneMode) {
       viewer2.setSceneMode(override.dualView.right.sceneMode);
     }
-    if (override.dualView.right?.camera?.setView) {
+    if (override.dualView.right?.tileset?.ionAssetId) {
+      await viewer2.loadIonTileset(override.dualView.right.tileset.ionAssetId, ionToken);
+    }
+    if (override.dualView.right?.camera?.lookOffset) {
+      viewer2.lookOffset(override.dualView.right.camera.lookOffset);
+    } else if (override.dualView.right?.camera?.setView) {
       const [lon, lat, h] = override.dualView.right.camera.setView.destinationDegrees || [0, 0, 20000000];
       viewer2.setView2D(lon, lat, h, override.dualView.right.camera.setView.heading || 0);
     }
