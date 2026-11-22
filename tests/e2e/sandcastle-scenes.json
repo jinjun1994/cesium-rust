@@ -3579,47 +3579,21 @@
     "tileset": {
       "ionAssetId": 96188,
       "style": {
-        "defines": {
-          "material": "${feature['building:material']}"
-        },
         "color": {
           "conditions": [
-            [
-              "${material} === null",
-              "color('white')"
-            ],
-            [
-              "${material} === 'glass'",
-              "color('skyblue', 0.5)"
-            ],
-            [
-              "${material} === 'concrete'",
-              "color('grey')"
-            ],
-            [
-              "${material} === 'brick'",
-              "color('indianred')"
-            ],
-            [
-              "${material} === 'stone'",
-              "color('lightslategrey')"
-            ],
-            [
-              "${material} === 'metal'",
-              "color('lightgrey')"
-            ],
-            [
-              "${material} === 'steel'",
-              "color('lightsteelblue')"
-            ],
-            [
-              "true",
-              "color('white')"
-            ]
+            ["${feature['building:material']} === null", "color('white')"],
+            ["${feature['building:material']} === 'glass'", "color('skyblue', 0.5)"],
+            ["${feature['building:material']} === 'concrete'", "color('grey')"],
+            ["${feature['building:material']} === 'brick'", "color('indianred')"],
+            ["${feature['building:material']} === 'stone'", "color('lightslategrey')"],
+            ["${feature['building:material']} === 'metal'", "color('lightgrey')"],
+            ["${feature['building:material']} === 'steel'", "color('lightsteelblue')"],
+            ["true", "color('white')"]
           ]
         }
       }
     },
+    "uiHtml": "<div style=\"background:rgba(38,38,38,0.9);padding:10px 12px;border-radius:4px;\"><select style=\"background:#303336;color:#edffff;border:1px solid #555;border-radius:4px;padding:6px 10px;font-size:13px;min-width:220px;\"><option>Color By Building Material</option></select></div>",
     "camera": {
       "setView": {
         "destinationDegrees": [
@@ -6662,13 +6636,13 @@
           300.0
         ],
         "offset": {
-          "heading": 0.0,
-          "pitch": -0.95,
-          "range": 38.0
+          "heading": 1.57,
+          "pitch": -1.1,
+          "range": 42.0
         }
       }
     },
-    "uiHtml": "<div style=\"width:300px;font-size:11px;line-height:1.5\"><div>Distance <input type=\"range\" min=\"-100\" max=\"100\" value=\"-20\" style=\"width:70px\"> <input type=\"text\" value=\"-20\" style=\"width:28px\"> Plane Count <input type=\"range\" min=\"1\" max=\"128\" value=\"32\" style=\"width:70px\"> <input type=\"text\" value=\"32\" style=\"width:28px\"></div><div><select><option>model</option></select></div><div><label style=\"display:inline-flex;align-items:center;gap:6px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\"> union</label></div><div><label style=\"display:inline-flex;align-items:center;gap:6px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked> enabled</label></div></div>"
+    "uiHtml": "<div style=\"width:300px;font-size:11px;line-height:1.5\"><div>Distance <input type=\"range\" min=\"-100\" max=\"100\" value=\"-20\" style=\"width:70px\"> <input type=\"text\" value=\"-20\" style=\"width:28px\"> Plane Count <input type=\"range\" min=\"1\" max=\"128\" value=\"32\" style=\"width:70px\"> <input type=\"text\" value=\"32\" style=\"width:28px\"></div><div><select><option>model</option></select></div><div><label style=\"display:inline-flex;align-items:center;gap:6px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\"> union</label></div><div><label style=\"display:inline-flex;align-items:center;gap:6px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked> enabled</label></div></div><div style=\"position:fixed;top:48px;right:12px;width:290px;background:rgba(38,38,38,0.88);color:#edffff;padding:10px 14px;border-radius:4px;font-family:sans-serif;font-size:13px;line-height:2;\"><div style=\"text-align:center;border-bottom:1px solid #666;padding-bottom:6px;margin-bottom:6px;\">3D Tiles Inspector</div><div><b>+ Tileset</b></div><div><b>+ Display</b></div><div><b>+ Update</b></div><div><b>+ Logging</b></div><div><b>+ Tile Debug Labels</b></div><div><b>+ Style</b></div><div><b>+ Optimization</b></div></div>"
   },
   "mars": {
     "globe": {
