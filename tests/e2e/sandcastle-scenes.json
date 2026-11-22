@@ -6374,10 +6374,7 @@
   "imagery-layers-split": {
     "camera": "default",
     "imagery": {
-      "template": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
-      "geographic": false,
-      "maxLevel": 4,
-      "credit": "ArcGIS"
+      "ionAssetId": 3812
     },
     "uiHtml": "<div style=\"position:fixed;left:50%;top:0;height:100%;width:5px;background:#d3d3d3;pointer-events:none;z-index:9999\"></div><div style=\"position:fixed;left:0;top:50%;transform:translateY(-50%);background:rgba(42,42,42,0.8);color:#fff;padding:8px;border-radius:4px;font-size:large;font-weight:bold;text-align:center;font-family:sans-serif\">Earth at Night</div><div style=\"position:fixed;right:0;top:50%;transform:translateY(-50%);background:rgba(42,42,42,0.8);color:#fff;padding:8px;border-radius:4px;font-size:large;font-weight:bold;text-align:center;font-family:sans-serif\">Arc GIS World<br />Street Map</div>"
   },
@@ -8385,7 +8382,8 @@
           "range": 55.0
         }
       }
-    }
+    },
+    "uiHtml": "<div style=\"background:rgba(38,38,38,0.9);padding:8px 10px;border-radius:4px;display:flex;gap:8px;\"><select style=\"background:#303336;color:#edffff;border:1px solid #555;border-radius:4px;padding:6px 10px;font-size:12px;\"><option>Surfaces Only (Model 2)</option></select><select style=\"background:#303336;color:#edffff;border:1px solid #555;border-radius:4px;padding:6px 10px;font-size:12px;\"><option>Surfaces Only (Model 1)</option></select></div>"
   },
   "styled-gltf-lines-dev": {
     "entities": [
