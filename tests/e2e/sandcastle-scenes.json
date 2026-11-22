@@ -3581,14 +3581,38 @@
       "style": {
         "color": {
           "conditions": [
-            ["${feature['building:material']} === null", "color('white')"],
-            ["${feature['building:material']} === 'glass'", "color('skyblue', 0.5)"],
-            ["${feature['building:material']} === 'concrete'", "color('grey')"],
-            ["${feature['building:material']} === 'brick'", "color('indianred')"],
-            ["${feature['building:material']} === 'stone'", "color('lightslategrey')"],
-            ["${feature['building:material']} === 'metal'", "color('lightgrey')"],
-            ["${feature['building:material']} === 'steel'", "color('lightsteelblue')"],
-            ["true", "color('white')"]
+            [
+              "${feature['building:material']} === null",
+              "color('white')"
+            ],
+            [
+              "${feature['building:material']} === 'glass'",
+              "color('skyblue', 0.5)"
+            ],
+            [
+              "${feature['building:material']} === 'concrete'",
+              "color('grey')"
+            ],
+            [
+              "${feature['building:material']} === 'brick'",
+              "color('indianred')"
+            ],
+            [
+              "${feature['building:material']} === 'stone'",
+              "color('lightslategrey')"
+            ],
+            [
+              "${feature['building:material']} === 'metal'",
+              "color('lightgrey')"
+            ],
+            [
+              "${feature['building:material']} === 'steel'",
+              "color('lightsteelblue')"
+            ],
+            [
+              "true",
+              "color('white')"
+            ]
           ]
         }
       }
@@ -5712,7 +5736,8 @@
         "pitch": -0.09725152007768094,
         "roll": 0.0
       }
-    }
+    },
+    "uiHtml": "<div style=\"background:rgba(38,38,38,0.9);color:#edffff;padding:10px 12px;border-radius:4px;font-family:sans-serif;font-size:12px;display:flex;flex-direction:column;gap:8px;width:230px;\"><label style=\"display:flex;align-items:center;gap:10px;\"><span style=\"width:95px;\">Depth Of Field</span><input type=\"checkbox\" checked style=\"accent-color:#1eb87e;\"></label><label style=\"display:flex;align-items:center;gap:10px;\"><span style=\"width:95px;\">Focal Distance</span><input type=\"range\" min=\"0\" max=\"500\" value=\"87\" style=\"flex:1;accent-color:#1eb87e;\"></label><label style=\"display:flex;align-items:center;gap:10px;\"><span style=\"width:95px;\">Delta</span><input type=\"range\" min=\"0\" max=\"2\" step=\"0.1\" value=\"1\" style=\"flex:1;accent-color:#1eb87e;\"></label><label style=\"display:flex;align-items:center;gap:10px;\"><span style=\"width:95px;\">Sigma</span><input type=\"range\" min=\"0\" max=\"5\" step=\"0.1\" value=\"3.78\" style=\"flex:1;accent-color:#1eb87e;\"></label><label style=\"display:flex;align-items:center;gap:10px;\"><span style=\"width:95px;\">Step Size</span><input type=\"range\" min=\"0\" max=\"10\" value=\"4\" style=\"flex:1;accent-color:#1eb87e;\"></label></div>"
   },
   "drape-imagery-on-3d-tiles": {
     "uiHtml": "<label style=\"display:inline-flex;align-items:center;gap:8px;font-size:12px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked> Show labels</label>",
@@ -8095,7 +8120,8 @@
           1.0
         ]
       }
-    ]
+    ],
+    "uiHtml": "<div style=\"background:rgba(38,38,38,0.9);color:#edffff;padding:10px 12px;border-radius:4px;font-family:sans-serif;font-size:12px;display:flex;flex-direction:column;gap:8px;width:280px;\"><div style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:90px;\">Exaggeration</span><input type=\"range\" min=\"0\" max=\"10\" value=\"2\" style=\"flex:1;accent-color:#1eb87e;\"><input type=\"text\" value=\"2\" style=\"width:44px;background:#26282b;color:#edffff;border:1px solid #555;border-radius:4px;padding:3px 6px;\"></div><div style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:90px;\">Relative Height</span><input type=\"range\" min=\"0\" max=\"5000\" value=\"2400\" style=\"flex:1;accent-color:#1eb87e;\"><input type=\"text\" value=\"2400\" style=\"width:44px;background:#26282b;color:#edffff;border:1px solid #555;border-radius:4px;padding:3px 6px;\"></div><label style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:30px;height:16px;background:#1eb87e;border-radius:999px;display:inline-flex;align-items:center;justify-content:flex-end;padding:2px;box-sizing:border-box;\"><span style=\"width:12px;height:12px;background:#fff;border-radius:50%;\"></span></span>Visualize Relative Height</label><div><button style=\"background:#303336;color:#edffff;border:1px solid #555;border-radius:4px;padding:6px 12px;\">Remove Exaggeration</button></div></div>"
   },
   "terrain-performance-dev": {
     "entities": [],
