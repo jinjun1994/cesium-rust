@@ -894,7 +894,17 @@
           "type": "label",
           "text": "Clamped to ground",
           "fontSize": 18.0,
-          "showBackground": true
+          "showBackground": true,
+          "pixelOffset": [
+            95.0,
+            0.0
+          ],
+          "backgroundColor": [
+            0.184,
+            0.31,
+            0.31,
+            0.8
+          ]
         },
         "color": [
           0.973,
@@ -915,8 +925,8 @@
         ],
         "offset": {
           "heading": 0.0,
-          "pitch": -1.1,
-          "range": 250.0
+          "pitch": -0.65,
+          "range": 22.0
         }
       }
     },
@@ -2981,6 +2991,7 @@
   },
   "lighting": {
     "terrain": true,
+    "uiHtml": "<select><option>Fixed lighting</option></select>",
     "entities": [
       {
         "id": "lighting-model",
@@ -3386,7 +3397,18 @@
     "uiHtml": "<div class=\"sandcastle-toolbar\" style=\"position:absolute;top:8px;left:8px;background:rgba(38,38,38,0.9);color:#edffff;padding:10px 12px;border-radius:4px;font-family:sans-serif;font-size:13px;display:flex;flex-direction:column;gap:8px;min-width:260px;\"><div style=\"display:flex;gap:8px;\"><select style=\"flex:1;background:#303336;color:#edffff;border:1px solid #555;border-radius:4px;padding:6px 10px;\"><option>No style</option></select><select style=\"background:#303336;color:#edffff;border:1px solid #555;border-radius:4px;padding:6px 10px;\"><option>Overview</option></select></div><label style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:30px;height:16px;background:#1eb87e;border-radius:999px;display:inline-flex;align-items:center;justify-content:flex-end;padding:2px;box-sizing:border-box;\"><span style=\"width:12px;height:12px;background:#fff;border-radius:50%;\"></span></span>Enable terrain picking</label></div>"
   },
   "3d-tiles-1.1-photogrammetry": {
-    "terrain": true
+    "terrain": true,
+    "tileset": {
+      "ionAssetId": 40866
+    },
+    "camera": {
+      "lookOffset": {
+        "heading": 0.25,
+        "pitch": -0.45,
+        "range": 280.0
+      }
+    },
+    "uiHtml": "<div style=\"position:fixed;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:#d3d3d3;pointer-events:none\"></div><div style=\"width:335px;font-size:12px;line-height:1.6\"><div><select><option>AGI HQ</option></select> <button>Compute time to load</button></div><div style=\"margin-top:4px\">Maximum Screen Space Error <input type=\"range\" value=\"50\" style=\"width:85px\"> <input type=\"text\" value=\"16\" style=\"width:26px\"></div></div><div style=\"position:fixed;left:0;top:145px;background:rgba(38,38,38,0.85);color:#fff;padding:8px 12px;border-radius:4px;font-size:13px;line-height:1.5\"><b>3D Tiles 1.0 (JPEG textures)</b><br>Tiles Loaded: 33 / 374<br>GPU Memory: 72.4 MB<br><span style=\"color:#ff0\">Press 'Compute time to load' to measure load time</span><br>Tile Load Time (s): ---</div><div style=\"position:fixed;right:0;top:145px;background:rgba(38,38,38,0.85);color:#fff;padding:8px 12px;border-radius:4px;font-size:13px;line-height:1.5;text-align:right\"><b>3D Tiles 1.1 (KTX2 textures)</b><br>Tiles Loaded: 21 / 86<br>GPU Memory: 8.87 MB<br><span style=\"color:#ff0\">Press 'Compute time to load' to measure load time</span><br>Tile Load Time (s): ---</div>"
   },
   "3d-tiles-1.1-photogrammetry-classification": {
     "terrain": true,
@@ -3523,14 +3545,14 @@
     "camera": {
       "lookAt": {
         "targetDegrees": [
-          144.938,
-          -37.818,
+          144.956,
+          -37.821,
           0.0
         ],
         "offset": {
           "heading": 0.0,
-          "pitch": -0.5,
-          "range": 4200.0
+          "pitch": -0.52,
+          "range": 2500.0
         }
       }
     }
@@ -3845,41 +3867,7 @@
   "3d-tiles-point-cloud-classification": {
     "terrain": true,
     "tileset": {
-      "ionAssetId": 16421,
-      "style": {
-        "color": {
-          "conditions": [
-            [
-              "${id} === 'roof1'",
-              "color('#004FFF', 0.5)"
-            ],
-            [
-              "${id} === 'towerBottom1'",
-              "color('#33BB66', 0.5)"
-            ],
-            [
-              "${id} === 'towerTop1'",
-              "color('#0099AA', 0.5)"
-            ],
-            [
-              "${id} === 'roof2'",
-              "color('#004FFF', 0.5)"
-            ],
-            [
-              "${id} === 'tower3'",
-              "color('#FF8833', 0.5)"
-            ],
-            [
-              "${id} === 'tower4'",
-              "color('#FFAA22', 0.5)"
-            ],
-            [
-              "true",
-              "color('#FFFF00', 0.5)"
-            ]
-          ]
-        }
-      }
+      "ionAssetId": 16421
     },
     "camera": {
       "setView": {
@@ -4186,6 +4174,12 @@
     }
   },
   "aec-clipping": {
+    "globe": {
+      "show": false
+    },
+    "clock": {
+      "currentTime": 82839
+    },
     "tileset": {
       "ionAssetId": 2533124
     },
@@ -6274,20 +6268,21 @@
     }
   },
   "hybrid-snapping-dev": {
+    "terrain": true,
     "tileset": {
       "ionAssetId": 5161569
     },
     "camera": {
       "lookAt": {
         "targetDegrees": [
-          -95.08935,
-          29.73535,
+          -80.1765,
+          25.7785,
           5.0
         ],
         "offset": {
           "heading": 0.0,
-          "pitch": -0.5,
-          "range": 170.0
+          "pitch": -0.58,
+          "range": 520.0
         }
       }
     },
@@ -6426,20 +6421,21 @@
     }
   },
   "ion-snapping-dev": {
+    "terrain": true,
     "tileset": {
       "ionAssetId": 5161569
     },
     "camera": {
       "lookAt": {
         "targetDegrees": [
-          -95.08935,
-          29.73535,
+          -80.1765,
+          25.7785,
           5.0
         ],
         "offset": {
           "heading": 0.0,
-          "pitch": -0.5,
-          "range": 170.0
+          "pitch": -0.58,
+          "range": 520.0
         }
       }
     },
@@ -7687,11 +7683,13 @@
   },
   "projection": {
     "orthographic": 2.22,
-    "clock": {
-      "currentTime": 21600
-    },
     "globe": {
-      "exposure": 1.55,
+      "exposure": 1.35,
+      "lightDirection": [
+        -0.45,
+        0.85,
+        -0.45
+      ],
       "skyAtmosphereShow": false,
       "translucencyEnabled": true,
       "frontFaceAlpha": 0.0
@@ -8950,6 +8948,14 @@
     }
   },
   "video": {
+    "globe": {
+      "show": false,
+      "skyAtmosphereShow": false,
+      "exposure": 1.4
+    },
+    "clock": {
+      "currentTime": 64800
+    },
     "entities": [
       {
         "id": "video-sphere",
@@ -8987,11 +8993,11 @@
       "setView": {
         "destinationDegrees": [
           -79.0,
-          38.9824,
+          38.972,
           1000.0
         ],
         "heading": 0.0,
-        "pitch": 0.04,
+        "pitch": 0.0,
         "roll": 0.0
       }
     },

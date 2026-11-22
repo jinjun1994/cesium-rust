@@ -46,7 +46,7 @@ pub mod widgets;
 pub fn limits() -> DecodeLimits {
     DecodeLimits {
         max_decoded_bytes: 512 * 1024 * 1024,
-        max_nodes: 200_000,
+        max_nodes: 1_000_000,
         ..Default::default()
     }
 }
