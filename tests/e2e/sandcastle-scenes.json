@@ -7334,9 +7334,9 @@
         ],
         "emitter": "box",
         "emitterDimensions": [
-          500.0,
-          500.0,
-          300.0
+          350.0,
+          350.0,
+          200.0
         ],
         "startColor": [
           1.0,
@@ -7351,10 +7351,10 @@
           0.0
         ],
         "particleSize": [
-          6.0,
-          6.0
+          14.0,
+          14.0
         ],
-        "emissionRate": 800.0,
+        "emissionRate": 1800.0,
         "minimumSpeed": 10.0,
         "maximumSpeed": 30.0,
         "minimumParticleLife": 3.0,
@@ -7691,6 +7691,7 @@
       "currentTime": 21600
     },
     "globe": {
+      "exposure": 1.55,
       "skyAtmosphereShow": false,
       "translucencyEnabled": true,
       "frontFaceAlpha": 0.0
