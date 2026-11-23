@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T05:26:32.608Z
+- 生成时间: 2026-11-23T05:34:31.296Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
-- 原版视觉误差 <= 10%: 217 / 309
-- 平均像素差异率 (threshold=0.25): 10.56%
-- 平均 RMSE: 0.1360
+- 原版视觉误差 <= 10%: 218 / 309
+- 平均像素差异率 (threshold=0.25): 10.52%
+- 平均 RMSE: 0.1357
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -150,7 +150,7 @@
 | atmosphere | variants | passed | 108037 | yes | 9.96% | 0.1710 | [diff](../target/e2e-results/sandcastle-diff/atmosphere.png) |
 | fog-post-process | variants | passed | 417577 | yes | 6.92% | 0.1304 | [diff](../target/e2e-results/sandcastle-diff/fog-post-process.png) |
 | globe-materials | variants | passed | 518400 | yes | 5.21% | 0.1021 | [diff](../target/e2e-results/sandcastle-diff/globe-materials.png) |
-| lighting | variants | passed | 518311 | yes | 23.83% | 0.1817 | [diff](../target/e2e-results/sandcastle-diff/lighting.png) |
+| lighting | variants | passed | 518370 | yes | 24.33% | 0.1829 | [diff](../target/e2e-results/sandcastle-diff/lighting.png) |
 | fog | variants | passed | 517704 | yes | 32.46% | 0.2743 | [diff](../target/e2e-results/sandcastle-diff/fog.png) |
 | cloud-parameters | variants | passed | 518390 | yes | 42.04% | 0.2469 | [diff](../target/e2e-results/sandcastle-diff/cloud-parameters.png) |
 | clouds | variants | passed | 518400 | yes | 17.04% | 0.1678 | [diff](../target/e2e-results/sandcastle-diff/clouds.png) |
@@ -207,7 +207,7 @@
 | aec-clipping | variants | passed | 506544 | yes | 41.41% | 0.2484 | [diff](../target/e2e-results/sandcastle-diff/aec-clipping.png) |
 | aec-elements-api-query | variants | passed | 518400 | yes | 26.40% | 0.1857 | [diff](../target/e2e-results/sandcastle-diff/aec-elements-api-query.png) |
 | aec-isolate-by-category | variants | passed | 505593 | yes | 6.43% | 0.1137 | [diff](../target/e2e-results/sandcastle-diff/aec-isolate-by-category.png) |
-| aec-metadata-styling | variants | passed | 460114 | yes | 15.91% | 0.1849 | [diff](../target/e2e-results/sandcastle-diff/aec-metadata-styling.png) |
+| aec-metadata-styling | variants | passed | 516576 | yes | 3.26% | 0.1096 | [diff](../target/e2e-results/sandcastle-diff/aec-metadata-styling.png) |
 | aec-snapping | variants | passed | 518400 | yes | 38.58% | 0.2715 | [diff](../target/e2e-results/sandcastle-diff/aec-snapping.png) |
 | aec-tileset-metadata-filtering | variants | passed | 518400 | yes | 19.72% | 0.1922 | [diff](../target/e2e-results/sandcastle-diff/aec-tileset-metadata-filtering.png) |
 | aerometrex-san-francisco | variants | passed | 518098 | yes | 29.14% | 0.2031 | [diff](../target/e2e-results/sandcastle-diff/aerometrex-san-francisco.png) |

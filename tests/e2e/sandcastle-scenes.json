@@ -4386,6 +4386,7 @@
     "globe": {
       "show": false,
       "skyAtmosphereShow": true,
+      "exposure": 1.38,
       "lightDirection": [
         0.0573,
         -0.9367,
