@@ -1,12 +1,12 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T08:22:56.288Z
+- 生成时间: 2026-11-23T08:27:45.550Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
 - 原版视觉误差 <= 10%: 219 / 309
-- 平均像素差异率 (threshold=0.25): 10.39%
+- 平均像素差异率 (threshold=0.25): 10.37%
 - 平均 RMSE: 0.1349
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
@@ -172,7 +172,7 @@
 | imagery-layers-manipulation | variants | passed | 108093 | yes | 20.21% | 0.1698 | [diff](../target/e2e-results/sandcastle-diff/imagery-layers-manipulation.png) |
 | 3d-tiles-1.1-cdb-yemen | variants | passed | 504339 | yes | 9.16% | 0.1322 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-1.1-cdb-yemen.png) |
 | 3d-tiles-1.1-photogrammetry | variants | passed | 514594 | yes | 17.79% | 0.1830 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-1.1-photogrammetry.png) |
-| 3d-tiles-1.1-photogrammetry-classification | variants | passed | 517544 | yes | 23.79% | 0.2446 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-1.1-photogrammetry-classification.png) |
+| 3d-tiles-1.1-photogrammetry-classification | variants | passed | 505198 | yes | 22.65% | 0.2409 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-1.1-photogrammetry-classification.png) |
 | 3d-tiles-1.1-s2-globe | variants | passed | 77960 | yes | 1.23% | 0.0679 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-1.1-s2-globe.png) |
 | 3d-tiles-3d-native-vector | variants | passed | 518400 | yes | 17.45% | 0.1630 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-3d-native-vector.png) |
 | 3d-tiles-adjust-height | variants | passed | 518388 | yes | 7.08% | 0.1048 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-adjust-height.png) |
@@ -210,7 +210,7 @@
 | aec-metadata-styling | variants | passed | 516576 | yes | 3.26% | 0.1096 | [diff](../target/e2e-results/sandcastle-diff/aec-metadata-styling.png) |
 | aec-snapping | variants | passed | 518400 | yes | 38.58% | 0.2715 | [diff](../target/e2e-results/sandcastle-diff/aec-snapping.png) |
 | aec-tileset-metadata-filtering | variants | passed | 518400 | yes | 19.72% | 0.1922 | [diff](../target/e2e-results/sandcastle-diff/aec-tileset-metadata-filtering.png) |
-| aerometrex-san-francisco | variants | passed | 518098 | yes | 29.14% | 0.2031 | [diff](../target/e2e-results/sandcastle-diff/aerometrex-san-francisco.png) |
+| aerometrex-san-francisco | variants | passed | 518400 | yes | 22.86% | 0.1933 | [diff](../target/e2e-results/sandcastle-diff/aerometrex-san-francisco.png) |
 | arcgis-tiled-elevation-terrain | variants | passed | 108093 | yes | 1.23% | 0.0781 | [diff](../target/e2e-results/sandcastle-diff/arcgis-tiled-elevation-terrain.png) |
 | arcticdem | variants | passed | 518400 | yes | 21.91% | 0.1951 | [diff](../target/e2e-results/sandcastle-diff/arcticdem.png) |
 | cesium-inspector | variants | passed | 108037 | yes | 2.69% | 0.1152 | [diff](../target/e2e-results/sandcastle-diff/cesium-inspector.png) |
