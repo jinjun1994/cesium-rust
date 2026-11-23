@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T02:05:39.040Z
+- 生成时间: 2026-11-23T02:14:39.577Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 80 / 309
 - 原版视觉误差 <= 10%: 208 / 309
-- 平均像素差异率 (threshold=0.25): 11.26%
-- 平均 RMSE: 0.1383
+- 平均像素差异率 (threshold=0.25): 11.18%
+- 平均 RMSE: 0.1381
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -208,8 +208,8 @@
 | aec-elements-api-query | variants | passed | 518400 | yes | 26.40% | 0.1857 | [diff](../target/e2e-results/sandcastle-diff/aec-elements-api-query.png) |
 | aec-isolate-by-category | variants | passed | 505593 | yes | 6.43% | 0.1137 | [diff](../target/e2e-results/sandcastle-diff/aec-isolate-by-category.png) |
 | aec-metadata-styling | variants | passed | 460114 | yes | 15.91% | 0.1849 | [diff](../target/e2e-results/sandcastle-diff/aec-metadata-styling.png) |
-| aec-snapping | variants | passed | 518400 | yes | 40.66% | 0.2889 | [diff](../target/e2e-results/sandcastle-diff/aec-snapping.png) |
-| aec-tileset-metadata-filtering | variants | passed | 518400 | yes | 31.34% | 0.2083 | [diff](../target/e2e-results/sandcastle-diff/aec-tileset-metadata-filtering.png) |
+| aec-snapping | variants | passed | 518400 | yes | 38.58% | 0.2715 | [diff](../target/e2e-results/sandcastle-diff/aec-snapping.png) |
+| aec-tileset-metadata-filtering | variants | passed | 518400 | yes | 19.72% | 0.1922 | [diff](../target/e2e-results/sandcastle-diff/aec-tileset-metadata-filtering.png) |
 | aerometrex-san-francisco | variants | passed | 518098 | yes | 29.14% | 0.2031 | [diff](../target/e2e-results/sandcastle-diff/aerometrex-san-francisco.png) |
 | arcgis-tiled-elevation-terrain | variants | passed | 108093 | yes | 1.23% | 0.0781 | [diff](../target/e2e-results/sandcastle-diff/arcgis-tiled-elevation-terrain.png) |
 | arcticdem | variants | passed | 518400 | yes | 21.91% | 0.1951 | [diff](../target/e2e-results/sandcastle-diff/arcticdem.png) |
@@ -252,7 +252,7 @@
 | ground-primitive-dev | variants | passed | 518396 | yes | 16.32% | 0.1828 | [diff](../target/e2e-results/sandcastle-diff/ground-primitive-dev.png) |
 | ground-primitive-materials-dev | variants | passed | 108037 | yes | 9.49% | 0.1712 | [diff](../target/e2e-results/sandcastle-diff/ground-primitive-materials-dev.png) |
 | high-dynamic-range | variants | passed | 517303 | yes | 32.07% | 0.2031 | [diff](../target/e2e-results/sandcastle-diff/high-dynamic-range.png) |
-| hybrid-snapping-dev | variants | passed | 518400 | yes | 47.81% | 0.3008 | [diff](../target/e2e-results/sandcastle-diff/hybrid-snapping-dev.png) |
+| hybrid-snapping-dev | variants | passed | 518400 | yes | 46.50% | 0.2938 | [diff](../target/e2e-results/sandcastle-diff/hybrid-snapping-dev.png) |
 | i3s-3d-object-layer | variants | passed | 518361 | yes | 2.74% | 0.0889 | [diff](../target/e2e-results/sandcastle-diff/i3s-3d-object-layer.png) |
 | i3s-building-scene-layer | variants | passed | 518392 | yes | 49.84% | 0.3049 | [diff](../target/e2e-results/sandcastle-diff/i3s-building-scene-layer.png) |
 | i3s-feature-picking | variants | passed | 518400 | yes | 20.16% | 0.1736 | [diff](../target/e2e-results/sandcastle-diff/i3s-feature-picking.png) |
@@ -262,7 +262,7 @@
 | imagery-layers-split | variants | passed | 108184 | yes | 10.30% | 0.0975 | [diff](../target/e2e-results/sandcastle-diff/imagery-layers-split.png) |
 | imagery-layers-texture-filters | variants | passed | 518400 | yes | 7.62% | 0.1218 | [diff](../target/e2e-results/sandcastle-diff/imagery-layers-texture-filters.png) |
 | imodel-mesh-export-service | variants | passed | 518263 | yes | 35.27% | 0.2444 | [diff](../target/e2e-results/sandcastle-diff/imodel-mesh-export-service.png) |
-| ion-snapping-dev | variants | passed | 518400 | yes | 47.23% | 0.3113 | [diff](../target/e2e-results/sandcastle-diff/ion-snapping-dev.png) |
+| ion-snapping-dev | variants | passed | 514881 | yes | 38.38% | 0.2714 | [diff](../target/e2e-results/sandcastle-diff/ion-snapping-dev.png) |
 | itwin-feature-service | variants | passed | 518400 | yes | 0.76% | 0.0322 | [diff](../target/e2e-results/sandcastle-diff/itwin-feature-service.png) |
 | itwin-gaussian-splats | variants | passed | 518400 | yes | 1.62% | 0.1630 | [diff](../target/e2e-results/sandcastle-diff/itwin-gaussian-splats.png) |
 | japan-buildings | variants | passed | 518400 | yes | 24.43% | 0.1864 | [diff](../target/e2e-results/sandcastle-diff/japan-buildings.png) |

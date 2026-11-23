@@ -6279,17 +6279,10 @@
       "ionAssetId": 5161569
     },
     "camera": {
-      "lookAt": {
-        "targetDegrees": [
-          -80.1765,
-          25.7785,
-          5.0
-        ],
-        "offset": {
-          "heading": 0.0,
-          "pitch": -0.58,
-          "range": 520.0
-        }
+      "lookOffset": {
+        "heading": 0.0,
+        "pitch": -0.45,
+        "range": 650.0
       }
     },
     "uiHtml": "<div style=\"display:flex;gap:6px;align-items:center;\"><select style=\"background:#303336;color:#edffff;border:1px solid #555;border-radius:4px;padding:6px 10px;font-size:12px;\"><option>Surfaces + Edges</option></select><button style=\"background:#303336;color:#edffff;border:1px solid #555;border-radius:4px;padding:6px 10px;font-size:12px;\">Reset average</button></div><div style=\"position:fixed;top:8px;right:8px;background:rgba(20,20,20,0.85);color:#edffff;padding:10px 12px;border-radius:6px;font-family:sans-serif;font-size:12px;line-height:1.8;\"><b>Legend</b><br>Hover snap (edge, client)<br>Hover snap (surface, client)<br>Hover (terrain, not snappable)<br>Committed client snap<br>Server snap (edge)<br>Server snap (surface)</div>"
@@ -6435,17 +6428,10 @@
       "ionAssetId": 5161569
     },
     "camera": {
-      "lookAt": {
-        "targetDegrees": [
-          -80.1765,
-          25.7785,
-          5.0
-        ],
-        "offset": {
-          "heading": 0.0,
-          "pitch": -0.58,
-          "range": 520.0
-        }
+      "lookOffset": {
+        "heading": 0.0,
+        "pitch": -0.45,
+        "range": 650.0
       }
     },
     "uiHtml": "<div><select style=\"min-width:210px\"><option>Snap mode: NEAREST</option></select></div><div style=\"margin-top:6px;font-size:12px;color:#eee\">Snap aperture: 12 px <input type=\"range\" value=\"25\" style=\"width:110px;vertical-align:middle\"></div><div style=\"position:fixed;top:16px;right:16px;background:rgba(24,26,28,0.85);padding:10px 14px;border-radius:6px;font-size:12px;line-height:1.8;color:#eee\"><b>Legend</b><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:#00ff00;border:1.5px solid #fff;margin-right:6px\"></span>Picked position (cursor)</div><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff0000;border:1.5px solid #fff;margin-right:6px\"></span>Snap point (edge/keypoint)</div><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:#ffa500;border:1.5px solid #fff;margin-right:6px\"></span>Snap point (surface)</div><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:#ffc0cb;border:1.5px solid #fff;margin-right:6px\"></span>Hit point (ring)</div></div>"
