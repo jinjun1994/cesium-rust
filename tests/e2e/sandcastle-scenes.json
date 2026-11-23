@@ -4071,7 +4071,9 @@
   },
   "3d-tiles-vertical-exaggeration": {
     "globe": {
-      "show": false
+      "show": false,
+      "verticalExaggeration": 3.0,
+      "verticalExaggerationRelativeHeight": 0.0
     },
     "tileset": {
       "ionAssetId": 2275207
@@ -8099,6 +8101,10 @@
   },
   "terrain-exaggeration": {
     "terrain": true,
+    "globe": {
+      "verticalExaggeration": 2.0,
+      "verticalExaggerationRelativeHeight": 2400.0
+    },
     "camera": {
       "setView": {
         "destinationDegrees": [

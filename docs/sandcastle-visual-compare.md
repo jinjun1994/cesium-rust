@@ -1,12 +1,12 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T03:40:36.147Z
+- 生成时间: 2026-11-23T03:51:32.692Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
-- 原版视觉误差 <= 10%: 214 / 309
-- 平均像素差异率 (threshold=0.25): 10.81%
+- 原版视觉误差 <= 10%: 215 / 309
+- 平均像素差异率 (threshold=0.25): 10.79%
 - 平均 RMSE: 0.1368
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
@@ -202,7 +202,7 @@
 | 3d-tiles-property-lod-river | variants | passed | 517973 | yes | 8.89% | 0.1422 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-property-lod-river.png) |
 | 3d-tiles-split-dev | variants | passed | 518399 | yes | 7.35% | 0.1048 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-split-dev.png) |
 | 3d-tiles-terrain-classification | variants | passed | 518400 | yes | 23.08% | 0.1824 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-terrain-classification.png) |
-| 3d-tiles-vertical-exaggeration | variants | passed | 517539 | yes | 10.72% | 0.1578 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-vertical-exaggeration.png) |
+| 3d-tiles-vertical-exaggeration | variants | passed | 517673 | yes | 5.51% | 0.1347 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-vertical-exaggeration.png) |
 | aec-architectural-design | variants | passed | 513607 | yes | 8.45% | 0.1537 | [diff](../target/e2e-results/sandcastle-diff/aec-architectural-design.png) |
 | aec-clipping | variants | passed | 506544 | yes | 41.41% | 0.2484 | [diff](../target/e2e-results/sandcastle-diff/aec-clipping.png) |
 | aec-elements-api-query | variants | passed | 518400 | yes | 26.40% | 0.1857 | [diff](../target/e2e-results/sandcastle-diff/aec-elements-api-query.png) |
@@ -303,7 +303,7 @@
 | terrain | variants | passed | 507511 | yes | 0.91% | 0.0947 | [diff](../target/e2e-results/sandcastle-diff/terrain.png) |
 | terrain-clipping-planes | variants | passed | 517922 | yes | 17.28% | 0.1856 | [diff](../target/e2e-results/sandcastle-diff/terrain-clipping-planes.png) |
 | terrain-entity-batching-dev | variants | passed | 517434 | yes | 4.48% | 0.0917 | [diff](../target/e2e-results/sandcastle-diff/terrain-entity-batching-dev.png) |
-| terrain-exaggeration | variants | passed | 515467 | yes | 17.09% | 0.1621 | [diff](../target/e2e-results/sandcastle-diff/terrain-exaggeration.png) |
+| terrain-exaggeration | variants | passed | 515870 | yes | 18.51% | 0.1765 | [diff](../target/e2e-results/sandcastle-diff/terrain-exaggeration.png) |
 | terrain-performance-dev | variants | passed | 108093 | yes | 2.06% | 0.1015 | [diff](../target/e2e-results/sandcastle-diff/terrain-performance-dev.png) |
 | terrain-tweaks-dev | variants | passed | 108093 | yes | 1.85% | 0.0965 | [diff](../target/e2e-results/sandcastle-diff/terrain-tweaks-dev.png) |
 | time-dynamic-point-cloud | variants | passed | 518349 | yes | 0.90% | 0.0468 | [diff](../target/e2e-results/sandcastle-diff/time-dynamic-point-cloud.png) |

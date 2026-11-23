@@ -1450,6 +1450,14 @@ pub struct GlobeRenderConfig {
     pub exposure: Option<f32>,
     #[serde(default)]
     pub clipping_planes: Option<ClippingPlanesConfig>,
+    #[serde(default = "default_vertical_exaggeration")]
+    pub vertical_exaggeration: f32,
+    #[serde(default)]
+    pub vertical_exaggeration_relative_height: f32,
+}
+
+fn default_vertical_exaggeration() -> f32 {
+    1.0
 }
 
 impl Default for GlobeRenderConfig {
@@ -1473,6 +1481,8 @@ impl Default for GlobeRenderConfig {
             light_direction: None,
             exposure: None,
             clipping_planes: None,
+            vertical_exaggeration: 1.0,
+            vertical_exaggeration_relative_height: 0.0,
         }
     }
 }
@@ -2703,7 +2713,12 @@ impl Renderer {
                 .unwrap_or([0.0, 0.0, 0.0, -1.0]),
             globe_base_color: self.globe_render.globe_base_color,
             globe_translucency: [tr_en, tr_near, tr_near_a, tr_far],
-            globe_translucency2: [tr_far_a, self.globe_render.front_face_alpha, 0.0, 0.0],
+            globe_translucency2: [
+                tr_far_a,
+                self.globe_render.front_face_alpha,
+                self.globe_render.vertical_exaggeration,
+                self.globe_render.vertical_exaggeration_relative_height,
+            ],
             globe_imagery_adj: self.globe_render.imagery_adjustment,
             globe_imagery_adj2: [
                 self.globe_render.imagery_gamma,

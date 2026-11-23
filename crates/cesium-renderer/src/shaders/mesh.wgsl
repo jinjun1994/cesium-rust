@@ -27,6 +27,20 @@ struct VertexOutput {
 fn vertex_main(v:VertexInput)->VertexOutput {
  var out:VertexOutput;var eye=object.model_view_relative*vec4<f32>(v.position,1.0);
  if object.feature_params.w==2u {eye=object.model_view_relative*vec4<f32>(0.0,0.0,0.0,1.0);}
+ let ve=global.globe_translucency2.z;
+ if abs(ve-1.0)>0.0001 {
+  let cam_ecef=vec3<f32>(global.eye_to_ecef_x.w,global.eye_to_ecef_y.w,global.eye_to_ecef_z.w);
+  let world_ecef=cam_ecef+global.eye_to_ecef_x.xyz*eye.x+global.eye_to_ecef_y.xyz*eye.y+global.eye_to_ecef_z.xyz*eye.z;
+  let inv_scale2=vec3<f32>(1.0,1.0,1.0067395);
+  let p_norm=world_ecef/6378137.0;
+  let k=1.0/sqrt(max(dot(p_norm*p_norm,inv_scale2),0.000001));
+  let n_ecef=normalize(p_norm*inv_scale2);
+  let h=(1.0-k)*dot(world_ecef,n_ecef);
+  let dh=(h-global.globe_translucency2.w)*(ve-1.0);
+  let delta_ecef=n_ecef*dh;
+  let delta_eye=vec3<f32>(dot(global.eye_to_ecef_x.xyz,delta_ecef),dot(global.eye_to_ecef_y.xyz,delta_ecef),dot(global.eye_to_ecef_z.xyz,delta_ecef));
+  eye=vec4<f32>(eye.xyz+delta_eye,eye.w);
+ }
  out.position=global.projection*eye;
  if object.feature_params.w==2u {
   let local=(v.position.xy-object.screen_params.xy)*object.normal_col0.w;
