@@ -5135,6 +5135,9 @@
     "uiHtml": "<div style=\"width:240px;font-size:11px;line-height:1.6\"><div>Number of polygons <input type=\"range\" value=\"10\" style=\"width:60px\"> <input type=\"text\" value=\"2\" style=\"width:28px\"></div><div>Number of points <input type=\"range\" value=\"20\" style=\"width:65px\"> <input type=\"text\" value=\"16\" style=\"width:28px\"></div><div>Spacing <input type=\"range\" value=\"21\" style=\"width:80px\"> <input type=\"text\" value=\"0.21\" style=\"width:36px\"></div><div>Scale <input type=\"range\" value=\"20\" style=\"width:90px\"> <input type=\"text\" value=\"1\" style=\"width:28px\"></div><div>Quality <input type=\"range\" value=\"50\" style=\"width:85px\"> <input type=\"text\" value=\"1\" style=\"width:28px\"></div><div>Show Shapes <input type=\"checkbox\" checked></div><div><button>Update ClippingPolygons</button></div><div><label style=\"display:inline-flex;align-items:center;gap:6px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\"> Debug DistanceTexture</label></div><div><select><option>Terrain</option></select></div></div>"
   },
   "clipping-regions": {
+    "globe": {
+      "show": false
+    },
     "tileset": {
       "ionAssetId": 2275207
     },
@@ -5202,19 +5205,20 @@
         1.0,
         1.0
       ],
-      "edgeWidth": 1.0
+      "edgeWidth": 1.0,
+      "target": "tileset"
     },
     "camera": {
       "lookAt": {
         "targetDegrees": [
-          -105.0085,
-          39.7505,
-          1600.0
+          -105.0086,
+          39.7504,
+          1640.0
         ],
         "offset": {
           "heading": 1.6580627893946132,
           "pitch": -0.3141592653589793,
-          "range": 600.0
+          "range": 480.0
         }
       }
     },

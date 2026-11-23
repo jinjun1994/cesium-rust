@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T09:02:56.092Z
+- 生成时间: 2026-11-23T09:13:55.857Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
 - 原版视觉误差 <= 10%: 219 / 309
-- 平均像素差异率 (threshold=0.25): 10.33%
-- 平均 RMSE: 0.1347
+- 平均像素差异率 (threshold=0.25): 10.32%
+- 平均 RMSE: 0.1346
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -221,7 +221,7 @@
 | classification-types | variants | passed | 517813 | yes | 9.25% | 0.1257 | [diff](../target/e2e-results/sandcastle-diff/classification-types.png) |
 | client-side-snapping-dev | variants | passed | 518397 | yes | 23.41% | 0.2014 | [diff](../target/e2e-results/sandcastle-diff/client-side-snapping-dev.png) |
 | clipping-performance-dev | variants | passed | 518311 | yes | 9.32% | 0.1947 | [diff](../target/e2e-results/sandcastle-diff/clipping-performance-dev.png) |
-| clipping-regions | variants | passed | 518388 | yes | 49.73% | 0.3270 | [diff](../target/e2e-results/sandcastle-diff/clipping-regions.png) |
+| clipping-regions | variants | passed | 503685 | yes | 46.82% | 0.3247 | [diff](../target/e2e-results/sandcastle-diff/clipping-regions.png) |
 | constant-lod-dev | variants | passed | 518392 | yes | 27.04% | 0.1872 | [diff](../target/e2e-results/sandcastle-diff/constant-lod-dev.png) |
 | custom-datasource | variants | passed | 108093 | yes | 5.89% | 0.1359 | [diff](../target/e2e-results/sandcastle-diff/custom-datasource.png) |
 | custom-geocoder | variants | passed | 108093 | yes | 1.23% | 0.0755 | [diff](../target/e2e-results/sandcastle-diff/custom-geocoder.png) |
