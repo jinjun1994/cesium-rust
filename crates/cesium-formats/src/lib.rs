@@ -487,6 +487,8 @@ pub struct Material {
     pub unlit: bool,
     pub topology: PrimitiveTopology,
     pub point_size: f32,
+    pub clearcoat_factor: f32,
+    pub clearcoat_roughness: f32,
     pub textures: [Option<Texture>; 5], // baseColor, metallicRoughness, normal, occlusion, emissive
 }
 impl Default for Material {
@@ -508,6 +510,8 @@ impl Default for Material {
             unlit: false,
             topology: PrimitiveTopology::Triangles,
             point_size: 3.0,
+            clearcoat_factor: 0.0,
+            clearcoat_roughness: 0.0,
             textures: std::array::from_fn(|_| None),
         }
     }
@@ -1229,6 +1233,7 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
             && ext != "KHR_materials_pbrSpecularGlossiness"
             && ext != "KHR_materials_specular"
             && ext != "KHR_materials_transmission"
+            && ext != "KHR_materials_clearcoat"
             && ext != "EXT_meshopt_compression"
             && ext != "KHR_meshopt_compression"
             && ext != "CESIUM_primitive_outline"
@@ -1612,6 +1617,22 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                 {
                     return Err(invalid("UV1/color/tangent attributes"));
                 }
+                let cc_ext = mat.index().and_then(|idx| {
+                    container
+                        .json
+                        .get("materials")?
+                        .get(idx)?
+                        .get("extensions")?
+                        .get("KHR_materials_clearcoat")
+                });
+                let clearcoat_factor = cc_ext
+                    .and_then(|c| c.get("clearcoatFactor"))
+                    .and_then(Value::as_f64)
+                    .unwrap_or(0.0) as f32;
+                let clearcoat_roughness = cc_ext
+                    .and_then(|c| c.get("clearcoatRoughnessFactor"))
+                    .and_then(Value::as_f64)
+                    .unwrap_or(0.0) as f32;
                 let material = Material {
                     alpha_blend: mat.alpha_mode() == gltf::material::AlphaMode::Blend,
                     pattern: None,
@@ -1638,6 +1659,8 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                         || topology != PrimitiveTopology::Triangles,
                     topology,
                     point_size: 3.0,
+                    clearcoat_factor,
+                    clearcoat_roughness,
                     alpha_mask: (mat.alpha_mode() == gltf::material::AlphaMode::Mask)
                         .then(|| mat.alpha_cutoff().unwrap_or(0.5)),
                 };

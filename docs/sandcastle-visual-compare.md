@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T07:41:14.101Z
+- 生成时间: 2026-11-23T07:52:49.529Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
 - 原版视觉误差 <= 10%: 218 / 309
-- 平均像素差异率 (threshold=0.25): 10.52%
-- 平均 RMSE: 0.1357
+- 平均像素差异率 (threshold=0.25): 10.51%
+- 平均 RMSE: 0.1356
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -241,7 +241,7 @@
 | globe-materials-3d-tiles-terrain | variants | passed | 108093 | yes | 5.35% | 0.0899 | [diff](../target/e2e-results/sandcastle-diff/globe-materials-3d-tiles-terrain.png) |
 | globe-materials-water-mask-elevation-map | variants | passed | 108037 | yes | 4.98% | 0.0899 | [diff](../target/e2e-results/sandcastle-diff/globe-materials-water-mask-elevation-map.png) |
 | globe-translucency | variants | passed | 518160 | yes | 4.32% | 0.1153 | [diff](../target/e2e-results/sandcastle-diff/globe-translucency.png) |
-| gltf-pbr-extensions | variants | passed | 518399 | yes | 35.29% | 0.2164 | [diff](../target/e2e-results/sandcastle-diff/gltf-pbr-extensions.png) |
+| gltf-pbr-extensions | variants | passed | 518399 | yes | 31.58% | 0.1890 | [diff](../target/e2e-results/sandcastle-diff/gltf-pbr-extensions.png) |
 | gltf-planar-fill-dev | variants | passed | 475012 | yes | 7.84% | 0.1642 | [diff](../target/e2e-results/sandcastle-diff/gltf-planar-fill-dev.png) |
 | google-2d-tiles | variants | passed | 518400 | yes | 4.16% | 0.1125 | [diff](../target/e2e-results/sandcastle-diff/google-2d-tiles.png) |
 | google-2d-tiles-with-custom-styles | variants | passed | 509971 | yes | 38.33% | 0.2778 | [diff](../target/e2e-results/sandcastle-diff/google-2d-tiles-with-custom-styles.png) |

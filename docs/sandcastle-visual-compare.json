@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-23T07:41:14.101Z",
+  "generatedAt": "2026-11-23T07:52:49.529Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
   "refMatchedWithin2Pct": 81,
   "refMatchedWithin10Pct": 218,
-  "avgDiffPixelRatio": 0.10523316702624959,
-  "avgRmse": 0.1357023550784854,
+  "avgDiffPixelRatio": 0.10511297519876947,
+  "avgRmse": 0.13561364689584088,
   "cases": [
     {
       "id": "box",
@@ -3006,9 +3006,9 @@
       "rustStatus": "passed",
       "hasReference": true,
       "visiblePixels": 518399,
-      "diffPixelRatio": 0.35291280864197533,
-      "mae": 0.14560719761156685,
-      "rmse": 0.216396241570346,
+      "diffPixelRatio": 0.3157735339506173,
+      "mae": 0.12913448872351116,
+      "rmse": 0.18898541313318346,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/gltf-pbr-extensions.png",
       "error": null
     },

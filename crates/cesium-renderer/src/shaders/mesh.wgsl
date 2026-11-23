@@ -425,6 +425,7 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
   }
  } else {
   let sh=shadow_factor(v.eye_position);
+  let ibl=select(global.sun_direction_eye.w,1.0,global.sun_direction_eye.w<=0.0);
   let zenith=normalize(global.sky_zenith_eye.xyz);
   let refl=reflect(-view,n);
   let refl_up=dot(refl,zenith);
@@ -436,9 +437,24 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
   let band=0.04+rough*0.28;
   let env_spec_col=mix(ground_col,sky_col,smoothstep(-band,band,refl_up));
   let f_env=f0+(max(vec3<f32>(1.0-rough),f0)-f0)*pow(1.0-nv,5.0);
-  let env_spec=env_spec_col*f_env*(1.0-rough*0.65)*0.85*ao;
-  let hemi_amb=mix(vec3<f32>(0.075,0.08,0.085),vec3<f32>(0.12,0.15,0.19),n_up*0.5+0.5);
-  color=(diffuse+specular)*nl*1.1*sh+base.rgb*(1.0-metal*0.85)*hemi_amb*ao+env_spec+emissive;
+  let env_spec=env_spec_col*f_env*(1.0-rough*0.65)*0.85*ao*ibl;
+  let hemi_amb=mix(vec3<f32>(0.075,0.08,0.085),vec3<f32>(0.12,0.15,0.19),n_up*0.5+0.5)*ibl;
+  let sun_scale=1.1*mix(1.0,ibl,0.65);
+  color=(diffuse+specular)*nl*sun_scale*sh+base.rgb*(1.0-metal*0.85)*hemi_amb*ao+env_spec+emissive;
+  if material.extras.w==0u && material.secondary.x>0.001 {
+   let cc_factor=material.secondary.x;
+   let cc_rough=clamp(material.secondary.y,0.045,1.0);
+   let cc_fresnel=0.04+0.96*pow(1.0-vh,5.0);
+   let cc_a2=cc_rough*cc_rough*cc_rough*cc_rough;
+   let cc_denom=nh*nh*(cc_a2-1.0)+1.0;
+   let cc_d=cc_a2/max(3.14159265*cc_denom*cc_denom,0.00001);
+   let cc_k=(cc_rough+1.0)*(cc_rough+1.0)/8.0;
+   let cc_v=(nl/(nl*(1.0-cc_k)+cc_k))*(nv/(nv*(1.0-cc_k)+cc_k));
+   let cc_spec=cc_d*cc_v*cc_fresnel/max(4.0*nl*nv,0.0001);
+   let cc_env_f=0.04+(max(1.0-cc_rough,0.04)-0.04)*pow(1.0-nv,5.0);
+   let cc_env=mix(ground_col,sky_col,smoothstep(-(0.04+cc_rough*0.28),0.04+cc_rough*0.28,refl_up))*cc_env_f*(1.0-cc_rough*0.65)*ibl;
+   color=color*(1.0-cc_factor*cc_env_f)+(cc_spec*nl*sun_scale*sh+cc_env)*cc_factor;
+  }
  }
  if object.feature_params.y==v.feature_id {color=mix(color,vec3<f32>(1.0,0.7,0.05),0.7);}
  if clip_res.edge_tint {color=global.clipping_edge_style.rgb;}

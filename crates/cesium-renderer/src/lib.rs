@@ -1462,6 +1462,8 @@ pub struct GlobeRenderConfig {
     pub vertical_exaggeration: f32,
     #[serde(default)]
     pub vertical_exaggeration_relative_height: f32,
+    #[serde(default = "default_vertical_exaggeration")]
+    pub ibl_intensity: f32,
 }
 
 fn default_vertical_exaggeration() -> f32 {
@@ -1491,6 +1493,7 @@ impl Default for GlobeRenderConfig {
             clipping_planes: None,
             vertical_exaggeration: 1.0,
             vertical_exaggeration_relative_height: 0.0,
+            ibl_intensity: 1.0,
         }
     }
 }
@@ -2404,7 +2407,10 @@ impl Renderer {
                 u32::from(p.material.unlit),
                 p.material.pattern.as_ref().map_or(0, |p| p.kind),
             ],
-            secondary: p.material.pattern.as_ref().map_or([1.; 4], |p| p.secondary),
+            secondary: p.material.pattern.as_ref().map_or(
+                [p.material.clearcoat_factor, p.material.clearcoat_roughness, 0.0, 0.0],
+                |p| p.secondary,
+            ),
             pattern: p.material.pattern.as_ref().map_or([0.; 4], |p| {
                 [p.repeat[0], p.repeat[1], p.offset, p.axis as f32]
             }),
@@ -2700,7 +2706,7 @@ impl Renderer {
                 .projection()
                 .map_err(|e| RenderError(e.to_string()))?
                 .to_cols_array_2d(),
-            sun_direction_eye: sun,
+            sun_direction_eye: [sun[0], sun[1], sun[2], self.globe_render.ibl_intensity],
             viewport_exposure: [
                 self.width as f32,
                 self.height as f32,
