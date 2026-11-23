@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T03:22:31.682Z
+- 生成时间: 2026-11-23T03:29:15.640Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
-- 原版视觉误差 <= 2%: 80 / 309
-- 原版视觉误差 <= 10%: 212 / 309
-- 平均像素差异率 (threshold=0.25): 10.83%
-- 平均 RMSE: 0.1370
+- 原版视觉误差 <= 2%: 81 / 309
+- 原版视觉误差 <= 10%: 213 / 309
+- 平均像素差异率 (threshold=0.25): 10.81%
+- 平均 RMSE: 0.1369
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -70,10 +70,10 @@
 | czml-polyline | czml | passed | 273133 | yes | 4.04% | 0.1039 | [diff](../target/e2e-results/sandcastle-diff/czml-polyline.png) |
 | czml-rectangle | czml | passed | 225995 | yes | 4.83% | 0.1038 | [diff](../target/e2e-results/sandcastle-diff/czml-rectangle.png) |
 | partial-ellipsoids | entities | passed | 328440 | yes | 8.28% | 0.1296 | [diff](../target/e2e-results/sandcastle-diff/partial-ellipsoids.png) |
-| polyline-volume | entities | passed | 29173 | yes | 3.73% | 0.0570 | [diff](../target/e2e-results/sandcastle-diff/polyline-volume.png) |
+| polyline-volume | entities | passed | 29173 | yes | 0.76% | 0.0354 | [diff](../target/e2e-results/sandcastle-diff/polyline-volume.png) |
 | polyline-volume-dev | primitives | passed | 108093 | yes | 1.28% | 0.0758 | [diff](../target/e2e-results/sandcastle-diff/polyline-volume-dev.png) |
 | polyline-volume-outline-dev | primitives | passed | 108093 | yes | 1.24% | 0.0757 | [diff](../target/e2e-results/sandcastle-diff/polyline-volume-outline-dev.png) |
-| czml-polyline-volume | czml | passed | 500427 | yes | 10.74% | 0.1294 | [diff](../target/e2e-results/sandcastle-diff/czml-polyline-volume.png) |
+| czml-polyline-volume | czml | passed | 500427 | yes | 8.58% | 0.1264 | [diff](../target/e2e-results/sandcastle-diff/czml-polyline-volume.png) |
 | rectangle | entities | passed | 276575 | yes | 4.53% | 0.1173 | [diff](../target/e2e-results/sandcastle-diff/rectangle.png) |
 | z-indexing-geometry | entities | passed | 271874 | yes | 3.60% | 0.1062 | [diff](../target/e2e-results/sandcastle-diff/z-indexing-geometry.png) |
 | czml-zindex | czml | passed | 408504 | yes | 6.08% | 0.1158 | [diff](../target/e2e-results/sandcastle-diff/czml-zindex.png) |

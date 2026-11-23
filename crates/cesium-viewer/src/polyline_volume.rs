@@ -363,6 +363,7 @@ pub fn primitive(
             alpha_blend: e.color[3] < 1.0,
             metallic: 0.0,
             double_sided: true,
+            lambert: true,
             ..Default::default()
         },
     };
