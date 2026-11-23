@@ -1804,24 +1804,29 @@ fn expand_primitive_indices(
     }
     Ok((topology, out))
 }
-fn read_scalar_u8(accessor: &gltf::Accessor<'_>, bin: Option<&[u8]>) -> Option<Vec<u8>> {
-    if accessor.dimensions() != gltf::accessor::Dimensions::Scalar
-        || accessor.data_type() != gltf::accessor::DataType::U8
-    {
+fn read_edge_visibility_bytes(accessor: &gltf::Accessor<'_>, bin: Option<&[u8]>) -> Option<Vec<u8>> {
+    use gltf::accessor::DataType;
+    if accessor.dimensions() != gltf::accessor::Dimensions::Scalar {
         return None;
     }
+    let elem_size = match accessor.data_type() {
+        DataType::U8 => 1usize,
+        DataType::U16 => 2usize,
+        DataType::U32 => 4usize,
+        _ => return None,
+    };
     let view = accessor.view()?;
     if view.buffer().index() != 0 {
         return None;
     }
     let bin = bin?;
-    let stride = view.stride().unwrap_or(1);
+    let stride = view.stride().unwrap_or(elem_size);
     let base = view.offset() + accessor.offset();
     let count = accessor.count();
-    let mut out = Vec::with_capacity(count);
+    let mut out = Vec::with_capacity(count * elem_size);
     for i in 0..count {
         let off = base + i * stride;
-        out.push(*bin.get(off)?);
+        out.extend_from_slice(bin.get(off..off + elem_size)?);
     }
     Some(out)
 }
@@ -1898,7 +1903,7 @@ fn extract_edge_primitive(
         if topology == PrimitiveTopology::Triangles {
             if let Some(vis_acc_idx) = ev.get("visibility").and_then(Value::as_u64) {
                 if let Some(vis_acc) = g.accessors().nth(vis_acc_idx as usize) {
-                    if let Some(vis_bytes) = read_scalar_u8(&vis_acc, bin) {
+                    if let Some(vis_bytes) = read_edge_visibility_bytes(&vis_acc, bin) {
                         let mut seen = std::collections::HashSet::new();
                         let mut edge_index = 0usize;
                         for tri in indices.chunks_exact(3) {
@@ -1911,7 +1916,7 @@ fn extract_edge_primitive(
                                     break;
                                 }
                                 let vis_type = (vis_bytes[byte_idx] >> shift) & 0x3;
-                                if vis_type >= 2 {
+                                if vis_type >= 1 {
                                     let key = (a.min(b), a.max(b));
                                     if seen.insert(key) {
                                         edge_indices.push(a);

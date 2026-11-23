@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-23T04:36:21.745Z",
+  "generatedAt": "2026-11-23T04:49:50.027Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
   "refMatchedWithin2Pct": 81,
   "refMatchedWithin10Pct": 217,
-  "avgDiffPixelRatio": 0.10661781083942629,
-  "avgRmse": 0.13625315245951716,
+  "avgDiffPixelRatio": 0.10645817726437337,
+  "avgRmse": 0.13623370880842098,
   "cases": [
     {
       "id": "box",
@@ -2213,9 +2213,9 @@
       "rustStatus": "passed",
       "hasReference": true,
       "visiblePixels": 518396,
-      "diffPixelRatio": 0.1998090277777778,
-      "mae": 0.12609030299368865,
-      "rmse": 0.18871904064486944,
+      "diffPixelRatio": 0.15048225308641974,
+      "mae": 0.10824487361825649,
+      "rmse": 0.18271095245615215,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/3d-tiles-edge-visibility.png",
       "error": null
     },
