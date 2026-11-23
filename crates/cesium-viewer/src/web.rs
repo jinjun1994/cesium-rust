@@ -661,6 +661,26 @@ impl WebViewer {
         r.renderer.render_dirty = true;
         Ok(())
     }
+    #[wasm_bindgen(js_name=setVoxels)]
+    pub fn set_voxels(&mut self, spec_json: Option<String>) -> Result<(), JsValue> {
+        let r = self
+            .running
+            .as_mut()
+            .ok_or_else(|| js("viewer destroyed"))?;
+        match spec_json.as_deref() {
+            Some(text) if !text.trim().is_empty() => {
+                let spec = serde_json::from_str::<crate::voxels::VoxelSpec>(text)
+                    .map_err(|e| js(&format!("invalid voxels: {e}")))?;
+                r.scene
+                    .set_voxels(spec, &mut r.renderer)
+                    .map_err(js)
+            }
+            _ => {
+                r.scene.clear_voxels();
+                Ok(())
+            }
+        }
+    }
     #[wasm_bindgen(js_name=setClouds)]
     pub fn set_clouds(&mut self, specs_json: Option<String>) -> Result<(), JsValue> {
         let r = self

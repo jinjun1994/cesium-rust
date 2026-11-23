@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T08:51:15.862Z
+- 生成时间: 2026-11-23T08:54:24.895Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
 - 原版视觉误差 <= 10%: 219 / 309
-- 平均像素差异率 (threshold=0.25): 10.37%
-- 平均 RMSE: 0.1349
+- 平均像素差异率 (threshold=0.25): 10.33%
+- 平均 RMSE: 0.1347
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -313,7 +313,7 @@
 | video | variants | passed | 247580 | yes | 12.70% | 0.3469 | [diff](../target/e2e-results/sandcastle-diff/video.png) |
 | viewerless | variants | passed | 108093 | yes | 9.53% | 0.1833 | [diff](../target/e2e-results/sandcastle-diff/viewerless.png) |
 | volumecloud | variants | passed | 173398 | yes | 16.25% | 0.2032 | [diff](../target/e2e-results/sandcastle-diff/volumecloud.png) |
-| voxel-picking | variants | passed | 236868 | yes | 45.46% | 0.3594 | [diff](../target/e2e-results/sandcastle-diff/voxel-picking.png) |
+| voxel-picking | variants | passed | 152778 | yes | 31.39% | 0.2838 | [diff](../target/e2e-results/sandcastle-diff/voxel-picking.png) |
 | voxels | variants | passed | 72804 | yes | 8.63% | 0.1260 | [diff](../target/e2e-results/sandcastle-diff/voxels.png) |
 | voxels-in-3d-tiles | variants | passed | 161802 | yes | 21.02% | 0.2209 | [diff](../target/e2e-results/sandcastle-diff/voxels-in-3d-tiles.png) |
 | washington-dc-2017 | variants | passed | 518394 | yes | 9.88% | 0.1396 | [diff](../target/e2e-results/sandcastle-diff/washington-dc-2017.png) |

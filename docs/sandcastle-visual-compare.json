@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-23T08:51:15.862Z",
+  "generatedAt": "2026-11-23T08:54:24.895Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
   "refMatchedWithin2Pct": 81,
   "refMatchedWithin10Pct": 219,
-  "avgDiffPixelRatio": 0.10371556494466423,
-  "avgRmse": 0.13491316103888226,
+  "avgDiffPixelRatio": 0.1032604179152184,
+  "avgRmse": 0.1346685427935993,
   "cases": [
     {
       "id": "box",
@@ -3941,10 +3941,10 @@
       "framing": "zoomToEntities",
       "rustStatus": "passed",
       "hasReference": true,
-      "visiblePixels": 236868,
-      "diffPixelRatio": 0.45457368827160494,
-      "mae": 0.2112838270594735,
-      "rmse": 0.35940429480834163,
+      "visiblePixels": 152778,
+      "diffPixelRatio": 0.3139332561728395,
+      "mae": 0.15542678578623595,
+      "rmse": 0.2838172570159039,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/voxel-picking.png",
       "error": null
     },

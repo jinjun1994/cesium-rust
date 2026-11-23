@@ -834,6 +834,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     setPostProcess(config) { if(!destroyed) viewer.setPostProcess(config ? JSON.stringify(config) : null); },
     setGlobeRender(config) { if(!destroyed) viewer.setGlobeRender(config ? JSON.stringify(config) : null); },
     setClippingPlanes(config) { if(!destroyed) viewer.setClippingPlanes(config ? JSON.stringify(config) : null); },
+    setVoxels(spec) { if(!destroyed && typeof viewer.setVoxels==='function') viewer.setVoxels(spec ? JSON.stringify(spec) : null); },
     setClouds(specs) { if(!destroyed && typeof viewer.setClouds==='function') viewer.setClouds(specs ? JSON.stringify(specs) : null); },
     setParticleSystems(specs) { if(!destroyed) viewer.setParticleSystems(specs ? JSON.stringify(specs) : null); },
     setSceneMode(mode) { if(!destroyed) viewer.setSceneMode(mode); },

@@ -31,6 +31,7 @@ pub mod geojson;
 pub mod imagery;
 pub mod clouds;
 pub mod particles;
+pub mod voxels;
 pub mod label;
 pub mod label_appearance;
 pub mod outline;
@@ -558,6 +559,7 @@ pub struct Scene {
     camera_control: camera_control::Control,
     clouds: clouds::CloudManager,
     particles: particles::ParticleManager,
+    voxels: voxels::VoxelManager,
     request_render_mode: std::sync::atomic::AtomicBool,
     dirty: std::sync::atomic::AtomicBool,
 }
@@ -612,6 +614,7 @@ impl Scene {
             camera_control: Default::default(),
             clouds: clouds::CloudManager::new(),
             particles: particles::ParticleManager::new(),
+            voxels: voxels::VoxelManager::new(),
             request_render_mode: std::sync::atomic::AtomicBool::new(false),
             dirty: std::sync::atomic::AtomicBool::new(true),
         })
@@ -1423,6 +1426,9 @@ impl Scene {
         if let Some(cm) = self.clouds.mesh() {
             meshes.push(cm);
         }
+        if let Some(vm) = self.voxels.mesh() {
+            meshes.push(vm);
+        }
         if let Some(pm) = self.particles.mesh() {
             meshes.push(pm);
         }
@@ -1452,6 +1458,19 @@ impl Scene {
     }
     pub fn clear_clouds(&mut self) {
         self.clouds.clear();
+        self.request_render();
+    }
+    pub fn set_voxels(
+        &mut self,
+        spec: voxels::VoxelSpec,
+        renderer: &mut Renderer,
+    ) -> Result<(), RenderError> {
+        self.voxels.load_spec(&spec, renderer)?;
+        self.request_render();
+        Ok(())
+    }
+    pub fn clear_voxels(&mut self) {
+        self.voxels.clear();
         self.request_render();
     }
     pub fn set_particle_systems(
@@ -1887,6 +1906,7 @@ mod earth_tests {
             camera_control: Default::default(),
             clouds: clouds::CloudManager::new(),
             particles: particles::ParticleManager::new(),
+            voxels: voxels::VoxelManager::new(),
             request_render_mode: std::sync::atomic::AtomicBool::new(false),
             dirty: std::sync::atomic::AtomicBool::new(true),
         };
