@@ -1,6 +1,6 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T05:34:31.296Z
+- 生成时间: 2026-11-23T06:01:51.183Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
@@ -171,7 +171,7 @@
 | imagery-layers | variants | passed | 108093 | yes | 20.32% | 0.1407 | [diff](../target/e2e-results/sandcastle-diff/imagery-layers.png) |
 | imagery-layers-manipulation | variants | passed | 108093 | yes | 20.21% | 0.1698 | [diff](../target/e2e-results/sandcastle-diff/imagery-layers-manipulation.png) |
 | 3d-tiles-1.1-cdb-yemen | variants | passed | 504339 | yes | 9.16% | 0.1322 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-1.1-cdb-yemen.png) |
-| 3d-tiles-1.1-photogrammetry | variants | passed | 513482 | yes | 26.68% | 0.2233 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-1.1-photogrammetry.png) |
+| 3d-tiles-1.1-photogrammetry | variants | passed | 514594 | yes | 17.79% | 0.1830 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-1.1-photogrammetry.png) |
 | 3d-tiles-1.1-photogrammetry-classification | variants | passed | 517544 | yes | 23.79% | 0.2446 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-1.1-photogrammetry-classification.png) |
 | 3d-tiles-1.1-s2-globe | variants | passed | 77960 | yes | 1.23% | 0.0679 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-1.1-s2-globe.png) |
 | 3d-tiles-3d-native-vector | variants | passed | 518398 | yes | 24.35% | 0.1975 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-3d-native-vector.png) |
@@ -192,7 +192,7 @@
 | 3d-tiles-interior | variants | passed | 460913 | yes | 1.47% | 0.0932 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-interior.png) |
 | 3d-tiles-nga-gpm-visualization | variants | passed | 517627 | yes | 27.76% | 0.2449 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-nga-gpm-visualization.png) |
 | 3d-tiles-performance-testing-dev | variants | passed | 108093 | yes | 1.57% | 0.0891 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-performance-testing-dev.png) |
-| 3d-tiles-photogrammetry | variants | passed | 518400 | yes | 15.74% | 0.1607 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-photogrammetry.png) |
+| 3d-tiles-photogrammetry | variants | passed | 516078 | yes | 24.90% | 0.1907 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-photogrammetry.png) |
 | 3d-tiles-photogrammetry-classification | variants | passed | 517413 | yes | 24.03% | 0.1754 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-photogrammetry-classification.png) |
 | 3d-tiles-picking-dev | variants | passed | 108093 | yes | 2.60% | 0.0756 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-picking-dev.png) |
 | 3d-tiles-point-cloud | variants | passed | 518400 | yes | 23.98% | 0.1710 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-point-cloud.png) |
@@ -273,7 +273,7 @@
 | material-with-custom-glsl | variants | passed | 62872 | yes | 5.83% | 0.0937 | [diff](../target/e2e-results/sandcastle-diff/material-with-custom-glsl.png) |
 | montreal-point-cloud | variants | passed | 495147 | yes | 46.26% | 0.2841 | [diff](../target/e2e-results/sandcastle-diff/montreal-point-cloud.png) |
 | moon | variants | passed | 44822 | yes | 5.88% | 0.1135 | [diff](../target/e2e-results/sandcastle-diff/moon.png) |
-| msaa | variants | passed | 414076 | yes | 10.76% | 0.1398 | [diff](../target/e2e-results/sandcastle-diff/msaa.png) |
+| msaa | variants | passed | 438965 | yes | 11.33% | 0.1452 | [diff](../target/e2e-results/sandcastle-diff/msaa.png) |
 | multifrustum-snapping-dev | variants | passed | 518236 | yes | 28.89% | 0.2279 | [diff](../target/e2e-results/sandcastle-diff/multifrustum-snapping-dev.png) |
 | multiple-shadows-dev | variants | passed | 518400 | yes | 16.88% | 0.2081 | [diff](../target/e2e-results/sandcastle-diff/multiple-shadows-dev.png) |
 | multiple-synced-views | variants | passed | 112585 | yes | 24.64% | 0.2100 | [diff](../target/e2e-results/sandcastle-diff/multiple-synced-views.png) |
