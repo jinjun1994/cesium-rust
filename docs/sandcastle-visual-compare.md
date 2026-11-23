@@ -1,12 +1,12 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T05:10:17.227Z
+- 生成时间: 2026-11-23T05:22:38.557Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
 - 原版视觉误差 <= 10%: 217 / 309
-- 平均像素差异率 (threshold=0.25): 10.60%
+- 平均像素差异率 (threshold=0.25): 10.59%
 - 平均 RMSE: 0.1361
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
@@ -182,7 +182,7 @@
 | 3d-tiles-compare | variants | passed | 507808 | yes | 36.45% | 0.2454 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-compare.png) |
 | 3d-tiles-edge-visibility | variants | passed | 518396 | yes | 15.05% | 0.1827 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-edge-visibility.png) |
 | 3d-tiles-feature-picking | variants | passed | 518377 | yes | 7.24% | 0.1129 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-feature-picking.png) |
-| 3d-tiles-feature-styling | variants | passed | 516817 | yes | 11.38% | 0.1568 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-feature-styling.png) |
+| 3d-tiles-feature-styling | variants | passed | 517889 | yes | 11.72% | 0.1583 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-feature-styling.png) |
 | 3d-tiles-formats | variants | passed | 518399 | yes | 6.98% | 0.1007 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-formats.png) |
 | 3d-tiles-gaussian-splats-with-lod | variants | passed | 500161 | yes | 33.64% | 0.2395 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-gaussian-splats-with-lod.png) |
 | 3d-tiles-gaussian-splatting | variants | passed | 518397 | yes | 17.79% | 0.1901 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-gaussian-splatting.png) |
@@ -283,7 +283,7 @@
 | particle-system-fireworks | variants | passed | 14341 | yes | 5.40% | 0.1394 | [diff](../target/e2e-results/sandcastle-diff/particle-system-fireworks.png) |
 | particle-system-tails | variants | passed | 517972 | yes | 20.44% | 0.1790 | [diff](../target/e2e-results/sandcastle-diff/particle-system-tails.png) |
 | particle-system-weather | variants | passed | 10381 | yes | 12.76% | 0.2746 | [diff](../target/e2e-results/sandcastle-diff/particle-system-weather.png) |
-| pbr-lighting-dev | variants | passed | 511939 | yes | 27.73% | 0.2255 | [diff](../target/e2e-results/sandcastle-diff/pbr-lighting-dev.png) |
+| pbr-lighting-dev | variants | passed | 511605 | yes | 21.78% | 0.2419 | [diff](../target/e2e-results/sandcastle-diff/pbr-lighting-dev.png) |
 | per-feature-post-processing | variants | passed | 506957 | yes | 3.50% | 0.0765 | [diff](../target/e2e-results/sandcastle-diff/per-feature-post-processing.png) |
 | physically-based-materials | variants | passed | 486038 | yes | 17.39% | 0.1744 | [diff](../target/e2e-results/sandcastle-diff/physically-based-materials.png) |
 | pick-from-ray-dev | variants | passed | 518391 | yes | 12.01% | 0.1308 | [diff](../target/e2e-results/sandcastle-diff/pick-from-ray-dev.png) |

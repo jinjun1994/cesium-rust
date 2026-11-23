@@ -5996,6 +5996,9 @@
   },
   "pbr-lighting-dev": {
     "terrain": true,
+    "globe": {
+      "exposure": 0.72
+    },
     "entities": [
       {
         "id": "pbr-model",
@@ -6031,12 +6034,12 @@
         "targetDegrees": [
           -123.0744619,
           44.0503706,
-          200.0
+          201.0
         ],
         "offset": {
           "heading": 4.71238898,
           "pitch": 0.0,
-          "range": 22.6
+          "range": 24.5
         }
       }
     },
