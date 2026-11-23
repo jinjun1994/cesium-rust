@@ -1,12 +1,12 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T05:22:38.557Z
+- 生成时间: 2026-11-23T05:24:59.154Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
 - 原版视觉误差 <= 10%: 217 / 309
-- 平均像素差异率 (threshold=0.25): 10.59%
+- 平均像素差异率 (threshold=0.25): 10.58%
 - 平均 RMSE: 0.1361
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
@@ -283,7 +283,7 @@
 | particle-system-fireworks | variants | passed | 14341 | yes | 5.40% | 0.1394 | [diff](../target/e2e-results/sandcastle-diff/particle-system-fireworks.png) |
 | particle-system-tails | variants | passed | 517972 | yes | 20.44% | 0.1790 | [diff](../target/e2e-results/sandcastle-diff/particle-system-tails.png) |
 | particle-system-weather | variants | passed | 10381 | yes | 12.76% | 0.2746 | [diff](../target/e2e-results/sandcastle-diff/particle-system-weather.png) |
-| pbr-lighting-dev | variants | passed | 511605 | yes | 21.78% | 0.2419 | [diff](../target/e2e-results/sandcastle-diff/pbr-lighting-dev.png) |
+| pbr-lighting-dev | variants | passed | 511206 | yes | 20.58% | 0.2193 | [diff](../target/e2e-results/sandcastle-diff/pbr-lighting-dev.png) |
 | per-feature-post-processing | variants | passed | 506957 | yes | 3.50% | 0.0765 | [diff](../target/e2e-results/sandcastle-diff/per-feature-post-processing.png) |
 | physically-based-materials | variants | passed | 486038 | yes | 17.39% | 0.1744 | [diff](../target/e2e-results/sandcastle-diff/physically-based-materials.png) |
 | pick-from-ray-dev | variants | passed | 518391 | yes | 12.01% | 0.1308 | [diff](../target/e2e-results/sandcastle-diff/pick-from-ray-dev.png) |

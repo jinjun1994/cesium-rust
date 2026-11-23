@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-23T05:22:38.557Z",
+  "generatedAt": "2026-11-23T05:24:59.154Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
   "refMatchedWithin2Pct": 81,
   "refMatchedWithin10Pct": 217,
-  "avgDiffPixelRatio": 0.10585201790922533,
-  "avgRmse": 0.13613633555248084,
+  "avgDiffPixelRatio": 0.10581318170921734,
+  "avgRmse": 0.13606324859009022,
   "cases": [
     {
       "id": "box",
@@ -3551,10 +3551,10 @@
       "framing": "zoomToEntities",
       "rustStatus": "passed",
       "hasReference": true,
-      "visiblePixels": 511605,
-      "diffPixelRatio": 0.2178298611111111,
-      "mae": 0.15341884279436663,
-      "rmse": 0.24185005218869965,
+      "visiblePixels": 511206,
+      "diffPixelRatio": 0.20582947530864198,
+      "mae": 0.14176380315505702,
+      "rmse": 0.2192661808100035,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/pbr-lighting-dev.png",
       "error": null
     },
