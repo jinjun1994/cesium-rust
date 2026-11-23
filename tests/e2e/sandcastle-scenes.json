@@ -3222,6 +3222,9 @@
     }
   },
   "ambient-occlusion": {
+    "globe": {
+      "exposure": 1.38
+    },
     "postProcess": {
       "ambientOcclusion": true,
       "aoIntensity": 3.0

@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T04:54:23.114Z
+- 生成时间: 2026-11-23T05:07:14.283Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
 - 原版视觉误差 <= 10%: 217 / 309
-- 平均像素差异率 (threshold=0.25): 10.64%
-- 平均 RMSE: 0.1362
+- 平均像素差异率 (threshold=0.25): 10.61%
+- 平均 RMSE: 0.1361
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -154,7 +154,7 @@
 | fog | variants | passed | 517704 | yes | 32.46% | 0.2743 | [diff](../target/e2e-results/sandcastle-diff/fog.png) |
 | cloud-parameters | variants | passed | 518390 | yes | 42.04% | 0.2469 | [diff](../target/e2e-results/sandcastle-diff/cloud-parameters.png) |
 | clouds | variants | passed | 518400 | yes | 17.04% | 0.1678 | [diff](../target/e2e-results/sandcastle-diff/clouds.png) |
-| ambient-occlusion | variants | passed | 513401 | yes | 22.90% | 0.2003 | [diff](../target/e2e-results/sandcastle-diff/ambient-occlusion.png) |
+| ambient-occlusion | variants | passed | 518400 | yes | 14.68% | 0.1689 | [diff](../target/e2e-results/sandcastle-diff/ambient-occlusion.png) |
 | blue-marble | variants | passed | 108093 | yes | 0.91% | 0.0558 | [diff](../target/e2e-results/sandcastle-diff/blue-marble.png) |
 | camera-controllers | variants | passed | 518400 | yes | 9.95% | 0.1511 | [diff](../target/e2e-results/sandcastle-diff/camera-controllers.png) |
 | camera-tutorial | variants | passed | 108093 | yes | 2.44% | 0.1010 | [diff](../target/e2e-results/sandcastle-diff/camera-tutorial.png) |
@@ -275,13 +275,13 @@
 | moon | variants | passed | 44822 | yes | 5.88% | 0.1135 | [diff](../target/e2e-results/sandcastle-diff/moon.png) |
 | msaa | variants | passed | 414076 | yes | 10.76% | 0.1398 | [diff](../target/e2e-results/sandcastle-diff/msaa.png) |
 | multifrustum-snapping-dev | variants | passed | 518236 | yes | 28.89% | 0.2279 | [diff](../target/e2e-results/sandcastle-diff/multifrustum-snapping-dev.png) |
-| multiple-shadows-dev | variants | passed | 518400 | yes | 16.83% | 0.2091 | [diff](../target/e2e-results/sandcastle-diff/multiple-shadows-dev.png) |
+| multiple-shadows-dev | variants | passed | 518400 | yes | 16.88% | 0.2081 | [diff](../target/e2e-results/sandcastle-diff/multiple-shadows-dev.png) |
 | multiple-synced-views | variants | passed | 112585 | yes | 24.64% | 0.2100 | [diff](../target/e2e-results/sandcastle-diff/multiple-synced-views.png) |
 | pamap-terrain | variants | passed | 518400 | yes | 1.27% | 0.0627 | [diff](../target/e2e-results/sandcastle-diff/pamap-terrain.png) |
 | panorama | variants | passed | 108093 | yes | 0.20% | 0.0331 | [diff](../target/e2e-results/sandcastle-diff/panorama.png) |
 | particle-system | variants | passed | 7569 | yes | 4.83% | 0.1305 | [diff](../target/e2e-results/sandcastle-diff/particle-system.png) |
 | particle-system-fireworks | variants | passed | 14341 | yes | 5.40% | 0.1394 | [diff](../target/e2e-results/sandcastle-diff/particle-system-fireworks.png) |
-| particle-system-tails | variants | passed | 517941 | yes | 20.46% | 0.1791 | [diff](../target/e2e-results/sandcastle-diff/particle-system-tails.png) |
+| particle-system-tails | variants | passed | 517972 | yes | 20.44% | 0.1790 | [diff](../target/e2e-results/sandcastle-diff/particle-system-tails.png) |
 | particle-system-weather | variants | passed | 10381 | yes | 12.76% | 0.2746 | [diff](../target/e2e-results/sandcastle-diff/particle-system-weather.png) |
 | pbr-lighting-dev | variants | passed | 511939 | yes | 27.73% | 0.2255 | [diff](../target/e2e-results/sandcastle-diff/pbr-lighting-dev.png) |
 | per-feature-post-processing | variants | passed | 506957 | yes | 3.50% | 0.0765 | [diff](../target/e2e-results/sandcastle-diff/per-feature-post-processing.png) |
