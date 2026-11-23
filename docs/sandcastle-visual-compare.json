@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-23T09:52:24.282Z",
+  "generatedAt": "2026-11-23T10:06:31.705Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
   "refMatchedWithin2Pct": 81,
   "refMatchedWithin10Pct": 219,
-  "avgDiffPixelRatio": 0.10277819604259066,
-  "avgRmse": 0.1344599154951911,
+  "avgDiffPixelRatio": 0.10247070273482764,
+  "avgRmse": 0.13438249969598698,
   "cases": [
     {
       "id": "box",
@@ -3109,10 +3109,10 @@
       "framing": "zoomToEntities",
       "rustStatus": "passed",
       "hasReference": true,
-      "visiblePixels": 518388,
-      "diffPixelRatio": 0.23746913580246914,
-      "mae": 0.13909376008638105,
-      "rmse": 0.19381912889664288,
+      "visiblePixels": 518369,
+      "diffPixelRatio": 0.1424537037037037,
+      "mae": 0.1129278574599318,
+      "rmse": 0.16989764694256732,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/ground-primitive-dev.png",
       "error": null
     },

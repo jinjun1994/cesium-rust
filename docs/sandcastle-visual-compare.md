@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T09:52:24.282Z
+- 生成时间: 2026-11-23T10:06:31.705Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
 - 原版视觉误差 <= 10%: 219 / 309
-- 平均像素差异率 (threshold=0.25): 10.28%
-- 平均 RMSE: 0.1345
+- 平均像素差异率 (threshold=0.25): 10.25%
+- 平均 RMSE: 0.1344
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -249,7 +249,7 @@
 | google-photorealistic-3d-tiles | variants | passed | 518400 | yes | 42.46% | 0.4588 | [diff](../target/e2e-results/sandcastle-diff/google-photorealistic-3d-tiles.png) |
 | google-photorealistic-3d-tiles-with-building-insert | variants | passed | 108093 | yes | 1.65% | 0.0742 | [diff](../target/e2e-results/sandcastle-diff/google-photorealistic-3d-tiles-with-building-insert.png) |
 | google-streetview-panorama | variants | passed | 518225 | yes | 49.98% | 0.2688 | [diff](../target/e2e-results/sandcastle-diff/google-streetview-panorama.png) |
-| ground-primitive-dev | variants | passed | 518388 | yes | 23.75% | 0.1938 | [diff](../target/e2e-results/sandcastle-diff/ground-primitive-dev.png) |
+| ground-primitive-dev | variants | passed | 518369 | yes | 14.25% | 0.1699 | [diff](../target/e2e-results/sandcastle-diff/ground-primitive-dev.png) |
 | ground-primitive-materials-dev | variants | passed | 108037 | yes | 9.49% | 0.1712 | [diff](../target/e2e-results/sandcastle-diff/ground-primitive-materials-dev.png) |
 | high-dynamic-range | variants | passed | 517739 | yes | 25.58% | 0.1957 | [diff](../target/e2e-results/sandcastle-diff/high-dynamic-range.png) |
 | hybrid-snapping-dev | variants | passed | 518400 | yes | 46.50% | 0.2938 | [diff](../target/e2e-results/sandcastle-diff/hybrid-snapping-dev.png) |

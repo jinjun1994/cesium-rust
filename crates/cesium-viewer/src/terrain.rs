@@ -848,7 +848,8 @@ pub struct Terrain {
     wanted: HashSet<Tile>,
     requests: HashMap<Tile, Request>,
     frame: u64,
-    revision: u64,
+    pub revision: u64,
+    pub tile_revision: u64,
     pub exaggeration: f64,
     pub max_sse: f64,
     pub errors: usize,
@@ -869,6 +870,7 @@ impl Terrain {
             requests: HashMap::new(),
             frame: 0,
             revision: 0,
+            tile_revision: 0,
             exaggeration: 1.0,
             max_sse: 2.5,
             errors: 0,
@@ -1138,6 +1140,7 @@ impl Terrain {
             },
         );
         self.requests.remove(&t);
+        self.tile_revision = self.tile_revision.wrapping_add(1);
         Ok(())
     }
     pub fn fail(&mut self, t: Tile) {

@@ -287,6 +287,7 @@ struct GeoLayer {
 struct ResidentEntity {
     spec: entities::Entity,
     ground_height: Option<f64>,
+    terrain_revision: u64,
     mesh: GpuMesh,
     local_transform: DMat4,
     extra_meshes: Vec<(GpuMesh, DMat4)>,
@@ -441,7 +442,7 @@ fn upload_entity(
                             if let Ok(cart) = cesium_math::Cartographic::radians(
                                 c.longitude,
                                 c.latitude,
-                                h * t.exaggeration + 12.0,
+                                h * t.exaggeration + 18.0,
                             ) {
                                 let local = inv_full.transform_point3(cart.to_ecef());
                                 v.position = local.to_array().map(|x| x as f32);
@@ -501,6 +502,7 @@ fn upload_entity(
     Ok(ResidentEntity {
         spec,
         ground_height,
+        terrain_revision: terrain.map_or(0, |t| t.tile_revision),
         mesh,
         local_transform,
         extra_meshes,
@@ -1729,7 +1731,9 @@ impl Scene {
             let Some(h) = terrain.height_at(lon, lat).map(|h| h * terrain.exaggeration) else {
                 continue;
             };
-            if resident.ground_height.is_none_or(|prev| (prev - h).abs() > 0.5) {
+            let needs_drape = resident.spec.is_ground_draped_polygon()
+                && resident.terrain_revision != terrain.tile_revision;
+            if needs_drape || resident.ground_height.is_none_or(|prev| (prev - h).abs() > 0.5) {
                 let mut rebuilt = upload_entity(
                     renderer,
                     resident.spec.clone(),

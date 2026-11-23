@@ -561,7 +561,7 @@ pub fn primitive(e: &Entity) -> Result<Primitive, String> {
                     min_lat = min_lat.min(p[1]);
                     max_lat = max_lat.max(p[1]);
                 }
-                ((max_lon - min_lon).max(max_lat - min_lat) / 18.0).clamp(0.001, STEP)
+                ((max_lon - min_lon).max(max_lat - min_lat) / 36.0).clamp(0.0003, STEP)
             } else {
                 STEP
             };
