@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T02:46:32.533Z
+- 生成时间: 2026-11-23T02:50:53.594Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 80 / 309
-- 原版视觉误差 <= 10%: 209 / 309
-- 平均像素差异率 (threshold=0.25): 10.87%
-- 平均 RMSE: 0.1371
+- 原版视觉误差 <= 10%: 211 / 309
+- 平均像素差异率 (threshold=0.25): 10.84%
+- 平均 RMSE: 0.1370
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -148,7 +148,7 @@
 | elevation-band-material | variants | passed | 518400 | yes | 9.23% | 0.1420 | [diff](../target/e2e-results/sandcastle-diff/elevation-band-material.png) |
 | shadows | variants | passed | 33283 | yes | 9.85% | 0.1841 | [diff](../target/e2e-results/sandcastle-diff/shadows.png) |
 | atmosphere | variants | passed | 108037 | yes | 9.96% | 0.1710 | [diff](../target/e2e-results/sandcastle-diff/atmosphere.png) |
-| fog-post-process | variants | passed | 422199 | yes | 10.93% | 0.1463 | [diff](../target/e2e-results/sandcastle-diff/fog-post-process.png) |
+| fog-post-process | variants | passed | 417577 | yes | 6.92% | 0.1304 | [diff](../target/e2e-results/sandcastle-diff/fog-post-process.png) |
 | globe-materials | variants | passed | 518400 | yes | 5.21% | 0.1021 | [diff](../target/e2e-results/sandcastle-diff/globe-materials.png) |
 | lighting | variants | passed | 518311 | yes | 23.83% | 0.1817 | [diff](../target/e2e-results/sandcastle-diff/lighting.png) |
 | fog | variants | passed | 517704 | yes | 32.46% | 0.2743 | [diff](../target/e2e-results/sandcastle-diff/fog.png) |
@@ -214,7 +214,7 @@
 | arcgis-tiled-elevation-terrain | variants | passed | 108093 | yes | 1.23% | 0.0781 | [diff](../target/e2e-results/sandcastle-diff/arcgis-tiled-elevation-terrain.png) |
 | arcticdem | variants | passed | 518400 | yes | 21.91% | 0.1951 | [diff](../target/e2e-results/sandcastle-diff/arcticdem.png) |
 | cesium-inspector | variants | passed | 108037 | yes | 2.69% | 0.1152 | [diff](../target/e2e-results/sandcastle-diff/cesium-inspector.png) |
-| cesium-osm-buildings | variants | passed | 518374 | yes | 14.52% | 0.1536 | [diff](../target/e2e-results/sandcastle-diff/cesium-osm-buildings.png) |
+| cesium-osm-buildings | variants | passed | 518219 | yes | 8.07% | 0.1179 | [diff](../target/e2e-results/sandcastle-diff/cesium-osm-buildings.png) |
 | cesium-world-terrain | variants | passed | 518269 | yes | 1.85% | 0.0752 | [diff](../target/e2e-results/sandcastle-diff/cesium-world-terrain.png) |
 | clamp-to-3d-model | variants | passed | 496974 | yes | 1.85% | 0.0932 | [diff](../target/e2e-results/sandcastle-diff/clamp-to-3d-model.png) |
 | classification | variants | passed | 518400 | yes | 36.53% | 0.2843 | [diff](../target/e2e-results/sandcastle-diff/classification.png) |
