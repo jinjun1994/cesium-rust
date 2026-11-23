@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-23T06:46:47.991Z",
+  "generatedAt": "2026-11-23T07:00:47.581Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
   "refMatchedWithin2Pct": 81,
   "refMatchedWithin10Pct": 218,
-  "avgDiffPixelRatio": 0.10516673159135408,
-  "avgRmse": 0.13575353881476498,
+  "avgDiffPixelRatio": 0.10512222696671865,
+  "avgRmse": 0.1357220160291421,
   "cases": [
     {
       "id": "box",
@@ -2888,10 +2888,10 @@
       "framing": "zoomToEntities",
       "rustStatus": "passed",
       "hasReference": true,
-      "visiblePixels": 518274,
-      "diffPixelRatio": 0.15381751543209876,
-      "mae": 0.13344798474948885,
-      "rmse": 0.17285548517033733,
+      "visiblePixels": 518400,
+      "diffPixelRatio": 0.14006558641975309,
+      "mae": 0.12018337216576254,
+      "rmse": 0.1631149444128666,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/depth-of-field.png",
       "error": null
     },

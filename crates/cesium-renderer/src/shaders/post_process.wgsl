@@ -46,7 +46,8 @@ fn eye_distance(px: vec2<i32>) -> f32 {
         let coc = clamp(abs(dist - params.dof_ao.x) / max(params.dof_ao.x * 0.5, 1.0), 0.0, 1.0) * params.dof_ao.y;
         if coc > 0.05 {
             var blur = col;
-            let r = coc * 4.0 * texel;
+            let r = min(coc, 2.0) * 5.0 * texel;
+            let r_in = r * 0.45;
             blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>( r.x,  0.0), 0.0).rgb;
             blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>(-r.x,  0.0), 0.0).rgb;
             blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>( 0.0,  r.y), 0.0).rgb;
@@ -55,7 +56,15 @@ fn eye_distance(px: vec2<i32>) -> f32 {
             blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>(-r.x,  r.y) * 0.7, 0.0).rgb;
             blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>( r.x, -r.y) * 0.7, 0.0).rgb;
             blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>(-r.x, -r.y) * 0.7, 0.0).rgb;
-            col = mix(col, blur / 9.0, clamp(coc, 0.0, 1.0));
+            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>( r_in.x,  0.0), 0.0).rgb;
+            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>(-r_in.x,  0.0), 0.0).rgb;
+            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>( 0.0,  r_in.y), 0.0).rgb;
+            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>( 0.0, -r_in.y), 0.0).rgb;
+            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>( r_in.x,  r_in.y) * 0.7, 0.0).rgb;
+            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>(-r_in.x,  r_in.y) * 0.7, 0.0).rgb;
+            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>( r_in.x, -r_in.y) * 0.7, 0.0).rgb;
+            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>(-r_in.x, -r_in.y) * 0.7, 0.0).rgb;
+            col = mix(col, blur / 17.0, clamp(coc, 0.0, 1.0));
         }
     }
 
