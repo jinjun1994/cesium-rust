@@ -3107,48 +3107,31 @@
       }
     },
     "entities": [],
-    "particles": [
+    "clouds": [
       {
         "positionDegrees": [
-          -123.07446,
-          44.05037,
+          -123.0744619,
+          44.0503706,
           50.0
         ],
-        "emitter": "box",
-        "emitterDimensions": [
+        "scale": [
+          25.0,
+          12.0
+        ],
+        "maximumSize": [
+          25.0,
           12.0,
-          6.0,
-          6.0
+          15.0
         ],
-        "startColor": [
-          0.98,
-          0.98,
-          0.99,
-          0.32
-        ],
-        "endColor": [
-          0.95,
-          0.94,
-          0.92,
-          0.32
-        ],
-        "particleSize": [
-          24.0,
-          24.0
-        ],
-        "emissionRate": 0.0,
-        "minimumSpeed": 0.0,
-        "maximumSpeed": 0.0,
-        "minimumParticleLife": 100.0,
-        "maximumParticleLife": 100.0,
-        "bursts": [
-          {
-            "time": 0.0,
-            "minimum": 40.0,
-            "maximum": 40.0
-          }
-        ],
-        "warmupSeconds": 0.1
+        "slice": 0.36,
+        "brightness": 1.0,
+        "noiseDetail": 16.0,
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
       }
     ],
     "uiHtml": "\n<table style=\"border-spacing:3px;font-size:8.5pt\">\n  <tr><td>Scale with Max Size</td><td><input type=\"checkbox\" checked></td></tr>\n  <tr><td>Scale X</td><td><input type=\"range\" min=\"5\" max=\"50\" value=\"25\" style=\"width:75px\"></td><td>25</td></tr>\n  <tr><td>Scale Y</td><td><input type=\"range\" min=\"5\" max=\"50\" value=\"12\" style=\"width:75px\"></td><td>12</td></tr>\n  <tr><td>Maximum Size X</td><td><input type=\"range\" min=\"5\" max=\"50\" value=\"25\" style=\"width:75px\"></td><td>25</td></tr>\n  <tr><td>Maximum Size Y</td><td><input type=\"range\" min=\"5\" max=\"50\" value=\"12\" style=\"width:75px\"></td><td>12</td></tr>\n  <tr><td>Maximum Size Z</td><td><input type=\"range\" min=\"5\" max=\"50\" value=\"15\" style=\"width:75px\"></td><td>15</td></tr>\n  <tr><td>Render Slice</td><td><input type=\"checkbox\" checked></td></tr>\n  <tr><td>Slice</td><td><input type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0.36\" style=\"width:75px\"></td><td>0.36</td></tr>\n  <tr><td>Color</td><td><select><option>White</option></select></td></tr>\n  <tr><td>Brightness</td><td><input type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" value=\"1\" style=\"width:75px\"></td><td>1</td></tr>\n</table>\n"

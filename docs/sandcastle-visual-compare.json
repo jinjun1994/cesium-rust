@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-23T08:42:13.146Z",
+  "generatedAt": "2026-11-23T08:51:15.862Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
   "refMatchedWithin2Pct": 81,
   "refMatchedWithin10Pct": 219,
-  "avgDiffPixelRatio": 0.10368094260657641,
-  "avgRmse": 0.13491064431026042,
+  "avgDiffPixelRatio": 0.10371556494466423,
+  "avgRmse": 0.13491316103888226,
   "cases": [
     {
       "id": "box",
@@ -1849,9 +1849,9 @@
       "rustStatus": "passed",
       "hasReference": true,
       "visiblePixels": 518390,
-      "diffPixelRatio": 0.4203954475308642,
-      "mae": 0.17134539155179593,
-      "rmse": 0.2469064127204456,
+      "diffPixelRatio": 0.43109375,
+      "mae": 0.17190677701132318,
+      "rmse": 0.2476840818645948,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/cloud-parameters.png",
       "error": null
     },

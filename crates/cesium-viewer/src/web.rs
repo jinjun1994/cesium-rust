@@ -661,6 +661,26 @@ impl WebViewer {
         r.renderer.render_dirty = true;
         Ok(())
     }
+    #[wasm_bindgen(js_name=setClouds)]
+    pub fn set_clouds(&mut self, specs_json: Option<String>) -> Result<(), JsValue> {
+        let r = self
+            .running
+            .as_mut()
+            .ok_or_else(|| js("viewer destroyed"))?;
+        match specs_json.as_deref() {
+            Some(text) if !text.trim().is_empty() => {
+                let specs = serde_json::from_str::<Vec<crate::clouds::CloudSpec>>(text)
+                    .map_err(|e| js(&format!("invalid clouds: {e}")))?;
+                r.scene
+                    .set_clouds(specs, &mut r.renderer)
+                    .map_err(js)
+            }
+            _ => {
+                r.scene.clear_clouds();
+                Ok(())
+            }
+        }
+    }
     #[wasm_bindgen(js_name=setParticleSystems)]
     pub fn set_particle_systems(&mut self, specs_json: Option<String>) -> Result<(), JsValue> {
         let r = self

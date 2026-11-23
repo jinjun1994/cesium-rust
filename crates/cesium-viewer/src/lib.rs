@@ -29,6 +29,7 @@ mod geographic;
 mod geographic_case_tests;
 pub mod geojson;
 pub mod imagery;
+pub mod clouds;
 pub mod particles;
 pub mod label;
 pub mod label_appearance;
@@ -555,6 +556,7 @@ pub struct Scene {
     next_geo_id: u32,
     terrain_focus: Option<(f64, f64)>,
     camera_control: camera_control::Control,
+    clouds: clouds::CloudManager,
     particles: particles::ParticleManager,
     request_render_mode: std::sync::atomic::AtomicBool,
     dirty: std::sync::atomic::AtomicBool,
@@ -608,6 +610,7 @@ impl Scene {
             next_geo_id: 0,
             terrain_focus: None,
             camera_control: Default::default(),
+            clouds: clouds::CloudManager::new(),
             particles: particles::ParticleManager::new(),
             request_render_mode: std::sync::atomic::AtomicBool::new(false),
             dirty: std::sync::atomic::AtomicBool::new(true),
@@ -1417,6 +1420,9 @@ impl Scene {
                 }
             }
         }
+        if let Some(cm) = self.clouds.mesh() {
+            meshes.push(cm);
+        }
         if let Some(pm) = self.particles.mesh() {
             meshes.push(pm);
         }
@@ -1431,6 +1437,22 @@ impl Scene {
     }
     pub fn request_render(&self) {
         self.dirty.store(true, std::sync::atomic::Ordering::Relaxed);
+    }
+    pub fn set_clouds(
+        &mut self,
+        specs: Vec<clouds::CloudSpec>,
+        renderer: &mut Renderer,
+    ) -> Result<(), RenderError> {
+        let cam = self.orbit.camera(renderer.width, renderer.height);
+        let right = cam.camera_to_ecef.x_axis.normalize_or_zero();
+        let up = cam.camera_to_ecef.y_axis.normalize_or_zero();
+        self.clouds.load_specs(specs, renderer, right, up)?;
+        self.request_render();
+        Ok(())
+    }
+    pub fn clear_clouds(&mut self) {
+        self.clouds.clear();
+        self.request_render();
     }
     pub fn set_particle_systems(
         &mut self,
@@ -1863,6 +1885,7 @@ mod earth_tests {
             next_geo_id: 0,
             terrain_focus: None,
             camera_control: Default::default(),
+            clouds: clouds::CloudManager::new(),
             particles: particles::ParticleManager::new(),
             request_render_mode: std::sync::atomic::AtomicBool::new(false),
             dirty: std::sync::atomic::AtomicBool::new(true),

@@ -116,6 +116,42 @@ fn shadow_factor(eye_pos:vec3<f32>)->f32 {
  }
  return mix(global.shadow_params.y,1.0,vis/9.0);
 }
+fn cloud_hash(p: vec3<f32>) -> f32 {
+ let q = fract(p * vec3<f32>(0.1031, 0.1030, 0.0973));
+ let r = q + vec3<f32>(dot(q, q.yxz + vec3<f32>(33.33)));
+ return fract((r.x + r.y) * r.z);
+}
+fn cloud_noise(p: vec3<f32>) -> f32 {
+ let i = floor(p);
+ let f = fract(p);
+ let u = f * f * (vec3<f32>(3.0) - 2.0 * f);
+ let n000 = cloud_hash(i + vec3<f32>(0.0, 0.0, 0.0));
+ let n100 = cloud_hash(i + vec3<f32>(1.0, 0.0, 0.0));
+ let n010 = cloud_hash(i + vec3<f32>(0.0, 1.0, 0.0));
+ let n110 = cloud_hash(i + vec3<f32>(1.0, 1.0, 0.0));
+ let n001 = cloud_hash(i + vec3<f32>(0.0, 0.0, 1.0));
+ let n101 = cloud_hash(i + vec3<f32>(1.0, 0.0, 1.0));
+ let n011 = cloud_hash(i + vec3<f32>(0.0, 1.0, 1.0));
+ let n111 = cloud_hash(i + vec3<f32>(1.0, 1.0, 1.0));
+ let nx00 = mix(n000, n100, u.x);
+ let nx10 = mix(n010, n110, u.x);
+ let nx01 = mix(n001, n101, u.x);
+ let nx11 = mix(n011, n111, u.x);
+ let nxy0 = mix(nx00, nx10, u.y);
+ let nxy1 = mix(nx01, nx11, u.y);
+ return mix(nxy0, nxy1, u.z);
+}
+fn cloud_fbm(p_in: vec3<f32>) -> f32 {
+ var p = p_in;
+ var acc = 0.0;
+ var amp = 0.5;
+ for (var i = 0; i < 4; i++) {
+  acc += amp * cloud_noise(p);
+  p = p * 2.07 + vec3<f32>(1.7, 9.2, 4.3);
+  amp *= 0.5;
+ }
+ return acc;
+}
 fn tex_uv(v:VertexOutput,index:u32)->vec2<f32> {return select(v.uv,v.uv1,index==1u);}
 fn base_color(v:VertexOutput)->vec4<f32> {
  let sample_uv=tex_uv(v,material.uv_sets.x)*select(vec2<f32>(1.0),material.pattern.xy,material.extras.w==4u);
@@ -162,6 +198,38 @@ fn base_color(v:VertexOutput)->vec4<f32> {
   color=select(material.secondary,color,(u32(material.pattern.y)&(1u<<bit))!=0u);
  } else if material.extras.w==11u {
   color=mix(color,material.secondary,clamp(uv.x,0.0,1.0));
+ } else if material.extras.w==12u {
+  let p2 = (uv - vec2<f32>(0.5)) * vec2<f32>(2.7, -2.7);
+  let r2 = dot(p2, p2);
+  if r2 >= 1.0 { discard; }
+  let z_max = sqrt(max(1.0 - r2, 0.0));
+  let slice_z = clamp((v.uv1.x - 0.5) * 2.0, -0.8, 0.8);
+  let z_center = select(0.0, slice_z * 0.35, v.uv1.x >= 0.0);
+  let step_count = 8;
+  var trans = 1.0;
+  var accum = vec3<f32>(0.0);
+  let sun_dir = normalize(vec3<f32>(-0.7, 0.5, 0.4));
+  let noise_freq = clamp(material.pattern.x * 0.28, 2.5, 6.0);
+  for (var s = 0; s < step_count; s++) {
+   let t = (f32(s) + 0.5) / f32(step_count);
+   let z = mix(z_center - z_max * 0.85, z_center + z_max * 0.85, t);
+   let p3 = vec3<f32>(p2.x, p2.y, z);
+   let rad = length(p3);
+   let n = cloud_fbm(p3 * noise_freq + vec3<f32>(2.3, 1.1, 4.7));
+   let falloff = 1.0 - smoothstep(0.18, 0.95, rad);
+   let d = clamp((n * 1.35 + falloff * 0.55 - 0.78) * 2.4, 0.0, 1.0) * falloff;
+   if d > 0.01 {
+    let n_sun = cloud_fbm((p3 + sun_dir * 0.22) * noise_freq + vec3<f32>(2.3, 1.1, 4.7));
+    let sun_lit = clamp(1.0 - n_sun * 0.95 + dot(normalize(p3 + vec3<f32>(0.001)), sun_dir) * 0.4, 0.18, 1.0);
+    let shade = mix(vec3<f32>(0.58, 0.56, 0.54), vec3<f32>(1.0, 0.99, 0.98), sun_lit);
+    let step_alpha = 1.0 - exp(-d * 0.95);
+    accum += trans * shade * step_alpha;
+    trans *= (1.0 - step_alpha);
+   }
+  }
+  let alpha = clamp((1.0 - trans) * 1.15, 0.0, 1.0);
+  if alpha < 0.01 { discard; }
+  return vec4<f32>(accum / max(alpha, 0.001) * material.base_color.rgb * v.uv1.y, alpha);
  }
  return texel*color*v.color;
 }

@@ -1,6 +1,6 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T08:42:13.146Z
+- 生成时间: 2026-11-23T08:51:15.862Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
@@ -152,7 +152,7 @@
 | globe-materials | variants | passed | 518400 | yes | 5.21% | 0.1021 | [diff](../target/e2e-results/sandcastle-diff/globe-materials.png) |
 | lighting | variants | passed | 518370 | yes | 24.33% | 0.1829 | [diff](../target/e2e-results/sandcastle-diff/lighting.png) |
 | fog | variants | passed | 518191 | yes | 33.37% | 0.2812 | [diff](../target/e2e-results/sandcastle-diff/fog.png) |
-| cloud-parameters | variants | passed | 518390 | yes | 42.04% | 0.2469 | [diff](../target/e2e-results/sandcastle-diff/cloud-parameters.png) |
+| cloud-parameters | variants | passed | 518390 | yes | 43.11% | 0.2477 | [diff](../target/e2e-results/sandcastle-diff/cloud-parameters.png) |
 | clouds | variants | passed | 518400 | yes | 17.04% | 0.1678 | [diff](../target/e2e-results/sandcastle-diff/clouds.png) |
 | ambient-occlusion | variants | passed | 518400 | yes | 14.68% | 0.1689 | [diff](../target/e2e-results/sandcastle-diff/ambient-occlusion.png) |
 | blue-marble | variants | passed | 108093 | yes | 0.91% | 0.0558 | [diff](../target/e2e-results/sandcastle-diff/blue-marble.png) |

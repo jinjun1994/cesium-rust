@@ -122,6 +122,7 @@ window.runSandcastleCase = async (id) => {
   viewer.setPostProcess(null);
   viewer.setGlobeRender(null);
   viewer.setClippingPlanes(null);
+  viewer.setClouds(null);
   viewer.setParticleSystems(null);
   viewer.setSceneMode('3D');
   viewer.setOrthographic(false);
@@ -400,6 +401,9 @@ window.runSandcastleCase = async (id) => {
     }
     if (override.clock) {
       viewer.setClock({ ...override.clock, shouldAnimate: false });
+    }
+    if (override.clouds) {
+      viewer.setClouds(override.clouds);
     }
     if (override.particles) {
       viewer.setParticleSystems(override.particles);
