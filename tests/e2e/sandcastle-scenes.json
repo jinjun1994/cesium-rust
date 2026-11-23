@@ -265,7 +265,7 @@
           1.0
         ],
         "headingPitchRoll": [
-          2.0,
+          1.5,
           0.0,
           0.0
         ]
@@ -732,7 +732,7 @@
           1.0
         ],
         "headingPitchRoll": [
-          2.0,
+          1.5,
           0.0,
           0.0
         ]
@@ -6408,7 +6408,7 @@
   "imagery-layers-split": {
     "camera": "default",
     "globe": {
-      "exposure": 1.35
+      "exposure": 1.7
     },
     "imagery": {
       "ionAssetId": 3812

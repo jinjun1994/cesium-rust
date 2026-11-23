@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T02:50:53.594Z
+- 生成时间: 2026-11-23T02:57:04.573Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 80 / 309
-- 原版视觉误差 <= 10%: 211 / 309
-- 平均像素差异率 (threshold=0.25): 10.84%
-- 平均 RMSE: 0.1370
+- 原版视觉误差 <= 10%: 212 / 309
+- 平均像素差异率 (threshold=0.25): 10.83%
+- 平均 RMSE: 0.1369
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -107,7 +107,7 @@
 | labels-dev | variants | passed | 108093 | yes | 1.86% | 0.0917 | [diff](../target/e2e-results/sandcastle-diff/labels-dev.png) |
 | billboards-dev | variants | passed | 108093 | yes | 1.74% | 0.0868 | [diff](../target/e2e-results/sandcastle-diff/billboards-dev.png) |
 | 3d-models-articulations-dev | variants | passed | 108093 | yes | 1.48% | 0.0788 | [diff](../target/e2e-results/sandcastle-diff/3d-models-articulations-dev.png) |
-| 3d-models-node-explorer-dev | variants | passed | 310553 | yes | 10.19% | 0.1755 | [diff](../target/e2e-results/sandcastle-diff/3d-models-node-explorer-dev.png) |
+| 3d-models-node-explorer-dev | variants | passed | 310543 | yes | 10.08% | 0.1741 | [diff](../target/e2e-results/sandcastle-diff/3d-models-node-explorer-dev.png) |
 | headingpitchroll | variants | passed | 518157 | yes | 3.94% | 0.1098 | [diff](../target/e2e-results/sandcastle-diff/headingpitchroll.png) |
 | entity-tracking | variants | passed | 75746 | yes | 1.68% | 0.1264 | [diff](../target/e2e-results/sandcastle-diff/entity-tracking.png) |
 | billboardclamptoground-dev | variants | passed | 108037 | yes | 2.17% | 0.0987 | [diff](../target/e2e-results/sandcastle-diff/billboardclamptoground-dev.png) |
@@ -259,7 +259,7 @@
 | i3s-integratedmesh-layer | variants | passed | 518368 | yes | 26.35% | 0.2014 | [diff](../target/e2e-results/sandcastle-diff/i3s-integratedmesh-layer.png) |
 | image-based-lighting | variants | passed | 509444 | yes | 7.41% | 0.1145 | [diff](../target/e2e-results/sandcastle-diff/image-based-lighting.png) |
 | imagery-assets-available-from-ion | variants | passed | 518400 | yes | 1.04% | 0.0913 | [diff](../target/e2e-results/sandcastle-diff/imagery-assets-available-from-ion.png) |
-| imagery-layers-split | variants | passed | 108184 | yes | 10.30% | 0.0975 | [diff](../target/e2e-results/sandcastle-diff/imagery-layers-split.png) |
+| imagery-layers-split | variants | passed | 108259 | yes | 9.88% | 0.0903 | [diff](../target/e2e-results/sandcastle-diff/imagery-layers-split.png) |
 | imagery-layers-texture-filters | variants | passed | 518400 | yes | 7.62% | 0.1218 | [diff](../target/e2e-results/sandcastle-diff/imagery-layers-texture-filters.png) |
 | imodel-mesh-export-service | variants | passed | 518263 | yes | 35.27% | 0.2444 | [diff](../target/e2e-results/sandcastle-diff/imodel-mesh-export-service.png) |
 | ion-snapping-dev | variants | passed | 514881 | yes | 38.38% | 0.2714 | [diff](../target/e2e-results/sandcastle-diff/ion-snapping-dev.png) |
