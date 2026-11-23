@@ -3501,6 +3501,13 @@
     "terrain": true,
     "tileset": {
       "ionAssetId": 5135767
+    },
+    "camera": {
+      "lookOffset": {
+        "heading": 0.45,
+        "pitch": -0.55,
+        "range": 85.0
+      }
     }
   },
   "3d-tiles-adjust-height": {

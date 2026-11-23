@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T08:06:09.796Z
+- 生成时间: 2026-11-23T08:10:50.343Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
 - 原版视觉误差 <= 10%: 218 / 309
-- 平均像素差异率 (threshold=0.25): 10.51%
-- 平均 RMSE: 0.1356
+- 平均像素差异率 (threshold=0.25): 10.49%
+- 平均 RMSE: 0.1355
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -174,7 +174,7 @@
 | 3d-tiles-1.1-photogrammetry | variants | passed | 514594 | yes | 17.79% | 0.1830 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-1.1-photogrammetry.png) |
 | 3d-tiles-1.1-photogrammetry-classification | variants | passed | 517544 | yes | 23.79% | 0.2446 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-1.1-photogrammetry-classification.png) |
 | 3d-tiles-1.1-s2-globe | variants | passed | 77960 | yes | 1.23% | 0.0679 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-1.1-s2-globe.png) |
-| 3d-tiles-3d-native-vector | variants | passed | 518400 | yes | 23.50% | 0.1923 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-3d-native-vector.png) |
+| 3d-tiles-3d-native-vector | variants | passed | 518400 | yes | 17.45% | 0.1630 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-3d-native-vector.png) |
 | 3d-tiles-adjust-height | variants | passed | 518388 | yes | 7.08% | 0.1048 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-adjust-height.png) |
 | 3d-tiles-batch-table-hierarchy | variants | passed | 518387 | yes | 9.48% | 0.1158 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-batch-table-hierarchy.png) |
 | 3d-tiles-bim | variants | passed | 518400 | yes | 9.99% | 0.1528 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-bim.png) |
