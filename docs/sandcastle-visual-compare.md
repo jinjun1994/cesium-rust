@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T08:14:22.832Z
+- 生成时间: 2026-11-23T08:22:56.288Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
-- 原版视觉误差 <= 10%: 218 / 309
-- 平均像素差异率 (threshold=0.25): 10.48%
-- 平均 RMSE: 0.1355
+- 原版视觉误差 <= 10%: 219 / 309
+- 平均像素差异率 (threshold=0.25): 10.39%
+- 平均 RMSE: 0.1349
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -193,7 +193,7 @@
 | 3d-tiles-nga-gpm-visualization | variants | passed | 517627 | yes | 27.76% | 0.2449 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-nga-gpm-visualization.png) |
 | 3d-tiles-performance-testing-dev | variants | passed | 108093 | yes | 1.57% | 0.0891 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-performance-testing-dev.png) |
 | 3d-tiles-photogrammetry | variants | passed | 516078 | yes | 24.90% | 0.1907 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-photogrammetry.png) |
-| 3d-tiles-photogrammetry-classification | variants | passed | 517413 | yes | 24.03% | 0.1754 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-photogrammetry-classification.png) |
+| 3d-tiles-photogrammetry-classification | variants | passed | 516124 | yes | 26.79% | 0.1908 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-photogrammetry-classification.png) |
 | 3d-tiles-picking-dev | variants | passed | 108093 | yes | 2.60% | 0.0756 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-picking-dev.png) |
 | 3d-tiles-point-cloud | variants | passed | 518400 | yes | 26.27% | 0.1890 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-point-cloud.png) |
 | 3d-tiles-point-cloud-classification | variants | passed | 518396 | yes | 29.13% | 0.2146 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-point-cloud-classification.png) |
@@ -217,7 +217,7 @@
 | cesium-osm-buildings | variants | passed | 518219 | yes | 8.07% | 0.1179 | [diff](../target/e2e-results/sandcastle-diff/cesium-osm-buildings.png) |
 | cesium-world-terrain | variants | passed | 518269 | yes | 1.85% | 0.0752 | [diff](../target/e2e-results/sandcastle-diff/cesium-world-terrain.png) |
 | clamp-to-3d-model | variants | passed | 496974 | yes | 1.85% | 0.0932 | [diff](../target/e2e-results/sandcastle-diff/clamp-to-3d-model.png) |
-| classification | variants | passed | 518400 | yes | 36.53% | 0.2843 | [diff](../target/e2e-results/sandcastle-diff/classification.png) |
+| classification | variants | passed | 513796 | yes | 5.60% | 0.1083 | [diff](../target/e2e-results/sandcastle-diff/classification.png) |
 | classification-types | variants | passed | 517813 | yes | 9.25% | 0.1257 | [diff](../target/e2e-results/sandcastle-diff/classification-types.png) |
 | client-side-snapping-dev | variants | passed | 518397 | yes | 23.41% | 0.2014 | [diff](../target/e2e-results/sandcastle-diff/client-side-snapping-dev.png) |
 | clipping-performance-dev | variants | passed | 518311 | yes | 9.32% | 0.1947 | [diff](../target/e2e-results/sandcastle-diff/clipping-performance-dev.png) |
