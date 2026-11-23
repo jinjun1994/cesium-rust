@@ -317,6 +317,7 @@ fn commit_content_to_slot(
                     .ok()
             });
         for p in &mut content.primitives {
+            let mut styled_color = false;
             let mut feature_cache: HashMap<u32, (bool, Option<[f32; 4]>)> = HashMap::new();
             for v in &mut p.vertices {
                 let (visible, color) = *feature_cache.entry(v.feature_id).or_insert_with(|| {
@@ -331,10 +332,15 @@ fn commit_content_to_slot(
                     v.position = [f32::NAN, f32::NAN, f32::NAN];
                 } else if let Some(c) = color {
                     v.color = [c[0], c[1], c[2], c[3]];
+                    styled_color = true;
                     if c[3] < 1.0 {
                         p.material.alpha_blend = true;
+                        p.material.double_sided = true;
                     }
                 }
+            }
+            if styled_color {
+                p.material.base_color = [1.0, 1.0, 1.0, 1.0];
             }
             if !p.indices.is_empty() {
                 let step = match p.material.topology {
