@@ -1,6 +1,6 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T03:12:56.416Z
+- 生成时间: 2026-11-23T03:22:31.682Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
@@ -73,7 +73,7 @@
 | polyline-volume | entities | passed | 29173 | yes | 3.73% | 0.0570 | [diff](../target/e2e-results/sandcastle-diff/polyline-volume.png) |
 | polyline-volume-dev | primitives | passed | 108093 | yes | 1.28% | 0.0758 | [diff](../target/e2e-results/sandcastle-diff/polyline-volume-dev.png) |
 | polyline-volume-outline-dev | primitives | passed | 108093 | yes | 1.24% | 0.0757 | [diff](../target/e2e-results/sandcastle-diff/polyline-volume-outline-dev.png) |
-| czml-polyline-volume | czml | passed | 499493 | yes | 11.63% | 0.1282 | [diff](../target/e2e-results/sandcastle-diff/czml-polyline-volume.png) |
+| czml-polyline-volume | czml | passed | 500427 | yes | 10.74% | 0.1294 | [diff](../target/e2e-results/sandcastle-diff/czml-polyline-volume.png) |
 | rectangle | entities | passed | 276575 | yes | 4.53% | 0.1173 | [diff](../target/e2e-results/sandcastle-diff/rectangle.png) |
 | z-indexing-geometry | entities | passed | 271874 | yes | 3.60% | 0.1062 | [diff](../target/e2e-results/sandcastle-diff/z-indexing-geometry.png) |
 | czml-zindex | czml | passed | 408504 | yes | 6.08% | 0.1158 | [diff](../target/e2e-results/sandcastle-diff/czml-zindex.png) |

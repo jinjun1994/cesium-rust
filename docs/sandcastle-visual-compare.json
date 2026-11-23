@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-23T03:12:56.416Z",
+  "generatedAt": "2026-11-23T03:22:31.682Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
   "refMatchedWithin2Pct": 80,
   "refMatchedWithin10Pct": 212,
-  "avgDiffPixelRatio": 0.10833511251947743,
-  "avgRmse": 0.1369526537432713,
+  "avgDiffPixelRatio": 0.10830650820048746,
+  "avgRmse": 0.13695653283664608,
   "cases": [
     {
       "id": "box",
@@ -821,10 +821,10 @@
       "framing": "zoomToEntities",
       "rustStatus": "passed",
       "hasReference": true,
-      "visiblePixels": 499493,
-      "diffPixelRatio": 0.11628086419753086,
-      "mae": 0.08564120370376202,
-      "rmse": 0.12818837989524567,
+      "visiblePixels": 500427,
+      "diffPixelRatio": 0.10744212962962962,
+      "mae": 0.09114532145167817,
+      "rmse": 0.1293870197480488,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/czml-polyline-volume.png",
       "error": null
     },

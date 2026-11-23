@@ -8847,6 +8847,9 @@
     }
   },
   "czml-polyline-volume": {
+    "globe": {
+      "exposure": 1.18
+    },
     "camera": {
       "lookOffset": {
         "heading": -0.035,
