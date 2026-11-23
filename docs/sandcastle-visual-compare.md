@@ -1,6 +1,6 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T06:01:51.183Z
+- 生成时间: 2026-11-23T06:20:18.874Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
@@ -182,7 +182,7 @@
 | 3d-tiles-compare | variants | passed | 507808 | yes | 36.45% | 0.2454 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-compare.png) |
 | 3d-tiles-edge-visibility | variants | passed | 518396 | yes | 15.05% | 0.1827 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-edge-visibility.png) |
 | 3d-tiles-feature-picking | variants | passed | 518377 | yes | 7.24% | 0.1129 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-feature-picking.png) |
-| 3d-tiles-feature-styling | variants | passed | 517889 | yes | 11.72% | 0.1583 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-feature-styling.png) |
+| 3d-tiles-feature-styling | variants | passed | 517821 | yes | 11.72% | 0.1583 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-feature-styling.png) |
 | 3d-tiles-formats | variants | passed | 518399 | yes | 6.98% | 0.1007 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-formats.png) |
 | 3d-tiles-gaussian-splats-with-lod | variants | passed | 500161 | yes | 33.64% | 0.2395 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-gaussian-splats-with-lod.png) |
 | 3d-tiles-gaussian-splatting | variants | passed | 518397 | yes | 17.79% | 0.1901 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-gaussian-splatting.png) |

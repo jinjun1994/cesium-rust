@@ -1959,6 +1959,9 @@ fn extract_edge_primitive(
     }
 
     if let Some(outline) = exts.get("CESIUM_primitive_outline") {
+        if exts.get("EXT_mesh_primitive_edge_visibility").is_none() {
+            edge_color = [0.0f32, 0.0, 0.0, 1.0];
+        }
         if let Some(idx_acc) = outline
             .get("indices")
             .and_then(Value::as_u64)
