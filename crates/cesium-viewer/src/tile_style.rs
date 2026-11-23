@@ -176,6 +176,36 @@ fn eval_expr(
             return EvalVal::Bool(compare_vals(op, &l, &r));
         }
     }
+    for op in ["+", "-"] {
+        if let Some((lhs, rhs)) = split_top_level(s, op) {
+            let l_trim = lhs.trim();
+            if !l_trim.is_empty()
+                && !l_trim.ends_with(['e', 'E', '+', '-', '*', '/', '%', '('])
+            {
+                if let (Some(l), Some(r)) = (
+                    as_num(&eval_expr(lhs, feature_id, metadata, bth)),
+                    as_num(&eval_expr(rhs, feature_id, metadata, bth)),
+                ) {
+                    return EvalVal::Num(if op == "+" { l + r } else { l - r });
+                }
+            }
+        }
+    }
+    for op in ["*", "/", "%"] {
+        if let Some((lhs, rhs)) = split_top_level(s, op) {
+            if let (Some(l), Some(r)) = (
+                as_num(&eval_expr(lhs, feature_id, metadata, bth)),
+                as_num(&eval_expr(rhs, feature_id, metadata, bth)),
+            ) {
+                return match op {
+                    "*" => EvalVal::Num(l * r),
+                    "/" if r != 0.0 => EvalVal::Num(l / r),
+                    "%" if r != 0.0 => EvalVal::Num(l % r),
+                    _ => EvalVal::Null,
+                };
+            }
+        }
+    }
     if let Some(rest) = s.strip_prefix('!') {
         if !rest.starts_with('=') {
             return EvalVal::Bool(!as_bool(&eval_expr(rest, feature_id, metadata, bth)));
@@ -784,5 +814,26 @@ mod tests {
         let (_v2, c2) = style.evaluate_feature(2, &meta);
         println!("Feature 2 (0): {:?}", c2);
         assert_eq!(c0, Some([0.015996292, 0.2581829, 0.015996292, 0.8]));
+    }
+
+    #[test]
+    fn evaluates_modulo_operator() {
+        let meta = json!({
+            "id": [0, 1, 2, 3]
+        });
+        let style = TileStyle::from_json(&json!({
+            "color": {
+                "conditions": [
+                    ["${id} === 1", "color('yellow')"],
+                    ["${id} % 2 === 0", "rgba(255, 255, 255, 0.5)"],
+                    ["true", "rgba(255, 255, 255, 1.0)"]
+                ]
+            }
+        }))
+        .unwrap();
+        assert_eq!(style.evaluate_feature(0, &meta).1, Some([1.0, 1.0, 1.0, 0.5]));
+        assert_eq!(style.evaluate_feature(1, &meta).1, parse_css_color("yellow"));
+        assert_eq!(style.evaluate_feature(2, &meta).1, Some([1.0, 1.0, 1.0, 0.5]));
+        assert_eq!(style.evaluate_feature(3, &meta).1, Some([1.0, 1.0, 1.0, 1.0]));
     }
 }

@@ -7527,7 +7527,7 @@
               30.0
             ]
           ],
-          "widthMetres": 6.0
+          "widthMetres": 1.8
         },
         "color": [
           1.0,
@@ -7549,13 +7549,13 @@
       "lookAt": {
         "targetDegrees": [
           -75.6121,
-          40.0428,
-          70.0
+          40.0425,
+          55.0
         ],
         "offset": {
-          "heading": 0.2,
-          "pitch": -0.45,
-          "range": 350.0
+          "heading": 0.02,
+          "pitch": -0.52,
+          "range": 265.0
         }
       }
     },

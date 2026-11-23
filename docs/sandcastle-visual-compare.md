@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T04:05:31.485Z
+- 生成时间: 2026-11-23T04:10:39.354Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
 - 原版视觉误差 <= 10%: 216 / 309
-- 平均像素差异率 (threshold=0.25): 10.79%
-- 平均 RMSE: 0.1367
+- 平均像素差异率 (threshold=0.25): 10.71%
+- 平均 RMSE: 0.1364
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -286,7 +286,7 @@
 | pbr-lighting-dev | variants | passed | 511939 | yes | 27.73% | 0.2255 | [diff](../target/e2e-results/sandcastle-diff/pbr-lighting-dev.png) |
 | per-feature-post-processing | variants | passed | 506957 | yes | 3.50% | 0.0765 | [diff](../target/e2e-results/sandcastle-diff/per-feature-post-processing.png) |
 | physically-based-materials | variants | passed | 486038 | yes | 17.39% | 0.1744 | [diff](../target/e2e-results/sandcastle-diff/physically-based-materials.png) |
-| pick-from-ray-dev | variants | passed | 518381 | yes | 35.90% | 0.2134 | [diff](../target/e2e-results/sandcastle-diff/pick-from-ray-dev.png) |
+| pick-from-ray-dev | variants | passed | 518391 | yes | 12.01% | 0.1308 | [diff](../target/e2e-results/sandcastle-diff/pick-from-ray-dev.png) |
 | picking-dev | variants | passed | 108093 | yes | 3.01% | 0.0919 | [diff](../target/e2e-results/sandcastle-diff/picking-dev.png) |
 | polylines-on-3d-tiles | variants | passed | 518400 | yes | 8.01% | 0.1156 | [diff](../target/e2e-results/sandcastle-diff/polylines-on-3d-tiles.png) |
 | post-processing | variants | passed | 31804 | yes | 7.39% | 0.1496 | [diff](../target/e2e-results/sandcastle-diff/post-processing.png) |
