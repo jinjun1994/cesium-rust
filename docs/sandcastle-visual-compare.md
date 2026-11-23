@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T05:24:59.154Z
+- 生成时间: 2026-11-23T05:26:32.608Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
 - 原版视觉误差 <= 10%: 217 / 309
-- 平均像素差异率 (threshold=0.25): 10.58%
-- 平均 RMSE: 0.1361
+- 平均像素差异率 (threshold=0.25): 10.56%
+- 平均 RMSE: 0.1360
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -116,7 +116,7 @@
 | display-conditions-dev | variants | passed | 108093 | yes | 2.98% | 0.0918 | [diff](../target/e2e-results/sandcastle-diff/display-conditions-dev.png) |
 | interpolation | variants | passed | 518398 | yes | 8.24% | 0.1206 | [diff](../target/e2e-results/sandcastle-diff/interpolation.png) |
 | manually-controlled-animation | variants | passed | 518397 | yes | 47.31% | 0.2507 | [diff](../target/e2e-results/sandcastle-diff/manually-controlled-animation.png) |
-| localtofixedframe | variants | passed | 518065 | yes | 27.27% | 0.2167 | [diff](../target/e2e-results/sandcastle-diff/localtofixedframe.png) |
+| localtofixedframe | variants | passed | 517961 | yes | 20.21% | 0.1862 | [diff](../target/e2e-results/sandcastle-diff/localtofixedframe.png) |
 | pointprimitives-dev | variants | passed | 108093 | yes | 1.30% | 0.0811 | [diff](../target/e2e-results/sandcastle-diff/pointprimitives-dev.png) |
 | cartographic-limit-rectangle | variants | passed | 54867 | yes | 8.32% | 0.0890 | [diff](../target/e2e-results/sandcastle-diff/cartographic-limit-rectangle.png) |
 | clamp-entities-to-ground | variants | passed | 518361 | yes | 18.78% | 0.1787 | [diff](../target/e2e-results/sandcastle-diff/clamp-entities-to-ground.png) |

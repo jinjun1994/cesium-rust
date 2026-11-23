@@ -684,6 +684,9 @@
     }
   },
   "localtofixedframe": {
+    "globe": {
+      "exposure": 0.72
+    },
     "entities": [
       {
         "id": "localtofixedframe-model-0",
