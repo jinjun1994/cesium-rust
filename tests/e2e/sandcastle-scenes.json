@@ -4238,7 +4238,7 @@
       "lookOffset": {
         "heading": 1.6580627893946132,
         "pitch": -1.3089969389957472,
-        "range": 800.0
+        "range": 1050.0
       }
     },
     "uiHtml": "<div style=\"width:175px;font-size:11px;line-height:1.9\"><div><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked> Show proposed design</label></div><div><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked> Show footprint</label></div><div><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked> Clip target location</label></div><div><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\"> Inverse clip</label></div></div>"

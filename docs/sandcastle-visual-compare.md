@@ -1,12 +1,12 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T06:20:18.874Z
+- 生成时间: 2026-11-23T06:32:48.464Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
 - 原版视觉误差 <= 10%: 218 / 309
-- 平均像素差异率 (threshold=0.25): 10.52%
+- 平均像素差异率 (threshold=0.25): 10.51%
 - 平均 RMSE: 0.1357
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
@@ -204,7 +204,7 @@
 | 3d-tiles-terrain-classification | variants | passed | 518400 | yes | 23.08% | 0.1824 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-terrain-classification.png) |
 | 3d-tiles-vertical-exaggeration | variants | passed | 517673 | yes | 5.51% | 0.1347 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-vertical-exaggeration.png) |
 | aec-architectural-design | variants | passed | 513607 | yes | 8.45% | 0.1537 | [diff](../target/e2e-results/sandcastle-diff/aec-architectural-design.png) |
-| aec-clipping | variants | passed | 506544 | yes | 41.41% | 0.2484 | [diff](../target/e2e-results/sandcastle-diff/aec-clipping.png) |
+| aec-clipping | variants | passed | 506577 | yes | 38.77% | 0.2375 | [diff](../target/e2e-results/sandcastle-diff/aec-clipping.png) |
 | aec-elements-api-query | variants | passed | 518400 | yes | 26.40% | 0.1857 | [diff](../target/e2e-results/sandcastle-diff/aec-elements-api-query.png) |
 | aec-isolate-by-category | variants | passed | 505593 | yes | 6.43% | 0.1137 | [diff](../target/e2e-results/sandcastle-diff/aec-isolate-by-category.png) |
 | aec-metadata-styling | variants | passed | 516576 | yes | 3.26% | 0.1096 | [diff](../target/e2e-results/sandcastle-diff/aec-metadata-styling.png) |
