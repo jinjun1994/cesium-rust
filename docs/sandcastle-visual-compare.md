@@ -1,12 +1,12 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T08:10:50.343Z
+- 生成时间: 2026-11-23T08:14:22.832Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
 - 原版视觉误差 <= 10%: 218 / 309
-- 平均像素差异率 (threshold=0.25): 10.49%
+- 平均像素差异率 (threshold=0.25): 10.48%
 - 平均 RMSE: 0.1355
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
@@ -271,7 +271,7 @@
 | many-clipping-planes-dev | variants | passed | 518241 | yes | 19.14% | 0.1886 | [diff](../target/e2e-results/sandcastle-diff/many-clipping-planes-dev.png) |
 | mars | variants | passed | 45460 | yes | 11.91% | 0.1532 | [diff](../target/e2e-results/sandcastle-diff/mars.png) |
 | material-with-custom-glsl | variants | passed | 62872 | yes | 5.83% | 0.0937 | [diff](../target/e2e-results/sandcastle-diff/material-with-custom-glsl.png) |
-| montreal-point-cloud | variants | passed | 500503 | yes | 51.76% | 0.3100 | [diff](../target/e2e-results/sandcastle-diff/montreal-point-cloud.png) |
+| montreal-point-cloud | variants | passed | 495419 | yes | 49.13% | 0.2969 | [diff](../target/e2e-results/sandcastle-diff/montreal-point-cloud.png) |
 | moon | variants | passed | 44822 | yes | 5.88% | 0.1135 | [diff](../target/e2e-results/sandcastle-diff/moon.png) |
 | msaa | variants | passed | 438965 | yes | 11.33% | 0.1452 | [diff](../target/e2e-results/sandcastle-diff/msaa.png) |
 | multifrustum-snapping-dev | variants | passed | 518236 | yes | 28.89% | 0.2279 | [diff](../target/e2e-results/sandcastle-diff/multifrustum-snapping-dev.png) |
