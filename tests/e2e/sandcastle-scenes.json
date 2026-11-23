@@ -2944,9 +2944,12 @@
     "camera": "default"
   },
   "fog-post-process": {
+    "globe": {
+      "skyAtmosphereShow": false
+    },
     "postProcess": {
       "fog": true,
-      "fogDensity": 0.008,
+      "fogDensity": 0.0052,
       "fogColor": [
         0.0,
         0.0,
@@ -6003,8 +6006,8 @@
   "google-photorealistic-3d-tiles": {
     "entities": [],
     "globe": {
-      "translucencyEnabled": true,
-      "frontFaceAlpha": 0.0
+      "show": false,
+      "skyAtmosphereShow": true
     },
     "camera": {
       "setView": {
