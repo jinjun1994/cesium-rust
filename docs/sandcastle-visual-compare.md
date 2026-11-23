@@ -1,12 +1,12 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T04:25:11.947Z
+- 生成时间: 2026-11-23T04:36:21.745Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
 - 原版视觉误差 <= 10%: 217 / 309
-- 平均像素差异率 (threshold=0.25): 10.68%
+- 平均像素差异率 (threshold=0.25): 10.66%
 - 平均 RMSE: 0.1363
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
@@ -268,12 +268,12 @@
 | japan-buildings | variants | passed | 518400 | yes | 24.43% | 0.1864 | [diff](../target/e2e-results/sandcastle-diff/japan-buildings.png) |
 | khr-mesh-primitive-restart-dev | variants | passed | 17096 | yes | 7.77% | 0.1572 | [diff](../target/e2e-results/sandcastle-diff/khr-mesh-primitive-restart-dev.png) |
 | lensflare | variants | passed | 17580 | yes | 4.12% | 0.1114 | [diff](../target/e2e-results/sandcastle-diff/lensflare.png) |
-| many-clipping-planes-dev | variants | passed | 518239 | yes | 18.44% | 0.1856 | [diff](../target/e2e-results/sandcastle-diff/many-clipping-planes-dev.png) |
+| many-clipping-planes-dev | variants | passed | 518241 | yes | 19.14% | 0.1886 | [diff](../target/e2e-results/sandcastle-diff/many-clipping-planes-dev.png) |
 | mars | variants | passed | 45460 | yes | 11.91% | 0.1532 | [diff](../target/e2e-results/sandcastle-diff/mars.png) |
 | material-with-custom-glsl | variants | passed | 62872 | yes | 5.83% | 0.0937 | [diff](../target/e2e-results/sandcastle-diff/material-with-custom-glsl.png) |
 | montreal-point-cloud | variants | passed | 495147 | yes | 46.26% | 0.2841 | [diff](../target/e2e-results/sandcastle-diff/montreal-point-cloud.png) |
 | moon | variants | passed | 44822 | yes | 5.88% | 0.1135 | [diff](../target/e2e-results/sandcastle-diff/moon.png) |
-| msaa | variants | passed | 518391 | yes | 15.79% | 0.1514 | [diff](../target/e2e-results/sandcastle-diff/msaa.png) |
+| msaa | variants | passed | 414076 | yes | 10.76% | 0.1398 | [diff](../target/e2e-results/sandcastle-diff/msaa.png) |
 | multifrustum-snapping-dev | variants | passed | 518236 | yes | 28.89% | 0.2279 | [diff](../target/e2e-results/sandcastle-diff/multifrustum-snapping-dev.png) |
 | multiple-shadows-dev | variants | passed | 518400 | yes | 16.83% | 0.2091 | [diff](../target/e2e-results/sandcastle-diff/multiple-shadows-dev.png) |
 | multiple-synced-views | variants | passed | 112585 | yes | 24.64% | 0.2100 | [diff](../target/e2e-results/sandcastle-diff/multiple-synced-views.png) |
