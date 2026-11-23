@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T02:28:17.342Z
+- 生成时间: 2026-11-23T02:32:25.723Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 80 / 309
 - 原版视觉误差 <= 10%: 209 / 309
-- 平均像素差异率 (threshold=0.25): 10.99%
-- 平均 RMSE: 0.1375
+- 平均像素差异率 (threshold=0.25): 10.97%
+- 平均 RMSE: 0.1374
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -138,7 +138,7 @@
 | geojson-simplestyle | variants | passed | 327802 | yes | 45.44% | 0.4062 | [diff](../target/e2e-results/sandcastle-diff/geojson-simplestyle.png) |
 | geojson-and-topojson | variants | passed | 278081 | yes | 1.64% | 0.0693 | [diff](../target/e2e-results/sandcastle-diff/geojson-and-topojson.png) |
 | kml | variants | passed | 108284 | yes | 3.22% | 0.0965 | [diff](../target/e2e-results/sandcastle-diff/kml.png) |
-| gpx | variants | passed | 518211 | yes | 27.48% | 0.2163 | [diff](../target/e2e-results/sandcastle-diff/gpx.png) |
+| gpx | variants | passed | 517836 | yes | 22.82% | 0.1923 | [diff](../target/e2e-results/sandcastle-diff/gpx.png) |
 | kml-tours | variants | passed | 108282 | yes | 1.39% | 0.0814 | [diff](../target/e2e-results/sandcastle-diff/kml-tours.png) |
 | export-kml | variants | passed | 108326 | yes | 4.20% | 0.1050 | [diff](../target/e2e-results/sandcastle-diff/export-kml.png) |
 | ground-polyline-material-dev | variants | passed | 518145 | yes | 6.49% | 0.1222 | [diff](../target/e2e-results/sandcastle-diff/ground-polyline-material-dev.png) |
@@ -286,7 +286,7 @@
 | pbr-lighting-dev | variants | passed | 511939 | yes | 27.73% | 0.2255 | [diff](../target/e2e-results/sandcastle-diff/pbr-lighting-dev.png) |
 | per-feature-post-processing | variants | passed | 506957 | yes | 3.50% | 0.0765 | [diff](../target/e2e-results/sandcastle-diff/per-feature-post-processing.png) |
 | physically-based-materials | variants | passed | 486038 | yes | 17.39% | 0.1744 | [diff](../target/e2e-results/sandcastle-diff/physically-based-materials.png) |
-| pick-from-ray-dev | variants | passed | 518381 | yes | 35.08% | 0.2125 | [diff](../target/e2e-results/sandcastle-diff/pick-from-ray-dev.png) |
+| pick-from-ray-dev | variants | passed | 518381 | yes | 35.90% | 0.2134 | [diff](../target/e2e-results/sandcastle-diff/pick-from-ray-dev.png) |
 | picking-dev | variants | passed | 108093 | yes | 3.01% | 0.0919 | [diff](../target/e2e-results/sandcastle-diff/picking-dev.png) |
 | polylines-on-3d-tiles | variants | passed | 518400 | yes | 8.01% | 0.1156 | [diff](../target/e2e-results/sandcastle-diff/polylines-on-3d-tiles.png) |
 | post-processing | variants | passed | 31804 | yes | 7.39% | 0.1496 | [diff](../target/e2e-results/sandcastle-diff/post-processing.png) |
