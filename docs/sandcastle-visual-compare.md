@@ -1,6 +1,6 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T08:54:24.895Z
+- 生成时间: 2026-11-23T09:02:56.092Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
@@ -256,7 +256,7 @@
 | i3s-3d-object-layer | variants | passed | 518361 | yes | 2.74% | 0.0889 | [diff](../target/e2e-results/sandcastle-diff/i3s-3d-object-layer.png) |
 | i3s-building-scene-layer | variants | passed | 518392 | yes | 49.84% | 0.3049 | [diff](../target/e2e-results/sandcastle-diff/i3s-building-scene-layer.png) |
 | i3s-feature-picking | variants | passed | 518400 | yes | 20.16% | 0.1736 | [diff](../target/e2e-results/sandcastle-diff/i3s-feature-picking.png) |
-| i3s-integratedmesh-layer | variants | passed | 518368 | yes | 26.35% | 0.2014 | [diff](../target/e2e-results/sandcastle-diff/i3s-integratedmesh-layer.png) |
+| i3s-integratedmesh-layer | variants | passed | 518392 | yes | 26.54% | 0.1971 | [diff](../target/e2e-results/sandcastle-diff/i3s-integratedmesh-layer.png) |
 | image-based-lighting | variants | passed | 509444 | yes | 7.41% | 0.1145 | [diff](../target/e2e-results/sandcastle-diff/image-based-lighting.png) |
 | imagery-assets-available-from-ion | variants | passed | 518400 | yes | 1.04% | 0.0913 | [diff](../target/e2e-results/sandcastle-diff/imagery-assets-available-from-ion.png) |
 | imagery-layers-split | variants | passed | 108259 | yes | 9.88% | 0.0903 | [diff](../target/e2e-results/sandcastle-diff/imagery-layers-split.png) |

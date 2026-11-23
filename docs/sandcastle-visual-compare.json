@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-23T08:54:24.895Z",
+  "generatedAt": "2026-11-23T09:02:56.092Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
   "refMatchedWithin2Pct": 81,
   "refMatchedWithin10Pct": 219,
-  "avgDiffPixelRatio": 0.1032604179152184,
-  "avgRmse": 0.1346685427935993,
+  "avgDiffPixelRatio": 0.10326670437292745,
+  "avgRmse": 0.1346546106501695,
   "cases": [
     {
       "id": "box",
@@ -3200,10 +3200,10 @@
       "framing": "zoomToEntities",
       "rustStatus": "passed",
       "hasReference": true,
-      "visiblePixels": 518368,
-      "diffPixelRatio": 0.2635011574074074,
-      "mae": 0.16279881535950688,
-      "rmse": 0.20139239453430605,
+      "visiblePixels": 518392,
+      "diffPixelRatio": 0.26544367283950615,
+      "mae": 0.15740732923831882,
+      "rmse": 0.19708736221450082,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/i3s-integratedmesh-layer.png",
       "error": null
     },

@@ -6365,6 +6365,10 @@
   },
   "i3s-building-scene-layer": {
     "terrain": true,
+    "i3s": {
+      "url": "https://tiles.arcgis.com/tiles/cFEFS0EWrhfDeVw9/arcgis/rest/services/Turanga_Library/SceneServer",
+      "maxNodes": 24
+    },
     "entities": [],
     "camera": {
       "setView": {
@@ -6384,7 +6388,11 @@
     "terrain": true
   },
   "i3s-integratedmesh-layer": {
-    "terrain": true
+    "terrain": true,
+    "i3s": {
+      "url": "https://tiles.arcgis.com/tiles/z2tnIkrLQ2BRzr6P/arcgis/rest/services/Frankfurt2017_vi3s_18/SceneServer/layers/0",
+      "maxNodes": 24
+    }
   },
   "image-based-lighting": {
     "entities": [

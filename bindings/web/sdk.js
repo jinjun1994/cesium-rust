@@ -736,6 +736,174 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
       if (!raf) raf = requestAnimationFrame(frame);
       return tsIdx;
     },
+    async loadI3S(url, options = {}) {
+      if (destroyed) throw Error('viewer destroyed');
+      const generation = epoch;
+      const base = url.replace(/\/+$/, '').replace(/\?f=json$/, '');
+      const fetchJson = async (u) => {
+        const sep = u.includes('?') ? '&' : '?';
+        const res = await boundedFetch(`${u}${sep}f=json`, controller.signal, 16 * 1024 * 1024);
+        return JSON.parse(new TextDecoder().decode(res));
+      };
+      let layerUrl = base;
+      let layer = await fetchJson(layerUrl);
+      if (!layer.nodePages && Array.isArray(layer.layers) && layer.layers.length > 0) {
+        const l0 = layer.layers[0];
+        layerUrl = `${base}/layers/${l0.id ?? 0}`;
+        layer = l0.nodePages ? l0 : await fetchJson(layerUrl);
+      }
+      if (!layer.nodePages && Array.isArray(layer.sublayers) && layer.sublayers.length > 0) {
+        const pickSub = (subs) => {
+          for (const s of subs) {
+            if (s.layerType === '3DObject' || s.layerType === 'IntegratedMesh') return s;
+            if (Array.isArray(s.sublayers)) {
+              const inner = pickSub(s.sublayers);
+              if (inner) return inner;
+            }
+          }
+          return subs[0];
+        };
+        const sub = pickSub(layer.sublayers);
+        layerUrl = `${layerUrl}/sublayers/${sub.id}`;
+        layer = await fetchJson(layerUrl);
+      }
+      if (destroyed || generation !== epoch) return;
+      const np0 = await fetchJson(`${layerUrl}/nodepages/0`);
+      const nodes = (np0.nodes || []).filter((n) => n?.mesh?.geometry?.resource != null && n?.obb?.center);
+      nodes.sort((a, b) => (a.level ?? 0) - (b.level ?? 0));
+      const selected = nodes.slice(0, Number(options.maxNodes ?? 24));
+      const bufDef = layer.geometryDefinitions?.[0]?.geometryBuffers?.[0] || {
+        offset: 8,
+        position: { type: 'Float32', component: 3 },
+        normal: { type: 'Float32', component: 3 },
+      };
+      const enuMatrix = (lonDeg, latDeg, h) => {
+        const lon = (lonDeg * Math.PI) / 180, lat = (latDeg * Math.PI) / 180;
+        const a = 6378137.0, e2 = 0.00669437999014;
+        const sinLat = Math.sin(lat), cosLat = Math.cos(lat), sinLon = Math.sin(lon), cosLon = Math.cos(lon);
+        const N = a / Math.sqrt(1 - e2 * sinLat * sinLat);
+        const px = (N + h) * cosLat * cosLon, py = (N + h) * cosLat * sinLon, pz = (N * (1 - e2) + h) * sinLat;
+        const ex = -sinLon, ey = cosLon, ez = 0;
+        const nx = -sinLat * cosLon, ny = -sinLat * sinLon, nz = cosLat;
+        const ux = cosLat * cosLon, uy = cosLat * sinLon, uz = sinLat;
+        return [ex, ey, ez, 0, nx, ny, nz, 0, ux, uy, uz, 0, px, py, pz, 1];
+      };
+      const makeGlb = (rawBuf) => {
+        const dv = new DataView(rawBuf.buffer, rawBuf.byteOffset, rawBuf.byteLength);
+        const vc = dv.getUint32(0, true);
+        if (!vc || vc > 200000) return null;
+        let off = bufDef.offset ?? 8;
+        const posLen = vc * 12;
+        if (off + posLen > rawBuf.byteLength) return null;
+        const posBytes = rawBuf.subarray(off, off + posLen);
+        off += posLen;
+        const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
+        const pf = new Float32Array(rawBuf.buffer, rawBuf.byteOffset + (bufDef.offset ?? 8), vc * 3);
+        for (let i = 0; i < vc; i++) {
+          const x = pf[i * 3], y = pf[i * 3 + 1], z = pf[i * 3 + 2];
+          if (x < min[0]) min[0] = x; if (y < min[1]) min[1] = y; if (z < min[2]) min[2] = z;
+          if (x > max[0]) max[0] = x; if (y > max[1]) max[1] = y; if (z > max[2]) max[2] = z;
+        }
+        let normBytes = null;
+        if (bufDef.normal && off + vc * 12 <= rawBuf.byteLength) {
+          normBytes = rawBuf.subarray(off, off + vc * 12);
+          off += vc * 12;
+        }
+        if (bufDef.uv0 && off + vc * 8 <= rawBuf.byteLength) off += vc * 8;
+        let colBytes = null;
+        if (bufDef.color && off + vc * 4 <= rawBuf.byteLength) {
+          colBytes = rawBuf.subarray(off, off + vc * 4);
+          off += vc * 4;
+        }
+        const totalBin = posBytes.byteLength + (normBytes ? normBytes.byteLength : 0) + (colBytes ? colBytes.byteLength : 0);
+        const padBin = (totalBin + 3) & ~3;
+        const bin = new Uint8Array(padBin);
+        let bOff = 0;
+        bin.set(posBytes, bOff); const posOff = bOff; bOff += posBytes.byteLength;
+        let normOff = 0;
+        if (normBytes) { bin.set(normBytes, bOff); normOff = bOff; bOff += normBytes.byteLength; }
+        let colOff = 0;
+        if (colBytes) { bin.set(colBytes, bOff); colOff = bOff; bOff += colBytes.byteLength; }
+        const bufferViews = [{ buffer: 0, byteOffset: posOff, byteLength: posBytes.byteLength, target: 34962 }];
+        const accessors = [{ bufferView: 0, componentType: 5126, count: vc, type: 'VEC3', min, max }];
+        const attrs = { POSITION: 0 };
+        if (normBytes) {
+          attrs.NORMAL = accessors.length;
+          bufferViews.push({ buffer: 0, byteOffset: normOff, byteLength: normBytes.byteLength, target: 34962 });
+          accessors.push({ bufferView: bufferViews.length - 1, componentType: 5126, count: vc, type: 'VEC3' });
+        }
+        if (colBytes) {
+          attrs.COLOR_0 = accessors.length;
+          bufferViews.push({ buffer: 0, byteOffset: colOff, byteLength: colBytes.byteLength, target: 34962 });
+          accessors.push({ bufferView: bufferViews.length - 1, componentType: 5121, normalized: true, count: vc, type: 'VEC4' });
+        }
+        const gltf = {
+          asset: { version: '2.0' },
+          scene: 0,
+          scenes: [{ nodes: [0] }],
+          nodes: [{ mesh: 0 }],
+          meshes: [{ primitives: [{ attributes: attrs, material: 0, mode: 4 }] }],
+          materials: [{ pbrMetallicRoughness: { baseColorFactor: [0.9, 0.9, 0.9, 1.0], metallicFactor: 0.05, roughnessFactor: 0.8 }, doubleSided: true }],
+          buffers: [{ byteLength: padBin }],
+          bufferViews,
+          accessors,
+        };
+        const jsonRaw = new TextEncoder().encode(JSON.stringify(gltf));
+        const jsonPad = (jsonRaw.byteLength + 3) & ~3;
+        const glb = new Uint8Array(12 + 8 + jsonPad + 8 + padBin);
+        const gdv = new DataView(glb.buffer);
+        gdv.setUint32(0, 0x46546C67, true); gdv.setUint32(4, 2, true); gdv.setUint32(8, glb.byteLength, true);
+        gdv.setUint32(12, jsonPad, true); gdv.setUint32(16, 0x4E4F534A, true);
+        glb.set(jsonRaw, 20); glb.fill(0x20, 20 + jsonRaw.byteLength, 20 + jsonPad);
+        const binHdr = 20 + jsonPad;
+        gdv.setUint32(binHdr, padBin, true); gdv.setUint32(binHdr + 4, 0x004E4942, true);
+        glb.set(bin, binHdr + 8);
+        return URL.createObjectURL(new Blob([glb], { type: 'model/gltf-binary' }));
+      };
+      const children = [];
+      let minX = Infinity, minY = Infinity, minZ = Infinity, maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+      await Promise.all(selected.map(async (n) => {
+        try {
+          const res = n.mesh.geometry.resource;
+          const raw = await boundedFetch(`${layerUrl}/nodes/${res}/geometries/0`, controller.signal, 16 * 1024 * 1024);
+          const glbUrl = makeGlb(raw);
+          if (!glbUrl) return;
+          const [lon, lat, h] = n.obb.center;
+          const m = enuMatrix(lon, lat, h);
+          const cx = m[12], cy = m[13], cz = m[14];
+          const r = Math.max(...(n.obb.halfSize || [200, 200, 200]));
+          if (cx - r < minX) minX = cx - r; if (cy - r < minY) minY = cy - r; if (cz - r < minZ) minZ = cz - r;
+          if (cx + r > maxX) maxX = cx + r; if (cy + r > maxY) maxY = cy + r; if (cz + r > maxZ) maxZ = cz + r;
+          children.push({
+            boundingVolume: { box: [0, 0, 0, r, 0, 0, 0, r, 0, 0, 0, r] },
+            geometricError: 0,
+            transform: m,
+            content: { uri: glbUrl },
+          });
+        } catch {}
+      }));
+      if (destroyed || generation !== epoch || children.length === 0) return;
+      console.log('I3S_LOADED:', children.length, 'nodes from', layerUrl);
+      const cx = (minX + maxX) * 0.5, cy = (minY + maxY) * 0.5, cz = (minZ + maxZ) * 0.5;
+      const hx = Math.max(10, (maxX - minX) * 0.5), hy = Math.max(10, (maxY - minY) * 0.5), hz = Math.max(10, (maxZ - minZ) * 0.5);
+      const tilesetJson = {
+        asset: { version: '1.0' },
+        geometricError: 4096,
+        root: {
+          boundingVolume: { box: [cx, cy, cz, hx, 0, 0, 0, hy, 0, 0, 0, hz] },
+          geometricError: 1024,
+          refine: 'ADD',
+          children,
+        },
+      };
+      const bytes = new TextEncoder().encode(JSON.stringify(tilesetJson));
+      invalidate();
+      tilesetHeaders = {};
+      tilesetHeadersMap = {};
+      viewer.loadTileset(bytes, location.href);
+      applyTerrain();
+      if (!raf) raf = requestAnimationFrame(frame);
+    },
     focusEntity(id,range=100000) {return viewer.focusEntity(id,range);},
     async load(url) {
       invalidate(); const generation=epoch; const absolute=new URL(url,location.href).href;
