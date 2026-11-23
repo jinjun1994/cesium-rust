@@ -662,6 +662,307 @@ fn resolve_texture(
         },
     })
 }
+fn wgs84_ecef(lon: f64, lat: f64, h: f64) -> DVec3 {
+    const A: f64 = 6378137.0;
+    const E2: f64 = 0.0066943799901413165;
+    let (slat, clat) = lat.sin_cos();
+    let (slon, clon) = lon.sin_cos();
+    let n = A / (1.0 - E2 * slat * slat).sqrt();
+    DVec3::new((n + h) * clat * clon, (n + h) * clat * slon, (n * (1.0 - E2) + h) * slat)
+}
+
+fn zigzag_u16(v: u16) -> i32 {
+    ((v >> 1) as i32) ^ -((v & 1) as i32)
+}
+
+fn read_ft_u32_array(ft: &Value, bin: &[u8], key: &str, len: usize) -> Option<Vec<u32>> {
+    let off = ft.get(key)?.get("byteOffset")?.as_u64()? as usize;
+    let bytes = checked_range(bin, off, len.checked_mul(4)?).ok()?;
+    Some(
+        bytes
+            .chunks_exact(4)
+            .map(|c| u32::from_le_bytes(c.try_into().unwrap()))
+            .collect(),
+    )
+}
+
+fn read_ft_f32_array(ft: &Value, bin: &[u8], key: &str, len: usize) -> Option<Vec<f32>> {
+    let off = ft.get(key)?.get("byteOffset")?.as_u64()? as usize;
+    let bytes = checked_range(bin, off, len.checked_mul(4)?).ok()?;
+    Some(
+        bytes
+            .chunks_exact(4)
+            .map(|c| f32::from_le_bytes(c.try_into().unwrap()))
+            .collect(),
+    )
+}
+
+fn read_ft_batch_ids(ft: &Value, bin: &[u8], keys: &[&str], len: usize) -> Option<Vec<u32>> {
+    let obj = keys.iter().find_map(|k| ft.get(*k))?;
+    let off = obj.get("byteOffset")?.as_u64()? as usize;
+    let comp = obj.get("componentType").and_then(Value::as_str).unwrap_or("UNSIGNED_SHORT");
+    match comp {
+        "UNSIGNED_BYTE" => {
+            let bytes = checked_range(bin, off, len).ok()?;
+            Some(bytes.iter().map(|&b| b as u32).collect())
+        }
+        "UNSIGNED_INT" => {
+            let bytes = checked_range(bin, off, len.checked_mul(4)?).ok()?;
+            Some(bytes.chunks_exact(4).map(|c| u32::from_le_bytes(c.try_into().unwrap())).collect())
+        }
+        _ => {
+            let bytes = checked_range(bin, off, len.checked_mul(2)?).ok()?;
+            Some(bytes.chunks_exact(2).map(|c| u16::from_le_bytes(c.try_into().unwrap()) as u32).collect())
+        }
+    }
+}
+
+fn decode_vctr(data: &[u8], limits: &DecodeLimits) -> Result<Content, DecodeError> {
+    check_input(data, limits)?;
+    if data.len() < 44 || u32_at(data, 4)? != 1 {
+        return Err(invalid("vctr header"));
+    }
+    let byte_len = u32_at(data, 8)? as usize;
+    if byte_len > data.len() || byte_len < 44 {
+        return Err(invalid("vctr byteLength"));
+    }
+    let ft_json_len = u32_at(data, 12)? as usize;
+    let ft_bin_len = u32_at(data, 16)? as usize;
+    let bt_json_len = u32_at(data, 20)? as usize;
+    let bt_bin_len = u32_at(data, 24)? as usize;
+    let indices_len = u32_at(data, 28)? as usize;
+    let poly_pos_len = u32_at(data, 32)? as usize;
+    let line_pos_len = u32_at(data, 36)? as usize;
+    let pt_pos_len = u32_at(data, 40)? as usize;
+
+    let mut cur = 44usize;
+    let ft_json_bytes = checked_range(data, cur, ft_json_len)?;
+    cur += ft_json_len;
+    let ft_bin = checked_range(data, cur, ft_bin_len)?;
+    cur += ft_bin_len;
+    let bt_json_bytes = checked_range(data, cur, bt_json_len)?;
+    cur += bt_json_len;
+    let bt_bin = checked_range(data, cur, bt_bin_len)?;
+    cur += bt_bin_len;
+    let indices_bytes = checked_range(data, cur, indices_len)?;
+    cur += indices_len;
+    let poly_pos_bytes = checked_range(data, cur, poly_pos_len)?;
+    cur += poly_pos_len;
+    let line_pos_bytes = checked_range(data, cur, line_pos_len)?;
+    cur += line_pos_len;
+    let _pt_pos_bytes = checked_range(data, cur, pt_pos_len)?;
+
+    let ft = json_section(ft_json_bytes)?;
+    let reg = ft
+        .get("REGION")
+        .and_then(Value::as_array)
+        .filter(|a| a.len() >= 6)
+        .ok_or_else(|| invalid("vctr REGION"))?;
+    let west = reg[0].as_f64().unwrap_or(0.0);
+    let south = reg[1].as_f64().unwrap_or(0.0);
+    let east = reg[2].as_f64().unwrap_or(0.0);
+    let north = reg[3].as_f64().unwrap_or(0.0);
+    let min_h = reg[4].as_f64().unwrap_or(0.0);
+    let max_h = reg[5].as_f64().unwrap_or(0.0);
+
+    let rtc_center = wgs84_ecef((west + east) * 0.5, (south + north) * 0.5, (min_h + max_h) * 0.5);
+    let to_local_y_up = |ecef: DVec3| -> [f32; 3] {
+        let d = ecef - rtc_center;
+        [d.x as f32, d.z as f32, -d.y as f32]
+    };
+
+    let mut primitives = Vec::new();
+    let mut max_batch_id: usize = 0;
+
+    let poly_len = ft.get("POLYGONS_LENGTH").and_then(Value::as_u64).unwrap_or(0) as usize;
+    if poly_len > 0 && poly_pos_len >= 4 && indices_len >= 6 {
+        let counts = read_ft_u32_array(&ft, ft_bin, "POLYGON_COUNTS", poly_len)
+            .unwrap_or_else(|| vec![0; poly_len]);
+        let idx_counts = read_ft_u32_array(&ft, ft_bin, "POLYGON_INDEX_COUNTS", poly_len)
+            .unwrap_or_else(|| vec![0; poly_len]);
+        let total_verts: usize = counts.iter().map(|&c| c as usize).sum();
+        let total_indices: usize = idx_counts.iter().map(|&c| c as usize).sum();
+        let min_hs = read_ft_f32_array(&ft, ft_bin, "POLYGON_MINIMUM_HEIGHTS", poly_len);
+        let max_hs = read_ft_f32_array(&ft, ft_bin, "POLYGON_MAXIMUM_HEIGHTS", poly_len);
+        let batch_ids = read_ft_batch_ids(
+            &ft,
+            ft_bin,
+            &["POLYGON_BATCH_IDS", "POLYGON_BATCH_ID", "BATCH_ID"],
+            poly_len,
+        );
+        if total_verts > 0 && poly_pos_bytes.len() >= total_verts * 4 && total_indices > 0 {
+            let mut us = Vec::with_capacity(total_verts);
+            let mut vs = Vec::with_capacity(total_verts);
+            let mut u_acc = 0i32;
+            let mut v_acc = 0i32;
+            for i in 0..total_verts {
+                let ru = u16::from_le_bytes([poly_pos_bytes[i * 2], poly_pos_bytes[i * 2 + 1]]);
+                u_acc += zigzag_u16(ru);
+                us.push((u_acc as f64 / 32767.0).clamp(0.0, 1.0));
+                let vo = total_verts * 2 + i * 2;
+                let rv = u16::from_le_bytes([poly_pos_bytes[vo], poly_pos_bytes[vo + 1]]);
+                v_acc += zigzag_u16(rv);
+                vs.push((v_acc as f64 / 32767.0).clamp(0.0, 1.0));
+            }
+            let raw_indices: Vec<u32> = if indices_bytes.len() >= total_indices * 4 {
+                indices_bytes[..total_indices * 4]
+                    .chunks_exact(4)
+                    .map(|c| u32::from_le_bytes(c.try_into().unwrap()))
+                    .collect()
+            } else {
+                indices_bytes[..total_indices * 2]
+                    .chunks_exact(2)
+                    .map(|c| u16::from_le_bytes(c.try_into().unwrap()) as u32)
+                    .collect()
+            };
+
+            let mut vertices = Vec::with_capacity(total_verts);
+            let mut indices = Vec::with_capacity(total_indices);
+            let mut v_off = 0usize;
+            let mut i_off = 0usize;
+            for p in 0..poly_len {
+                let vc = counts[p] as usize;
+                let ic = idx_counts[p] as usize;
+                let bid = batch_ids.as_ref().and_then(|b| b.get(p).copied()).unwrap_or(p as u32);
+                max_batch_id = max_batch_id.max(bid as usize + 1);
+                let h = max_hs
+                    .as_ref()
+                    .and_then(|h| h.get(p).copied())
+                    .map(|v| v as f64)
+                    .unwrap_or_else(|| {
+                        min_hs
+                            .as_ref()
+                            .and_then(|h| h.get(p).copied())
+                            .map(|v| v as f64 + 10.0)
+                            .unwrap_or((min_h + max_h) * 0.5)
+                    });
+                let base_v = vertices.len() as u32;
+                for k in 0..vc {
+                    let lon = west + (east - west) * us[v_off + k];
+                    let lat = south + (north - south) * vs[v_off + k];
+                    let ecef = wgs84_ecef(lon, lat, h);
+                    let n_ecef = ecef.normalize();
+                    vertices.push(Vertex {
+                        position: to_local_y_up(ecef),
+                        normal: [n_ecef.x as f32, n_ecef.z as f32, -n_ecef.y as f32],
+                        uv: [0.0, 0.0],
+                        feature_id: bid,
+                        uv1: [0.0, 0.0],
+                        color: [1.0, 1.0, 1.0, 1.0],
+                        tangent: [1.0, 0.0, 0.0, 1.0],
+                    });
+                }
+                for &idx in &raw_indices[i_off..i_off + ic] {
+                    if (idx as usize) < vc {
+                        indices.push(base_v + idx);
+                    }
+                }
+                v_off += vc;
+                i_off += ic;
+            }
+            if !vertices.is_empty() && !indices.is_empty() {
+                primitives.push(Primitive {
+                    vertices,
+                    indices,
+                    transform: DMat4::IDENTITY,
+                    material: Material {
+                        double_sided: true,
+                        unlit: true,
+                        ..Material::default()
+                    },
+                });
+            }
+        }
+    }
+
+    let line_len = ft.get("POLYLINES_LENGTH").and_then(Value::as_u64).unwrap_or(0) as usize;
+    if line_len > 0 && line_pos_len >= 6 {
+        let counts = read_ft_u32_array(&ft, ft_bin, "POLYLINE_COUNTS", line_len)
+            .unwrap_or_else(|| vec![0; line_len]);
+        let total_verts: usize = counts.iter().map(|&c| c as usize).sum();
+        let batch_ids = read_ft_batch_ids(
+            &ft,
+            ft_bin,
+            &["POLYLINE_BATCH_IDS", "POLYLINE_BATCH_ID", "BATCH_ID"],
+            line_len,
+        );
+        if total_verts > 1 && line_pos_bytes.len() >= total_verts * 6 {
+            let mut u_acc = 0i32;
+            let mut v_acc = 0i32;
+            let mut h_acc = 0i32;
+            let mut vertices = Vec::with_capacity(total_verts);
+            let mut indices = Vec::new();
+            let mut v_off = 0usize;
+            for p in 0..line_len {
+                let vc = counts[p] as usize;
+                let bid = batch_ids.as_ref().and_then(|b| b.get(p).copied()).unwrap_or(p as u32);
+                max_batch_id = max_batch_id.max(bid as usize + 1);
+                let base_v = vertices.len() as u32;
+                for k in 0..vc {
+                    let i = v_off + k;
+                    let ru = u16::from_le_bytes([line_pos_bytes[i * 2], line_pos_bytes[i * 2 + 1]]);
+                    let vo = total_verts * 2 + i * 2;
+                    let rv = u16::from_le_bytes([line_pos_bytes[vo], line_pos_bytes[vo + 1]]);
+                    let ho = total_verts * 4 + i * 2;
+                    let rh = u16::from_le_bytes([line_pos_bytes[ho], line_pos_bytes[ho + 1]]);
+                    u_acc += zigzag_u16(ru);
+                    v_acc += zigzag_u16(rv);
+                    h_acc += zigzag_u16(rh);
+                    let u = (u_acc as f64 / 32767.0).clamp(0.0, 1.0);
+                    let v = (v_acc as f64 / 32767.0).clamp(0.0, 1.0);
+                    let h_t = (h_acc as f64 / 32767.0).clamp(0.0, 1.0);
+                    let ecef = wgs84_ecef(
+                        west + (east - west) * u,
+                        south + (north - south) * v,
+                        min_h + (max_h - min_h) * h_t,
+                    );
+                    vertices.push(Vertex {
+                        position: to_local_y_up(ecef),
+                        normal: [0.0, 1.0, 0.0],
+                        uv: [0.0, 0.0],
+                        feature_id: bid,
+                        uv1: [0.0, 0.0],
+                        color: [1.0, 1.0, 1.0, 1.0],
+                        tangent: [1.0, 0.0, 0.0, 1.0],
+                    });
+                    if k > 0 {
+                        indices.push(base_v + k as u32 - 1);
+                        indices.push(base_v + k as u32);
+                    }
+                }
+                v_off += vc;
+            }
+            if !vertices.is_empty() && !indices.is_empty() {
+                primitives.push(Primitive {
+                    vertices,
+                    indices,
+                    transform: DMat4::IDENTITY,
+                    material: Material {
+                        unlit: true,
+                        topology: PrimitiveTopology::Lines,
+                        ..Material::default()
+                    },
+                });
+            }
+        }
+    }
+
+    let metadata = if bt_json_len > 0 && max_batch_id > 0 {
+        decode_batch_table(json_section(bt_json_bytes)?, bt_bin, max_batch_id, limits)
+            .unwrap_or_else(|_| Value::Object(Default::default()))
+    } else {
+        Value::Object(Default::default())
+    };
+    Ok(Content {
+        tile_frame: true,
+        primitives,
+        edge_primitives: vec![],
+        rtc_center,
+        metadata,
+        decoded_bytes: data.len(),
+    })
+}
+
 fn decode_cmpt(data: &[u8], limits: &DecodeLimits, depth: usize) -> Result<Content, DecodeError> {
     if depth >= limits.max_depth {
         return Err(DecodeError::Limit("cmpt nesting depth"));
@@ -973,14 +1274,7 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
         return decode_cmpt(data, limits, 0);
     }
     if data.starts_with(b"vctr") {
-        return Ok(Content {
-            tile_frame: true,
-            primitives: vec![],
-            edge_primitives: vec![],
-            rtc_center: DVec3::ZERO,
-            metadata: Value::Object(Default::default()),
-            decoded_bytes: data.len(),
-        });
+        return decode_vctr(data, limits);
     }
     let mut instance_positions: Vec<DVec3> = Vec::new();
     let (glb, mut rtc_center, mut metadata, batch_length, metadata_bytes) = if data.starts_with(b"i3dm") {

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-23T07:52:49.529Z",
+  "generatedAt": "2026-11-23T08:06:09.796Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
   "refMatchedWithin2Pct": 81,
   "refMatchedWithin10Pct": 218,
-  "avgDiffPixelRatio": 0.10511297519876947,
-  "avgRmse": 0.13561364689584088,
+  "avgDiffPixelRatio": 0.10508535099284835,
+  "avgRmse": 0.1355967841943775,
   "cases": [
     {
       "id": "box",
@@ -2134,10 +2134,10 @@
       "framing": "zoomToEntities",
       "rustStatus": "passed",
       "hasReference": true,
-      "visiblePixels": 518398,
-      "diffPixelRatio": 0.24351851851851852,
-      "mae": 0.15426939603005463,
-      "rmse": 0.19750639514613183,
+      "visiblePixels": 518400,
+      "diffPixelRatio": 0.2349826388888889,
+      "mae": 0.14977546044141618,
+      "rmse": 0.19229582039395404,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/3d-tiles-3d-native-vector.png",
       "error": null
     },
