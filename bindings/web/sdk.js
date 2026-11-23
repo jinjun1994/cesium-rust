@@ -586,6 +586,94 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     setTilesetStyle(style) {if(!destroyed)viewer.setTilesetStyle(style ? JSON.stringify(style) : null);},
     setEdgeDisplayMode(mode) {if(!destroyed && typeof viewer.setEdgeDisplayMode==='function')viewer.setEdgeDisplayMode(mode || 'SURFACES_ONLY');},
     setSplitPosition(pos) {if(!destroyed && typeof viewer.setSplitPosition==='function')viewer.setSplitPosition(Number(pos));},
+    clearDrapeImagery() {if(!destroyed && typeof viewer.clearDrapeImagery==='function')viewer.clearDrapeImagery();},
+    setDrapeImagery(westDeg, southDeg, eastDeg, northDeg, rgba, width, height) {
+      if(!destroyed && typeof viewer.setDrapeImagery==='function') {
+        viewer.setDrapeImagery(westDeg, southDeg, eastDeg, northDeg, rgba, width, height);
+      }
+    },
+    async setIonDrapeImagery(assetId, token = ionToken, rect = {}) {
+      if (destroyed || typeof viewer.setDrapeImagery !== 'function') return;
+      const westDeg = Number(rect.west ?? -75.184);
+      const southDeg = Number(rect.south ?? 39.959);
+      const eastDeg = Number(rect.east ?? -75.174);
+      const northDeg = Number(rect.north ?? 39.967);
+      const zoom = Number(rect.zoom ?? 16);
+      const epRes = await fetch(`https://api.cesium.com/v1/assets/${encodeURIComponent(assetId)}/endpoint?access_token=${encodeURIComponent(token)}`, { signal: controller.signal });
+      if (!epRes.ok) throw Error(`Ion drape asset ${assetId}: HTTP ${epRes.status}`);
+      const ep = await epRes.json();
+      const lon2x = (lon, z) => Math.floor(((lon + 180) / 360) * (1 << z));
+      const lat2y = (lat, z) => {
+        const rad = (lat * Math.PI) / 180;
+        return Math.floor(((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * (1 << z));
+      };
+      const x2lon = (x, z) => (x / (1 << z)) * 360 - 180;
+      const y2lat = (y, z) => {
+        const n = Math.PI - (2 * Math.PI * y) / (1 << z);
+        return (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)));
+      };
+      const x0 = lon2x(westDeg, zoom), x1 = lon2x(eastDeg, zoom);
+      const y0 = lat2y(northDeg, zoom), y1 = lat2y(southDeg, zoom);
+      const cols = Math.min(6, Math.max(1, x1 - x0 + 1));
+      const rows = Math.min(6, Math.max(1, y1 - y0 + 1));
+      const tileSize = 256;
+      const canvas = document.createElement('canvas');
+      canvas.width = cols * tileSize;
+      canvas.height = rows * tileSize;
+      const ctx = canvas.getContext('2d');
+      let tpl = ep.url || ep.options?.url || '';
+      const key = ep.options?.key || '';
+      const mapStyle = ep.options?.mapStyle || 'RoadOnDemand';
+      const quadKey = (x, y, z) => {
+        let q = '';
+        for (let i = z; i > 0; i--) {
+          let d = 0;
+          const m = 1 << (i - 1);
+          if ((x & m) !== 0) d += 1;
+          if ((y & m) !== 0) d += 2;
+          q += d;
+        }
+        return q;
+      };
+      let urlTemplate = tpl;
+      if (ep.type === 'BING' || (ep.options?.url || '').includes('virtualearth.net')) {
+        const metaUrl = `https://dev.virtualearth.net/REST/v1/Imagery/Metadata/${encodeURIComponent(mapStyle)}?incl=ImageryProviders&key=${encodeURIComponent(key)}`;
+        const metaRes = await fetch(metaUrl, { signal: controller.signal });
+        if (metaRes.ok) {
+          const meta = await metaRes.json();
+          const res0 = meta?.resourceSets?.[0]?.resources?.[0];
+          if (res0?.imageUrl) {
+            urlTemplate = res0.imageUrl.replace('{subdomain}', res0.imageUrlSubdomains?.[0] || 't0');
+          }
+        }
+      }
+      const headers = ep.accessToken ? { Authorization: `Bearer ${ep.accessToken}` } : {};
+      await Promise.all(Array.from({ length: cols * rows }, async (_, idx) => {
+        const cx = idx % cols, cy = Math.floor(idx / cols);
+        const tx = x0 + cx, ty = y0 + cy;
+        let url = urlTemplate
+          .replace('{quadkey}', quadKey(tx, ty, zoom))
+          .replace('{z}', String(zoom))
+          .replace('{x}', String(tx))
+          .replace('{y}', String(ty))
+          .replace('{s}', 't0');
+        const res = await fetch(url, { headers, signal: controller.signal });
+        if (!res.ok) return;
+        const blob = await res.blob();
+        const bmp = await createImageBitmap(blob);
+        ctx.drawImage(bmp, cx * tileSize, cy * tileSize, tileSize, tileSize);
+      }));
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      viewer.setDrapeImagery(
+        x2lon(x0, zoom),
+        y2lat(y0 + rows, zoom),
+        x2lon(x0 + cols, zoom),
+        y2lat(y0, zoom),
+        new Uint8Array(imgData.data.buffer),
+        canvas.width,
+        canvas.height,
+      );
+    },
     setTilesetSplitDirection(dir) {
       if(destroyed || typeof viewer.setTilesetSplitDirection!=='function') return;
       const d = dir === 'LEFT' || dir === -1 ? -1 : (dir === 'RIGHT' || dir === 1 ? 1 : 0);

@@ -1,9 +1,11 @@
-struct GlobalUniform { projection:mat4x4<f32>, sun_direction_eye:vec4<f32>, viewport_exposure:vec4<f32>, sky_zenith_eye:vec4<f32>, eye_to_ecef_x:vec4<f32>, eye_to_ecef_y:vec4<f32>, eye_to_ecef_z:vec4<f32>, globe_limit_rect:vec4<f32>, globe_color_to_alpha:vec4<f32>, globe_base_color:vec4<f32>, globe_translucency:vec4<f32>, globe_translucency2:vec4<f32>, globe_imagery_adj:vec4<f32>, globe_imagery_adj2:vec4<f32>, shadow_matrix:mat4x4<f32>, shadow_params:vec4<f32>, clipping_params:vec4<f32>, clipping_edge_style:vec4<f32>, clipping_planes:array<vec4<f32>, 32> };
+struct GlobalUniform { projection:mat4x4<f32>, sun_direction_eye:vec4<f32>, viewport_exposure:vec4<f32>, sky_zenith_eye:vec4<f32>, eye_to_ecef_x:vec4<f32>, eye_to_ecef_y:vec4<f32>, eye_to_ecef_z:vec4<f32>, globe_limit_rect:vec4<f32>, globe_color_to_alpha:vec4<f32>, globe_base_color:vec4<f32>, globe_translucency:vec4<f32>, globe_translucency2:vec4<f32>, globe_imagery_adj:vec4<f32>, globe_imagery_adj2:vec4<f32>, shadow_matrix:mat4x4<f32>, shadow_params:vec4<f32>, clipping_params:vec4<f32>, clipping_edge_style:vec4<f32>, clipping_planes:array<vec4<f32>, 32>, drape_rect:vec4<f32> };
 struct ObjectUniform { model_view_relative:mat4x4<f32>, normal_col0:vec4<f32>, normal_col1:vec4<f32>, normal_col2:vec4<f32>, feature_params:vec4<u32>, screen_params:vec4<f32> };
 struct MaterialUniform {base_color:vec4<f32>,factors:vec4<f32>,emissive_normal:vec4<f32>,params:vec4<f32>,uv_sets:vec4<u32>,extras:vec4<u32>,secondary:vec4<f32>,pattern:vec4<f32>};
 @group(0) @binding(0) var<uniform> global:GlobalUniform;
 @group(0) @binding(1) var shadow_tex:texture_depth_2d;
 @group(0) @binding(2) var shadow_sampler:sampler_comparison;
+@group(0) @binding(3) var drape_texture:texture_2d<f32>;
+@group(0) @binding(4) var drape_sampler:sampler;
 @group(1) @binding(0) var<uniform> object:ObjectUniform;
 @group(2) @binding(0) var<uniform> material:MaterialUniform;
 @group(2) @binding(1) var base_color_texture:texture_2d<f32>;
@@ -238,8 +240,20 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
  let flat_raw = -cross(dpdx(v.eye_position), dpdy(v.eye_position));
  let clip_res = evaluate_clipping(v.eye_position, material.factors.w);
  if clip_res.clipped { discard; }
- let base=base_color(v);
+ var base=base_color(v);
  if (object.feature_params.w==2u || object.feature_params.w==3u) && base.a<0.0039215686 {discard;}
+ if material.factors.w < 0.5 && global.drape_rect.z > global.drape_rect.x && object.feature_params.w == 0u {
+  let cam_ecef = vec3<f32>(global.eye_to_ecef_x.w, global.eye_to_ecef_y.w, global.eye_to_ecef_z.w);
+  let world_ecef = cam_ecef + global.eye_to_ecef_x.xyz * v.eye_position.x + global.eye_to_ecef_y.xyz * v.eye_position.y + global.eye_to_ecef_z.xyz * v.eye_position.z;
+  let lon = atan2(world_ecef.y, world_ecef.x);
+  let lat = atan2(world_ecef.z * 1.0067395, length(world_ecef.xy));
+  if lon >= global.drape_rect.x && lon <= global.drape_rect.z && lat >= global.drape_rect.y && lat <= global.drape_rect.w {
+   let du = (lon - global.drape_rect.x) / (global.drape_rect.z - global.drape_rect.x);
+   let dv = 1.0 - (lat - global.drape_rect.y) / (global.drape_rect.w - global.drape_rect.y);
+   let d = textureSampleLevel(drape_texture, drape_sampler, vec2<f32>(du, dv), 0.0);
+   base = vec4<f32>(mix(base.rgb, d.rgb, d.a), base.a);
+  }
+ }
  if material.extras.z!=0u {
   if material.factors.z>=0.0 && base.a<material.factors.z {discard;}
   var color=base.rgb;

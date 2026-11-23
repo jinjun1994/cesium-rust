@@ -554,6 +554,40 @@ impl WebViewer {
         r.scene.request_render();
         Ok(())
     }
+    #[wasm_bindgen(js_name=setDrapeImagery)]
+    pub fn set_drape_imagery(
+        &mut self,
+        west_deg: f64,
+        south_deg: f64,
+        east_deg: f64,
+        north_deg: f64,
+        rgba: &[u8],
+        width: u32,
+        height: u32,
+    ) -> Result<(), JsValue> {
+        let r = self
+            .running
+            .as_mut()
+            .ok_or_else(|| js("viewer destroyed"))?;
+        let rect = [
+            west_deg.to_radians() as f32,
+            south_deg.to_radians() as f32,
+            east_deg.to_radians() as f32,
+            north_deg.to_radians() as f32,
+        ];
+        r.renderer
+            .set_drape_imagery(rect, rgba, width, height)
+            .map_err(js)?;
+        r.scene.request_render();
+        Ok(())
+    }
+    #[wasm_bindgen(js_name=clearDrapeImagery)]
+    pub fn clear_drape_imagery(&mut self) {
+        if let Some(r) = &mut self.running {
+            r.renderer.clear_drape_imagery();
+            r.scene.request_render();
+        }
+    }
     #[wasm_bindgen(js_name=setTilesetSplitDirection)]
     pub fn set_tileset_split_direction(&mut self, dir: i8) -> Result<(), JsValue> {
         let r = self

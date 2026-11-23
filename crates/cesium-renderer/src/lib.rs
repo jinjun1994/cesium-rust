@@ -1508,9 +1508,13 @@ pub struct Renderer {
     pub metrics_history: FrameStatsHistory,
     pub render_dirty: bool,
     format: wgpu::TextureFormat,
+    global_layout: wgpu::BindGroupLayout,
     global_buffer: wgpu::Buffer,
     global_group: wgpu::BindGroup,
     shadow_global_group: wgpu::BindGroup,
+    drape_texture: wgpu::TextureView,
+    drape_sampler: wgpu::Sampler,
+    drape_rect: [f32; 4],
     object_layout: wgpu::BindGroupLayout,
     paged_uniforms: PagedObjectUniforms,
     material_layout: wgpu::BindGroupLayout,
@@ -1533,6 +1537,8 @@ pub struct Renderer {
     post_group: Option<wgpu::BindGroup>,
     depth: wgpu::TextureView,
     shadow_view: wgpu::TextureView,
+    shadow_dummy_view: wgpu::TextureView,
+    shadow_sampler: wgpu::Sampler,
     shadow_pipeline: wgpu::RenderPipeline,
     pick_texture: wgpu::Texture,
     pick_view: wgpu::TextureView,
@@ -1655,6 +1661,22 @@ impl Renderer {
                     ty: wgpu::BindingType::Sampler(wgpu::SamplerBindingType::Comparison),
                     count: None,
                 },
+                wgpu::BindGroupLayoutEntry {
+                    binding: 3,
+                    visibility: wgpu::ShaderStages::FRAGMENT,
+                    ty: wgpu::BindingType::Texture {
+                        sample_type: wgpu::TextureSampleType::Float { filterable: true },
+                        view_dimension: wgpu::TextureViewDimension::D2,
+                        multisampled: false,
+                    },
+                    count: None,
+                },
+                wgpu::BindGroupLayoutEntry {
+                    binding: 4,
+                    visibility: wgpu::ShaderStages::FRAGMENT,
+                    ty: wgpu::BindingType::Sampler(wgpu::SamplerBindingType::Filtering),
+                    count: None,
+                },
             ],
         });
         let ol = uniform_layout(&device, 144, true);
@@ -1681,6 +1703,24 @@ impl Renderer {
 
         let tile_sampler = device.create_sampler(&wgpu::SamplerDescriptor {
             label: Some("imagery tile sampler"),
+            address_mode_u: wgpu::AddressMode::ClampToEdge,
+            address_mode_v: wgpu::AddressMode::ClampToEdge,
+            mag_filter: wgpu::FilterMode::Linear,
+            min_filter: wgpu::FilterMode::Linear,
+            ..Default::default()
+        });
+
+        let drape_texture = color_texture(
+            &device,
+            &queue,
+            &BaseColorTexture {
+                width: 1,
+                height: 1,
+                rgba: &[0, 0, 0, 0],
+            },
+        )?;
+        let drape_sampler = device.create_sampler(&wgpu::SamplerDescriptor {
+            label: Some("drape imagery sampler"),
             address_mode_u: wgpu::AddressMode::ClampToEdge,
             address_mode_v: wgpu::AddressMode::ClampToEdge,
             mag_filter: wgpu::FilterMode::Linear,
@@ -1725,6 +1765,14 @@ impl Renderer {
                     binding: 2,
                     resource: wgpu::BindingResource::Sampler(&shadow_sampler),
                 },
+                wgpu::BindGroupEntry {
+                    binding: 3,
+                    resource: wgpu::BindingResource::TextureView(&drape_texture),
+                },
+                wgpu::BindGroupEntry {
+                    binding: 4,
+                    resource: wgpu::BindingResource::Sampler(&drape_sampler),
+                },
             ],
         });
         let shadow_global_group = device.create_bind_group(&wgpu::BindGroupDescriptor {
@@ -1746,6 +1794,14 @@ impl Renderer {
                 wgpu::BindGroupEntry {
                     binding: 2,
                     resource: wgpu::BindingResource::Sampler(&shadow_sampler),
+                },
+                wgpu::BindGroupEntry {
+                    binding: 3,
+                    resource: wgpu::BindingResource::TextureView(&drape_texture),
+                },
+                wgpu::BindGroupEntry {
+                    binding: 4,
+                    resource: wgpu::BindingResource::Sampler(&drape_sampler),
                 },
             ],
         });
@@ -1951,9 +2007,13 @@ impl Renderer {
             metrics_history: FrameStatsHistory::new(120, false),
             render_dirty: true,
             format,
+            global_layout: gl,
             global_buffer,
             global_group,
             shadow_global_group,
+            drape_texture,
+            drape_sampler,
+            drape_rect: [1.0, 1.0, -1.0, -1.0],
             object_layout: ol,
             paged_uniforms,
             material_layout: ml,
@@ -1976,6 +2036,8 @@ impl Renderer {
             post_group: None,
             depth: dep,
             shadow_view,
+            shadow_dummy_view,
+            shadow_sampler,
             shadow_pipeline,
             pick_texture: pt,
             pick_view: pv,
@@ -1983,6 +2045,97 @@ impl Renderer {
             pending: None,
             next_mesh: 0,
         })
+    }
+
+    fn rebuild_global_groups(&mut self) {
+        let global_size = std::mem::size_of::<GlobalUniform>() as u64;
+        self.global_group = self.device.create_bind_group(&wgpu::BindGroupDescriptor {
+            label: Some("global bind group"),
+            layout: &self.global_layout,
+            entries: &[
+                wgpu::BindGroupEntry {
+                    binding: 0,
+                    resource: wgpu::BindingResource::Buffer(wgpu::BufferBinding {
+                        buffer: &self.global_buffer,
+                        offset: 0,
+                        size: NonZeroU64::new(global_size),
+                    }),
+                },
+                wgpu::BindGroupEntry {
+                    binding: 1,
+                    resource: wgpu::BindingResource::TextureView(&self.shadow_view),
+                },
+                wgpu::BindGroupEntry {
+                    binding: 2,
+                    resource: wgpu::BindingResource::Sampler(&self.shadow_sampler),
+                },
+                wgpu::BindGroupEntry {
+                    binding: 3,
+                    resource: wgpu::BindingResource::TextureView(&self.drape_texture),
+                },
+                wgpu::BindGroupEntry {
+                    binding: 4,
+                    resource: wgpu::BindingResource::Sampler(&self.drape_sampler),
+                },
+            ],
+        });
+        self.shadow_global_group = self.device.create_bind_group(&wgpu::BindGroupDescriptor {
+            label: Some("shadow global bind group"),
+            layout: &self.global_layout,
+            entries: &[
+                wgpu::BindGroupEntry {
+                    binding: 0,
+                    resource: wgpu::BindingResource::Buffer(wgpu::BufferBinding {
+                        buffer: &self.global_buffer,
+                        offset: 0,
+                        size: NonZeroU64::new(global_size),
+                    }),
+                },
+                wgpu::BindGroupEntry {
+                    binding: 1,
+                    resource: wgpu::BindingResource::TextureView(&self.shadow_dummy_view),
+                },
+                wgpu::BindGroupEntry {
+                    binding: 2,
+                    resource: wgpu::BindingResource::Sampler(&self.shadow_sampler),
+                },
+                wgpu::BindGroupEntry {
+                    binding: 3,
+                    resource: wgpu::BindingResource::TextureView(&self.drape_texture),
+                },
+                wgpu::BindGroupEntry {
+                    binding: 4,
+                    resource: wgpu::BindingResource::Sampler(&self.drape_sampler),
+                },
+            ],
+        });
+        self.render_dirty = true;
+    }
+
+    pub fn set_drape_imagery(
+        &mut self,
+        rect_rad: [f32; 4],
+        rgba: &[u8],
+        width: u32,
+        height: u32,
+    ) -> Result<(), RenderError> {
+        self.drape_texture = color_texture(
+            &self.device,
+            &self.queue,
+            &BaseColorTexture {
+                width: width.max(1),
+                height: height.max(1),
+                rgba,
+            },
+        )?;
+        self.drape_rect = rect_rad;
+        self.rebuild_global_groups();
+        Ok(())
+    }
+
+    pub fn clear_drape_imagery(&mut self) {
+        self.drape_rect = [1.0, 1.0, -1.0, -1.0];
+        self.render_dirty = true;
     }
 
     pub fn set_custom_shader(&mut self, glsl: Option<&str>) -> Result<(), RenderError> {
@@ -2773,6 +2926,7 @@ impl Renderer {
             clipping_params: clip_params,
             clipping_edge_style: clip_edge_style,
             clipping_planes: clip_planes,
+            drape_rect: self.drape_rect,
         };
         self.queue
             .write_buffer(&self.global_buffer, 0, bytemuck::bytes_of(&global));

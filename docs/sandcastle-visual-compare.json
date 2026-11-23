@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-23T08:27:45.550Z",
+  "generatedAt": "2026-11-23T08:42:13.146Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
   "refMatchedWithin2Pct": 81,
   "refMatchedWithin10Pct": 219,
-  "avgDiffPixelRatio": 0.10365303123376887,
-  "avgRmse": 0.13489617312097774,
+  "avgDiffPixelRatio": 0.10368094260657641,
+  "avgRmse": 0.13491064431026042,
   "cases": [
     {
       "id": "box",
@@ -2901,10 +2901,10 @@
       "framing": "zoomToEntities",
       "rustStatus": "passed",
       "hasReference": true,
-      "visiblePixels": 518399,
-      "diffPixelRatio": 0.41433641975308644,
-      "mae": 0.19818543230048816,
-      "rmse": 0.2455268658828402,
+      "visiblePixels": 518400,
+      "diffPixelRatio": 0.4229610339506173,
+      "mae": 0.20161483044863782,
+      "rmse": 0.24999846337119033,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/drape-imagery-on-3d-tiles.png",
       "error": null
     },

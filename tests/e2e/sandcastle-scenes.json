@@ -5805,6 +5805,15 @@
     "uiHtml": "<div style=\"background:rgba(38,38,38,0.9);color:#edffff;padding:10px 12px;border-radius:4px;font-family:sans-serif;font-size:12px;display:flex;flex-direction:column;gap:8px;width:230px;\"><label style=\"display:flex;align-items:center;gap:10px;\"><span style=\"width:95px;\">Depth Of Field</span><input type=\"checkbox\" checked style=\"accent-color:#1eb87e;\"></label><label style=\"display:flex;align-items:center;gap:10px;\"><span style=\"width:95px;\">Focal Distance</span><input type=\"range\" min=\"0\" max=\"500\" value=\"87\" style=\"flex:1;accent-color:#1eb87e;\"></label><label style=\"display:flex;align-items:center;gap:10px;\"><span style=\"width:95px;\">Delta</span><input type=\"range\" min=\"0\" max=\"2\" step=\"0.1\" value=\"1\" style=\"flex:1;accent-color:#1eb87e;\"></label><label style=\"display:flex;align-items:center;gap:10px;\"><span style=\"width:95px;\">Sigma</span><input type=\"range\" min=\"0\" max=\"5\" step=\"0.1\" value=\"3.78\" style=\"flex:1;accent-color:#1eb87e;\"></label><label style=\"display:flex;align-items:center;gap:10px;\"><span style=\"width:95px;\">Step Size</span><input type=\"range\" min=\"0\" max=\"10\" value=\"4\" style=\"flex:1;accent-color:#1eb87e;\"></label></div>"
   },
   "drape-imagery-on-3d-tiles": {
+    "terrain": true,
+    "drapeImagery": {
+      "ionAssetId": 2411391,
+      "west": -75.184,
+      "south": 39.959,
+      "east": -75.174,
+      "north": 39.967,
+      "zoom": 16
+    },
     "uiHtml": "<label style=\"display:inline-flex;align-items:center;gap:8px;font-size:12px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked> Show labels</label>",
     "camera": {
       "setView": {

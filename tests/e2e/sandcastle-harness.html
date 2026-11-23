@@ -345,6 +345,11 @@ window.runSandcastleCase = async (id) => {
     if (override.splitPosition != null) {
       viewer.setSplitPosition(override.splitPosition);
     }
+    if (override.drapeImagery?.ionAssetId) {
+      await viewer.setIonDrapeImagery(override.drapeImagery.ionAssetId, ionToken, override.drapeImagery);
+    } else {
+      viewer.clearDrapeImagery();
+    }
     if (override.camera) {
       applyOverrideCamera(override.camera, null, !override.tileset);
     }

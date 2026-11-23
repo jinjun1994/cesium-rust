@@ -1,6 +1,6 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T08:27:45.550Z
+- 生成时间: 2026-11-23T08:42:13.146Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
@@ -233,7 +233,7 @@
 | custom-shaders-property-textures | variants | passed | 518361 | yes | 19.64% | 0.1766 | [diff](../target/e2e-results/sandcastle-diff/custom-shaders-property-textures.png) |
 | czml-3d-tiles | variants | passed | 518400 | yes | 8.24% | 0.0916 | [diff](../target/e2e-results/sandcastle-diff/czml-3d-tiles.png) |
 | depth-of-field | variants | passed | 518400 | yes | 14.01% | 0.1631 | [diff](../target/e2e-results/sandcastle-diff/depth-of-field.png) |
-| drape-imagery-on-3d-tiles | variants | passed | 518399 | yes | 41.43% | 0.2455 | [diff](../target/e2e-results/sandcastle-diff/drape-imagery-on-3d-tiles.png) |
+| drape-imagery-on-3d-tiles | variants | passed | 518400 | yes | 42.30% | 0.2500 | [diff](../target/e2e-results/sandcastle-diff/drape-imagery-on-3d-tiles.png) |
 | edge-visibility-dev | variants | passed | 518398 | yes | 8.91% | 0.1192 | [diff](../target/e2e-results/sandcastle-diff/edge-visibility-dev.png) |
 | fxaa | variants | passed | 518180 | yes | 8.26% | 0.1172 | [diff](../target/e2e-results/sandcastle-diff/fxaa.png) |
 | geometry-and-appearances-dev | variants | passed | 108093 | yes | 3.49% | 0.0953 | [diff](../target/e2e-results/sandcastle-diff/geometry-and-appearances-dev.png) |
