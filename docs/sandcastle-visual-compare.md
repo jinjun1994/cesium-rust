@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T02:32:25.723Z
+- 生成时间: 2026-11-23T02:46:32.533Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 80 / 309
 - 原版视觉误差 <= 10%: 209 / 309
-- 平均像素差异率 (threshold=0.25): 10.97%
-- 平均 RMSE: 0.1374
+- 平均像素差异率 (threshold=0.25): 10.87%
+- 平均 RMSE: 0.1371
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -123,7 +123,7 @@
 | billboards-instancing-dev | variants | passed | 105342 | yes | 7.71% | 0.1277 | [diff](../target/e2e-results/sandcastle-diff/billboards-instancing-dev.png) |
 | geometry-and-appearances | variants | passed | 188750 | yes | 6.70% | 0.1281 | [diff](../target/e2e-results/sandcastle-diff/geometry-and-appearances.png) |
 | materials | variants | passed | 108093 | yes | 4.71% | 0.1292 | [diff](../target/e2e-results/sandcastle-diff/materials.png) |
-| bloom | variants | passed | 518117 | yes | 11.04% | 0.1499 | [diff](../target/e2e-results/sandcastle-diff/bloom.png) |
+| bloom | variants | passed | 518117 | yes | 11.03% | 0.1498 | [diff](../target/e2e-results/sandcastle-diff/bloom.png) |
 | cesium-widget | variants | passed | 517504 | yes | 6.46% | 0.1289 | [diff](../target/e2e-results/sandcastle-diff/cesium-widget.png) |
 | cardboard | variants | passed | 295397 | yes | 24.20% | 0.1961 | [diff](../target/e2e-results/sandcastle-diff/cardboard.png) |
 | picking | variants | passed | 108093 | yes | 1.87% | 0.0910 | [diff](../target/e2e-results/sandcastle-diff/picking.png) |
@@ -148,7 +148,7 @@
 | elevation-band-material | variants | passed | 518400 | yes | 9.23% | 0.1420 | [diff](../target/e2e-results/sandcastle-diff/elevation-band-material.png) |
 | shadows | variants | passed | 33283 | yes | 9.85% | 0.1841 | [diff](../target/e2e-results/sandcastle-diff/shadows.png) |
 | atmosphere | variants | passed | 108037 | yes | 9.96% | 0.1710 | [diff](../target/e2e-results/sandcastle-diff/atmosphere.png) |
-| fog-post-process | variants | passed | 427854 | yes | 12.74% | 0.1540 | [diff](../target/e2e-results/sandcastle-diff/fog-post-process.png) |
+| fog-post-process | variants | passed | 422199 | yes | 10.93% | 0.1463 | [diff](../target/e2e-results/sandcastle-diff/fog-post-process.png) |
 | globe-materials | variants | passed | 518400 | yes | 5.21% | 0.1021 | [diff](../target/e2e-results/sandcastle-diff/globe-materials.png) |
 | lighting | variants | passed | 518311 | yes | 23.83% | 0.1817 | [diff](../target/e2e-results/sandcastle-diff/lighting.png) |
 | fog | variants | passed | 517704 | yes | 32.46% | 0.2743 | [diff](../target/e2e-results/sandcastle-diff/fog.png) |
@@ -275,7 +275,7 @@
 | moon | variants | passed | 44822 | yes | 5.88% | 0.1135 | [diff](../target/e2e-results/sandcastle-diff/moon.png) |
 | msaa | variants | passed | 518391 | yes | 15.79% | 0.1514 | [diff](../target/e2e-results/sandcastle-diff/msaa.png) |
 | multifrustum-snapping-dev | variants | passed | 518236 | yes | 28.89% | 0.2279 | [diff](../target/e2e-results/sandcastle-diff/multifrustum-snapping-dev.png) |
-| multiple-shadows-dev | variants | passed | 518400 | yes | 46.95% | 0.2840 | [diff](../target/e2e-results/sandcastle-diff/multiple-shadows-dev.png) |
+| multiple-shadows-dev | variants | passed | 518400 | yes | 16.83% | 0.2091 | [diff](../target/e2e-results/sandcastle-diff/multiple-shadows-dev.png) |
 | multiple-synced-views | variants | passed | 112585 | yes | 24.64% | 0.2100 | [diff](../target/e2e-results/sandcastle-diff/multiple-synced-views.png) |
 | pamap-terrain | variants | passed | 518400 | yes | 1.27% | 0.0627 | [diff](../target/e2e-results/sandcastle-diff/pamap-terrain.png) |
 | panorama | variants | passed | 108093 | yes | 0.20% | 0.0331 | [diff](../target/e2e-results/sandcastle-diff/panorama.png) |

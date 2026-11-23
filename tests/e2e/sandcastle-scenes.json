@@ -2964,7 +2964,7 @@
     },
     "postProcess": {
       "fog": true,
-      "fogDensity": 0.0052,
+      "fogDensity": 0.0056,
       "fogColor": [
         0.0,
         0.0,
@@ -6819,6 +6819,9 @@
   },
   "multiple-shadows-dev": {
     "terrain": true,
+    "globe": {
+      "exposure": 1.8
+    },
     "entities": [
       {
         "id": "multiple-shadows-dev-model-1",
