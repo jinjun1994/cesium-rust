@@ -1,12 +1,12 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T05:07:14.283Z
+- 生成时间: 2026-11-23T05:10:17.227Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
 - 原版视觉误差 <= 10%: 217 / 309
-- 平均像素差异率 (threshold=0.25): 10.61%
+- 平均像素差异率 (threshold=0.25): 10.60%
 - 平均 RMSE: 0.1361
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
@@ -232,7 +232,7 @@
 | custom-shaders-models | variants | passed | 518400 | yes | 8.56% | 0.0981 | [diff](../target/e2e-results/sandcastle-diff/custom-shaders-models.png) |
 | custom-shaders-property-textures | variants | passed | 518361 | yes | 19.64% | 0.1766 | [diff](../target/e2e-results/sandcastle-diff/custom-shaders-property-textures.png) |
 | czml-3d-tiles | variants | passed | 518400 | yes | 8.24% | 0.0916 | [diff](../target/e2e-results/sandcastle-diff/czml-3d-tiles.png) |
-| depth-of-field | variants | passed | 518400 | yes | 17.72% | 0.1837 | [diff](../target/e2e-results/sandcastle-diff/depth-of-field.png) |
+| depth-of-field | variants | passed | 518274 | yes | 15.38% | 0.1729 | [diff](../target/e2e-results/sandcastle-diff/depth-of-field.png) |
 | drape-imagery-on-3d-tiles | variants | passed | 518399 | yes | 41.43% | 0.2455 | [diff](../target/e2e-results/sandcastle-diff/drape-imagery-on-3d-tiles.png) |
 | edge-visibility-dev | variants | passed | 518398 | yes | 8.91% | 0.1192 | [diff](../target/e2e-results/sandcastle-diff/edge-visibility-dev.png) |
 | fxaa | variants | passed | 518180 | yes | 8.26% | 0.1172 | [diff](../target/e2e-results/sandcastle-diff/fxaa.png) |

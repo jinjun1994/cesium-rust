@@ -5377,10 +5377,13 @@
     }
   },
   "depth-of-field": {
+    "globe": {
+      "exposure": 0.72
+    },
     "postProcess": {
       "depthOfField": true,
-      "focalDistance": 87.0,
-      "dofDelta": 1.0
+      "focalDistance": 40.0,
+      "dofDelta": 0.35
     },
     "entities": [
       {
