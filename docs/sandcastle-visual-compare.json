@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-23T09:50:39.784Z",
+  "generatedAt": "2026-11-23T09:52:24.282Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
   "refMatchedWithin2Pct": 81,
   "refMatchedWithin10Pct": 219,
-  "avgDiffPixelRatio": 0.1029040313236646,
-  "avgRmse": 0.13434972239589635,
+  "avgDiffPixelRatio": 0.10277819604259066,
+  "avgRmse": 0.1344599154951911,
   "cases": [
     {
       "id": "box",
@@ -3096,10 +3096,10 @@
       "framing": "zoomToEntities",
       "rustStatus": "passed",
       "hasReference": true,
-      "visiblePixels": 518400,
-      "diffPixelRatio": 0.5386863425925926,
-      "mae": 0.18066482338820947,
-      "rmse": 0.234711135848534,
+      "visiblePixels": 518225,
+      "diffPixelRatio": 0.49980324074074073,
+      "mae": 0.1846119533204674,
+      "rmse": 0.2687608035306118,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/google-streetview-panorama.png",
       "error": null
     },
