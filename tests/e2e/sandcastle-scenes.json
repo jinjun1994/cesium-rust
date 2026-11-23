@@ -229,9 +229,9 @@
           250000.9
         ],
         "offset": {
-          "heading": 4.9,
-          "pitch": -0.32,
-          "range": 3.5
+          "heading": 4.85,
+          "pitch": -0.34,
+          "range": 3.35
         }
       }
     },

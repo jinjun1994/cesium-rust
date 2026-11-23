@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T03:51:32.692Z
+- 生成时间: 2026-11-23T04:05:31.485Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
-- 原版视觉误差 <= 10%: 215 / 309
+- 原版视觉误差 <= 10%: 216 / 309
 - 平均像素差异率 (threshold=0.25): 10.79%
-- 平均 RMSE: 0.1368
+- 平均 RMSE: 0.1367
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -107,7 +107,7 @@
 | labels-dev | variants | passed | 108093 | yes | 1.86% | 0.0917 | [diff](../target/e2e-results/sandcastle-diff/labels-dev.png) |
 | billboards-dev | variants | passed | 108093 | yes | 1.74% | 0.0868 | [diff](../target/e2e-results/sandcastle-diff/billboards-dev.png) |
 | 3d-models-articulations-dev | variants | passed | 108093 | yes | 1.48% | 0.0788 | [diff](../target/e2e-results/sandcastle-diff/3d-models-articulations-dev.png) |
-| 3d-models-node-explorer-dev | variants | passed | 310543 | yes | 10.08% | 0.1741 | [diff](../target/e2e-results/sandcastle-diff/3d-models-node-explorer-dev.png) |
+| 3d-models-node-explorer-dev | variants | passed | 323429 | yes | 8.27% | 0.1399 | [diff](../target/e2e-results/sandcastle-diff/3d-models-node-explorer-dev.png) |
 | headingpitchroll | variants | passed | 518157 | yes | 3.94% | 0.1098 | [diff](../target/e2e-results/sandcastle-diff/headingpitchroll.png) |
 | entity-tracking | variants | passed | 75746 | yes | 1.68% | 0.1264 | [diff](../target/e2e-results/sandcastle-diff/entity-tracking.png) |
 | billboardclamptoground-dev | variants | passed | 108037 | yes | 2.17% | 0.0987 | [diff](../target/e2e-results/sandcastle-diff/billboardclamptoground-dev.png) |
@@ -123,7 +123,7 @@
 | billboards-instancing-dev | variants | passed | 105342 | yes | 7.71% | 0.1277 | [diff](../target/e2e-results/sandcastle-diff/billboards-instancing-dev.png) |
 | geometry-and-appearances | variants | passed | 188750 | yes | 6.70% | 0.1281 | [diff](../target/e2e-results/sandcastle-diff/geometry-and-appearances.png) |
 | materials | variants | passed | 108093 | yes | 4.71% | 0.1292 | [diff](../target/e2e-results/sandcastle-diff/materials.png) |
-| bloom | variants | passed | 518117 | yes | 11.03% | 0.1498 | [diff](../target/e2e-results/sandcastle-diff/bloom.png) |
+| bloom | variants | passed | 518117 | yes | 11.04% | 0.1499 | [diff](../target/e2e-results/sandcastle-diff/bloom.png) |
 | cesium-widget | variants | passed | 517504 | yes | 6.46% | 0.1289 | [diff](../target/e2e-results/sandcastle-diff/cesium-widget.png) |
 | cardboard | variants | passed | 295397 | yes | 24.20% | 0.1961 | [diff](../target/e2e-results/sandcastle-diff/cardboard.png) |
 | picking | variants | passed | 108093 | yes | 1.87% | 0.0910 | [diff](../target/e2e-results/sandcastle-diff/picking.png) |
