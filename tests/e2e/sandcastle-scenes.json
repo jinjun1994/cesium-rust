@@ -3902,6 +3902,24 @@
     "tileset": {
       "ionAssetId": 16421
     },
+    "extraTilesets": [
+      {
+        "url": "/tests/SampleData/Cesium3DTiles/Classification/PointCloud/tileset.json",
+        "style": {
+          "color": {
+            "conditions": [
+              ["${id} === 'roof1'", "color('#004FFF', 0.5)"],
+              ["${id} === 'towerBottom1'", "color('#33BB66', 0.5)"],
+              ["${id} === 'towerTop1'", "color('#0099AA', 0.5)"],
+              ["${id} === 'roof2'", "color('#004FFF', 0.5)"],
+              ["${id} === 'tower3'", "color('#FF8833', 0.5)"],
+              ["${id} === 'tower4'", "color('#FFAA22', 0.5)"],
+              ["true", "color('#FFFF00', 0.5)"]
+            ]
+          }
+        }
+      }
+    ],
     "camera": {
       "setView": {
         "destinationDegrees": [

@@ -341,6 +341,9 @@ fn commit_content_to_slot(
             }
             if styled_color {
                 p.material.base_color = [1.0, 1.0, 1.0, 1.0];
+                if p.material.alpha_blend {
+                    p.material.unlit = true;
+                }
             }
             if !p.indices.is_empty() {
                 let step = match p.material.topology {

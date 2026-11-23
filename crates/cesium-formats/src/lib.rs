@@ -963,6 +963,194 @@ fn decode_vctr(data: &[u8], limits: &DecodeLimits) -> Result<Content, DecodeErro
     })
 }
 
+fn decode_geom(data: &[u8], limits: &DecodeLimits) -> Result<Content, DecodeError> {
+    check_input(data, limits)?;
+    if data.len() < 28 {
+        return Err(invalid("geom header"));
+    }
+    let ft_json_len = u32::from_le_bytes([data[12], data[13], data[14], data[15]]) as usize;
+    let ft_bin_len = u32::from_le_bytes([data[16], data[17], data[18], data[19]]) as usize;
+    let bt_json_len = u32::from_le_bytes([data[20], data[21], data[22], data[23]]) as usize;
+    let bt_bin_len = u32::from_le_bytes([data[24], data[25], data[26], data[27]]) as usize;
+    let mut cur = 28usize;
+    let ft_json_bytes = checked_range(data, cur, ft_json_len)?;
+    cur += ft_json_len;
+    let ft_bin = checked_range(data, cur, ft_bin_len)?;
+    cur += ft_bin_len;
+    let bt_json_bytes = checked_range(data, cur, bt_json_len)?;
+    cur += bt_json_len;
+    let bt_bin = checked_range(data, cur, bt_bin_len)?;
+    let ft: Value = json_section(ft_json_bytes)?;
+    let rtc_center = ft
+        .get("RTC_CENTER")
+        .and_then(|v| v.as_array())
+        .filter(|a| a.len() >= 3)
+        .map(|a| {
+            DVec3::new(
+                a[0].as_f64().unwrap_or(0.0),
+                a[1].as_f64().unwrap_or(0.0),
+                a[2].as_f64().unwrap_or(0.0),
+            )
+        })
+        .unwrap_or(DVec3::ZERO);
+
+    let read_f32_slice = |key: &str, len_key: &str, stride: usize| -> Vec<f32> {
+        let count = ft.get(len_key).and_then(|v| v.as_u64()).unwrap_or(0) as usize;
+        let offset = ft
+            .get(key)
+            .and_then(|v| v.get("byteOffset"))
+            .and_then(|v| v.as_u64())
+            .unwrap_or(0) as usize;
+        let needed = count.saturating_mul(stride).saturating_mul(4);
+        if count == 0 || offset + needed > ft_bin.len() {
+            return Vec::new();
+        }
+        ft_bin[offset..offset + needed]
+            .chunks_exact(4)
+            .map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]]))
+            .collect()
+    };
+
+    let read_batch_ids = |key: &str, count: usize, base_id: u32| -> Vec<u32> {
+        if let Some(offset) = ft
+            .get(key)
+            .and_then(|v| v.get("byteOffset"))
+            .and_then(|v| v.as_u64())
+        {
+            let off = offset as usize;
+            if off + count * 2 <= ft_bin.len() {
+                return ft_bin[off..off + count * 2]
+                    .chunks_exact(2)
+                    .map(|c| u16::from_le_bytes([c[0], c[1]]) as u32)
+                    .collect();
+            }
+        }
+        (0..count).map(|i| base_id + i as u32).collect()
+    };
+
+    let mut vertices = Vec::new();
+    let mut indices = Vec::new();
+    let to_y_up = |p: DVec3| -> [f32; 3] { [p.x as f32, p.z as f32, -p.y as f32] };
+    let to_y_up_n = |n: DVec3| -> [f32; 3] {
+        let v = n.try_normalize().unwrap_or(DVec3::Z);
+        [v.x as f32, v.z as f32, -v.y as f32]
+    };
+
+    let mut push_tri = |a: DVec3, b: DVec3, c: DVec3, m: &glam::DMat4, bid: u32| {
+        let pa = m.transform_point3(a);
+        let pb = m.transform_point3(b);
+        let pc = m.transform_point3(c);
+        let n = (pb - pa).cross(pc - pa);
+        let nf = to_y_up_n(n);
+        let base = vertices.len() as u32;
+        for pt in [pa, pb, pc] {
+            vertices.push(Vertex {
+                position: to_y_up(pt),
+                normal: nf,
+                uv: [0.0, 0.0],
+                feature_id: bid,
+                uv1: [0.0, 0.0],
+                color: [1.0, 1.0, 1.0, 1.0],
+                tangent: [1.0, 0.0, 0.0, 1.0],
+            });
+        }
+        indices.extend_from_slice(&[base, base + 1, base + 2]);
+    };
+
+    let mut next_id = 0u32;
+    let boxes = read_f32_slice("BOXES", "BOXES_LENGTH", 19);
+    let box_count = boxes.len() / 19;
+    let box_ids = read_batch_ids("BOX_BATCH_IDS", box_count, next_id);
+    next_id += box_count as u32;
+    let cube_faces: [([f64; 3], [f64; 3], [f64; 3], [f64; 3]); 6] = [
+        ([0.5, -0.5, -0.5], [0.5, 0.5, -0.5], [0.5, 0.5, 0.5], [0.5, -0.5, 0.5]),
+        ([-0.5, -0.5, 0.5], [-0.5, 0.5, 0.5], [-0.5, 0.5, -0.5], [-0.5, -0.5, -0.5]),
+        ([-0.5, 0.5, -0.5], [-0.5, 0.5, 0.5], [0.5, 0.5, 0.5], [0.5, 0.5, -0.5]),
+        ([-0.5, -0.5, 0.5], [-0.5, -0.5, -0.5], [0.5, -0.5, -0.5], [0.5, -0.5, 0.5]),
+        ([-0.5, -0.5, 0.5], [0.5, -0.5, 0.5], [0.5, 0.5, 0.5], [-0.5, 0.5, 0.5]),
+        ([0.5, -0.5, -0.5], [-0.5, -0.5, -0.5], [-0.5, 0.5, -0.5], [0.5, 0.5, -0.5]),
+    ];
+    for (i, chunk) in boxes.chunks_exact(19).enumerate() {
+        let mut arr = [0.0f64; 16];
+        for (j, &v) in chunk[..16].iter().enumerate() {
+            arr[j] = v as f64;
+        }
+        let m = glam::DMat4::from_cols_array(&arr)
+            * glam::DMat4::from_scale(DVec3::new(
+                chunk[16] as f64,
+                chunk[17] as f64,
+                chunk[18] as f64,
+            ));
+        let bid = box_ids.get(i).copied().unwrap_or(0);
+        for (p0, p1, p2, p3) in cube_faces {
+            let v0 = DVec3::from_array(p0);
+            let v1 = DVec3::from_array(p1);
+            let v2 = DVec3::from_array(p2);
+            let v3 = DVec3::from_array(p3);
+            push_tri(v0, v1, v2, &m, bid);
+            push_tri(v0, v2, v3, &m, bid);
+        }
+    }
+
+    let cyls = read_f32_slice("CYLINDERS", "CYLINDERS_LENGTH", 18);
+    let cyl_count = cyls.len() / 18;
+    let cyl_ids = read_batch_ids("CYLINDER_BATCH_IDS", cyl_count, next_id);
+    next_id += cyl_count as u32;
+    let segs = 16usize;
+    for (i, chunk) in cyls.chunks_exact(18).enumerate() {
+        let mut arr = [0.0f64; 16];
+        for (j, &v) in chunk[..16].iter().enumerate() {
+            arr[j] = v as f64;
+        }
+        let m = glam::DMat4::from_cols_array(&arr);
+        let r = (chunk[16] as f64).max(0.01);
+        let hz = (chunk[17] as f64).max(0.01) * 0.5;
+        let bid = cyl_ids.get(i).copied().unwrap_or(0);
+        for s in 0..segs {
+            let a0 = (s as f64 / segs as f64) * std::f64::consts::TAU;
+            let a1 = ((s + 1) as f64 / segs as f64) * std::f64::consts::TAU;
+            let b0 = DVec3::new(r * a0.cos(), r * a0.sin(), -hz);
+            let b1 = DVec3::new(r * a1.cos(), r * a1.sin(), -hz);
+            let t0 = DVec3::new(r * a0.cos(), r * a0.sin(), hz);
+            let t1 = DVec3::new(r * a1.cos(), r * a1.sin(), hz);
+            push_tri(b0, b1, t1, &m, bid);
+            push_tri(b0, t1, t0, &m, bid);
+            push_tri(DVec3::new(0.0, 0.0, hz), t0, t1, &m, bid);
+            push_tri(DVec3::new(0.0, 0.0, -hz), b1, b0, &m, bid);
+        }
+    }
+
+    let mut primitives = Vec::new();
+    if !vertices.is_empty() && !indices.is_empty() {
+        primitives.push(Primitive {
+            vertices,
+            indices,
+            transform: DMat4::IDENTITY,
+            material: Material {
+                double_sided: true,
+                unlit: true,
+                ..Material::default()
+            },
+        });
+    }
+
+    let max_batch_id = next_id.max(1) as usize;
+    let metadata = if bt_json_len > 0 {
+        decode_batch_table(json_section(bt_json_bytes)?, bt_bin, max_batch_id, limits)
+            .unwrap_or_else(|_| Value::Object(Default::default()))
+    } else {
+        Value::Object(Default::default())
+    };
+    Ok(Content {
+        tile_frame: true,
+        primitives,
+        edge_primitives: vec![],
+        rtc_center,
+        metadata,
+        decoded_bytes: data.len(),
+    })
+}
+
 fn decode_cmpt(data: &[u8], limits: &DecodeLimits, depth: usize) -> Result<Content, DecodeError> {
     if depth >= limits.max_depth {
         return Err(DecodeError::Limit("cmpt nesting depth"));
@@ -1275,6 +1463,9 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
     }
     if data.starts_with(b"vctr") {
         return decode_vctr(data, limits);
+    }
+    if data.starts_with(b"geom") {
+        return decode_geom(data, limits);
     }
     let mut instance_positions: Vec<DVec3> = Vec::new();
     let (glb, mut rtc_center, mut metadata, batch_length, metadata_bytes) = if data.starts_with(b"i3dm") {
