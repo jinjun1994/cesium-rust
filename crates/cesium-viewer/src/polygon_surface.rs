@@ -567,8 +567,11 @@ pub fn primitive(e: &Entity, s: &PolygonSurface) -> Result<Primitive, String> {
             material: Material {
                 base_color: e.color,
                 metallic: 0.,
-                double_sided: true,
-                unlit: true,
+                double_sided: !(s.extruded_height.is_some() && e.color[3] < 1.0),
+                unlit: s.extruded_height.is_none(),
+                lambert: s.extruded_height.is_some(),
+                two_pass: s.extruded_height.is_some() && e.color[3] < 1.0,
+                alpha_blend: s.extruded_height.is_none() && e.color[3] < 1.0,
                 ..Default::default()
             },
         },

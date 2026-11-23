@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T02:57:04.573Z
+- 生成时间: 2026-11-23T03:12:56.416Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 80 / 309
 - 原版视觉误差 <= 10%: 212 / 309
 - 平均像素差异率 (threshold=0.25): 10.83%
-- 平均 RMSE: 0.1369
+- 平均 RMSE: 0.1370
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -56,10 +56,10 @@
 | html-overlays | scene | passed | 108093 | yes | 1.23% | 0.0753 | [diff](../target/e2e-results/sandcastle-diff/html-overlays.png) |
 | resolution-scaling | scene | passed | 6751 | yes | 2.32% | 0.0985 | [diff](../target/e2e-results/sandcastle-diff/resolution-scaling.png) |
 | hello-world | scene | passed | 108093 | yes | 1.23% | 0.0755 | [diff](../target/e2e-results/sandcastle-diff/hello-world.png) |
-| polygon | entities | passed | 310325 | yes | 3.40% | 0.0936 | [diff](../target/e2e-results/sandcastle-diff/polygon.png) |
+| polygon | entities | passed | 310325 | yes | 3.41% | 0.0966 | [diff](../target/e2e-results/sandcastle-diff/polygon.png) |
 | polygon-dev | primitives | passed | 108093 | yes | 1.33% | 0.0752 | [diff](../target/e2e-results/sandcastle-diff/polygon-dev.png) |
 | coplanar-polygon-dev | primitives | passed | 108093 | yes | 1.24% | 0.0755 | [diff](../target/e2e-results/sandcastle-diff/coplanar-polygon-dev.png) |
-| czml-polygon | czml | passed | 230966 | yes | 11.18% | 0.1301 | [diff](../target/e2e-results/sandcastle-diff/czml-polygon.png) |
+| czml-polygon | czml | passed | 230966 | yes | 11.14% | 0.1296 | [diff](../target/e2e-results/sandcastle-diff/czml-polygon.png) |
 | points | variants | passed | 108093 | yes | 1.30% | 0.0811 | [diff](../target/e2e-results/sandcastle-diff/points.png) |
 | offline | scene | passed | 108093 | yes | 1.73% | 0.0823 | [diff](../target/e2e-results/sandcastle-diff/offline.png) |
 | polyline | entities | passed | 273133 | yes | 4.31% | 0.1049 | [diff](../target/e2e-results/sandcastle-diff/polyline.png) |
