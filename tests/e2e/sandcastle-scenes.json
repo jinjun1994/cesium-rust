@@ -220,6 +220,21 @@
     "camera": "default"
   },
   "3d-models-node-explorer-dev": {
+    "uiHtml": "<div style=\"width:205px;font-size:12px;line-height:2.0\"><div>+ Translation</div><div>+ Rotation</div><div>+ Scale</div><div><select style=\"width:100%\"><option>Cesium_Man</option></select></div><div style=\"margin-top:4px\"><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked> Show Node</label></div></div>",
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          -123.0744619,
+          44.0503706,
+          250000.9
+        ],
+        "offset": {
+          "heading": 0.4,
+          "pitch": -0.22,
+          "range": 3.5
+        }
+      }
+    },
     "entities": [
       {
         "id": "3d-models-node-explorer-dev-model",
@@ -250,8 +265,8 @@
           1.0
         ],
         "headingPitchRoll": [
-          4.014257279586958,
-          -0.3490658503988659,
+          0.0,
+          0.0,
           0.0
         ]
       }
@@ -8855,7 +8870,7 @@
         "offset": {
           "heading": -1.5707963267948966,
           "pitch": -0.7853981633974483,
-          "range": 280.0
+          "range": 150.0
         }
       }
     },
