@@ -3,6 +3,7 @@ struct PostUniform {
     bloom_bw: vec4<f32>,
     dof_ao: vec4<f32>,
     fog_color: vec4<f32>,
+    edl: vec4<f32>,
 };
 
 @group(0) @binding(0) var color_tex: texture_2d<f32>;
@@ -92,6 +93,33 @@ fn eye_distance(px: vec2<i32>) -> f32 {
             return vec4<f32>(vec3<f32>(ao), 1.0);
         }
         col *= ao;
+    }
+
+    if (flag & 128u) != 0u {
+        let center_d = textureLoad(depth_tex, px, 0);
+        if center_d > 0.000001 {
+            let max_px = vec2<i32>(dims) - vec2<i32>(1);
+            let rad = max(params.edl.y, 1.0);
+            let r1 = i32(round(rad));
+            let r2 = i32(round(rad * 2.0));
+            var edl_offsets = array<vec2<i32>, 8>(
+                vec2<i32>( r1,   0), vec2<i32>(-r1,   0), vec2<i32>(  0,  r1), vec2<i32>(  0, -r1),
+                vec2<i32>( r2,  r2), vec2<i32>(-r2,  r2), vec2<i32>( r2, -r2), vec2<i32>(-r2, -r2)
+            );
+            let log_c = log2(params.dof_ao.w / center_d);
+            var resp = 0.0;
+            for (var i = 0u; i < 8u; i = i + 1u) {
+                let sp = clamp(px + edl_offsets[i], vec2<i32>(0), max_px);
+                let sd = textureLoad(depth_tex, sp, 0);
+                if sd > 0.000001 {
+                    let log_n = log2(params.dof_ao.w / sd);
+                    resp += max(0.0, log_c - log_n);
+                }
+            }
+            resp = resp / 8.0;
+            let shade = exp(-resp * params.edl.x * 300.0);
+            col *= clamp(shade, 0.0, 1.0);
+        }
     }
 
     if (flag & 1u) != 0u {

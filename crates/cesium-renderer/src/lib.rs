@@ -1354,6 +1354,9 @@ pub struct PostProcessConfig {
     pub black_and_white: bool,
     pub bw_gradations: f32,
     pub brightness: Option<f32>,
+    pub edl: bool,
+    pub edl_strength: f32,
+    pub edl_radius: f32,
 }
 
 impl Default for PostProcessConfig {
@@ -1374,6 +1377,9 @@ impl Default for PostProcessConfig {
             black_and_white: false,
             bw_gradations: 8.0,
             brightness: None,
+            edl: false,
+            edl_strength: 1.0,
+            edl_radius: 1.0,
         }
     }
 }
@@ -1386,6 +1392,7 @@ impl PostProcessConfig {
             || self.fog
             || self.black_and_white
             || self.brightness.is_some()
+            || self.edl
     }
 }
 
@@ -1396,6 +1403,7 @@ struct PostUniform {
     bloom_bw: [f32; 4],
     dof_ao: [f32; 4],
     fog_color: [f32; 4],
+    edl: [f32; 4],
 }
 
 fn default_edge_color() -> [f32; 4] {
@@ -2951,6 +2959,9 @@ impl Renderer {
             if self.post_process.ao_only {
                 flag |= 64;
             }
+            if self.post_process.edl {
+                flag |= 128;
+            }
             let uniform = PostUniform {
                 flags: [flag, self.width, self.height, 0],
                 bloom_bw: [
@@ -2970,6 +2981,12 @@ impl Renderer {
                     self.post_process.fog_color[1],
                     self.post_process.fog_color[2],
                     self.post_process.fog_density,
+                ],
+                edl: [
+                    self.post_process.edl_strength,
+                    self.post_process.edl_radius,
+                    0.0,
+                    0.0,
                 ],
             };
             self.queue

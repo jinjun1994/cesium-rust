@@ -3924,8 +3924,20 @@
   },
   "3d-tiles-point-cloud-shading": {
     "terrain": true,
+    "postProcess": {
+      "edl": true,
+      "edlStrength": 1.0,
+      "edlRadius": 1.0
+    },
     "tileset": {
-      "ionAssetId": 5713
+      "ionAssetId": 5713,
+      "style": {
+        "color": "rgb(155, 155, 155)"
+      },
+      "pointCloudShading": {
+        "attenuation": true,
+        "geometricErrorScale": 1.0
+      }
     },
     "camera": {
       "setView": {
