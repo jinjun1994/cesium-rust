@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-23T09:13:55.857Z",
+  "generatedAt": "2026-11-23T09:15:12.663Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
   "refMatchedWithin2Pct": 81,
   "refMatchedWithin10Pct": 219,
-  "avgDiffPixelRatio": 0.10317239502177478,
-  "avgRmse": 0.13464728412850954,
+  "avgDiffPixelRatio": 0.10304519257661118,
+  "avgRmse": 0.13457550023494072,
   "cases": [
     {
       "id": "box",
@@ -1367,10 +1367,10 @@
       "framing": "zoomToEntities",
       "rustStatus": "passed",
       "hasReference": true,
-      "visiblePixels": 518397,
-      "diffPixelRatio": 0.4730941358024691,
-      "mae": 0.20190028645203173,
-      "rmse": 0.2506948509858668,
+      "visiblePixels": 518399,
+      "diffPixelRatio": 0.4337885802469136,
+      "mae": 0.1872734230008683,
+      "rmse": 0.22851362787309767,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/manually-controlled-animation.png",
       "error": null
     },
