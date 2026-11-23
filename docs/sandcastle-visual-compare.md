@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T02:20:45.267Z
+- 生成时间: 2026-11-23T02:28:17.342Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 80 / 309
 - 原版视觉误差 <= 10%: 209 / 309
-- 平均像素差异率 (threshold=0.25): 11.05%
-- 平均 RMSE: 0.1378
+- 平均像素差异率 (threshold=0.25): 10.99%
+- 平均 RMSE: 0.1375
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -107,7 +107,7 @@
 | labels-dev | variants | passed | 108093 | yes | 1.86% | 0.0917 | [diff](../target/e2e-results/sandcastle-diff/labels-dev.png) |
 | billboards-dev | variants | passed | 108093 | yes | 1.74% | 0.0868 | [diff](../target/e2e-results/sandcastle-diff/billboards-dev.png) |
 | 3d-models-articulations-dev | variants | passed | 108093 | yes | 1.48% | 0.0788 | [diff](../target/e2e-results/sandcastle-diff/3d-models-articulations-dev.png) |
-| 3d-models-node-explorer-dev | variants | passed | 252221 | yes | 30.81% | 0.2587 | [diff](../target/e2e-results/sandcastle-diff/3d-models-node-explorer-dev.png) |
+| 3d-models-node-explorer-dev | variants | passed | 310553 | yes | 10.19% | 0.1755 | [diff](../target/e2e-results/sandcastle-diff/3d-models-node-explorer-dev.png) |
 | headingpitchroll | variants | passed | 518157 | yes | 3.94% | 0.1098 | [diff](../target/e2e-results/sandcastle-diff/headingpitchroll.png) |
 | entity-tracking | variants | passed | 75746 | yes | 1.68% | 0.1264 | [diff](../target/e2e-results/sandcastle-diff/entity-tracking.png) |
 | billboardclamptoground-dev | variants | passed | 108037 | yes | 2.17% | 0.0987 | [diff](../target/e2e-results/sandcastle-diff/billboardclamptoground-dev.png) |
