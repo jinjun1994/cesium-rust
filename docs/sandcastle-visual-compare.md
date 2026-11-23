@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T06:32:48.464Z
+- 生成时间: 2026-11-23T06:46:47.991Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
 - 原版视觉误差 <= 10%: 218 / 309
-- 平均像素差异率 (threshold=0.25): 10.51%
-- 平均 RMSE: 0.1357
+- 平均像素差异率 (threshold=0.25): 10.52%
+- 平均 RMSE: 0.1358
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -185,7 +185,7 @@
 | 3d-tiles-feature-styling | variants | passed | 517821 | yes | 11.72% | 0.1583 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-feature-styling.png) |
 | 3d-tiles-formats | variants | passed | 518399 | yes | 6.98% | 0.1007 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-formats.png) |
 | 3d-tiles-gaussian-splats-with-lod | variants | passed | 500161 | yes | 33.64% | 0.2395 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-gaussian-splats-with-lod.png) |
-| 3d-tiles-gaussian-splatting | variants | passed | 518397 | yes | 17.79% | 0.1901 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-gaussian-splatting.png) |
+| 3d-tiles-gaussian-splatting | variants | passed | 503012 | yes | 14.43% | 0.1705 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-gaussian-splatting.png) |
 | 3d-tiles-gaussian-splatting-comparison | variants | passed | 518400 | yes | 26.40% | 0.1976 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-gaussian-splatting-comparison.png) |
 | 3d-tiles-inspector | variants | passed | 518144 | yes | 29.20% | 0.2104 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-inspector.png) |
 | 3d-tiles-interactivity | variants | passed | 518399 | yes | 5.71% | 0.1141 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-interactivity.png) |
@@ -195,7 +195,7 @@
 | 3d-tiles-photogrammetry | variants | passed | 516078 | yes | 24.90% | 0.1907 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-photogrammetry.png) |
 | 3d-tiles-photogrammetry-classification | variants | passed | 517413 | yes | 24.03% | 0.1754 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-photogrammetry-classification.png) |
 | 3d-tiles-picking-dev | variants | passed | 108093 | yes | 2.60% | 0.0756 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-picking-dev.png) |
-| 3d-tiles-point-cloud | variants | passed | 518400 | yes | 23.98% | 0.1710 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-point-cloud.png) |
+| 3d-tiles-point-cloud | variants | passed | 518396 | yes | 28.38% | 0.2152 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-point-cloud.png) |
 | 3d-tiles-point-cloud-classification | variants | passed | 518396 | yes | 29.13% | 0.2146 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-point-cloud-classification.png) |
 | 3d-tiles-point-cloud-shading | variants | passed | 517785 | yes | 21.84% | 0.2147 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-point-cloud-shading.png) |
 | 3d-tiles-point-cloud-styling | variants | passed | 518400 | yes | 2.80% | 0.0712 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-point-cloud-styling.png) |
