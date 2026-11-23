@@ -1,12 +1,12 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T04:49:50.027Z
+- 生成时间: 2026-11-23T04:54:23.114Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
 - 原版视觉误差 <= 10%: 217 / 309
-- 平均像素差异率 (threshold=0.25): 10.65%
+- 平均像素差异率 (threshold=0.25): 10.64%
 - 平均 RMSE: 0.1362
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
@@ -227,7 +227,7 @@
 | custom-geocoder | variants | passed | 108093 | yes | 1.23% | 0.0755 | [diff](../target/e2e-results/sandcastle-diff/custom-geocoder.png) |
 | custom-per-feature-post-process | variants | passed | 518400 | yes | 4.06% | 0.0883 | [diff](../target/e2e-results/sandcastle-diff/custom-per-feature-post-process.png) |
 | custom-post-process | variants | passed | 518400 | yes | 3.46% | 0.0814 | [diff](../target/e2e-results/sandcastle-diff/custom-post-process.png) |
-| custom-primitive-dev | variants | passed | 424069 | yes | 18.77% | 0.2477 | [diff](../target/e2e-results/sandcastle-diff/custom-primitive-dev.png) |
+| custom-primitive-dev | variants | passed | 518400 | yes | 16.78% | 0.2393 | [diff](../target/e2e-results/sandcastle-diff/custom-primitive-dev.png) |
 | custom-shaders-3d-tiles | variants | passed | 518364 | yes | 14.33% | 0.1662 | [diff](../target/e2e-results/sandcastle-diff/custom-shaders-3d-tiles.png) |
 | custom-shaders-models | variants | passed | 518400 | yes | 8.56% | 0.0981 | [diff](../target/e2e-results/sandcastle-diff/custom-shaders-models.png) |
 | custom-shaders-property-textures | variants | passed | 518361 | yes | 19.64% | 0.1766 | [diff](../target/e2e-results/sandcastle-diff/custom-shaders-property-textures.png) |
@@ -291,7 +291,7 @@
 | polylines-on-3d-tiles | variants | passed | 518400 | yes | 8.01% | 0.1156 | [diff](../target/e2e-results/sandcastle-diff/polylines-on-3d-tiles.png) |
 | post-processing | variants | passed | 31804 | yes | 7.39% | 0.1496 | [diff](../target/e2e-results/sandcastle-diff/post-processing.png) |
 | procedural-terrain | variants | passed | 511398 | yes | 17.72% | 0.1718 | [diff](../target/e2e-results/sandcastle-diff/procedural-terrain.png) |
-| projection | variants | passed | 192996 | yes | 16.73% | 0.1659 | [diff](../target/e2e-results/sandcastle-diff/projection.png) |
+| projection | variants | passed | 184611 | yes | 16.14% | 0.1698 | [diff](../target/e2e-results/sandcastle-diff/projection.png) |
 | sample-height-from-3d-tiles | variants | passed | 108093 | yes | 8.90% | 0.2009 | [diff](../target/e2e-results/sandcastle-diff/sample-height-from-3d-tiles.png) |
 | scene-rendering-performance | variants | passed | 108037 | yes | 3.89% | 0.1172 | [diff](../target/e2e-results/sandcastle-diff/scene-rendering-performance.png) |
 | shadows-dev | variants | passed | 125270 | yes | 9.76% | 0.1947 | [diff](../target/e2e-results/sandcastle-diff/shadows-dev.png) |

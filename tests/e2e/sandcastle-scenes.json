@@ -5286,7 +5286,7 @@
         "destinationDegrees": [
           0.0,
           0.0,
-          50000.0
+          3000.0
         ],
         "heading": 0.0,
         "pitch": -1.5707963,
@@ -7728,9 +7728,9 @@
     "entities": []
   },
   "projection": {
-    "orthographic": 2.22,
+    "orthographic": 2.30,
     "globe": {
-      "exposure": 1.35,
+      "exposure": 1.55,
       "lightDirection": [
         -0.45,
         0.85,
@@ -7748,7 +7748,7 @@
           1.38
         ],
         "offset": {
-          "heading": -2.32,
+          "heading": -2.28,
           "pitch": -0.6,
           "range": 20.0
         }
