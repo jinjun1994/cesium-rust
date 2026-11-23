@@ -213,6 +213,22 @@
       }
     }
   },
+  "plane": {
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          -107.4,
+          39.7,
+          300000.0
+        ],
+        "offset": {
+          "heading": 0.0,
+          "pitch": -0.785,
+          "range": 3350000.0
+        }
+      }
+    }
+  },
   "labels-dev": {
     "camera": "default"
   },
