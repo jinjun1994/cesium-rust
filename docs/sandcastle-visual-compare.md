@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T03:29:15.640Z
+- 生成时间: 2026-11-23T03:40:36.147Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
-- 原版视觉误差 <= 10%: 213 / 309
+- 原版视觉误差 <= 10%: 214 / 309
 - 平均像素差异率 (threshold=0.25): 10.81%
-- 平均 RMSE: 0.1369
+- 平均 RMSE: 0.1368
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -218,7 +218,7 @@
 | cesium-world-terrain | variants | passed | 518269 | yes | 1.85% | 0.0752 | [diff](../target/e2e-results/sandcastle-diff/cesium-world-terrain.png) |
 | clamp-to-3d-model | variants | passed | 496974 | yes | 1.85% | 0.0932 | [diff](../target/e2e-results/sandcastle-diff/clamp-to-3d-model.png) |
 | classification | variants | passed | 518400 | yes | 36.53% | 0.2843 | [diff](../target/e2e-results/sandcastle-diff/classification.png) |
-| classification-types | variants | passed | 517813 | yes | 11.90% | 0.1355 | [diff](../target/e2e-results/sandcastle-diff/classification-types.png) |
+| classification-types | variants | passed | 517813 | yes | 9.25% | 0.1257 | [diff](../target/e2e-results/sandcastle-diff/classification-types.png) |
 | client-side-snapping-dev | variants | passed | 518397 | yes | 23.41% | 0.2014 | [diff](../target/e2e-results/sandcastle-diff/client-side-snapping-dev.png) |
 | clipping-performance-dev | variants | passed | 518311 | yes | 9.32% | 0.1947 | [diff](../target/e2e-results/sandcastle-diff/clipping-performance-dev.png) |
 | clipping-regions | variants | passed | 518388 | yes | 49.73% | 0.3270 | [diff](../target/e2e-results/sandcastle-diff/clipping-regions.png) |

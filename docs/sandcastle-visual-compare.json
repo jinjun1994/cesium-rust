@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-23T03:29:15.640Z",
+  "generatedAt": "2026-11-23T03:40:36.147Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
   "refMatchedWithin2Pct": 81,
-  "refMatchedWithin10Pct": 213,
-  "avgDiffPixelRatio": 0.10814036342842304,
-  "avgRmse": 0.13687706097538047,
+  "refMatchedWithin10Pct": 214,
+  "avgDiffPixelRatio": 0.10805455671421155,
+  "avgRmse": 0.1368453112443441,
   "cases": [
     {
       "id": "box",
@@ -2707,9 +2707,9 @@
       "rustStatus": "passed",
       "hasReference": true,
       "visiblePixels": 517813,
-      "diffPixelRatio": 0.11898726851851851,
-      "mae": 0.09170040294931131,
-      "rmse": 0.13548125817056011,
+      "diffPixelRatio": 0.0924729938271605,
+      "mae": 0.07879676278954656,
+      "rmse": 0.12567059128032,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/classification-types.png",
       "error": null
     },
