@@ -1148,7 +1148,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
       invalidate();
       tilesetHeaders = {};
       tilesetHeadersMap = {};
-      viewer.loadTileset(bytes, location.href);
+      viewer.loadTileset(bytes, `${location.origin}${location.pathname}`);
       applyTerrain();
       if (!raf) raf = requestAnimationFrame(frame);
     },
