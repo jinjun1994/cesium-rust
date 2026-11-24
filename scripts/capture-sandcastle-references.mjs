@@ -196,7 +196,14 @@ async function main() {
               .cesium-viewer-timelineContainer,
               .cesium-viewer-bottom,
               .cesium-viewer-fullscreenContainer,
-              .cesium-navigationHelpButton-wrapper { display: none !important; }
+              .cesium-navigationHelpButton-wrapper,
+              #toolbar, .toolbar, #loadingOverlay,
+              .cesium-performanceDisplay-defaultContainer,
+              .cesium-viewer-cesium3DTilesInspectorContainer,
+              .cesium-viewer-voxelInspectorContainer,
+              .cesium-cesium3DTilesInspector,
+              .cesium-voxelInspector,
+              [class*="Inspector"] { display: none !important; }
               iframe {
                 position: fixed !important;
                 inset: 0 !important;

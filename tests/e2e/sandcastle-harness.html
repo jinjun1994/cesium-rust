@@ -247,8 +247,9 @@ window.runSandcastleCase = async (id) => {
   if (override?.customShader) {
     viewer.setCustomShader(override.customShader);
   }
-  const eguiActive = viewer.setSandcastleUi(id);
-  if (override?.uiHtml && !eguiActive) {
+  const hideUi = Boolean(window.__HIDE_SANDCASTLE_UI) || new URLSearchParams(location.search).get('hideUi') === '1';
+  const eguiActive = hideUi ? false : viewer.setSandcastleUi(id);
+  if (!hideUi && override?.uiHtml && !eguiActive) {
     const fixedOnly = /^<div\s+style="position:fixed/.test(override.uiHtml.trim());
     toolbar.style.background = fixedOnly ? 'none' : '';
     toolbar.style.padding = fixedOnly ? '0' : '';

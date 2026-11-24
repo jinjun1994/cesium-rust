@@ -68,8 +68,16 @@ test.describe('Sandcastle same-scene screenshot comparison', () => {
       if (process.env.OFFLINE_ONLY === '1') return route.abort();
       return route.continue();
     });
-    const harnessUrl = process.env.CESIUM_ION_TOKEN !== undefined
-      ? `/tests/e2e/sandcastle-harness.html?ionToken=${encodeURIComponent(process.env.CESIUM_ION_TOKEN)}`
+    const params = new URLSearchParams();
+    if (process.env.CESIUM_ION_TOKEN !== undefined) {
+      params.set('ionToken', process.env.CESIUM_ION_TOKEN);
+    }
+    if (process.env.KEEP_UI !== '1') {
+      params.set('hideUi', '1');
+    }
+    const qs = params.toString();
+    const harnessUrl = qs
+      ? `/tests/e2e/sandcastle-harness.html?${qs}`
       : '/tests/e2e/sandcastle-harness.html';
     await page.goto(harnessUrl);
     page.on('console', msg => {

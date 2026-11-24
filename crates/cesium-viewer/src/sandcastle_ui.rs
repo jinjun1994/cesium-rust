@@ -135,6 +135,7 @@ impl SandcastleUi {
                     | "clipping-regions"
                     | "web-map-tile-service-picking"
                     | "clamp-model-to-ground"
+                    | "image-based-lighting"
             )
         )
     }
@@ -448,6 +449,17 @@ pub fn draw_sandcastle_ui(
                         switch_row(ui, "Show 3D tileset", &mut state.show_classification);
                         switch_row(ui, "Show globe", &mut state.pc_attenuation);
                         switch_row(ui, "Track entity", &mut state.pc_edl);
+                    }
+                    "image-based-lighting" => {
+                        if switch_row(
+                            ui,
+                            "Use procedural environment lighting",
+                            &mut state.inspector_colorize_tiles,
+                        ) {
+                            globe_render.ibl_intensity =
+                                if state.inspector_colorize_tiles { 1.0 } else { 0.35 };
+                            actions.globe_render_changed = true;
+                        }
                     }
                     _ => {}
                 }
