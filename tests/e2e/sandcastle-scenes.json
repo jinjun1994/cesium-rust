@@ -4101,7 +4101,10 @@
   },
   "3d-tiles-point-cloud-styling": {
     "tileset": {
-      "url": "/tests/SampleData/Cesium3DTiles/PointCloud/PointCloudWithPerPointProperties/tileset.json"
+      "url": "/tests/SampleData/Cesium3DTiles/PointCloud/PointCloudWithPerPointProperties/tileset.json",
+      "style": {
+        "color": "${temperature} > 0.5 ? color('red') : color('blue')"
+      }
     },
     "camera": {
       "lookOffset": {
