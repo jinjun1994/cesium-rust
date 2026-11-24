@@ -53,6 +53,10 @@ pub struct SandcastleUi {
     pub clip_enabled: bool,
     pub clip_union: bool,
     pub clip_distance: f32,
+    // HDR
+    pub hdr_enabled: bool,
+    pub hdr_tonemapper: usize,
+    pub hdr_exposure: f32,
 }
 
 impl SandcastleUi {
@@ -105,6 +109,10 @@ impl SandcastleUi {
         self.clip_enabled = true;
         self.clip_union = false;
         self.clip_distance = -20.0;
+
+        self.hdr_enabled = true;
+        self.hdr_tonemapper = 0;
+        self.hdr_exposure = 1.0;
     }
 
     pub fn is_active(&self) -> bool {
@@ -114,6 +122,7 @@ impl SandcastleUi {
                 "bloom"
                     | "depth-of-field"
                     | "ambient-occlusion"
+                    | "high-dynamic-range"
                     | "3d-tiles-point-cloud-shading"
                     | "3d-tiles-edge-visibility"
                     | "3d-tiles-photogrammetry-classification"
@@ -123,6 +132,7 @@ impl SandcastleUi {
                     | "many-clipping-planes-dev"
                     | "terrain-clipping-planes"
                     | "3d-tiles-clipping-planes"
+                    | "clipping-regions"
                     | "web-map-tile-service-picking"
                     | "clamp-model-to-ground"
             )
@@ -141,10 +151,39 @@ pub struct UiActions {
     pub globe_render_changed: bool,
 }
 
+fn toggle_pill(ui: &mut egui::Ui, value: &mut bool) -> egui::Response {
+    let desired_size = egui::vec2(28.0, 16.0);
+    let (rect, mut response) = ui.allocate_exact_size(desired_size, egui::Sense::click());
+    if response.clicked() {
+        *value = !*value;
+        response.mark_changed();
+    }
+    if ui.is_rect_visible(rect) {
+        let radius = rect.height() * 0.5;
+        let bg = if *value {
+            egui::Color32::from_rgb(0x18, 0x81, 0x66)
+        } else {
+            egui::Color32::from_rgb(0x52, 0x57, 0x5d)
+        };
+        ui.painter().rect_filled(rect, radius, bg);
+        let knob_x = if *value {
+            rect.right() - radius
+        } else {
+            rect.left() + radius
+        };
+        ui.painter().circle_filled(
+            egui::pos2(knob_x, rect.center().y),
+            radius - 2.0,
+            egui::Color32::WHITE,
+        );
+    }
+    response
+}
+
 fn switch_row(ui: &mut egui::Ui, label: &str, value: &mut bool) -> bool {
     ui.horizontal(|ui| {
-        ui.label(label);
-        ui.checkbox(value, "").changed()
+        ui.add_sized([78.0, 18.0], egui::Label::new(label).truncate());
+        toggle_pill(ui, value).changed()
     })
     .inner
 }
@@ -157,7 +196,11 @@ fn labeled_slider(
     show_value: bool,
 ) -> bool {
     ui.horizontal(|ui| {
-        ui.label(label);
+        ui.add_sized([78.0, 18.0], egui::Label::new(label).truncate());
+        let visuals = ui.visuals_mut();
+        visuals.selection.bg_fill = egui::Color32::from_rgb(0x18, 0x81, 0x66);
+        visuals.widgets.inactive.bg_fill = egui::Color32::from_rgb(0xb0, 0xb0, 0xb0);
+        visuals.widgets.hovered.bg_fill = egui::Color32::from_rgb(0xd0, 0xd0, 0xd0);
         ui.add(egui::Slider::new(val, range).show_value(show_value))
             .changed()
     })
@@ -208,8 +251,47 @@ pub fn draw_sandcastle_ui(
                         changed |= labeled_slider(ui, "Step Size", &mut state.bloom_step_size, 0.1..=5.0, false);
                         if changed {
                             post_process.bloom = state.bloom_enabled;
+                            post_process.bloom_threshold = if state.bloom_glow_only {
+                                0.0
+                            } else {
+                                0.75
+                            };
+                            let contrast_scale = (state.bloom_contrast / 128.0).clamp(0.25, 2.0);
                             post_process.bloom_intensity =
-                                (1.0 + state.bloom_brightness).clamp(0.1, 3.0);
+                                ((1.0 + state.bloom_brightness) * contrast_scale).clamp(0.1, 3.0);
+                            actions.post_process_changed = true;
+                        }
+                    }
+                    "high-dynamic-range" => {
+                        let mut changed = false;
+                        changed |= switch_row(ui, "HDR", &mut state.hdr_enabled);
+                        let labels = [
+                            "PBR Neutral",
+                            "Aces",
+                            "Reinhard",
+                            "Modified_Reinhard",
+                            "Filmic",
+                        ];
+                        let prev = state.hdr_tonemapper;
+                        egui::ComboBox::from_label("Tonemapper")
+                            .selected_text(labels[state.hdr_tonemapper.min(labels.len() - 1)])
+                            .show_ui(ui, |ui| {
+                                for (i, label) in labels.iter().enumerate() {
+                                    ui.selectable_value(&mut state.hdr_tonemapper, i, *label);
+                                }
+                            });
+                        if state.hdr_tonemapper != prev {
+                            changed = true;
+                        }
+                        changed |= labeled_slider(
+                            ui,
+                            "Exposure",
+                            &mut state.hdr_exposure,
+                            0.0..=10.0,
+                            true,
+                        );
+                        if changed {
+                            post_process.brightness = Some((state.hdr_exposure - 1.0) * 0.15);
                             actions.post_process_changed = true;
                         }
                     }
@@ -353,7 +435,7 @@ pub fn draw_sandcastle_ui(
                         switch_row(ui, "union", &mut state.clip_union);
                         switch_row(ui, "enabled", &mut state.clip_enabled);
                     }
-                    "terrain-clipping-planes" | "3d-tiles-clipping-planes" => {
+                    "terrain-clipping-planes" | "3d-tiles-clipping-planes" | "clipping-regions" => {
                         switch_row(ui, "Clipping Planes Enabled", &mut state.clip_enabled);
                         switch_row(ui, "Edge Styling Enabled", &mut state.inspector_wireframe);
                     }
