@@ -493,9 +493,9 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
   }
   let space_t=smoothstep(6000000.0,16000000.0,dist);
   if global.viewport_exposure.w >= 0.0 {
-   let base_atmo=vec3<f32>(0.002,0.012,0.038)*space_t;
-   let limb_haze=vec3<f32>(0.22,0.44,0.78)*pow(fresnel,6.0)*0.25*space_t;
-   let horizon_rim=vec3<f32>(0.35,0.62,0.98)*pow(fresnel,10.0)*0.35*space_t;
+   let base_atmo=vec3<f32>(0.010,0.036,0.092)*space_t;
+   let limb_haze=vec3<f32>(0.22,0.46,0.82)*pow(fresnel,3.5)*0.24*space_t;
+   let horizon_rim=vec3<f32>(0.35,0.62,0.98)*pow(fresnel,9.0)*0.38*space_t;
    color=globe_rgb*(1.0+0.05*space_t)+base_atmo+limb_haze+horizon_rim+emissive;
   } else {
    color=globe_rgb+emissive;
