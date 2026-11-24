@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-24T02:08:57.394Z
+- 生成时间: 2026-11-24T02:17:48.503Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
-- 原版视觉误差 <= 10%: 220 / 309
-- 平均像素差异率 (threshold=0.25): 10.23%
-- 平均 RMSE: 0.1343
+- 原版视觉误差 <= 10%: 221 / 309
+- 平均像素差异率 (threshold=0.25): 10.19%
+- 平均 RMSE: 0.1342
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -182,7 +182,7 @@
 | 3d-tiles-compare | variants | passed | 507808 | yes | 36.45% | 0.2454 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-compare.png) |
 | 3d-tiles-edge-visibility | variants | passed | 518396 | yes | 15.05% | 0.1827 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-edge-visibility.png) |
 | 3d-tiles-feature-picking | variants | passed | 518377 | yes | 7.24% | 0.1129 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-feature-picking.png) |
-| 3d-tiles-feature-styling | variants | passed | 517821 | yes | 11.72% | 0.1583 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-feature-styling.png) |
+| 3d-tiles-feature-styling | variants | passed | 517887 | yes | 9.81% | 0.1491 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-feature-styling.png) |
 | 3d-tiles-formats | variants | passed | 518399 | yes | 6.98% | 0.1007 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-formats.png) |
 | 3d-tiles-gaussian-splats-with-lod | variants | passed | 500161 | yes | 33.64% | 0.2395 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-gaussian-splats-with-lod.png) |
 | 3d-tiles-gaussian-splatting | variants | passed | 503012 | yes | 14.43% | 0.1705 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-gaussian-splatting.png) |
@@ -262,7 +262,7 @@
 | imagery-layers-split | variants | passed | 108259 | yes | 9.88% | 0.0903 | [diff](../target/e2e-results/sandcastle-diff/imagery-layers-split.png) |
 | imagery-layers-texture-filters | variants | passed | 518400 | yes | 7.62% | 0.1218 | [diff](../target/e2e-results/sandcastle-diff/imagery-layers-texture-filters.png) |
 | imodel-mesh-export-service | variants | passed | 518263 | yes | 35.27% | 0.2444 | [diff](../target/e2e-results/sandcastle-diff/imodel-mesh-export-service.png) |
-| ion-snapping-dev | variants | passed | 514881 | yes | 38.38% | 0.2714 | [diff](../target/e2e-results/sandcastle-diff/ion-snapping-dev.png) |
+| ion-snapping-dev | variants | passed | 517560 | yes | 27.73% | 0.2302 | [diff](../target/e2e-results/sandcastle-diff/ion-snapping-dev.png) |
 | itwin-feature-service | variants | passed | 518400 | yes | 0.76% | 0.0322 | [diff](../target/e2e-results/sandcastle-diff/itwin-feature-service.png) |
 | itwin-gaussian-splats | variants | passed | 518400 | yes | 1.62% | 0.1630 | [diff](../target/e2e-results/sandcastle-diff/itwin-gaussian-splats.png) |
 | japan-buildings | variants | passed | 518400 | yes | 24.43% | 0.1864 | [diff](../target/e2e-results/sandcastle-diff/japan-buildings.png) |
