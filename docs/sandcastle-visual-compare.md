@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-24T03:24:32.437Z
+- 生成时间: 2026-11-24T03:39:19.250Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
 - 原版视觉误差 <= 10%: 221 / 309
-- 平均像素差异率 (threshold=0.25): 10.17%
-- 平均 RMSE: 0.1340
+- 平均像素差异率 (threshold=0.25): 10.16%
+- 平均 RMSE: 0.1341
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -115,7 +115,7 @@
 | datasource-ordering | variants | passed | 108093 | yes | 1.75% | 0.0773 | [diff](../target/e2e-results/sandcastle-diff/datasource-ordering.png) |
 | display-conditions-dev | variants | passed | 108093 | yes | 2.98% | 0.0918 | [diff](../target/e2e-results/sandcastle-diff/display-conditions-dev.png) |
 | interpolation | variants | passed | 518398 | yes | 8.24% | 0.1206 | [diff](../target/e2e-results/sandcastle-diff/interpolation.png) |
-| manually-controlled-animation | variants | passed | 518399 | yes | 43.38% | 0.2285 | [diff](../target/e2e-results/sandcastle-diff/manually-controlled-animation.png) |
+| manually-controlled-animation | variants | passed | 518400 | yes | 40.10% | 0.2184 | [diff](../target/e2e-results/sandcastle-diff/manually-controlled-animation.png) |
 | localtofixedframe | variants | passed | 517961 | yes | 20.21% | 0.1862 | [diff](../target/e2e-results/sandcastle-diff/localtofixedframe.png) |
 | pointprimitives-dev | variants | passed | 108093 | yes | 1.30% | 0.0811 | [diff](../target/e2e-results/sandcastle-diff/pointprimitives-dev.png) |
 | cartographic-limit-rectangle | variants | passed | 54867 | yes | 8.32% | 0.0890 | [diff](../target/e2e-results/sandcastle-diff/cartographic-limit-rectangle.png) |
@@ -195,7 +195,7 @@
 | 3d-tiles-photogrammetry | variants | passed | 516078 | yes | 24.90% | 0.1907 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-photogrammetry.png) |
 | 3d-tiles-photogrammetry-classification | variants | passed | 516124 | yes | 25.51% | 0.1891 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-photogrammetry-classification.png) |
 | 3d-tiles-picking-dev | variants | passed | 108093 | yes | 2.60% | 0.0756 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-picking-dev.png) |
-| 3d-tiles-point-cloud | variants | passed | 518400 | yes | 26.27% | 0.1890 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-point-cloud.png) |
+| 3d-tiles-point-cloud | variants | passed | 518396 | yes | 28.38% | 0.2152 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-point-cloud.png) |
 | 3d-tiles-point-cloud-classification | variants | passed | 518396 | yes | 25.96% | 0.1789 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-point-cloud-classification.png) |
 | 3d-tiles-point-cloud-shading | variants | passed | 405200 | yes | 17.93% | 0.1952 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-point-cloud-shading.png) |
 | 3d-tiles-point-cloud-styling | variants | passed | 518400 | yes | 2.80% | 0.0712 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-point-cloud-styling.png) |
@@ -273,7 +273,7 @@
 | material-with-custom-glsl | variants | passed | 62872 | yes | 5.83% | 0.0937 | [diff](../target/e2e-results/sandcastle-diff/material-with-custom-glsl.png) |
 | montreal-point-cloud | variants | passed | 480797 | yes | 23.88% | 0.2387 | [diff](../target/e2e-results/sandcastle-diff/montreal-point-cloud.png) |
 | moon | variants | passed | 44822 | yes | 5.88% | 0.1135 | [diff](../target/e2e-results/sandcastle-diff/moon.png) |
-| msaa | variants | passed | 438554 | yes | 10.90% | 0.1384 | [diff](../target/e2e-results/sandcastle-diff/msaa.png) |
+| msaa | variants | passed | 413646 | yes | 10.08% | 0.1341 | [diff](../target/e2e-results/sandcastle-diff/msaa.png) |
 | multifrustum-snapping-dev | variants | passed | 518236 | yes | 28.89% | 0.2279 | [diff](../target/e2e-results/sandcastle-diff/multifrustum-snapping-dev.png) |
 | multiple-shadows-dev | variants | passed | 518400 | yes | 16.88% | 0.2081 | [diff](../target/e2e-results/sandcastle-diff/multiple-shadows-dev.png) |
 | multiple-synced-views | variants | passed | 112585 | yes | 24.64% | 0.2100 | [diff](../target/e2e-results/sandcastle-diff/multiple-synced-views.png) |
