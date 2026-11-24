@@ -2878,7 +2878,7 @@ impl Renderer {
         let light_ecef = if let Some(dir) = self.globe_render.light_direction {
             DVec3::new(dir[0], dir[1], dir[2]).normalize()
         } else {
-            DVec3::new(0.794, -0.459, -0.397).normalize()
+            DVec3::new(-0.25, -0.75, 0.61).normalize()
         };
         let sun = (camera.camera_to_ecef.transpose() * light_ecef)
             .as_vec3()
