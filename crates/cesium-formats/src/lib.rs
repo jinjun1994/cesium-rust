@@ -458,7 +458,34 @@ fn gltf1_to_gltf2(v: Value, bin_len: usize) -> Result<Value, DecodeError> {
         }
         let mut m2 = serde_json::Map::new();
         m2.insert("pbrMetallicRoughness".into(), Value::Object(pbr));
-        if mat.get("technique").and_then(Value::as_str).is_some_and(|t| t.to_ascii_lowercase().contains("unlit")) {
+        let is_unlit_tech = mat
+            .get("technique")
+            .and_then(Value::as_str)
+            .is_some_and(|t| t.to_ascii_lowercase().contains("unlit"));
+        let is_kmc_const = mat
+            .get("extensions")
+            .and_then(|e| e.get("KHR_materials_common"))
+            .and_then(|k| k.get("technique"))
+            .and_then(Value::as_str)
+            .is_some_and(|t| t.eq_ignore_ascii_case("CONSTANT"));
+        let no_normals = obj
+            .get("meshes")
+            .and_then(Value::as_object)
+            .is_some_and(|ms| {
+                !ms.is_empty()
+                    && ms.values().all(|m| {
+                        m.get("primitives")
+                            .and_then(Value::as_array)
+                            .is_some_and(|ps| {
+                                ps.iter().all(|p| {
+                                    p.get("attributes")
+                                        .and_then(Value::as_object)
+                                        .is_some_and(|a| !a.contains_key("NORMAL"))
+                                })
+                            })
+                    })
+            });
+        if is_unlit_tech || is_kmc_const || no_normals {
             m2.insert("extensions".into(), serde_json::json!({ "KHR_materials_unlit": {} }));
         }
         mats.push(Value::Object(m2));

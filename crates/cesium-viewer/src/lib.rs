@@ -437,7 +437,7 @@ fn commit_content_to_slot(
         if clip_enabled {
             meshes.push(renderer.upload_tileset(p, model * p.transform, true)?);
         } else {
-            meshes.push(renderer.upload(p, model * p.transform, true)?);
+            meshes.push(renderer.upload_unclipped_tileset(p, model * p.transform, true)?);
         }
     }
     let mut edge_meshes = Vec::with_capacity(content.edge_primitives.len());

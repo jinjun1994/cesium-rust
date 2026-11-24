@@ -1257,6 +1257,7 @@ enum UploadMode {
     Globe,
     Imagery,
     Tileset,
+    UnclippedTileset,
     TilesetPoints,
 }
 
@@ -2409,6 +2410,19 @@ impl Renderer {
     }
 
     /// Upload a 3D tileset tile primitive, tagged so that clipping planes targeting tilesets apply.
+    pub fn upload_unclipped_tileset(
+        &mut self,
+        p: &FormatPrimitive,
+        model: DMat4,
+        pickable: bool,
+    ) -> Result<GpuMesh, RenderError> {
+        match p.material.topology {
+            cesium_formats::PrimitiveTopology::Triangles => {
+                self.upload_material(p, model, pickable, None, UploadMode::UnclippedTileset)
+            }
+            _ => self.upload_tileset(p, model, pickable),
+        }
+    }
     pub fn upload_tileset(
         &mut self,
         p: &FormatPrimitive,
@@ -2588,6 +2602,7 @@ impl Renderer {
     ) -> Result<GpuMesh, RenderError> {
         let earth = matches!(mode, UploadMode::Globe | UploadMode::Imagery);
         let tileset = matches!(mode, UploadMode::Tileset | UploadMode::TilesetPoints);
+        let unclipped_tileset = matches!(mode, UploadMode::UnclippedTileset);
         let tile = matches!(mode, UploadMode::Imagery);
         let line = matches!(mode, UploadMode::Lines);
         let point = matches!(mode, UploadMode::Points | UploadMode::TilesetPoints);
@@ -2641,6 +2656,8 @@ impl Renderer {
                     1.0
                 } else if tileset {
                     2.0
+                } else if unclipped_tileset {
+                    3.0
                 } else {
                     0.0
                 },

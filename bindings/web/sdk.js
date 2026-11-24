@@ -846,8 +846,9 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
         return q;
       };
       let urlTemplate = tpl;
-      if (ep.type === 'BING' || (ep.options?.url || '').includes('virtualearth.net')) {
-        const metaUrl = `https://dev.virtualearth.net/REST/v1/Imagery/Metadata/${encodeURIComponent(mapStyle)}?incl=ImageryProviders&key=${encodeURIComponent(key)}`;
+      if (ep.type === 'BING' || ep.externalType === 'BING' || (ep.options?.url || '').includes('virtualearth.net')) {
+        const layerParam = ep.options?.mapLayer ? `&mapLayer=${encodeURIComponent(ep.options.mapLayer)}` : '';
+        const metaUrl = `https://dev.virtualearth.net/REST/v1/Imagery/Metadata/${encodeURIComponent(mapStyle)}?incl=ImageryProviders${layerParam}&key=${encodeURIComponent(key)}`;
         const metaRes = await fetch(metaUrl, { signal: controller.signal });
         if (metaRes.ok) {
           const meta = await metaRes.json();
@@ -866,7 +867,8 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
           .replace('{z}', String(zoom))
           .replace('{x}', String(tx))
           .replace('{y}', String(ty))
-          .replace('{s}', 't0');
+          .replace('{s}', 't0')
+          .replace('{culture}', 'en-US');
         const res = await fetch(url, { headers, signal: controller.signal });
         if (!res.ok) return;
         const blob = await res.blob();
