@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-24T04:08:15.256Z
+- 生成时间: 2026-11-24T04:20:08.787Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
 - 原版视觉误差 <= 10%: 224 / 309
-- 平均像素差异率 (threshold=0.25): 10.09%
-- 平均 RMSE: 0.1336
+- 平均像素差异率 (threshold=0.25): 9.98%
+- 平均 RMSE: 0.1328
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -135,7 +135,7 @@
 | relative-paths | variants | passed | 4453 | yes | 2.70% | 0.1142 | [diff](../target/e2e-results/sandcastle-diff/relative-paths.png) |
 | time-dynamic-wheels | variants | passed | 26298 | yes | 3.77% | 0.0973 | [diff](../target/e2e-results/sandcastle-diff/time-dynamic-wheels.png) |
 | clustering | variants | passed | 109600 | yes | 6.05% | 0.1521 | [diff](../target/e2e-results/sandcastle-diff/clustering.png) |
-| geojson-simplestyle | variants | passed | 327802 | yes | 45.44% | 0.4062 | [diff](../target/e2e-results/sandcastle-diff/geojson-simplestyle.png) |
+| geojson-simplestyle | variants | passed | 334488 | yes | 12.90% | 0.1708 | [diff](../target/e2e-results/sandcastle-diff/geojson-simplestyle.png) |
 | geojson-and-topojson | variants | passed | 278081 | yes | 1.64% | 0.0693 | [diff](../target/e2e-results/sandcastle-diff/geojson-and-topojson.png) |
 | kml | variants | passed | 108284 | yes | 3.22% | 0.0965 | [diff](../target/e2e-results/sandcastle-diff/kml.png) |
 | gpx | variants | passed | 517836 | yes | 22.82% | 0.1923 | [diff](../target/e2e-results/sandcastle-diff/gpx.png) |
