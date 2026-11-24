@@ -969,8 +969,17 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
         layerUrl = `${base}/layers/${l0.id ?? 0}`;
         layer = l0.nodePages ? l0 : await fetchJson(layerUrl);
       }
-      if (!layer.nodePages && Array.isArray(layer.sublayers) && layer.sublayers.length > 0) {
+      if (!layer.nodePages && !layer.store?.rootNode && Array.isArray(layer.sublayers) && layer.sublayers.length > 0) {
         const pickSub = (subs) => {
+          for (const s of subs) {
+            if (s.visibility !== false && (s.layerType === '3DObject' || s.layerType === 'IntegratedMesh')) return s;
+          }
+          for (const s of subs) {
+            if (s.visibility !== false && Array.isArray(s.sublayers)) {
+              const inner = pickSub(s.sublayers);
+              if (inner) return inner;
+            }
+          }
           for (const s of subs) {
             if (s.layerType === '3DObject' || s.layerType === 'IntegratedMesh') return s;
             if (Array.isArray(s.sublayers)) {
@@ -981,18 +990,40 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
           return subs[0];
         };
         const sub = pickSub(layer.sublayers);
-        layerUrl = `${layerUrl}/sublayers/${sub.id}`;
-        layer = await fetchJson(layerUrl);
+        layerUrl = `${layerUrl.replace(/\/+$/, '')}/sublayers/${sub.id}`;
+        layer = await fetchJson(`${layerUrl}/`);
       }
       if (destroyed || generation !== epoch) return;
-      const np0 = await fetchJson(`${layerUrl}/nodepages/0`);
-      const nodes = (np0.nodes || []).filter((n) => n?.mesh?.geometry?.resource != null && n?.obb?.center);
-      nodes.sort((a, b) => (a.level ?? 0) - (b.level ?? 0));
-      const selected = nodes.slice(0, Number(options.maxNodes ?? 24));
+      let selected = [];
+      if (layer.nodePages) {
+        const np0 = await fetchJson(`${layerUrl}/nodepages/0`);
+        const nodes = (np0.nodes || []).filter((n) => n?.mesh?.geometry?.resource != null && n?.obb?.center);
+        nodes.sort((a, b) => (a.level ?? 0) - (b.level ?? 0));
+        selected = nodes.slice(0, Number(options.maxNodes ?? 24));
+      } else if (layer.store?.rootNode) {
+        const rootNode = await fetchJson(`${layerUrl}/nodes/root/`);
+        const childRefs = (rootNode.children || []).slice(0, Number(options.maxNodes ?? 32));
+        const fetched = await Promise.all(childRefs.map(async (c) => {
+          try {
+            const nid = c.id ?? c.href?.replace(/^\.\.\//, '');
+            if (!nid) return null;
+            const nd = await fetchJson(`${layerUrl}/nodes/${nid}/`);
+            if (!nd?.obb?.center || !nd?.geometryData?.[0]?.href) return null;
+            return {
+              obb: nd.obb,
+              mesh: { geometry: { resource: nid } },
+            };
+          } catch { return null; }
+        }));
+        selected = fetched.filter(Boolean);
+      }
+      const schemaAttrs = layer.store?.defaultGeometrySchema?.vertexAttributes;
       const bufDef = layer.geometryDefinitions?.[0]?.geometryBuffers?.[0] || {
         offset: 8,
         position: { type: 'Float32', component: 3 },
-        normal: { type: 'Float32', component: 3 },
+        normal: schemaAttrs?.normal ? { type: 'Float32', component: 3 } : null,
+        uv0: schemaAttrs?.uv0 ? { type: 'Float32', component: 2 } : null,
+        color: schemaAttrs?.color ? { type: 'UInt8', component: 4 } : null,
       };
       const enuMatrix = (lonDeg, latDeg, h) => {
         const lon = (lonDeg * Math.PI) / 180, lat = (latDeg * Math.PI) / 180;
