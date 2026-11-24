@@ -7428,9 +7428,6 @@
         "warmupSeconds": 0.7
       }
     ],
-    "globe": {
-      "skyAtmosphereShow": false
-    },
     "camera": {
       "setView": {
         "destinationDegrees": [
