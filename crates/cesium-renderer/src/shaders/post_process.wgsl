@@ -124,15 +124,19 @@ fn eye_distance(px: vec2<i32>) -> f32 {
 
     if (flag & 1u) != 0u {
         var glow = vec3<f32>(0.0);
-        let step = 3.0 * texel;
-        for (var x = -1; x <= 1; x = x + 1) {
-            for (var y = -1; y <= 1; y = y + 1) {
+        var wsum = 0.0;
+        let step = 4.5 * texel;
+        for (var x = -2; x <= 2; x = x + 1) {
+            for (var y = -2; y <= 2; y = y + 1) {
+                let d2 = f32(x * x + y * y);
+                let w = exp(-d2 * 0.28);
                 let s = textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>(f32(x), f32(y)) * step, 0.0).rgb;
                 let lum = dot(s, vec3<f32>(0.2126, 0.7152, 0.0722));
-                glow += s * smoothstep(params.bloom_bw.y, params.bloom_bw.y + 0.35, lum);
+                glow += s * smoothstep(params.bloom_bw.y - 0.15, params.bloom_bw.y + 0.25, lum) * w;
+                wsum += w;
             }
         }
-        col += (glow / 9.0) * params.bloom_bw.x;
+        col += (glow / max(wsum, 1e-4)) * params.bloom_bw.x;
     }
 
     if (flag & 8u) != 0u {

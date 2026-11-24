@@ -299,6 +299,43 @@ fn walls(
     }
     Ok(())
 }
+fn apply_st_rotation(out: &mut Primitive, origin: DVec3, st_rotation: f64) {
+    if out.vertices.is_empty() {
+        return;
+    }
+    let up = origin.normalize_or_zero();
+    let east = DVec3::Z.cross(up).normalize_or_zero();
+    let north = up.cross(east).normalize_or_zero();
+    if east.length_squared() < 0.5 || north.length_squared() < 0.5 {
+        return;
+    }
+    let (sin, cos) = st_rotation.sin_cos();
+    let mut min_x = f64::INFINITY;
+    let mut max_x = f64::NEG_INFINITY;
+    let mut min_y = f64::INFINITY;
+    let mut max_y = f64::NEG_INFINITY;
+    let mut coords = Vec::with_capacity(out.vertices.len());
+    for v in &out.vertices {
+        let p = DVec3::from_array(v.position.map(f64::from));
+        let x = p.dot(east);
+        let y = p.dot(north);
+        let rx = x * cos + y * sin;
+        let ry = -x * sin + y * cos;
+        min_x = min_x.min(rx);
+        max_x = max_x.max(rx);
+        min_y = min_y.min(ry);
+        max_y = max_y.max(ry);
+        coords.push((rx, ry));
+    }
+    let span_x = (max_x - min_x).max(1e-6);
+    let span_y = (max_y - min_y).max(1e-6);
+    for (v, (rx, ry)) in out.vertices.iter_mut().zip(coords) {
+        let u = ((rx - min_x) / span_x) as f32;
+        let v_coord = (1.0 - (ry - min_y) / span_y) as f32;
+        v.uv = [u, v_coord];
+        v.uv1 = [u, v_coord];
+    }
+}
 fn surface(
     out: &mut Primitive,
     rings: Vec<Vec<[f64; 3]>>,
@@ -582,6 +619,7 @@ pub fn primitive(e: &Entity) -> Result<Primitive, String> {
             height,
             extruded_height,
             rotation,
+            st_rotation,
             ..
         } => {
             if !e.fill {
@@ -599,6 +637,9 @@ pub fn primitive(e: &Entity) -> Result<Primitive, String> {
                     e.color,
                     STEP,
                 )?;
+                if let Some(rot) = st_rotation.filter(|r| r.is_finite() && r.abs() > 1e-6) {
+                    apply_st_rotation(&mut out, origin, rot);
+                }
             }
         }
         Shape::Ellipse {
