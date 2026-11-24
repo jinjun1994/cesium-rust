@@ -719,11 +719,21 @@ fn read_ft_batch_ids(ft: &Value, bin: &[u8], keys: &[&str], len: usize) -> Optio
 
 fn decode_vctr(data: &[u8], limits: &DecodeLimits) -> Result<Content, DecodeError> {
     check_input(data, limits)?;
-    if data.len() < 44 || u32_at(data, 4)? != 1 {
+    if data.len() < 12 || !matches!(u32_at(data, 4)?, 0 | 1) {
         return Err(invalid("vctr header"));
     }
     let byte_len = u32_at(data, 8)? as usize;
-    if byte_len > data.len() || byte_len < 44 {
+    if byte_len == 0 {
+        return Ok(Content {
+            tile_frame: true,
+            primitives: Vec::new(),
+            edge_primitives: Vec::new(),
+            rtc_center: DVec3::ZERO,
+            metadata: Value::Null,
+            decoded_bytes: data.len(),
+        });
+    }
+    if data.len() < 44 || byte_len > data.len() || byte_len < 44 {
         return Err(invalid("vctr byteLength"));
     }
     let ft_json_len = u32_at(data, 12)? as usize;
