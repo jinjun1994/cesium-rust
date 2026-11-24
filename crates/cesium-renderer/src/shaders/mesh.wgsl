@@ -480,6 +480,9 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
     let wave_highlight = vec3<f32>(0.065, 0.13, 0.19) * (diffuse_intensity * 0.7 + 0.3);
     globe_rgb = mix(globe_rgb, vec3<f32>(0.01, 0.02, 0.03), 0.6) + wave_highlight + vec3<f32>(spec);
    }
+  } else if global.shadow_params.x > 0.5 {
+   let sh = shadow_factor(v.eye_position);
+   globe_rgb = globe_rgb * mix(0.35, 1.0, sh);
   }
   let fresnel=1.0-nv;
   let dist=length(v.eye_position);

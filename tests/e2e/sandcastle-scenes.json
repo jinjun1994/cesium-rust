@@ -3924,6 +3924,9 @@
         "pitch": -1.5707963,
         "range": 920.0
       }
+    },
+    "globe": {
+      "shadows": true
     }
   },
   "3d-tiles-gaussian-splats-with-lod": {
