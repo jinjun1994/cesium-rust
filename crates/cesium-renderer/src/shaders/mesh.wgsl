@@ -285,8 +285,8 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
  if count <= 0 { return res; }
  let mode = global.clipping_params.w;
  let is_earth = factors_w > 0.5 && factors_w < 1.5;
- let is_tileset = factors_w > 1.5;
- let applies = (mode < 1.5) || (mode < 2.5 && is_earth) || (mode > 2.5 && is_tileset);
+ let is_unclipped = factors_w > 2.5;
+ let applies = !is_unclipped && ((mode < 1.5) || (mode < 2.5 && is_earth) || (mode >= 2.5 && !is_earth));
  if !applies { return res; }
  let is_union = global.clipping_params.y > 0.5;
  let mpp = 2.0 * max(-eye_pos.z, 0.1) / (max(global.projection[1][1], 0.001) * max(global.viewport_exposure.y, 1.0));

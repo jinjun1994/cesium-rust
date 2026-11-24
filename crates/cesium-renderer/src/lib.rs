@@ -1434,6 +1434,8 @@ pub struct ClippingPlanesConfig {
     #[serde(default)]
     pub target: Option<String>,
     #[serde(default)]
+    pub model_clipping_only: bool,
+    #[serde(default)]
     pub model_matrix_degrees: Option<[f64; 3]>,
     #[serde(default)]
     pub heading_pitch_roll: Option<[f64; 3]>,
@@ -2913,10 +2915,14 @@ impl Renderer {
             .or(self.globe_render.clipping_planes.as_ref())
         {
             let is_union = cfg.union_clipping_regions.unwrap_or(cfg.union);
-            let target_mode = match cfg.target.as_deref() {
-                Some("globe") | Some("terrain") => 2.0f32,
-                Some("model") | Some("models") | Some("tileset") | Some("3dtiles") => 3.0f32,
-                _ => 1.0f32,
+            let target_mode = if cfg.model_clipping_only {
+                3.0f32
+            } else {
+                match cfg.target.as_deref() {
+                    Some("globe") | Some("terrain") => 2.0f32,
+                    Some("model") | Some("models") | Some("tileset") | Some("3dtiles") => 3.0f32,
+                    _ => 1.0f32,
+                }
             };
             clip_edge_style = cfg.edge_color;
             let cam_r = camera.camera_to_ecef.transpose();
