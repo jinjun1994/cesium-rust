@@ -55,7 +55,23 @@ impl Scene {
                     }
                 }
             }
-            if let Ok(bs) = cesium_math::BoundingSphere::from_points(&entity_points) {
+            if let Ok(mut bs) = cesium_math::BoundingSphere::from_points(&entity_points) {
+                match e.spec.shape {
+                    crate::entities::Shape::Model { scale, .. } if e.model_radius > 0.0 => {
+                        bs.radius = bs.radius.max(e.model_radius * scale.max(1e-6));
+                    }
+                    crate::entities::Shape::Cylinder {
+                        length,
+                        top_radius,
+                        bottom_radius,
+                        ..
+                    } => {
+                        let max_r = top_radius.max(bottom_radius);
+                        bs.center = model.transform_point3(DVec3::ZERO);
+                        bs.radius = (max_r * max_r + (length * 0.5) * (length * 0.5)).sqrt();
+                    }
+                    _ => {}
+                }
                 spheres.push(bs);
             }
         }

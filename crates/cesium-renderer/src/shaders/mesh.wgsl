@@ -65,7 +65,7 @@ fn vertex_main(v:VertexInput)->VertexOutput {
   let m=normalize(n0+n1+vec2<f32>(0.000001,0.0));
   let scale=min(4.0,1.0/max(abs(dot(m,n1)),0.25));
   out.position=vec4<f32>(out.position.xy+m*scale*v.uv1.x*v.uv1.y/global.viewport_exposure.xy*out.position.w,out.position.zw);
-  out.line=vec4<f32>(d1.x,-d1.y,v.uv1.x,0.0);
+  out.line=vec4<f32>(d1.x,d1.y,v.uv1.x,0.0);
  }
  out.eye_position=eye.xyz;
  out.normal=mat3x3<f32>(object.normal_col0.xyz,object.normal_col1.xyz,object.normal_col2.xyz)*v.normal;
@@ -193,7 +193,8 @@ fn base_color(v:VertexOutput)->vec4<f32> {
   let mixv=smoothstep(half-max(fwidth(uv.y),0.0001),half+max(fwidth(uv.y),0.0001),abs(uv.y-0.5));
   color=mix(color,material.secondary,mixv);
  } else if material.extras.w==10u {
-  let along=dot(v.position.xy,v.line.xy);
+  let frag_coord=vec2<f32>(v.position.x,global.viewport_exposure.y-v.position.y);
+  let along=dot(frag_coord,v.line.xy);
   let bit=u32(floor(fract(along/material.pattern.x)*16.0));
   color=select(material.secondary,color,(u32(material.pattern.y)&(1u<<bit))!=0u);
  } else if material.extras.w==11u {
