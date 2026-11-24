@@ -115,10 +115,10 @@ impl Scene {
         };
         // ECEF linear interpolation may put a sampled point below the ellipsoid.
         // Keep the eye above ground without changing the object's position/occlusion.
-        let clearance_range = if center.height < 0. {
+        let clearance_range = if center.height < -0.01 {
             (100. - center.height) * std::f64::consts::SQRT_2
         } else {
-            ((10.5 - center.height).max(0.0) * std::f64::consts::SQRT_2).max(10.0)
+            (0.5 - center.height).max(0.0) * std::f64::consts::SQRT_2
         };
         let radius = if b.radius <= 0.01 { 1.5 } else { b.radius };
         let range = (radius / vertical.min(horizontal).tan())
