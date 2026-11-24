@@ -1,12 +1,12 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-24T03:07:29.681Z
+- 生成时间: 2026-11-24T03:24:32.437Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
 - 原版视觉误差 <= 10%: 221 / 309
-- 平均像素差异率 (threshold=0.25): 10.14%
+- 平均像素差异率 (threshold=0.25): 10.17%
 - 平均 RMSE: 0.1340
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
@@ -179,7 +179,7 @@
 | 3d-tiles-batch-table-hierarchy | variants | passed | 518387 | yes | 9.48% | 0.1158 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-batch-table-hierarchy.png) |
 | 3d-tiles-bim | variants | passed | 518400 | yes | 9.99% | 0.1528 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-bim.png) |
 | 3d-tiles-clipping-planes | variants | passed | 518396 | yes | 2.22% | 0.0883 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-clipping-planes.png) |
-| 3d-tiles-compare | variants | passed | 507808 | yes | 36.45% | 0.2454 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-compare.png) |
+| 3d-tiles-compare | variants | passed | 514174 | yes | 45.02% | 0.2711 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-compare.png) |
 | 3d-tiles-edge-visibility | variants | passed | 518396 | yes | 15.05% | 0.1827 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-edge-visibility.png) |
 | 3d-tiles-feature-picking | variants | passed | 518377 | yes | 7.24% | 0.1129 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-feature-picking.png) |
 | 3d-tiles-feature-styling | variants | passed | 517887 | yes | 9.81% | 0.1491 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-feature-styling.png) |
@@ -190,7 +190,7 @@
 | 3d-tiles-inspector | variants | passed | 518263 | yes | 29.07% | 0.1988 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-inspector.png) |
 | 3d-tiles-interactivity | variants | passed | 518399 | yes | 5.71% | 0.1141 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-interactivity.png) |
 | 3d-tiles-interior | variants | passed | 460913 | yes | 1.47% | 0.0932 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-interior.png) |
-| 3d-tiles-nga-gpm-visualization | variants | passed | 517908 | yes | 26.24% | 0.2299 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-nga-gpm-visualization.png) |
+| 3d-tiles-nga-gpm-visualization | variants | passed | 518400 | yes | 27.20% | 0.2292 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-nga-gpm-visualization.png) |
 | 3d-tiles-performance-testing-dev | variants | passed | 108093 | yes | 1.57% | 0.0891 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-performance-testing-dev.png) |
 | 3d-tiles-photogrammetry | variants | passed | 516078 | yes | 24.90% | 0.1907 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-photogrammetry.png) |
 | 3d-tiles-photogrammetry-classification | variants | passed | 516124 | yes | 25.51% | 0.1891 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-photogrammetry-classification.png) |
@@ -241,7 +241,7 @@
 | globe-materials-3d-tiles-terrain | variants | passed | 108093 | yes | 5.35% | 0.0899 | [diff](../target/e2e-results/sandcastle-diff/globe-materials-3d-tiles-terrain.png) |
 | globe-materials-water-mask-elevation-map | variants | passed | 108037 | yes | 4.98% | 0.0899 | [diff](../target/e2e-results/sandcastle-diff/globe-materials-water-mask-elevation-map.png) |
 | globe-translucency | variants | passed | 518160 | yes | 4.32% | 0.1153 | [diff](../target/e2e-results/sandcastle-diff/globe-translucency.png) |
-| gltf-pbr-extensions | variants | passed | 518399 | yes | 31.58% | 0.1890 | [diff](../target/e2e-results/sandcastle-diff/gltf-pbr-extensions.png) |
+| gltf-pbr-extensions | variants | passed | 518399 | yes | 31.57% | 0.1887 | [diff](../target/e2e-results/sandcastle-diff/gltf-pbr-extensions.png) |
 | gltf-planar-fill-dev | variants | passed | 475012 | yes | 7.84% | 0.1642 | [diff](../target/e2e-results/sandcastle-diff/gltf-planar-fill-dev.png) |
 | google-2d-tiles | variants | passed | 518400 | yes | 4.16% | 0.1125 | [diff](../target/e2e-results/sandcastle-diff/google-2d-tiles.png) |
 | google-2d-tiles-with-custom-styles | variants | passed | 509971 | yes | 38.33% | 0.2778 | [diff](../target/e2e-results/sandcastle-diff/google-2d-tiles-with-custom-styles.png) |

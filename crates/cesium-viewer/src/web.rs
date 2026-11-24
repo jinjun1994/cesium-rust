@@ -553,6 +553,18 @@ impl WebViewer {
         r.scene.set_debug_colorize_tiles(enabled);
         Ok(())
     }
+    #[wasm_bindgen(js_name=setMaxSse)]
+    pub fn set_max_sse(&mut self, sse: f64) -> Result<(), JsValue> {
+        let r = self
+            .running
+            .as_mut()
+            .ok_or_else(|| js("viewer destroyed"))?;
+        if sse.is_finite() && sse > 0.0 {
+            r.scene.max_sse = sse;
+            r.scene.request_render();
+        }
+        Ok(())
+    }
     #[wasm_bindgen(js_name=setSplitPosition)]
     pub fn set_split_position(&mut self, position: f32) -> Result<(), JsValue> {
         let r = self

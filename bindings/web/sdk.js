@@ -732,6 +732,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     setTilesetStyle(style) {if(!destroyed)viewer.setTilesetStyle(style ? JSON.stringify(style) : null);},
     setEdgeDisplayMode(mode) {if(!destroyed && typeof viewer.setEdgeDisplayMode==='function')viewer.setEdgeDisplayMode(mode || 'SURFACES_ONLY');},
     setDebugColorizeTiles(enabled) {if(!destroyed && typeof viewer.setDebugColorizeTiles==='function')viewer.setDebugColorizeTiles(!!enabled);},
+    setMaxSse(sse) {if(!destroyed && typeof viewer.setMaxSse==='function')viewer.setMaxSse(Number(sse));},
     setSplitPosition(pos) {if(!destroyed && typeof viewer.setSplitPosition==='function')viewer.setSplitPosition(Number(pos));},
     clearDrapeImagery() {if(!destroyed && typeof viewer.clearDrapeImagery==='function')viewer.clearDrapeImagery();},
     setDrapeImagery(westDeg, southDeg, eastDeg, northDeg, rgba, width, height) {
