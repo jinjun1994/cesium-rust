@@ -6823,13 +6823,13 @@
     "camera": {
       "setView": {
         "destinationDegrees": [
-          -74.18776011560756,
-          45.65485601028536,
-          33647.781295415014
+          -73.73843607488881,
+          45.25758020151291,
+          44468.94801520929
         ],
-        "heading": 1.8672330817239908,
-        "pitch": -0.69237678545544,
-        "roll": -0.0038375150875744318
+        "heading": 0.0772196010762437,
+        "pitch": -1.040748717810884,
+        "roll": 0.0
       }
     },
     "uiHtml": "<div style=\"background:rgba(38,38,38,0.9);color:#edffff;padding:10px 12px;border-radius:4px;font-family:sans-serif;font-size:12px;display:flex;flex-direction:column;gap:6px;width:230px;\"><b>Classification Types</b><label style=\"display:flex;justify-content:space-between;\"><span>Ground</span><input type=\"checkbox\" checked style=\"accent-color:#1eb87e;\"></label><label style=\"display:flex;justify-content:space-between;\"><span>Low Vegetation</span><input type=\"checkbox\" checked style=\"accent-color:#1eb87e;\"></label><label style=\"display:flex;justify-content:space-between;\"><span>Medium Vegetation</span><input type=\"checkbox\" checked style=\"accent-color:#1eb87e;\"></label><label style=\"display:flex;justify-content:space-between;\"><span>High Vegetation</span><input type=\"checkbox\" checked style=\"accent-color:#1eb87e;\"></label><label style=\"display:flex;justify-content:space-between;\"><span>Buildings</span><input type=\"checkbox\" checked style=\"accent-color:#1eb87e;\"></label><label style=\"display:flex;justify-content:space-between;\"><span>Other/Unclassified</span><input type=\"checkbox\" checked style=\"accent-color:#1eb87e;\"></label><select style=\"margin-top:4px;background:#303336;color:#edffff;border:1px solid #555;border-radius:4px;padding:5px 8px;\"><option>Overview</option></select></div>"

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-24T02:33:44.624Z",
+  "generatedAt": "2026-11-24T02:36:26.809Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
   "refMatchedWithin2Pct": 81,
   "refMatchedWithin10Pct": 221,
-  "avgDiffPixelRatio": 0.10219899916097332,
-  "avgRmse": 0.13417218002232134,
+  "avgDiffPixelRatio": 0.10138161607535265,
+  "avgRmse": 0.13398373244009515,
   "cases": [
     {
       "id": "box",
@@ -3395,10 +3395,10 @@
       "framing": "zoomToEntities",
       "rustStatus": "passed",
       "hasReference": true,
-      "visiblePixels": 495419,
-      "diffPixelRatio": 0.4913406635802469,
-      "mae": 0.22647651900270366,
-      "rmse": 0.29694677556015764,
+      "visiblePixels": 480797,
+      "diffPixelRatio": 0.2387692901234568,
+      "mae": 0.1416524474501921,
+      "rmse": 0.23871647265227156,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/montreal-point-cloud.png",
       "error": null
     },
