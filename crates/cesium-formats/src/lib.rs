@@ -1995,10 +1995,14 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
     if g.nodes().len() > limits.max_nodes {
         return Err(DecodeError::Limit("nodes"));
     }
-    let scene = g
-        .default_scene()
+    let scene = container
+        .json
+        .get("scene")
+        .and_then(Value::as_u64)
+        .and_then(|idx| g.scenes().nth(idx as usize))
         .or_else(|| g.scenes().next())
         .ok_or_else(|| invalid("no glTF scene"))?;
+    let (world_mats, _) = compute_gltf_world_transforms(&g, &scene, container.binary, limits)?;
     let mut stack: Vec<_> = scene
         .nodes()
         .map(|n| (n, DMat4::IDENTITY, 0usize, Vec::<usize>::new()))
@@ -2009,7 +2013,7 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
     let mut total_indices = 0usize;
     let mut decoded_bytes = 0usize;
     let mut visits = 0usize;
-    while let Some((node, parent, depth, mut ancestors)) = stack.pop() {
+    while let Some((node, _parent, depth, mut ancestors)) = stack.pop() {
         visits += 1;
         if visits > limits.max_nodes {
             return Err(DecodeError::Limit("node visits"));
@@ -2021,22 +2025,38 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
             return Err(invalid("glTF node cycle"));
         }
         ancestors.push(node.index());
-        let m = node.transform().matrix();
-        let local = DMat4::from_cols_array(
-            &m.concat()
-                .iter()
-                .map(|x| *x as f64)
-                .collect::<Vec<_>>()
-                .try_into()
-                .map_err(|_| invalid("matrix"))?,
-        );
-        let transform = parent * local;
+        let transform = world_mats[node.index()];
         if !transform.is_finite() || transform.determinant().abs() < 1e-20 {
             return Err(invalid("singular/non-finite node transform"));
         }
         for child in node.children() {
             stack.push((child, transform, depth + 1, ancestors.clone()));
         }
+        let skin_joints: Option<Vec<DMat4>> = node.skin().map(|skin| {
+            let inv_mesh = transform.inverse();
+            let reader = skin.reader(|b| match b.source() {
+                gltf::buffer::Source::Bin => container.binary,
+                _ => None,
+            });
+            let ibms: Vec<DMat4> = reader
+                .read_inverse_bind_matrices()
+                .map(|it| {
+                    it.map(|m| DMat4::from_cols_array_2d(&m.map(|col| col.map(f64::from))))
+                        .collect()
+                })
+                .unwrap_or_default();
+            skin.joints()
+                .enumerate()
+                .map(|(i, joint)| {
+                    let ibm = ibms.get(i).copied().unwrap_or(DMat4::IDENTITY);
+                    let j_world = world_mats
+                        .get(joint.index())
+                        .copied()
+                        .unwrap_or(DMat4::IDENTITY);
+                    inv_mesh * j_world * ibm
+                })
+                .collect()
+        });
         if let Some(mesh) = node.mesh() {
             for primitive in mesh.primitives() {
                 let prim_mode = primitive.mode();
@@ -2074,7 +2094,7 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                     .and_then(|p| p.get("extensions"))
                     .and_then(|e| e.get("KHR_draco_mesh_compression"))
                     .cloned();
-                let (positions, indices, normals, uvs, ids, uv1, colors, tangents) = if let Some(ext) = draco_ext {
+                let (positions, indices, normals, uvs, ids, uv1, colors, tangents, skin_inputs) = if let Some(ext) = draco_ext {
                     let bv_idx = ext
                         .get("bufferView")
                         .and_then(Value::as_u64)
@@ -2188,7 +2208,7 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                                 .collect()
                         })
                         .unwrap_or_else(|| vec![[0.0; 4]; positions.len()]);
-                    (positions, indices, normals, uvs, ids, uv1, colors, tangents)
+                    (positions, indices, normals, uvs, ids, uv1, colors, tangents, None)
                 } else {
                     let reader = primitive.reader(|b| match b.source() {
                         gltf::buffer::Source::Bin => container.binary,
@@ -2325,7 +2345,18 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                         .read_tangents()
                         .map(|v| v.collect())
                         .unwrap_or_else(|| vec![[0.0; 4]; positions.len()]);
-                    (positions, indices, normals, uvs, ids, uv1, colors, tangents)
+                    let skin_inputs = if skin_joints.is_some() {
+                        match (reader.read_joints(0), reader.read_weights(0)) {
+                            (Some(j), Some(w)) => Some((
+                                j.into_u16().collect::<Vec<[u16; 4]>>(),
+                                w.into_f32().collect::<Vec<[f32; 4]>>(),
+                            )),
+                            _ => None,
+                        }
+                    } else {
+                        None
+                    };
+                    (positions, indices, normals, uvs, ids, uv1, colors, tangents, skin_inputs)
                 };
                 let topology = match prim_mode {
                     gltf::mesh::Mode::Points => PrimitiveTopology::Points,
@@ -2346,7 +2377,9 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                 {
                     return Err(invalid("primitive indices"));
                 }
+                let mut positions = positions;
                 let mut normals = normals;
+                let mut tangents = tangents;
                 if normals.is_empty() {
                     if topology == PrimitiveTopology::Triangles {
                         let mut generated = vec![Vec3::ZERO; positions.len()];
@@ -2370,6 +2403,18 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                     || normals.iter().flatten().any(|v| !v.is_finite())
                 {
                     return Err(invalid("normals"));
+                }
+                if let (Some(joints_mats), Some((joints, weights))) =
+                    (skin_joints.as_deref(), skin_inputs.as_ref())
+                {
+                    apply_linear_blend_skinning(
+                        joints_mats,
+                        joints,
+                        weights,
+                        &mut positions,
+                        &mut normals,
+                        &mut tangents,
+                    );
                 }
                 if uvs.len() != positions.len() || uvs.iter().flatten().any(|v| !v.is_finite()) {
                     return Err(invalid("UV count"));
@@ -2542,6 +2587,145 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
         metadata,
         decoded_bytes,
     })
+}
+
+fn compute_gltf_world_transforms(
+    g: &gltf::Gltf,
+    scene: &gltf::Scene,
+    binary: Option<&[u8]>,
+    limits: &DecodeLimits,
+) -> Result<(Vec<DMat4>, Vec<DMat4>), DecodeError> {
+    let n_nodes = g.nodes().len();
+    let mut local_mats: Vec<DMat4> = g
+        .nodes()
+        .map(|node| {
+            let m = node.transform().matrix();
+            DMat4::from_cols_array(&[
+                m[0][0] as f64, m[0][1] as f64, m[0][2] as f64, m[0][3] as f64,
+                m[1][0] as f64, m[1][1] as f64, m[1][2] as f64, m[1][3] as f64,
+                m[2][0] as f64, m[2][1] as f64, m[2][2] as f64, m[2][3] as f64,
+                m[3][0] as f64, m[3][1] as f64, m[3][2] as f64, m[3][3] as f64,
+            ])
+        })
+        .collect();
+    if let Some(anim) = g.animations().next() {
+        let mut override_t: Vec<Option<[f32; 3]>> = vec![None; n_nodes];
+        let mut override_r: Vec<Option<[f32; 4]>> = vec![None; n_nodes];
+        let mut override_s: Vec<Option<[f32; 3]>> = vec![None; n_nodes];
+        for ch in anim.channels() {
+            let idx = ch.target().node().index();
+            if idx >= n_nodes {
+                continue;
+            }
+            let reader = ch.reader(|b| match b.source() {
+                gltf::buffer::Source::Bin => binary,
+                _ => None,
+            });
+            if let Some(outputs) = reader.read_outputs() {
+                match outputs {
+                    gltf::animation::util::ReadOutputs::Translations(mut it) => {
+                        if let Some(t) = it.next() {
+                            override_t[idx] = Some(t);
+                        }
+                    }
+                    gltf::animation::util::ReadOutputs::Rotations(it) => {
+                        if let Some(r) = it.into_f32().next() {
+                            override_r[idx] = Some(r);
+                        }
+                    }
+                    gltf::animation::util::ReadOutputs::Scales(mut it) => {
+                        if let Some(s) = it.next() {
+                            override_s[idx] = Some(s);
+                        }
+                    }
+                    gltf::animation::util::ReadOutputs::MorphTargetWeights(_) => {}
+                }
+            }
+        }
+        for node in g.nodes() {
+            let idx = node.index();
+            if override_t[idx].is_some() || override_r[idx].is_some() || override_s[idx].is_some() {
+                let (dt, dr, ds) = node.transform().decomposed();
+                let t = DVec3::from_array(override_t[idx].unwrap_or(dt).map(f64::from));
+                let r = glam::DQuat::from_array(override_r[idx].unwrap_or(dr).map(f64::from))
+                    .normalize();
+                let s = DVec3::from_array(override_s[idx].unwrap_or(ds).map(f64::from));
+                local_mats[idx] = DMat4::from_scale_rotation_translation(s, r, t);
+            }
+        }
+    }
+    let mut world_mats = local_mats.clone();
+    let mut stack: Vec<(gltf::Node, DMat4, usize, Vec<usize>)> = scene
+        .nodes()
+        .map(|n| (n, DMat4::IDENTITY, 0usize, Vec::new()))
+        .collect();
+    let mut visits = 0usize;
+    while let Some((node, parent, depth, mut ancestors)) = stack.pop() {
+        visits += 1;
+        if visits > limits.max_nodes {
+            return Err(DecodeError::Limit("node visits"));
+        }
+        if depth > limits.max_depth {
+            return Err(DecodeError::Limit("node depth"));
+        }
+        if ancestors.contains(&node.index()) {
+            return Err(invalid("glTF node cycle"));
+        }
+        ancestors.push(node.index());
+        let world = parent * local_mats[node.index()];
+        world_mats[node.index()] = world;
+        for child in node.children() {
+            stack.push((child, world, depth + 1, ancestors.clone()));
+        }
+    }
+    Ok((world_mats, local_mats))
+}
+
+fn apply_linear_blend_skinning(
+    joint_mats: &[DMat4],
+    joints: &[[u16; 4]],
+    weights: &[[f32; 4]],
+    positions: &mut [[f32; 3]],
+    normals: &mut [[f32; 3]],
+    tangents: &mut [[f32; 4]],
+) {
+    let n = positions.len().min(joints.len()).min(weights.len());
+    for i in 0..n {
+        let j = joints[i];
+        let w = weights[i];
+        let sum = w[0] + w[1] + w[2] + w[3];
+        if sum <= 1e-6 {
+            continue;
+        }
+        let inv_sum = 1.0 / sum as f64;
+        let mut m = DMat4::ZERO;
+        for k in 0..4 {
+            let wk = w[k] as f64 * inv_sum;
+            if wk.abs() > 1e-8 {
+                if let Some(&jm) = joint_mats.get(j[k] as usize) {
+                    m += jm * wk;
+                }
+            }
+        }
+        let p = m.transform_point3(DVec3::from_array(positions[i].map(f64::from)));
+        if p.is_finite() {
+            positions[i] = [p.x as f32, p.y as f32, p.z as f32];
+        }
+        let n_vec = m.transform_vector3(DVec3::from_array(normals[i].map(f64::from)));
+        if n_vec.is_finite() && n_vec.length_squared() > 1e-12 {
+            let nn = n_vec.normalize();
+            normals[i] = [nn.x as f32, nn.y as f32, nn.z as f32];
+        }
+        let t = tangents[i];
+        let t_len_sq = t[0] * t[0] + t[1] * t[1] + t[2] * t[2];
+        if t_len_sq > 1e-12 {
+            let tv = m.transform_vector3(DVec3::new(t[0] as f64, t[1] as f64, t[2] as f64));
+            if tv.is_finite() && tv.length_squared() > 1e-12 {
+                let tn = tv.normalize();
+                tangents[i] = [tn.x as f32, tn.y as f32, tn.z as f32, t[3]];
+            }
+        }
+    }
 }
 fn expand_primitive_indices(
     mode: gltf::mesh::Mode,
