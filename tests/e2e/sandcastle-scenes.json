@@ -6509,21 +6509,9 @@
     "terrain": true,
     "i3s": {
       "url": "https://tiles.arcgis.com/tiles/cFEFS0EWrhfDeVw9/arcgis/rest/services/Turanga_Library/SceneServer",
-      "maxNodes": 24
+      "maxNodes": 32
     },
     "entities": [],
-    "camera": {
-      "setView": {
-        "destinationDegrees": [
-          172.6378,
-          -43.532,
-          420.0
-        ],
-        "heading": 0.0,
-        "pitch": -1.57,
-        "roll": 0.0
-      }
-    },
     "uiHtml": "<div style=\"background:rgba(38,38,38,0.9);color:#edffff;padding:10px 12px;border-radius:4px;font-family:sans-serif;font-size:12px;width:190px;\"><div style=\"margin-bottom:6px;\">Building explorer</div><select style=\"width:100%;background:#303336;color:#edffff;border:1px solid #555;border-radius:4px;padding:6px 10px;\"><option>Overview</option></select></div>"
   },
   "i3s-feature-picking": {

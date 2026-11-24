@@ -994,8 +994,10 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
       };
       let layerUrl = base;
       let layer = await fetchJson(layerUrl);
+      let bslExtent = null;
       if (!layer.nodePages && Array.isArray(layer.layers) && layer.layers.length > 0) {
         const l0 = layer.layers[0];
+        if (l0.layerType === 'Building' && l0.fullExtent) bslExtent = l0.fullExtent;
         layerUrl = `${base}/layers/${l0.id ?? 0}`;
         layer = l0.nodePages ? l0 : await fetchJson(layerUrl);
       }
@@ -1073,18 +1075,26 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
         let off = bufDef.offset ?? 8;
         const posLen = vc * 12;
         if (off + posLen > rawBuf.byteLength) return null;
-        const posBytes = rawBuf.subarray(off, off + posLen);
-        off += posLen;
+        const pf = new Float32Array(rawBuf.buffer, rawBuf.byteOffset + off, vc * 3);
+        const posArr = new Float32Array(vc * 3);
         const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
-        const pf = new Float32Array(rawBuf.buffer, rawBuf.byteOffset + (bufDef.offset ?? 8), vc * 3);
         for (let i = 0; i < vc; i++) {
-          const x = pf[i * 3], y = pf[i * 3 + 1], z = pf[i * 3 + 2];
+          // I3S local ENU is Z-up; convert to glTF Y-up (x, z, -y) so gltf_y_up_to_z_up restores Z-up.
+          const x = pf[i * 3], y = pf[i * 3 + 2], z = -pf[i * 3 + 1];
+          posArr[i * 3] = x; posArr[i * 3 + 1] = y; posArr[i * 3 + 2] = z;
           if (x < min[0]) min[0] = x; if (y < min[1]) min[1] = y; if (z < min[2]) min[2] = z;
           if (x > max[0]) max[0] = x; if (y > max[1]) max[1] = y; if (z > max[2]) max[2] = z;
         }
+        const posBytes = new Uint8Array(posArr.buffer);
+        off += posLen;
         let normBytes = null;
         if (bufDef.normal && off + vc * 12 <= rawBuf.byteLength) {
-          normBytes = rawBuf.subarray(off, off + vc * 12);
+          const nf = new Float32Array(rawBuf.buffer, rawBuf.byteOffset + off, vc * 3);
+          const normArr = new Float32Array(vc * 3);
+          for (let i = 0; i < vc; i++) {
+            normArr[i * 3] = nf[i * 3]; normArr[i * 3 + 1] = nf[i * 3 + 2]; normArr[i * 3 + 2] = -nf[i * 3 + 1];
+          }
+          normBytes = new Uint8Array(normArr.buffer);
           off += vc * 12;
         }
         if (bufDef.uv0 && off + vc * 8 <= rawBuf.byteLength) off += vc * 8;
@@ -1179,6 +1189,12 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
       tilesetHeaders = {};
       tilesetHeadersMap = {};
       viewer.loadTileset(bytes, `${location.origin}${location.pathname}`);
+      if (bslExtent && bslExtent.xmin != null && bslExtent.xmax != null && bslExtent.ymin != null && bslExtent.ymax != null) {
+        const lon = (bslExtent.xmin + bslExtent.xmax) * 0.5;
+        const lat = (bslExtent.ymin + bslExtent.ymax) * 0.5;
+        const h = 300.0 + Number(bslExtent.zmax || 0);
+        viewer.cameraCommand(JSON.stringify({ type: 'setView', view: { destinationDegrees: [lon, lat, h], heading: 0.0, pitch: -Math.PI * 0.5, roll: 0.0 } }));
+      }
       applyTerrain();
       if (!raf) raf = requestAnimationFrame(frame);
     },
