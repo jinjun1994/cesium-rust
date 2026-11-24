@@ -3616,6 +3616,9 @@
     }
   },
   "3d-tiles-adjust-height": {
+    "globe": {
+      "shadows": true
+    },
     "tileset": {
       "url": "/tests/SampleData/Cesium3DTiles/Tilesets/Tileset/tileset.json"
     },
