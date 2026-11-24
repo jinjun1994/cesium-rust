@@ -216,22 +216,7 @@
       }
     }
   },
-  "plane": {
-    "camera": {
-      "lookAt": {
-        "targetDegrees": [
-          -107.4,
-          39.7,
-          300000.0
-        ],
-        "offset": {
-          "heading": 0.0,
-          "pitch": -0.785,
-          "range": 3350000.0
-        }
-      }
-    }
-  },
+  "plane": {},
   "labels-dev": {
     "camera": "default"
   },
@@ -9085,24 +9070,8 @@
   "show-or-hide-entities": {
     "uiHtml": "<div style=\"display:flex;gap:4px\"><button type=\"button\">Toggle Boxes</button><button type=\"button\">Toggle Ellipsoids</button><button type=\"button\">Toggle Spheres</button></div>"
   },
-  "circles-and-ellipses": {
-    "camera": {
-      "lookOffset": {
-        "heading": 0.0,
-        "pitch": -0.755,
-        "range": 0.0
-      }
-    }
-  },
-  "czml-circles-and-ellipses": {
-    "camera": {
-      "lookOffset": {
-        "heading": 0.0,
-        "pitch": -0.755,
-        "range": 0.0
-      }
-    }
-  },
+  "circles-and-ellipses": {},
+  "czml-circles-and-ellipses": {},
   "czml-polyline-volume": {
     "globe": {
       "exposure": 1.18

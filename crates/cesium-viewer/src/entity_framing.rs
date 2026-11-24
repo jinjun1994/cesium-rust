@@ -31,7 +31,10 @@ impl Scene {
             return Err(RenderError("entity framing unknown id".into()));
         }
         let mut spheres = Vec::new();
-        for (id, e) in &self.entities {
+        let mut keys: Vec<&String> = self.entities.keys().collect();
+        keys.sort();
+        for id in keys {
+            let e = &self.entities[id];
             if !self.entity_group_visible(id) {
                 continue;
             }
@@ -69,6 +72,20 @@ impl Scene {
                         let max_r = top_radius.max(bottom_radius);
                         bs.center = model.transform_point3(DVec3::ZERO);
                         bs.radius = (max_r * max_r + (length * 0.5) * (length * 0.5)).sqrt();
+                    }
+                    crate::entities::Shape::Plane { dimensions, .. } => {
+                        bs.radius =
+                            bs.radius.max(dimensions[0].max(dimensions[1]) * std::f64::consts::SQRT_2);
+                    }
+                    crate::entities::Shape::Ellipse {
+                        semi_major,
+                        height,
+                        extruded_height,
+                        ..
+                    } => {
+                        let h0 = height.unwrap_or(0.0);
+                        let dh = extruded_height.map_or(0.0, |eh| (eh - h0).abs() * 0.5);
+                        bs.radius = bs.radius.max(semi_major + dh);
                     }
                     _ => {}
                 }
