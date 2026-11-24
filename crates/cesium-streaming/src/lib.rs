@@ -150,6 +150,36 @@ impl<K: Copy + Eq + Hash> Residency<K> {
         }
         Ok(selected)
     }
+    pub fn remove(&mut self, key: &K) -> bool {
+        if let Some(e) = self.entries.remove(key) {
+            let _ = self.budget.release(e.reservation);
+            true
+        } else {
+            false
+        }
+    }
+    /// Evicts unpinned entries to fit `bytes`, growing the soft limit if pinned entries exceed it.
+    pub fn make_room_or_grow(&mut self, bytes: usize) -> Vec<K> {
+        if let Ok(evicted) = self.make_room(bytes) {
+            return evicted;
+        }
+        let unpinned: Vec<K> = self
+            .entries
+            .iter()
+            .filter(|(_, e)| !e.pinned)
+            .map(|(k, _)| *k)
+            .collect();
+        for k in &unpinned {
+            if let Some(e) = self.entries.remove(k) {
+                let _ = self.budget.release(e.reservation);
+            }
+        }
+        let needed = self.budget.used().saturating_add(bytes);
+        if needed > self.budget.limit {
+            self.budget.limit = needed;
+        }
+        unpinned
+    }
     pub fn insert(&mut self, key: K, bytes: usize) -> Result<(), BudgetError> {
         if self.entries.contains_key(&key) {
             return Err(BudgetError);

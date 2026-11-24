@@ -48,6 +48,7 @@ pub mod widgets;
 
 pub fn limits() -> DecodeLimits {
     DecodeLimits {
+        max_input_bytes: 512 * 1024 * 1024,
         max_decoded_bytes: 512 * 1024 * 1024,
         max_nodes: 1_000_000,
         ..Default::default()
@@ -445,9 +446,8 @@ fn commit_content_to_slot(
         edge_meshes.push(renderer.upload_tileset(p, model * p.transform, false)?);
     }
     let bytes: usize = meshes.iter().map(|m| m.bytes).sum();
-    let evicted = cache
-        .make_room(bytes)
-        .map_err(|e| RenderError(e.to_string()))?;
+    cache.remove(&id);
+    let evicted = cache.make_room_or_grow(bytes);
     if !evicted.is_empty() {
         if let Some(t) = tileset {
             for key in evicted {
@@ -1457,10 +1457,8 @@ impl Scene {
             }
             primitive.indices.retain(|&idx| !primitive.vertices[idx as usize].position[0].is_nan());
         }
-        let evicted = self
-            .cache
-            .make_room(primitive.gpu_bytes())
-            .map_err(|e| RenderError(e.to_string()))?;
+        self.cache.remove(&id);
+        let evicted = self.cache.make_room_or_grow(primitive.gpu_bytes());
         for key in evicted {
             self.contents.remove(&key);
             if let Some(t) = &mut self.tileset {
