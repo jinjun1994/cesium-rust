@@ -297,6 +297,20 @@ struct ResidentEntity {
 }
 
 #[allow(clippy::too_many_arguments)]
+fn tile_debug_color(id: usize) -> [f32; 4] {
+    let h = ((id as f64 * 0.618033988749895) % 1.0) * 6.0;
+    let x = 1.0 - ((h % 2.0) - 1.0).abs();
+    let (r, g, b) = match h as u32 % 6 {
+        0 => (1.0, x, 0.2),
+        1 => (x, 1.0, 0.2),
+        2 => (0.2, 1.0, x),
+        3 => (0.2, x, 1.0),
+        4 => (x, 0.2, 1.0),
+        _ => (1.0, 0.2, x),
+    };
+    [r as f32, g as f32, b as f32, 1.0]
+}
+
 fn commit_content_to_slot(
     renderer: &mut Renderer,
     id: usize,
@@ -304,6 +318,7 @@ fn commit_content_to_slot(
     model: DMat4,
     clip_enabled: bool,
     style: Option<&tile_style::TileStyle>,
+    debug_colorize_tiles: bool,
     cache: &mut Residency<usize>,
     contents: &mut HashMap<usize, ResidentContent>,
     tileset: Option<&mut Tileset>,
@@ -405,6 +420,16 @@ fn commit_content_to_slot(
         content
             .primitives
             .retain(|p| !p.indices.is_empty() && !p.vertices.is_empty());
+    }
+    if debug_colorize_tiles {
+        let tc = tile_debug_color(id);
+        for p in &mut content.primitives {
+            p.material.base_color = tc;
+            p.material.pattern = cesium_formats::Material::default().pattern;
+            for v in &mut p.vertices {
+                v.color = [1.0, 1.0, 1.0, 1.0];
+            }
+        }
     }
     let mut meshes = Vec::new();
     for p in &content.primitives {
@@ -588,6 +613,7 @@ pub struct Scene {
     pub max_sse: f64,
     point_cloud_options: PointCloudOptions,
     tileset_style: Option<tile_style::TileStyle>,
+    pub debug_colorize_tiles: bool,
     pub edge_display_mode: cesium_renderer::EdgeDisplayMode,
     pub tileset_split_direction: i8,
     contents: HashMap<usize, ResidentContent>,
@@ -643,6 +669,7 @@ impl Scene {
             max_sse: 16.0,
             point_cloud_options: PointCloudOptions::default(),
             tileset_style: None,
+            debug_colorize_tiles: false,
             edge_display_mode: cesium_renderer::EdgeDisplayMode::SurfacesOnly,
             tileset_split_direction: 0,
             contents: HashMap::new(),
@@ -1025,6 +1052,37 @@ impl Scene {
         self.request_render();
         Ok(())
     }
+    pub fn set_debug_colorize_tiles(&mut self, enabled: bool) {
+        if self.debug_colorize_tiles == enabled {
+            return;
+        }
+        self.debug_colorize_tiles = enabled;
+        if !self.contents.is_empty() {
+            self.contents.clear();
+            self.draws.clear();
+            self.cache = Residency::new(1024 * 1024 * 1024);
+            if let Some(t) = &mut self.tileset {
+                for tile in &mut t.tiles {
+                    if tile.state == ContentState::GpuReady {
+                        tile.state = ContentState::Unrequested;
+                    }
+                }
+            }
+        }
+        for extra in &mut self.extra_tilesets {
+            if !extra.contents.is_empty() {
+                extra.contents.clear();
+                extra.draws.clear();
+                extra.cache = Residency::new(1024 * 1024 * 1024);
+                for tile in &mut extra.tileset.tiles {
+                    if tile.state == ContentState::GpuReady {
+                        tile.state = ContentState::Unrequested;
+                    }
+                }
+            }
+        }
+        self.request_render();
+    }
     pub fn set_extra_tileset_style(
         &mut self,
         ts_idx: usize,
@@ -1166,6 +1224,7 @@ impl Scene {
             model,
             extra.clip_enabled,
             extra.style.as_ref(),
+            self.debug_colorize_tiles,
             &mut extra.cache,
             &mut extra.contents,
             Some(&mut extra.tileset),
@@ -1380,6 +1439,7 @@ impl Scene {
             model,
             true,
             self.tileset_style.as_ref(),
+            self.debug_colorize_tiles,
             &mut self.cache,
             &mut self.contents,
             self.tileset.as_mut(),
@@ -1937,6 +1997,7 @@ mod earth_tests {
             max_sse: 16.0,
             point_cloud_options: PointCloudOptions::default(),
             tileset_style: None,
+            debug_colorize_tiles: false,
             edge_display_mode: cesium_renderer::EdgeDisplayMode::SurfacesOnly,
             tileset_split_direction: 0,
             contents: HashMap::new(),

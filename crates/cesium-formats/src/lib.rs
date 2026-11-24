@@ -1896,6 +1896,10 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                         .unwrap_or_else(|| vec![[0.0; 2]; positions.len()]);
                     let ids: Vec<u32> = find_attr("_BATCHID")
                         .or_else(|| find_attr("BATCHID"))
+                        .or_else(|| find_attr("_FEATURE_ID_0"))
+                        .or_else(|| find_attr("FEATURE_ID_0"))
+                        .or_else(|| find_attr("_FEATURE_ID"))
+                        .or_else(|| find_attr("FEATURE_ID"))
                         .map(|a| a.read_f32s(n_pts, 1).into_iter().map(|v| v as u32).collect())
                         .unwrap_or_else(|| vec![0; positions.len()]);
                     let uv1: Vec<[f32; 2]> = find_attr("TEXCOORD_1")
@@ -1989,8 +1993,11 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                         .map(|v| v.into_f32().collect())
                         .unwrap_or_else(|| vec![[0.0; 2]; positions.len()]);
                     let ids = if let Some(a) = primitive
-                        .get(&gltf::Semantic::Extras("BATCHID".into()))
+                        .get(&gltf::Semantic::Extras("_BATCHID".into()))
+                        .or_else(|| primitive.get(&gltf::Semantic::Extras("BATCHID".into())))
+                        .or_else(|| primitive.get(&gltf::Semantic::Extras("_FEATURE_ID_0".into())))
                         .or_else(|| primitive.get(&gltf::Semantic::Extras("FEATURE_ID_0".into())))
+                        .or_else(|| primitive.get(&gltf::Semantic::Extras("_FEATURE_ID".into())))
                         .or_else(|| primitive.get(&gltf::Semantic::Extras("FEATURE_ID".into())))
                     {
                         read_batch_ids(a, container.binary, positions.len(), batch_length)?

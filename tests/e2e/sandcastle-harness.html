@@ -339,6 +339,9 @@ window.runSandcastleCase = async (id) => {
       if (override.tileset.edgeDisplayMode) {
         viewer.setEdgeDisplayMode(override.tileset.edgeDisplayMode);
       }
+      if (override.tileset.debugColorizeTiles) {
+        viewer.setDebugColorizeTiles(true);
+      }
       if (override.tileset.splitDirection != null) {
         viewer.setTilesetSplitDirection(override.tileset.splitDirection);
       }

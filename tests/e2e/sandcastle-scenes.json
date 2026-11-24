@@ -3780,7 +3780,8 @@
   "3d-tiles-inspector": {
     "terrain": true,
     "tileset": {
-      "ionAssetId": 75343
+      "ionAssetId": 75343,
+      "debugColorizeTiles": true
     },
     "camera": {
       "setView": {

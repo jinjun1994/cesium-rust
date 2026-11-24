@@ -1,12 +1,12 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-24T02:17:48.503Z
+- 生成时间: 2026-11-24T02:33:44.624Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
 - 原版视觉误差 <= 10%: 221 / 309
-- 平均像素差异率 (threshold=0.25): 10.19%
+- 平均像素差异率 (threshold=0.25): 10.22%
 - 平均 RMSE: 0.1342
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
@@ -186,8 +186,8 @@
 | 3d-tiles-formats | variants | passed | 518399 | yes | 6.98% | 0.1007 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-formats.png) |
 | 3d-tiles-gaussian-splats-with-lod | variants | passed | 500161 | yes | 33.64% | 0.2395 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-gaussian-splats-with-lod.png) |
 | 3d-tiles-gaussian-splatting | variants | passed | 503012 | yes | 14.43% | 0.1705 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-gaussian-splatting.png) |
-| 3d-tiles-gaussian-splatting-comparison | variants | passed | 518400 | yes | 26.40% | 0.1976 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-gaussian-splatting-comparison.png) |
-| 3d-tiles-inspector | variants | passed | 518144 | yes | 29.20% | 0.2104 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-inspector.png) |
+| 3d-tiles-gaussian-splatting-comparison | variants | passed | 518400 | yes | 34.69% | 0.2147 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-gaussian-splatting-comparison.png) |
+| 3d-tiles-inspector | variants | passed | 518263 | yes | 29.07% | 0.1988 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-inspector.png) |
 | 3d-tiles-interactivity | variants | passed | 518399 | yes | 5.71% | 0.1141 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-interactivity.png) |
 | 3d-tiles-interior | variants | passed | 460913 | yes | 1.47% | 0.0932 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-interior.png) |
 | 3d-tiles-nga-gpm-visualization | variants | passed | 517627 | yes | 27.76% | 0.2449 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-nga-gpm-visualization.png) |

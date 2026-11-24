@@ -544,6 +544,15 @@ impl WebViewer {
         r.scene.request_render();
         Ok(())
     }
+    #[wasm_bindgen(js_name=setDebugColorizeTiles)]
+    pub fn set_debug_colorize_tiles(&mut self, enabled: bool) -> Result<(), JsValue> {
+        let r = self
+            .running
+            .as_mut()
+            .ok_or_else(|| js("viewer destroyed"))?;
+        r.scene.set_debug_colorize_tiles(enabled);
+        Ok(())
+    }
     #[wasm_bindgen(js_name=setSplitPosition)]
     pub fn set_split_position(&mut self, position: f32) -> Result<(), JsValue> {
         let r = self
