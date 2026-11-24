@@ -6017,7 +6017,13 @@
     "uiHtml": "<div style=\"background:rgba(38,38,38,0.9);color:#edffff;padding:10px 12px;border-radius:4px;font-family:sans-serif;font-size:12px;display:flex;flex-direction:column;gap:8px;width:230px;\"><label style=\"display:flex;align-items:center;gap:10px;\"><span style=\"width:95px;\">Depth Of Field</span><input type=\"checkbox\" checked style=\"accent-color:#1eb87e;\"></label><label style=\"display:flex;align-items:center;gap:10px;\"><span style=\"width:95px;\">Focal Distance</span><input type=\"range\" min=\"0\" max=\"500\" value=\"87\" style=\"flex:1;accent-color:#1eb87e;\"></label><label style=\"display:flex;align-items:center;gap:10px;\"><span style=\"width:95px;\">Delta</span><input type=\"range\" min=\"0\" max=\"2\" step=\"0.1\" value=\"1\" style=\"flex:1;accent-color:#1eb87e;\"></label><label style=\"display:flex;align-items:center;gap:10px;\"><span style=\"width:95px;\">Sigma</span><input type=\"range\" min=\"0\" max=\"5\" step=\"0.1\" value=\"3.78\" style=\"flex:1;accent-color:#1eb87e;\"></label><label style=\"display:flex;align-items:center;gap:10px;\"><span style=\"width:95px;\">Step Size</span><input type=\"range\" min=\"0\" max=\"10\" value=\"4\" style=\"flex:1;accent-color:#1eb87e;\"></label></div>"
   },
   "drape-imagery-on-3d-tiles": {
-    "terrain": true,
+    "terrain": false,
+    "tileset": {
+      "iTwinId": "535a24a3-9b29-4e23-bb5d-9cedb524c743",
+      "realityDataId": "85897090-3bcc-470b-bec7-20bb639cc1b9",
+      "shareKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpVHdpbklkIjoiNTM1YTI0YTMtOWIyOS00ZTIzLWJiNWQtOWNlZGI1MjRjNzQzIiwiaWQiOiJmNjQ4NGQ0ZC01NWJlLTQ0YTgtOGJhMi0zMzBmMzZjYjhiY2UiLCJleHAiOjE3OTYxMDIwMTV9.M8KLqXl2Gpkt73J0vAqB3zRQEZAP3NDstCXJfscl6m8",
+      "maximumScreenSpaceError": 2
+    },
     "drapeImagery": {
       "ionAssetId": 2411391,
       "west": -75.184,
@@ -6338,16 +6344,12 @@
       }
     },
     "camera": {
-      "setView": {
-        "destinationDegrees": [
-          -118.485,
-          34.015,
-          5600.0
-        ],
-        "heading": 0.0,
-        "pitch": -1.57,
-        "roll": 0.0
-      }
+      "rectangleDegrees": [
+        -118.5,
+        34.0,
+        -118.47,
+        34.03
+      ]
     },
     "uiHtml": "<div style=\"background:rgba(38,38,38,0.9);padding:8px 10px;border-radius:4px;\"><select style=\"background:#303336;color:#edffff;border:1px solid #555;border-radius:4px;padding:6px 10px;font-size:13px;\"><option>Select City</option></select></div><div style=\"position:fixed;top:42px;left:240px;width:480px;background:rgba(20,20,20,0.8);color:#edffff;padding:12px 18px;border-radius:6px;font-family:sans-serif;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,0.4);box-sizing:border-box;\">Highlighted locations indicate available Street View imagery. Click to select.</div>"
   },

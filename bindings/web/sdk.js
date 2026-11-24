@@ -455,7 +455,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
   let terrainConfig=terrain ? {kind:"public"} : null;
   let terrainCompleted=0,terrainFailed=0;
   let terrainOptions={exaggeration:1,sse:8};
-  let tileRequested=0,tileCompleted=0,tileFailed=0,tileErrors=[],tilesetHeaders={},tilesetHeadersMap={},imageryHeaders={},imageryOverlayFetcher=null;
+  let tileRequested=0,tileCompleted=0,tileFailed=0,tileErrors=[],tilesetHeaders={},tilesetHeadersMap={},tilesetQuery='',imageryHeaders={},imageryOverlayFetcher=null;
   let controller = new AbortController(); const cleanups = [];
   function invalidateEntities(){entityRevision++;entityController.abort();entityController=new AbortController();}
   async function imageFetch(url,signal,maxBytes){
@@ -507,9 +507,10 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     for (const request of JSON.parse(viewer.takeRequests(budget))) {
       const generation=epoch; const signal=controller.signal; active++;tileRequested++;
       const headers = (request.tilesetIndex && tilesetHeadersMap[request.tilesetIndex]) || tilesetHeaders;
-      boundedFetch(request.url,signal,MAX_BYTES,headers).then(async bytes => {
+      const reqUrl = (!request.tilesetIndex && tilesetQuery && !request.url.includes('?')) ? `${request.url}${tilesetQuery}` : request.url;
+      boundedFetch(reqUrl,signal,MAX_BYTES,headers).then(async bytes => {
         if (!destroyed && generation===epoch) {
-          const resolved = await resolveTileGltf(bytes, request.url, signal, headers);
+          const resolved = await resolveTileGltf(bytes, reqUrl, signal, headers);
           viewer.submitTile(request.id, resolved);
           tileCompleted++;
         }
@@ -789,7 +790,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     setClock(options) {if(destroyed)throw Error('viewer destroyed');viewer.setClock(JSON.stringify({...JSON.parse(viewer.clockState),...options}));},
     removeEntity(id) {return viewer.removeEntity(id);},
     clearEntities() {if(!destroyed){invalidateEntities();viewer.clearEntities();}},
-    clearTileset() {if(!destroyed){invalidate();tilesetHeaders={};tilesetHeadersMap={};viewer.clearTileset();}},
+    clearTileset() {if(!destroyed){invalidate();tilesetHeaders={};tilesetHeadersMap={};tilesetQuery='';viewer.clearTileset();}},
     setTilesetStyle(style) {if(!destroyed)viewer.setTilesetStyle(style ? JSON.stringify(style) : null);},
     setEdgeDisplayMode(mode) {if(!destroyed && typeof viewer.setEdgeDisplayMode==='function')viewer.setEdgeDisplayMode(mode || 'SURFACES_ONLY');},
     setDebugColorizeTiles(enabled) {if(!destroyed && typeof viewer.setDebugColorizeTiles==='function')viewer.setDebugColorizeTiles(!!enabled);},
@@ -888,6 +889,32 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
       const d = dir === 'LEFT' || dir === -1 ? -1 : (dir === 'RIGHT' || dir === 1 ? 1 : 0);
       viewer.setTilesetSplitDirection(d);
     },
+    async loadITwinRealityTileset(iTwinId, realityDataId, shareKey) {
+      if (destroyed) throw Error('viewer destroyed');
+      invalidate();
+      const generation = epoch;
+      const hdrs = { Authorization: `Basic ${shareKey}`, Accept: 'application/vnd.bentley.itwin-platform.v1+json' };
+      const metaResp = await fetch(`https://api.bentley.com/reality-management/reality-data/${encodeURIComponent(realityDataId)}?iTwinId=${encodeURIComponent(iTwinId)}`, { headers: hdrs, signal: controller.signal });
+      if (!metaResp.ok) throw Error(`iTwin metadata HTTP ${metaResp.status}`);
+      const metaJson = await metaResp.json();
+      const rootDoc = metaJson?.realityData?.rootDocument;
+      if (!rootDoc) throw Error('iTwin metadata missing rootDocument');
+      const accResp = await fetch(`https://api.bentley.com/reality-management/reality-data/${encodeURIComponent(realityDataId)}/readaccess?iTwinId=${encodeURIComponent(iTwinId)}`, { headers: hdrs, signal: controller.signal });
+      if (!accResp.ok) throw Error(`iTwin readaccess HTTP ${accResp.status}`);
+      const accJson = await accResp.json();
+      const containerUrl = accJson?._links?.containerUrl?.href;
+      if (!containerUrl) throw Error('iTwin readaccess missing containerUrl');
+      const tilesetUrl = new URL(containerUrl);
+      tilesetUrl.pathname = `${tilesetUrl.pathname.replace(/\/$/, '')}/${String(rootDoc).replace(/^\//, '')}`;
+      const bytes = await boundedFetch(tilesetUrl.toString(), controller.signal);
+      if (destroyed || epoch !== generation) return;
+      tilesetHeaders = {};
+      tilesetHeadersMap = {};
+      tilesetQuery = tilesetUrl.search || '';
+      viewer.loadTileset(bytes, tilesetUrl.toString());
+      applyTerrain();
+      if (!raf) raf = requestAnimationFrame(frame);
+    },
     async loadIonTileset(assetId, token = ionToken) {
       if (destroyed) throw Error('viewer destroyed');
       if (!token) throw Error('Cesium Ion token required');
@@ -903,6 +930,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
       invalidate();
       tilesetHeaders = headers;
       tilesetHeadersMap = {};
+      tilesetQuery = '';
       viewer.loadTileset(bytes, url);
       applyTerrain();
     },

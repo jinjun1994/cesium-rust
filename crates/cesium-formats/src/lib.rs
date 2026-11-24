@@ -348,12 +348,225 @@ pub struct Glb<'a> {
     pub json: Value,
     pub binary: Option<&'a [u8]>,
 }
+fn gltf1_to_gltf2(v: Value, bin_len: usize) -> Result<Value, DecodeError> {
+    use std::collections::HashMap;
+    let obj = v.as_object().ok_or_else(|| invalid("glTF 1.0 root"))?;
+    let mut out = serde_json::Map::new();
+    out.insert("asset".into(), serde_json::json!({ "version": "2.0" }));
+    if let Some(ext) = obj.get("extensions").and_then(Value::as_object) {
+        if let Some(rtc) = ext.get("CESIUM_rtc") {
+            out.insert("extensions".into(), serde_json::json!({ "CESIUM_rtc": rtc }));
+        }
+    }
+    out.insert("buffers".into(), serde_json::json!([{ "byteLength": bin_len }]));
+
+    fn collect_map(obj: &serde_json::Map<String, Value>, key: &str) -> (Vec<Value>, HashMap<String, usize>) {
+        let mut items = Vec::new();
+        let mut idx = HashMap::new();
+        if let Some(map) = obj.get(key).and_then(Value::as_object) {
+            for (k, val) in map {
+                idx.insert(k.clone(), items.len());
+                items.push(val.clone());
+            }
+        }
+        (items, idx)
+    }
+
+    let (mut bvs, bv_idx) = collect_map(obj, "bufferViews");
+    for bv in &mut bvs {
+        if let Some(m) = bv.as_object_mut() {
+            m.insert("buffer".into(), Value::from(0));
+        }
+    }
+    if !bvs.is_empty() {
+        out.insert("bufferViews".into(), Value::Array(bvs));
+    }
+
+    let (mut accs, acc_idx) = collect_map(obj, "accessors");
+    for acc in &mut accs {
+        if let Some(m) = acc.as_object_mut() {
+            if let Some(bv_name) = m.get("bufferView").and_then(Value::as_str).map(str::to_owned) {
+                if let Some(&i) = bv_idx.get(&bv_name) {
+                    m.insert("bufferView".into(), Value::from(i));
+                }
+            }
+        }
+    }
+    if !accs.is_empty() {
+        out.insert("accessors".into(), Value::Array(accs));
+    }
+
+    let (samplers, sampler_idx) = collect_map(obj, "samplers");
+    if !samplers.is_empty() {
+        out.insert("samplers".into(), Value::Array(samplers));
+    }
+
+    let (mut imgs, img_idx) = collect_map(obj, "images");
+    for img in &mut imgs {
+        if let Some(m) = img.as_object_mut() {
+            if let Some(bin_ext) = m.get("extensions").and_then(|e| e.get("KHR_binary_glTF")).and_then(Value::as_object).cloned() {
+                if let Some(bv_name) = bin_ext.get("bufferView").and_then(Value::as_str) {
+                    if let Some(&i) = bv_idx.get(bv_name) {
+                        m.insert("bufferView".into(), Value::from(i));
+                    }
+                }
+                if let Some(mime) = bin_ext.get("mimeType") {
+                    m.insert("mimeType".into(), mime.clone());
+                }
+                m.remove("extensions");
+            }
+        }
+    }
+    if !imgs.is_empty() {
+        out.insert("images".into(), Value::Array(imgs));
+    }
+
+    let (mut texs, tex_idx) = collect_map(obj, "textures");
+    for tex in &mut texs {
+        if let Some(m) = tex.as_object_mut() {
+            if let Some(s_name) = m.get("sampler").and_then(Value::as_str).map(str::to_owned) {
+                if let Some(&i) = sampler_idx.get(&s_name) {
+                    m.insert("sampler".into(), Value::from(i));
+                }
+            }
+            if let Some(src_name) = m.get("source").and_then(Value::as_str).map(str::to_owned) {
+                if let Some(&i) = img_idx.get(&src_name) {
+                    m.insert("source".into(), Value::from(i));
+                }
+            }
+        }
+    }
+    if !texs.is_empty() {
+        out.insert("textures".into(), Value::Array(texs));
+    }
+
+    let (raw_mats, mat_idx) = collect_map(obj, "materials");
+    let mut mats = Vec::with_capacity(raw_mats.len());
+    for mat in raw_mats {
+        let mut pbr = serde_json::Map::new();
+        pbr.insert("metallicFactor".into(), Value::from(0.0));
+        pbr.insert("roughnessFactor".into(), Value::from(1.0));
+        if let Some(vals) = mat.get("values").and_then(Value::as_object) {
+            let tex_key = vals.get("tex").or_else(|| vals.get("diffuse")).and_then(Value::as_str);
+            if let Some(tk) = tex_key {
+                if let Some(&i) = tex_idx.get(tk) {
+                    pbr.insert("baseColorTexture".into(), serde_json::json!({ "index": i }));
+                }
+            } else if let Some(arr) = vals.get("diffuse").and_then(Value::as_array) {
+                pbr.insert("baseColorFactor".into(), Value::Array(arr.clone()));
+            }
+        }
+        let mut m2 = serde_json::Map::new();
+        m2.insert("pbrMetallicRoughness".into(), Value::Object(pbr));
+        if mat.get("technique").and_then(Value::as_str).is_some_and(|t| t.to_ascii_lowercase().contains("unlit")) {
+            m2.insert("extensions".into(), serde_json::json!({ "KHR_materials_unlit": {} }));
+        }
+        mats.push(Value::Object(m2));
+    }
+    if !mats.is_empty() {
+        out.insert("materials".into(), Value::Array(mats));
+    }
+
+    let (mut meshes, mesh_idx) = collect_map(obj, "meshes");
+    for mesh in &mut meshes {
+        if let Some(prims) = mesh.get_mut("primitives").and_then(Value::as_array_mut) {
+            for prim in prims {
+                if let Some(pm) = prim.as_object_mut() {
+                    if let Some(attrs) = pm.get_mut("attributes").and_then(Value::as_object_mut) {
+                        for val in attrs.values_mut() {
+                            if let Some(name) = val.as_str() {
+                                if let Some(&i) = acc_idx.get(name) {
+                                    *val = Value::from(i);
+                                }
+                            }
+                        }
+                    }
+                    if let Some(ind_name) = pm.get("indices").and_then(Value::as_str).map(str::to_owned) {
+                        if let Some(&i) = acc_idx.get(&ind_name) {
+                            pm.insert("indices".into(), Value::from(i));
+                        }
+                    }
+                    if let Some(mat_name) = pm.get("material").and_then(Value::as_str).map(str::to_owned) {
+                        if let Some(&i) = mat_idx.get(&mat_name) {
+                            pm.insert("material".into(), Value::from(i));
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if !meshes.is_empty() {
+        out.insert("meshes".into(), Value::Array(meshes));
+    }
+
+    let (mut nodes, node_idx) = collect_map(obj, "nodes");
+    for node in &mut nodes {
+        if let Some(nm) = node.as_object_mut() {
+            if let Some(ch) = nm.get("children").and_then(Value::as_array) {
+                let mapped: Vec<Value> = ch.iter().filter_map(|v| v.as_str().and_then(|s| node_idx.get(s)).map(|&i| Value::from(i))).collect();
+                nm.insert("children".into(), Value::Array(mapped));
+            }
+            if let Some(ms) = nm.remove("meshes") {
+                if let Some(first) = ms.as_array().and_then(|a| a.first()).and_then(Value::as_str) {
+                    if let Some(&i) = mesh_idx.get(first) {
+                        nm.insert("mesh".into(), Value::from(i));
+                    }
+                }
+            }
+        }
+    }
+    if !nodes.is_empty() {
+        out.insert("nodes".into(), Value::Array(nodes));
+    }
+
+    let (mut scenes, scene_idx) = collect_map(obj, "scenes");
+    for sc in &mut scenes {
+        if let Some(sm) = sc.as_object_mut() {
+            if let Some(ns) = sm.get("nodes").and_then(Value::as_array) {
+                let mapped: Vec<Value> = ns.iter().filter_map(|v| v.as_str().and_then(|s| node_idx.get(s)).map(|&i| Value::from(i))).collect();
+                sm.insert("nodes".into(), Value::Array(mapped));
+            }
+        }
+    }
+    if !scenes.is_empty() {
+        out.insert("scenes".into(), Value::Array(scenes));
+    }
+    if let Some(sc_name) = obj.get("scene").and_then(Value::as_str) {
+        if let Some(&i) = scene_idx.get(sc_name) {
+            out.insert("scene".into(), Value::from(i));
+        }
+    }
+    Ok(Value::Object(out))
+}
+
 pub fn parse_glb<'a>(data: &'a [u8], limits: &DecodeLimits) -> Result<Glb<'a>, DecodeError> {
     check_input(data, limits)?;
-    if checked_range(data, 0, 4)? != b"glTF" || u32_at(data, 4)? != 2 {
+    if checked_range(data, 0, 4)? != b"glTF" {
         return Err(invalid("GLB magic/version"));
     }
+    let version = u32_at(data, 4)?;
     let glb_len = u32_at(data, 8)? as usize;
+    if version == 1 {
+        if glb_len < 20 || glb_len > data.len() {
+            return Err(invalid("GLB byteLength"));
+        }
+        let scene_len = u32_at(data, 12)? as usize;
+        let scene_fmt = u32_at(data, 16)?;
+        if scene_fmt != 0 {
+            return Err(invalid("GLB 1.0 format"));
+        }
+        let json_bytes = checked_range(data, 20, scene_len)?;
+        let bin_start = 20usize.checked_add(scene_len).ok_or(DecodeError::Overflow)?;
+        if bin_start > glb_len {
+            return Err(invalid("GLB 1.0 sceneLength"));
+        }
+        let binary = (bin_start < glb_len).then_some(&data[bin_start..glb_len]);
+        let json = gltf1_to_gltf2(json_section(json_bytes)?, binary.map_or(0, |b| b.len()))?;
+        return Ok(Glb { json, binary });
+    }
+    if version != 2 {
+        return Err(invalid("GLB magic/version"));
+    }
     if glb_len < 12 || glb_len > data.len() {
         return Err(invalid("GLB byteLength"));
     }
@@ -1639,7 +1852,7 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
     let meshopt_bin = meshopt::decode_meshopt_buffers(&mut container.json, container.binary)?;
     let repacked_glb: Option<Vec<u8>> = if let Some(ref new_bin) = meshopt_bin {
         Some(encode_glb(&container.json, new_bin))
-    } else if normalized {
+    } else if normalized || (glb.starts_with(b"glTF") && matches!(u32_at(glb, 4), Ok(1))) {
         Some(encode_glb(&container.json, container.binary.unwrap_or(&[])))
     } else {
         None
@@ -1950,7 +2163,7 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                         gltf::buffer::Source::Bin => container.binary,
                         _ => None,
                     });
-                    let positions: Vec<_> = if accessor.data_type() == gltf::accessor::DataType::F32 {
+                    let mut positions: Vec<_> = if accessor.data_type() == gltf::accessor::DataType::F32 {
                         reader
                             .read_positions()
                             .map(|p| p.collect())
@@ -1959,6 +2172,27 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                         read_accessor_vec3(&accessor, container.binary)
                     }
                     .ok_or_else(|| invalid("POSITION buffer"))?;
+                    if let Some(dm) = container
+                        .json
+                        .get("accessors")
+                        .and_then(|a| a.get(accessor.index()))
+                        .and_then(|a| a.get("extensions"))
+                        .and_then(|e| e.get("WEB3D_quantized_attributes"))
+                        .and_then(|q| q.get("decodeMatrix"))
+                        .and_then(Value::as_array)
+                    {
+                        if dm.len() == 16 {
+                            let mut m = [0.0f64; 16];
+                            for (dst, src) in m.iter_mut().zip(dm.iter()) {
+                                *dst = src.as_f64().unwrap_or(0.0);
+                            }
+                            let mat = DMat4::from_cols_array(&m);
+                            for p in &mut positions {
+                                let v = mat.transform_point3(DVec3::from_array(p.map(f64::from)));
+                                *p = [v.x as f32, v.y as f32, v.z as f32];
+                            }
+                        }
+                    }
                     if positions.len() != accessor.count()
                         || positions.iter().flatten().any(|v| !v.is_finite())
                     {
@@ -1998,10 +2232,41 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                             .and_then(|a| read_accessor_vec3(&a, container.binary))
                             .unwrap_or_default()
                     };
-                    let uvs: Vec<_> = reader
-                        .read_tex_coords(0)
-                        .map(|v| v.into_f32().collect())
-                        .unwrap_or_else(|| vec![[0.0; 2]; positions.len()]);
+                    let uv_quant_matrix = primitive
+                        .get(&gltf::Semantic::TexCoords(0))
+                        .and_then(|a| container.json.get("accessors").and_then(|arr| arr.get(a.index())))
+                        .and_then(|a| a.get("extensions"))
+                        .and_then(|e| e.get("WEB3D_quantized_attributes"))
+                        .and_then(|q| q.get("decodeMatrix"))
+                        .and_then(Value::as_array)
+                        .filter(|dm| dm.len() == 9)
+                        .map(|dm| {
+                            let mut m = [0.0f64; 9];
+                            for (dst, src) in m.iter_mut().zip(dm.iter()) {
+                                *dst = src.as_f64().unwrap_or(0.0);
+                            }
+                            m
+                        });
+                    let mut uvs: Vec<_> = match reader.read_tex_coords(0) {
+                        Some(gltf::mesh::util::ReadTexCoords::U16(it)) if uv_quant_matrix.is_some() => {
+                            it.map(|[u, v]| [u as f32, v as f32]).collect()
+                        }
+                        Some(gltf::mesh::util::ReadTexCoords::U8(it)) if uv_quant_matrix.is_some() => {
+                            it.map(|[u, v]| [u as f32, v as f32]).collect()
+                        }
+                        Some(v) => v.into_f32().collect(),
+                        None => vec![[0.0; 2]; positions.len()],
+                    };
+                    if let Some(m) = uv_quant_matrix {
+                        for uv in &mut uvs {
+                            let u = uv[0] as f64;
+                            let v = uv[1] as f64;
+                            *uv = [
+                                (m[0] * u + m[3] * v + m[6]) as f32,
+                                (m[1] * u + m[4] * v + m[7]) as f32,
+                            ];
+                        }
+                    }
                     let ids = if let Some(a) = primitive
                         .get(&gltf::Semantic::Extras("_BATCHID".into()))
                         .or_else(|| primitive.get(&gltf::Semantic::Extras("BATCHID".into())))

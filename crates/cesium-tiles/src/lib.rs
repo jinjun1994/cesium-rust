@@ -430,6 +430,14 @@ fn parse_bounds(v: &Value, m: DMat4) -> Result<Sphere, DecodeError> {
         }
         .transformed(m))
     } else if let Some(v) = v.get("box") {
+        let truncated;
+        let v = match v.as_array() {
+            Some(arr) if arr.len() == 24 => {
+                truncated = Value::Array(arr[..12].to_vec());
+                &truncated
+            }
+            _ => v,
+        };
         let a = numbers::<12>(v)?;
         let center = m.transform_point3(DVec3::new(a[0], a[1], a[2]));
         let axes = [

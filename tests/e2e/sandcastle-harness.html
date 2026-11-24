@@ -196,6 +196,21 @@ window.runSandcastleCase = async (id) => {
         viewer.setView(camera.setView);
         return;
       }
+      if (camera.rectangleDegrees) {
+        const [w, s, e, n] = camera.rectangleDegrees;
+        const lon = (w + e) * 0.5;
+        const lat = (s + n) * 0.5;
+        const midLatRad = lat * Math.PI / 180;
+        const R = 6378137.0;
+        const dLat = Math.abs(n - s) * Math.PI / 180 * R;
+        const dLon = Math.abs(e - w) * Math.PI / 180 * R * Math.cos(midLatRad);
+        const aspect = 960 / 540;
+        const tanHalfFovX = Math.tan(Math.PI / 6);
+        const tanHalfFovY = tanHalfFovX / aspect;
+        const h = Math.max(dLat / (2 * tanHalfFovY), dLon / (2 * tanHalfFovX));
+        viewer.setView({ destinationDegrees: [lon, lat, h], heading: 0, pitch: -Math.PI / 2, roll: 0 });
+        return;
+      }
       if (camera.lookAt) {
         viewer.lookAt(camera.lookAt.targetDegrees, camera.lookAt.offset || {});
         return;
@@ -232,7 +247,7 @@ window.runSandcastleCase = async (id) => {
       const terrainAssetId = typeof override.terrain === 'number' ? override.terrain : 1;
       await viewer.loadWorldTerrain(ionToken, terrainAssetId);
       const exag = typeof override.terrainExaggeration === 'number' ? override.terrainExaggeration : 1;
-      viewer.setTerrainOptions(exag, 4);
+      viewer.setTerrainOptions(exag, 2);
     } catch (err) {
       console.warn('Terrain fallback:', err?.message || err);
     }
@@ -336,6 +351,12 @@ window.runSandcastleCase = async (id) => {
           await viewer.loadIonTileset(override.tileset.ionAssetId, ionToken);
         } catch (err) {
           console.warn('Ion tileset fallback:', err?.message || err);
+        }
+      } else if (override.tileset.iTwinId && override.tileset.realityDataId && override.tileset.shareKey) {
+        try {
+          await viewer.loadITwinRealityTileset(override.tileset.iTwinId, override.tileset.realityDataId, override.tileset.shareKey);
+        } catch (err) {
+          console.warn('iTwin tileset fallback:', err?.message || err);
         }
       } else if (override.tileset.inline) {
         viewer.loadTilesetJson(override.tileset.inline, override.tileset.baseUrl || location.href);
