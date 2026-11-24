@@ -488,10 +488,14 @@ fn upload_entity(
     } else {
         ground_height.map_or_else(|| spec.clone(), |g| spec.with_ground_height(g))
     };
-    let mut prims = resolved.primitives().map_err(RenderError)?;
+    let mut prims = if let entities::Shape::WidePolyline { data } = &resolved.shape {
+        vec![crate::wide_polyline::primitive_on_terrain(&resolved, data, terrain).map_err(RenderError)?]
+    } else {
+        resolved.primitives().map_err(RenderError)?
+    };
     let model = spec.model(current_time);
     let base_model = model.unwrap_or(DMat4::IDENTITY);
-    if draped {
+    if draped && !matches!(resolved.shape, entities::Shape::WidePolyline { .. }) {
         if let Some(t) = terrain {
             let inv_base = base_model.inverse();
             for p in &mut prims {

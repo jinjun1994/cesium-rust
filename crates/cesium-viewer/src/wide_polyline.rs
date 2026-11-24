@@ -126,12 +126,24 @@ impl Polyline {
         Ok(())
     }
 }
-fn world(p: [f64; 3], clamp: bool) -> Result<DVec3, String> {
-    Ok(
-        Cartographic::degrees(p[0], p[1], if clamp { 10.5 } else { p[2] + 10.5 })
-            .map_err(|e| e.to_string())?
-            .to_ecef(),
-    )
+fn world(
+    p: [f64; 3],
+    clamp: bool,
+    terrain: Option<&crate::terrain::Terrain>,
+) -> Result<DVec3, String> {
+    let h = if clamp {
+        terrain
+            .and_then(|t| {
+                t.height_at(p[0].to_radians(), p[1].to_radians())
+                    .map(|h| h * t.exaggeration + 18.0)
+            })
+            .unwrap_or(10.5)
+    } else {
+        p[2] + 10.5
+    };
+    Ok(Cartographic::degrees(p[0], p[1], h)
+        .map_err(|e| e.to_string())?
+        .to_ecef())
 }
 fn rhumb(a: [f64; 3], b: [f64; 3], t: f64) -> [f64; 3] {
     let e = (1. - (1. - 1. / 298.257223563_f64).powi(2)).sqrt();
@@ -159,6 +171,13 @@ fn rhumb(a: [f64; 3], b: [f64; 3], t: f64) -> [f64; 3] {
     ]
 }
 pub fn primitive(e: &Entity, d: &Polyline) -> Result<Primitive, String> {
+    primitive_on_terrain(e, d, None)
+}
+pub fn primitive_on_terrain(
+    e: &Entity,
+    d: &Polyline,
+    terrain: Option<&crate::terrain::Terrain>,
+) -> Result<Primitive, String> {
     d.validate()?;
     if !e.fill || e.outline || e.material.is_some() || e.surface_appearance.is_some() {
         return Err("wide line requires fill, line material only".into());
@@ -221,8 +240,8 @@ pub fn primitive(e: &Entity, d: &Polyline) -> Result<Primitive, String> {
     let mut total = 0.;
     let mut sampled_count = 0;
     for pair in d.positions.windows(2) {
-        let a = world(pair[0], d.clamp_to_ground)?;
-        let b = world(pair[1], d.clamp_to_ground)?;
+        let a = world(pair[0], d.clamp_to_ground, terrain)?;
+        let b = world(pair[1], d.clamp_to_ground, terrain)?;
         if a.distance(b) < 1e-3 {
             if d.positions.len() == 2 {
                 return Err("distinct line positions required".into());
@@ -230,14 +249,30 @@ pub fn primitive(e: &Entity, d: &Polyline) -> Result<Primitive, String> {
             continue;
         }
         let (arc, n) = if d.arc_type == Arc::NONE {
-            (None, 1)
+            let n = if d.clamp_to_ground && terrain.is_some() {
+                let step = (a.distance(b) / 80.0).clamp(30.0, 11000.0);
+                (a.distance(b) / step).ceil().max(1.) as usize
+            } else {
+                1
+            };
+            (None, n)
         } else if d.arc_type == Arc::RHUMB {
-            let n = (a.distance(b) / 11000.).ceil().max(1.) as usize;
+            let step = if d.clamp_to_ground && terrain.is_some() {
+                (a.distance(b) / 80.0).clamp(30.0, 11000.0)
+            } else {
+                11000.0
+            };
+            let n = (a.distance(b) / step).ceil().max(1.) as usize;
             (None, n)
         } else {
             let arc =
                 crate::geodesic::Line::new([pair[0][0], pair[0][1]], [pair[1][0], pair[1][1]])?;
-            let n = (arc.distance / 11000.).ceil().max(1.) as usize;
+            let step = if d.clamp_to_ground && terrain.is_some() {
+                (arc.distance / 80.0).clamp(30.0, 11000.0)
+            } else {
+                11000.0
+            };
+            let n = (arc.distance / step).ceil().max(1.) as usize;
             (Some(arc), n)
         };
         sampled_count += n + 1;
@@ -248,13 +283,28 @@ pub fn primitive(e: &Entity, d: &Polyline) -> Result<Primitive, String> {
         for k in 0..=n {
             let t = k as f64 / n as f64;
             let w = match d.arc_type {
-                Arc::NONE => a.lerp(b, t),
-                Arc::RHUMB => world(rhumb(pair[0], pair[1], t), d.clamp_to_ground)?,
+                Arc::NONE => {
+                    if d.clamp_to_ground && terrain.is_some() {
+                        world(
+                            [
+                                pair[0][0] + (pair[1][0] - pair[0][0]) * t,
+                                pair[0][1] + (pair[1][1] - pair[0][1]) * t,
+                                0.0,
+                            ],
+                            true,
+                            terrain,
+                        )?
+                    } else {
+                        a.lerp(b, t)
+                    }
+                }
+                Arc::RHUMB => world(rhumb(pair[0], pair[1], t), d.clamp_to_ground, terrain)?,
                 Arc::GEODESIC => {
                     let [lon, lat] = arc.as_ref().unwrap().at(t);
                     world(
                         [lon, lat, pair[0][2] + (pair[1][2] - pair[0][2]) * t],
                         d.clamp_to_ground,
+                        terrain,
                     )?
                 }
             };

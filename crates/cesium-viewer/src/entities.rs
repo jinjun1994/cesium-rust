@@ -509,10 +509,18 @@ impl Entity {
                 return Some((lon.to_radians(), lat.to_radians()));
             }
         }
+        if let Shape::WidePolyline { data } = &self.shape {
+            if data.clamp_to_ground && !data.positions.is_empty() {
+                let n = data.positions.len() as f64;
+                let lon = data.positions.iter().map(|p| p[0]).sum::<f64>() / n;
+                let lat = data.positions.iter().map(|p| p[1]).sum::<f64>() / n;
+                return Some((lon.to_radians(), lat.to_radians()));
+            }
+        }
         None
     }
 
-    /// Returns true if this is an unextruded `CLAMP_TO_GROUND` polygon that should drape onto terrain.
+    /// Returns true if this is an unextruded `CLAMP_TO_GROUND` polygon or clamped wide polyline that should drape onto terrain.
     pub fn is_ground_draped_polygon(&self) -> bool {
         matches!(
             &self.shape,
@@ -522,7 +530,7 @@ impl Entity {
                 height_reference: Some(HeightReference::ClampToGround),
                 ..
             }
-        )
+        ) || matches!(&self.shape, Shape::WidePolyline { data } if data.clamp_to_ground)
     }
 
     /// Returns a copy with polygon `height` and `extruded_height` resolved against `ground`.
