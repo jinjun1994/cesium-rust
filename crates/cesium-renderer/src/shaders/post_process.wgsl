@@ -159,6 +159,20 @@ fn eye_distance(px: vec2<i32>) -> f32 {
         col = clamp(col + vec3<f32>(params.bloom_bw.w), vec3<f32>(0.0), vec3<f32>(1.0));
     }
 
+    if (flag & 256u) != 0u {
+        let block = f32(max(params.flags.w, 1u));
+        let block_uv = block * texel;
+        let integral_pos = floor(v.uv / block_uv) * block_uv;
+        var avg = vec3<f32>(0.0);
+        for (var i = 0; i < 16; i = i + 1) {
+            for (var j = 0; j < 16; j = j + 1) {
+                let sample_uv = clamp(integral_pos + texel * vec2<f32>(f32(i), f32(j)), vec2<f32>(0.0), vec2<f32>(1.0));
+                avg += textureSampleLevel(color_tex, post_sampler, sample_uv, 0.0).rgb;
+            }
+        }
+        col = avg / 256.0;
+    }
+
     return vec4<f32>(col, 1.0);
 }
 

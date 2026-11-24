@@ -1360,6 +1360,8 @@ pub struct PostProcessConfig {
     pub edl: bool,
     pub edl_strength: f32,
     pub edl_radius: f32,
+    pub mosaic: bool,
+    pub mosaic_block_size: f32,
 }
 
 impl Default for PostProcessConfig {
@@ -1383,6 +1385,8 @@ impl Default for PostProcessConfig {
             edl: false,
             edl_strength: 1.0,
             edl_radius: 1.0,
+            mosaic: false,
+            mosaic_block_size: 8.0,
         }
     }
 }
@@ -1396,6 +1400,7 @@ impl PostProcessConfig {
             || self.black_and_white
             || self.brightness.is_some()
             || self.edl
+            || self.mosaic
     }
 }
 
@@ -3267,8 +3272,11 @@ impl Renderer {
             if self.post_process.edl {
                 flag |= 128;
             }
+            if self.post_process.mosaic {
+                flag |= 256;
+            }
             let uniform = PostUniform {
-                flags: [flag, self.width, self.height, 0],
+                flags: [flag, self.width, self.height, self.post_process.mosaic_block_size.round().max(1.0) as u32],
                 bloom_bw: [
                     self.post_process.bloom_intensity,
                     self.post_process.bloom_threshold,

@@ -5425,6 +5425,9 @@
     ]
   },
   "custom-post-process": {
+    "postProcess": {
+      "mosaic": true
+    },
     "entities": [
       {
         "id": "custom-post-process-model",

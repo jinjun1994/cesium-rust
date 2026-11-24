@@ -71,8 +71,12 @@ fn vertex_main(v:VertexInput)->VertexOutput {
   let center=out.position.xy/max(out.position.w,0.0001)*global.viewport_exposure.xy;
   let before=a.xy/max(a.w,0.0001)*global.viewport_exposure.xy;
   let after=b.xy/max(b.w,0.0001)*global.viewport_exposure.xy;
-  let d0=normalize(center-before+vec2<f32>(0.000001,0.0));
-  let d1=normalize(after-center+vec2<f32>(0.000001,0.0));
+  let raw0=center-before;
+  let raw1=after-center;
+  let has0=length(raw0)>0.001;
+  let has1=length(raw1)>0.001;
+  let d0=select(select(vec2<f32>(1.0,0.0),normalize(raw1),has1),normalize(raw0),has0);
+  let d1=select(d0,normalize(raw1),has1);
   let n0=vec2<f32>(-d0.y,d0.x);let n1=vec2<f32>(-d1.y,d1.x);
   let m=normalize(n0+n1+vec2<f32>(0.000001,0.0));
   let scale=min(4.0,1.0/max(abs(dot(m,n1)),0.25));
@@ -206,7 +210,8 @@ fn base_color(v:VertexOutput)->vec4<f32> {
   color=mix(color,material.secondary,mixv);
  } else if material.extras.w==10u {
   let frag_coord=vec2<f32>(v.position.x,global.viewport_exposure.y-v.position.y);
-  let along=dot(frag_coord,v.line.xy);
+  let dir=normalize(v.line.xy+vec2<f32>(0.000001,0.0));
+  let along=dot(frag_coord,dir);
   let bit=u32(floor(fract(along/material.pattern.x)*16.0));
   color=select(material.secondary,color,(u32(material.pattern.y)&(1u<<bit))!=0u);
  } else if material.extras.w==11u {
