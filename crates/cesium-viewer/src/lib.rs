@@ -2273,7 +2273,12 @@ fn point_primitive(cloud: &PointCloud) -> Result<Primitive, RenderError> {
             uv: [0.; 2],
             feature_id: p.feature_id,
             uv1: [0.; 2],
-            color: p.color,
+            color: [
+                cesium_math::srgb_to_linear(p.color[0] as f64) as f32,
+                cesium_math::srgb_to_linear(p.color[1] as f64) as f32,
+                cesium_math::srgb_to_linear(p.color[2] as f64) as f32,
+                p.color[3],
+            ],
             tangent: [0.; 4],
         })
         .collect();
