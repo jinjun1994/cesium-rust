@@ -6093,6 +6093,12 @@
     ],
     "globe": {
       "translucencyEnabled": true,
+      "globeBaseColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
       "frontFaceAlphaByDistance": [
         400.0,
         0.5,
