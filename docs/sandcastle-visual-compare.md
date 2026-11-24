@@ -1,6 +1,6 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-24T03:43:45.610Z
+- 生成时间: 2026-11-24T03:49:39.970Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
@@ -273,7 +273,7 @@
 | material-with-custom-glsl | variants | passed | 62872 | yes | 5.83% | 0.0937 | [diff](../target/e2e-results/sandcastle-diff/material-with-custom-glsl.png) |
 | montreal-point-cloud | variants | passed | 480797 | yes | 23.88% | 0.2387 | [diff](../target/e2e-results/sandcastle-diff/montreal-point-cloud.png) |
 | moon | variants | passed | 44822 | yes | 5.88% | 0.1135 | [diff](../target/e2e-results/sandcastle-diff/moon.png) |
-| msaa | variants | passed | 413646 | yes | 10.08% | 0.1341 | [diff](../target/e2e-results/sandcastle-diff/msaa.png) |
+| msaa | variants | passed | 415459 | yes | 10.15% | 0.1364 | [diff](../target/e2e-results/sandcastle-diff/msaa.png) |
 | multifrustum-snapping-dev | variants | passed | 518236 | yes | 28.89% | 0.2279 | [diff](../target/e2e-results/sandcastle-diff/multifrustum-snapping-dev.png) |
 | multiple-shadows-dev | variants | passed | 518400 | yes | 16.88% | 0.2081 | [diff](../target/e2e-results/sandcastle-diff/multiple-shadows-dev.png) |
 | multiple-synced-views | variants | passed | 112585 | yes | 24.64% | 0.2100 | [diff](../target/e2e-results/sandcastle-diff/multiple-synced-views.png) |

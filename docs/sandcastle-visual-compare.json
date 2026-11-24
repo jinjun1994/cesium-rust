@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-24T03:43:45.610Z",
+  "generatedAt": "2026-11-24T03:49:39.970Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
   "refMatchedWithin2Pct": 81,
   "refMatchedWithin10Pct": 222,
-  "avgDiffPixelRatio": 0.10141574523552684,
-  "avgRmse": 0.13393953105839615,
+  "avgDiffPixelRatio": 0.10141824858164533,
+  "avgRmse": 0.13394710167302268,
   "cases": [
     {
       "id": "box",
@@ -3421,10 +3421,10 @@
       "framing": "zoomToEntities",
       "rustStatus": "passed",
       "hasReference": true,
-      "visiblePixels": 413646,
-      "diffPixelRatio": 0.10076195987654321,
-      "mae": 0.09543114056316962,
-      "rmse": 0.1340800256358282,
+      "visiblePixels": 415459,
+      "diffPixelRatio": 0.1015354938271605,
+      "mae": 0.0964727290607766,
+      "rmse": 0.1364193455554277,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/msaa.png",
       "error": null
     },
