@@ -1,25 +1,25 @@
 {
-  "generatedAt": "2026-11-24T06:09:26.107Z",
+  "generatedAt": "2026-11-24T06:44:09.189Z",
   "totalSelected": 1,
   "rustRendered": 1,
   "rustFailed": 0,
   "withReference": 1,
   "refMatchedWithin2Pct": 0,
-  "refMatchedWithin10Pct": 0,
-  "avgDiffPixelRatio": 0.14689236111111112,
-  "avgRmse": 0.16729322944160874,
+  "refMatchedWithin10Pct": 1,
+  "avgDiffPixelRatio": 0.08530864197530864,
+  "avgRmse": 0.1393821303107413,
   "cases": [
     {
-      "id": "terrain-exaggeration",
+      "id": "bloom",
       "format": "variants",
       "framing": "zoomToEntities",
       "rustStatus": "passed",
       "hasReference": true,
-      "visiblePixels": 516315,
-      "diffPixelRatio": 0.14689236111111112,
-      "mae": 0.11172076978947948,
-      "rmse": 0.16729322944160874,
-      "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/terrain-exaggeration.png",
+      "visiblePixels": 518111,
+      "diffPixelRatio": 0.08530864197530864,
+      "mae": 0.08966995229169974,
+      "rmse": 0.1393821303107413,
+      "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/bloom.png",
       "error": null
     }
   ]

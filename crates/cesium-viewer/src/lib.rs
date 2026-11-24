@@ -28,6 +28,7 @@ mod geographic;
 #[cfg(test)]
 mod geographic_case_tests;
 pub mod geojson;
+pub mod sandcastle_ui;
 pub mod imagery;
 pub mod clouds;
 pub mod particles;
@@ -637,6 +638,7 @@ pub struct Scene {
     clouds: clouds::CloudManager,
     particles: particles::ParticleManager,
     voxels: voxels::VoxelManager,
+    pub sandcastle_ui: sandcastle_ui::SandcastleUi,
     request_render_mode: std::sync::atomic::AtomicBool,
     dirty: std::sync::atomic::AtomicBool,
 }
@@ -694,6 +696,7 @@ impl Scene {
             clouds: clouds::CloudManager::new(),
             particles: particles::ParticleManager::new(),
             voxels: voxels::VoxelManager::new(),
+            sandcastle_ui: sandcastle_ui::SandcastleUi::default(),
             request_render_mode: std::sync::atomic::AtomicBool::new(false),
             dirty: std::sync::atomic::AtomicBool::new(true),
         })
@@ -1608,6 +1611,147 @@ impl Scene {
             pick,
         )
     }
+    pub fn render_ui(
+        &mut self,
+        renderer: &mut Renderer,
+        target: &wgpu::TextureView,
+        pick: Option<(u32, u32)>,
+    ) -> Result<(), RenderError> {
+        if !self.sandcastle_ui.is_active() {
+            return self.render(renderer, target, pick);
+        }
+        let mut ui_state = self.sandcastle_ui.clone();
+        let mut pp = renderer.post_process.clone();
+        let mut gr = renderer.globe_render.clone();
+        let mut actions = None;
+        let res = {
+            let mut meshes = Vec::new();
+            if self.scene_mode != cesium_math::SceneMode::Scene3D {
+                if let Some(g2) = &self.globe_2d {
+                    meshes.push(g2);
+                }
+            } else if let Some(terrain) = &self.terrain {
+                meshes.extend(terrain.meshes());
+                for overlay in &self.overlay_imagery {
+                    meshes.extend(overlay.meshes());
+                }
+            } else if let Some(layer) = &self.imagery {
+                meshes.extend(layer.meshes());
+                meshes.extend(self.poles.iter());
+                for overlay in &self.overlay_imagery {
+                    meshes.extend(overlay.meshes());
+                }
+            } else if let Some(g) = &self.globe {
+                meshes.push(g);
+                for overlay in &self.overlay_imagery {
+                    meshes.extend(overlay.meshes());
+                }
+            }
+            let mut sorted_entities: Vec<&ResidentEntity> =
+                self.entities.values().filter(|e| e.visible).collect();
+            sorted_entities.sort_by_key(|e| e.spec.z_index);
+            for e in sorted_entities {
+                if e.spec.fill {
+                    meshes.push(&e.mesh);
+                    for (m, _) in &e.extra_meshes {
+                        meshes.push(m);
+                    }
+                }
+                if let Some(o) = &e.outline {
+                    meshes.push(o);
+                }
+            }
+            for layer in self.geo_layers.values() {
+                meshes.extend(layer.meshes.iter());
+            }
+            for id in &self.draws {
+                if let Some(c) = self.contents.get(id) {
+                    if self.edge_display_mode != cesium_renderer::EdgeDisplayMode::EdgesOnly {
+                        meshes.extend(c.meshes.iter());
+                    }
+                    if self.edge_display_mode != cesium_renderer::EdgeDisplayMode::SurfacesOnly {
+                        meshes.extend(c.edge_meshes.iter());
+                    }
+                }
+            }
+            for extra in &self.extra_tilesets {
+                for id in &extra.draws {
+                    if let Some(c) = extra.contents.get(id) {
+                        if self.edge_display_mode != cesium_renderer::EdgeDisplayMode::EdgesOnly {
+                            meshes.extend(c.meshes.iter());
+                        }
+                        if self.edge_display_mode != cesium_renderer::EdgeDisplayMode::SurfacesOnly {
+                            meshes.extend(c.edge_meshes.iter());
+                        }
+                    }
+                }
+            }
+            if let Some(cm) = self.clouds.mesh() {
+                meshes.push(cm);
+            }
+            if let Some(vm) = self.voxels.mesh() {
+                meshes.push(vm);
+            }
+            if let Some(pm) = self.particles.mesh() {
+                meshes.push(pm);
+            }
+            self.dirty
+                .store(false, std::sync::atomic::Ordering::Relaxed);
+            renderer.render_with_ui(
+                target,
+                self.orbit.camera(renderer.width, renderer.height),
+                &meshes,
+                pick,
+                Some(&mut |ctx| {
+                    actions = Some(sandcastle_ui::draw_sandcastle_ui(
+                        ctx,
+                        &mut ui_state,
+                        &mut pp,
+                        &mut gr,
+                    ));
+                }),
+            )
+        };
+        self.sandcastle_ui = ui_state;
+        if let Some(act) = actions {
+            if act.post_process_changed {
+                renderer.post_process = pp;
+                self.request_render();
+            }
+            if act.globe_render_changed {
+                renderer.globe_render = gr;
+                self.request_render();
+            }
+            if let Some(opts) = act.pc_options {
+                let _ = self.set_point_cloud_options(opts);
+            }
+            if let Some(mode) = act.edge_mode {
+                self.edge_display_mode = mode;
+                self.request_render();
+            }
+            if let Some(colorize) = act.colorize_tiles {
+                self.set_debug_colorize_tiles(colorize);
+            }
+            if let Some(sse) = act.max_sse {
+                self.max_sse = sse.clamp(1.0, 64.0);
+                self.request_render();
+            }
+            if let Some(show_cls) = act.show_classification {
+                for idx in 0..self.extra_tilesets.len() {
+                    if self.extra_tilesets[idx].classification {
+                        let _ = self.set_extra_tileset_classification(idx, show_cls);
+                    }
+                }
+            }
+            if let Some(exag) = act.terrain_exaggeration {
+                if let Some(t) = &mut self.terrain {
+                    let sse = t.max_sse;
+                    let _ = t.options(exag, sse);
+                }
+            }
+        }
+        res
+    }
     pub fn request_render(&self) {
         self.dirty.store(true, std::sync::atomic::Ordering::Relaxed);
     }
@@ -2078,6 +2222,7 @@ mod earth_tests {
             clouds: clouds::CloudManager::new(),
             particles: particles::ParticleManager::new(),
             voxels: voxels::VoxelManager::new(),
+            sandcastle_ui: sandcastle_ui::SandcastleUi::default(),
             request_render_mode: std::sync::atomic::AtomicBool::new(false),
             dirty: std::sync::atomic::AtomicBool::new(true),
         };

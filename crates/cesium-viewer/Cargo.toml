@@ -24,6 +24,7 @@ glam.workspace = true
 winit.workspace = true
 pollster.workspace = true
 wgpu.workspace = true
+egui.workspace = true
 thiserror.workspace = true
 url.workspace = true
 cesium-math.workspace = true

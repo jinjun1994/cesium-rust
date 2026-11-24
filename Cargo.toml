@@ -15,6 +15,8 @@ serde_json = { version = "1", features = ["float_roundtrip"] }
 thiserror = "2"
 bytemuck = { version = "1", features = ["derive"] }
 wgpu = "=30.0.1"
+egui = { version = "0.37.0", features = ["default_fonts"] }
+egui-wgpu = { version = "0.37.0", default-features = false }
 winit = { version = "=0.30.12", default-features = false, features = ["rwh_06", "x11"] }
 pollster = "0.4"
 gltf = { version = "=1.4.1", default-features = false, features = ["utils", "names", "extensions", "extras", "allow_empty_texture"] }

@@ -129,6 +129,7 @@ window.runSandcastleCase = async (id) => {
   viewer.setSceneMode('3D');
   viewer.setOrthographic(false);
   viewer.setCustomShader(null);
+  viewer.setSandcastleUi(null);
   viewer.resolutionScale = 1;
   viewer.useBrowserRecommendedResolution = false;
   viewer.setClock({ startTime: 0, stopTime: 60, currentTime: 0, multiplier: 1, range: 'LOOP_STOP', shouldAnimate: false });
@@ -246,7 +247,8 @@ window.runSandcastleCase = async (id) => {
   if (override?.customShader) {
     viewer.setCustomShader(override.customShader);
   }
-  if (override?.uiHtml) {
+  const eguiActive = viewer.setSandcastleUi(id);
+  if (override?.uiHtml && !eguiActive) {
     const fixedOnly = /^<div\s+style="position:fixed/.test(override.uiHtml.trim());
     toolbar.style.background = fixedOnly ? 'none' : '';
     toolbar.style.padding = fixedOnly ? '0' : '';

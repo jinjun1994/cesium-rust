@@ -318,7 +318,7 @@ impl WebViewer {
             ..Default::default()
         });
         let _ = r.scene.step_particles(0.0, &mut r.renderer);
-        r.scene.render(&mut r.renderer, &view, pick).map_err(js)?;
+        r.scene.render_ui(&mut r.renderer, &view, pick).map_err(js)?;
 
         r.renderer.queue.present(texture);
         Ok(())
@@ -552,6 +552,53 @@ impl WebViewer {
             .ok_or_else(|| js("viewer destroyed"))?;
         r.scene.set_debug_colorize_tiles(enabled);
         Ok(())
+    }
+    #[wasm_bindgen(js_name=setSandcastleUi)]
+    pub fn set_sandcastle_ui(&mut self, case_id: Option<String>) -> bool {
+        let Some(r) = &mut self.running else {
+            return false;
+        };
+        r.scene.sandcastle_ui.set_case(case_id.as_deref());
+        r.scene.request_render();
+        r.scene.sandcastle_ui.is_active()
+    }
+    #[wasm_bindgen(js_name=isSandcastleUiActive)]
+    pub fn is_sandcastle_ui_active(&self) -> bool {
+        self.running
+            .as_ref()
+            .is_some_and(|r| r.scene.sandcastle_ui.is_active())
+    }
+    #[wasm_bindgen(js_name=uiPointerMove)]
+    pub fn ui_pointer_move(&mut self, x: f32, y: f32) {
+        if let Some(r) = &mut self.running {
+            r.renderer.egui.pointer_move(x, y);
+            r.scene.request_render();
+        }
+    }
+    #[wasm_bindgen(js_name=uiPointerButton)]
+    pub fn ui_pointer_button(&mut self, x: f32, y: f32, button: u8, pressed: bool) {
+        if let Some(r) = &mut self.running {
+            let btn = match button {
+                1 => egui::PointerButton::Middle,
+                2 => egui::PointerButton::Secondary,
+                _ => egui::PointerButton::Primary,
+            };
+            r.renderer.egui.pointer_button(x, y, btn, pressed);
+            r.scene.request_render();
+        }
+    }
+    #[wasm_bindgen(js_name=uiScroll)]
+    pub fn ui_scroll(&mut self, dx: f32, dy: f32) {
+        if let Some(r) = &mut self.running {
+            r.renderer.egui.scroll(dx, dy);
+            r.scene.request_render();
+        }
+    }
+    #[wasm_bindgen(js_name=uiWantsPointer)]
+    pub fn ui_wants_pointer(&self) -> bool {
+        self.running
+            .as_ref()
+            .is_some_and(|r| r.renderer.egui.wants_pointer_input())
     }
     #[wasm_bindgen(js_name=setMaxSse)]
     pub fn set_max_sse(&mut self, sse: f64) -> Result<(), JsValue> {

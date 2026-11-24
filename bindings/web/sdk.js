@@ -497,6 +497,9 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
   cleanups.push(attachControls(canvas, {
     orbit:(dx,dy)=>viewer.orbit(dx,dy),zoom:delta=>viewer.zoom(delta),
     pick:(x,y)=>{pick=[x,y];},reset:()=>viewer.focusGlobe(),
+    uiPointerMove:(x,y)=>{if(typeof viewer.uiPointerMove==='function')viewer.uiPointerMove(x,y);},
+    uiPointerButton:(x,y,b,p)=>{if(typeof viewer.uiPointerButton==='function')viewer.uiPointerButton(x,y,b,p);},
+    uiWantsPointer:()=>typeof viewer.uiWantsPointer==='function'&&viewer.uiWantsPointer(),
   }));
   function stream() {
     const budget = Math.max(0, 16 - active);
@@ -752,6 +755,11 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     },
     get entityGroups(){return destroyed?[]:JSON.parse(viewer.entityGroups);},showEntityGroup(id,show=true){return !destroyed&&viewer.showEntityGroup(id,show);},
     get cameraState() {return destroyed?null:JSON.parse(viewer.cameraState);},
+    setSandcastleUi(caseId) { return !destroyed && typeof viewer.setSandcastleUi === 'function' ? viewer.setSandcastleUi(caseId || null) : false; },
+    uiPointerMove(x, y) { if (!destroyed && typeof viewer.uiPointerMove === 'function') viewer.uiPointerMove(x, y); },
+    uiPointerButton(x, y, button, pressed) { if (!destroyed && typeof viewer.uiPointerButton === 'function') viewer.uiPointerButton(x, y, button, pressed); },
+    uiScroll(dx, dy) { if (!destroyed && typeof viewer.uiScroll === 'function') viewer.uiScroll(dx, dy); },
+    uiWantsPointer() { return !destroyed && typeof viewer.uiWantsPointer === 'function' ? viewer.uiWantsPointer() : false; },
     zoomToEntities(ids=[]) {if(destroyed)throw Error('viewer destroyed');viewer.zoomToEntities(JSON.stringify(ids));return true;},
     setView(view) {if(destroyed)throw Error('viewer destroyed');viewer.cameraCommand(JSON.stringify({type:'setView',view}));},
     flyTo(view,{duration=3}={}) {if(destroyed)throw Error('viewer destroyed');viewer.cameraCommand(JSON.stringify({type:'flyTo',view,duration}));return JSON.parse(viewer.cameraState).flightId;},

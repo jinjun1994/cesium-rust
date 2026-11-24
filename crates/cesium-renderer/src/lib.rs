@@ -2,6 +2,7 @@
 //! robust device state recovery, and multi-tier frame performance telemetry.
 
 pub mod alpha_pipeline_stage;
+pub mod egui_overlay;
 pub mod appearance;
 pub mod atmosphere_pipeline_stage;
 pub mod automatic_uniforms;
@@ -1541,6 +1542,7 @@ pub struct Renderer {
     class_composite_pipeline: wgpu::RenderPipeline,
     class_tex: Option<(wgpu::TextureView, u32, u32)>,
     class_group: Option<wgpu::BindGroup>,
+    pub egui: egui_overlay::EguiOverlay,
     depth: wgpu::TextureView,
     shadow_view: wgpu::TextureView,
     shadow_dummy_view: wgpu::TextureView,
@@ -2094,6 +2096,7 @@ impl Renderer {
             wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::COPY_SRC,
         );
         let pv = pt.create_view(&Default::default());
+        let egui = egui_overlay::EguiOverlay::new(&device, format);
 
         Ok(Self {
             device,
@@ -2137,6 +2140,7 @@ impl Renderer {
             class_composite_pipeline,
             class_tex: None,
             class_group: None,
+            egui,
             depth: dep,
             shadow_view,
             shadow_dummy_view,
@@ -2789,6 +2793,17 @@ impl Renderer {
         draws: &[&GpuMesh],
         pick: Option<(u32, u32)>,
     ) -> Result<(), RenderError> {
+        self.render_with_ui(target, camera, draws, pick, None)
+    }
+
+    pub fn render_with_ui(
+        &mut self,
+        target: &wgpu::TextureView,
+        camera: MathCamera,
+        draws: &[&GpuMesh],
+        pick: Option<(u32, u32)>,
+        ui_fn: Option<&mut dyn FnMut(&egui::Context)>,
+    ) -> Result<(), RenderError> {
         let total_timer = StageTimer::start();
         self.check_health()?;
         if self.width == 0 || self.height == 0 {
@@ -3349,11 +3364,24 @@ impl Renderer {
             );
             buffer
         });
+        let egui_cmds = if let Some(ui) = ui_fn {
+            self.egui.draw_into(
+                &self.device,
+                &self.queue,
+                &mut encoder,
+                target,
+                self.width,
+                self.height,
+                ui,
+            )
+        } else {
+            Vec::new()
+        };
         let pass_encode_duration = pass_timer.elapsed();
 
         // Stage 4: Submit
         let submit_timer = StageTimer::start();
-        self.queue.submit([encoder.finish()]);
+        self.queue.submit(egui_cmds.into_iter().chain(std::iter::once(encoder.finish())));
         let submit_duration = submit_timer.elapsed();
 
         if let Some(buffer) = readback {
