@@ -2,7 +2,7 @@
   "initial": 0,
   "variants": [
     {
-      "label": "Image Material (Default)",
+      "label": "Color Material (Default)",
       "entities": [
         {
           "id": "mat-rectangle",
@@ -22,10 +22,10 @@
             "rotation": 0
           },
           "color": [
-            1,
-            1,
-            1,
-            1
+            1.0,
+            0.0,
+            0.0,
+            0.5
           ],
           "fill": true,
           "outline": false,
@@ -73,10 +73,10 @@
             "rotation": 0
           },
           "color": [
-            0.2,
-            0.5,
-            0.8,
-            1
+            1.0,
+            0.0,
+            0.0,
+            0.5
           ],
           "fill": true,
           "outline": false,
@@ -148,10 +148,10 @@
             }
           },
           "color": [
-            0,
-            0.749,
-            1,
-            1
+            1.0,
+            0.0,
+            0.0,
+            0.5
           ],
           "fill": true,
           "outline": false,
