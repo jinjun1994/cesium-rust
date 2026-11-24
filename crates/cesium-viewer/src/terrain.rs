@@ -947,25 +947,30 @@ impl Terrain {
             angle,
         )
     }
-    fn visible(&self, t: Tile, c: Camera) -> bool {
+    fn visible(&self, t: Tile, c: Camera, allow_back_faces: bool) -> bool {
         let (b, angle) = self.bounds(t);
+        if !c.visible(b) {
+            return false;
+        }
+        if allow_back_faces {
+            return true;
+        }
         let horizon = (cesium_math::WGS84_B / c.eye.length())
             .clamp(0.0, 1.0)
             .acos();
-        c.visible(b)
-            && b.center
-                .normalize()
-                .dot(c.eye.normalize())
-                .clamp(-1.0, 1.0)
-                .acos()
-                <= horizon + angle + 0.04
+        b.center
+            .normalize()
+            .dot(c.eye.normalize())
+            .clamp(-1.0, 1.0)
+            .acos()
+            <= horizon + angle + 0.04
     }
-    fn select_all(&mut self, c: Camera) {
+    fn select_all(&mut self, c: Camera, allow_back_faces: bool) {
         let mut leaves: Vec<(f64, Tile)> = self
             .provider
             .roots()
             .into_iter()
-            .filter(|&t| self.visible(t, c))
+            .filter(|&t| self.visible(t, c, allow_back_faces))
             .map(|t| {
                 let (b, angle) = self.bounds(t);
                 (c.sse(b, WGS84_A * angle / 128.0), t)
@@ -994,7 +999,7 @@ impl Terrain {
                     x: t.x * 2 + i % 2,
                     y: t.y * 2 + i / 2,
                 })
-                .filter(|&child| self.visible(child, c))
+                .filter(|&child| self.visible(child, c, allow_back_faces))
                 .collect();
             let mut all = !children.is_empty();
             for &child in &children {
@@ -1028,7 +1033,7 @@ impl Terrain {
         self.frame = self.frame.wrapping_add(1);
         self.wanted.clear();
         self.draws.clear();
-        self.select_all(c);
+        self.select_all(c, !renderer.globe_render.back_face_culling);
         let revision = (self.revision, imagery.map_or(0, |i| i.revision()));
         for &t in self.wanted.keys() {
             if let Some(r) = self.resident.get_mut(&t) {

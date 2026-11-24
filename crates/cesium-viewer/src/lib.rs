@@ -1028,6 +1028,8 @@ impl Scene {
     pub fn clear_tileset(&mut self) {
         self.tileset = None;
         self.tileset_style = None;
+        self.tileset_split_direction = 0;
+        self.edge_display_mode = cesium_renderer::EdgeDisplayMode::default();
         self.contents.clear();
         self.draws.clear();
         self.cache = Residency::new(1024 * 1024 * 1024);

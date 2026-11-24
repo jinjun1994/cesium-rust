@@ -117,6 +117,10 @@ window.runSandcastleCase = async (id) => {
   toolbar.innerHTML = '';
   viewer.clearEntities();
   viewer.clearTileset();
+  viewer.setTilesetStyle(null);
+  viewer.setEdgeDisplayMode(0);
+  viewer.setTilesetSplitDirection(0);
+  viewer.setSplitPosition(0.5);
   viewer.clearGeoJson();
   viewer.clearTerrain();
   viewer.clearImageryOverlays();
