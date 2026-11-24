@@ -89,12 +89,12 @@ struct SkyOut {
                 0.5,
             ));
             let limb_alt = b - earth_r;
-            if limb_alt > -24000.0 && limb_alt < 115000.0 {
-                let h_pos = max(limb_alt + 10000.0, 0.0);
-                let limb_t = exp(-h_pos / 28000.0) * smoothstep(115000.0, 0.0, limb_alt);
+            if limb_alt > -22000.0 && limb_alt < 105000.0 {
+                let h_pos = max(limb_alt + 9000.0, 0.0);
+                let limb_t = exp(-h_pos / 25000.0) * smoothstep(105000.0, 0.0, limb_alt);
                 let sun_lit = clamp(dot(limb_n, sun_dir) * 0.45 + 0.75, 0.55, 1.0);
-                let limb_col = mix(vec3<f32>(0.28, 0.62, 0.98), vec3<f32>(0.86, 0.94, 1.0), limb_t);
-                sky += limb_col * (limb_t * sun_lit * space_fade * 1.85);
+                let limb_col = mix(vec3<f32>(0.26, 0.59, 0.96), vec3<f32>(0.78, 0.90, 0.99), limb_t);
+                sky += limb_col * (limb_t * sun_lit * space_fade * 1.40);
             }
         }
     }
