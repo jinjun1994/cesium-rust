@@ -94,10 +94,10 @@ struct SkyOut {
             let limb_gain = mix(1.85, 1.40, high_alt);
             let limb_alt = b - earth_r;
             if limb_alt > -24000.0 && limb_alt < max_limb {
-                let h_pos = max(limb_alt + 9500.0, 0.0);
+                let h_pos = max(limb_alt + mix(10000.0, 9000.0, high_alt), 0.0);
                 let limb_t = exp(-h_pos / scale_h) * smoothstep(max_limb, 0.0, limb_alt);
                 let sun_lit = clamp(dot(limb_n, sun_dir) * 0.45 + 0.75, 0.55, 1.0);
-                let limb_col = mix(vec3<f32>(0.27, 0.61, 0.97), vec3<f32>(0.82, 0.92, 1.0), limb_t);
+                let limb_col = mix(vec3<f32>(0.28, 0.62, 0.98), vec3<f32>(0.86, 0.94, 1.0), limb_t);
                 sky += limb_col * (limb_t * sun_lit * space_fade * limb_gain);
             }
         }
