@@ -1,25 +1,25 @@
 {
-  "generatedAt": "2026-11-24T06:00:41.626Z",
+  "generatedAt": "2026-11-24T06:09:26.107Z",
   "totalSelected": 1,
   "rustRendered": 1,
   "rustFailed": 0,
   "withReference": 1,
   "refMatchedWithin2Pct": 0,
   "refMatchedWithin10Pct": 0,
-  "avgDiffPixelRatio": 0.2790798611111111,
-  "avgRmse": 0.1989564589816471,
+  "avgDiffPixelRatio": 0.14689236111111112,
+  "avgRmse": 0.16729322944160874,
   "cases": [
     {
-      "id": "vector-3d-tiles",
+      "id": "terrain-exaggeration",
       "format": "variants",
       "framing": "zoomToEntities",
       "rustStatus": "passed",
       "hasReference": true,
-      "visiblePixels": 518356,
-      "diffPixelRatio": 0.2790798611111111,
-      "mae": 0.13660117102395278,
-      "rmse": 0.1989564589816471,
-      "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/vector-3d-tiles.png",
+      "visiblePixels": 516315,
+      "diffPixelRatio": 0.14689236111111112,
+      "mae": 0.11172076978947948,
+      "rmse": 0.16729322944160874,
+      "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/terrain-exaggeration.png",
       "error": null
     }
   ]
