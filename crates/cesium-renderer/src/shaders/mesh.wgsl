@@ -44,6 +44,18 @@ fn vertex_main(v:VertexInput)->VertexOutput {
   eye=vec4<f32>(eye.xyz+delta_eye,eye.w);
  }
  out.position=global.projection*eye;
+ if material.extras.w==0u && material.secondary.w>0.0 {
+  let nm=mat3x3<f32>(object.normal_col0.xyz,object.normal_col1.xyz,object.normal_col2.xyz);
+  let n_eye=nm*v.normal;
+  let clip_n=(global.projection*vec4<f32>(n_eye,0.0)).xy;
+  let len_n=length(clip_n);
+  if len_n>1e-6 {
+   let off=(clip_n/len_n)*(material.secondary.w*2.0/global.viewport_exposure.xy)*out.position.w;
+   out.position.x+=off.x;
+   out.position.y+=off.y;
+  }
+  out.position.z*=0.99;
+ }
  if object.feature_params.w==2u {
   let local=(v.position.xy-object.screen_params.xy)*object.normal_col0.w;
   let rotated=vec2<f32>(local.x*object.screen_params.z-local.y*object.screen_params.w,local.x*object.screen_params.w+local.y*object.screen_params.z);
@@ -323,7 +335,7 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
    base = vec4<f32>(mix(base.rgb, d.rgb, d.a), base.a);
   }
  }
- if material.extras.z!=0u {
+ if (material.extras.z&1u)!=0u {
   if material.factors.z>=0.0 && base.a<material.factors.z {discard;}
   var color=base.rgb;
   if (material.extras.y & 8u)!=0u && (u32(object.screen_params.w) & 1u)!=0u {
@@ -543,6 +555,12 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
   }
  }
  if object.feature_params.y==v.feature_id {color=mix(color,vec3<f32>(1.0,0.7,0.05),0.7);}
+ if material.extras.w==0u {
+  let cb_mode=(material.extras.z>>1u)&3u;
+  if cb_mode==1u {color=color*material.pattern.rgb;}
+  else if cb_mode==2u {color=material.pattern.rgb;}
+  else if cb_mode==3u {color=mix(color,material.pattern.rgb,material.secondary.z);}
+ }
  if clip_res.edge_tint {color=global.clipping_edge_style.rgb;}
  return vec4<f32>(color*global.viewport_exposure.z,out_alpha);
 }

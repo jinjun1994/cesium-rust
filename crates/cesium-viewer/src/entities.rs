@@ -913,6 +913,8 @@ impl Entity {
             scale,
             color_blend_mode,
             color_blend_amount,
+            silhouette_color,
+            silhouette_size,
             ..
         } = &self.shape
         {
@@ -937,6 +939,11 @@ impl Entity {
                                 .unwrap_or_else(|| "highlight".to_string());
                             let mix_t = color_blend_amount.unwrap_or(0.5).clamp(0.0, 1.0) as f32;
                             let tint_active = c != [1.0, 1.0, 1.0, 1.0] || mode == "replace";
+                            let mode_id = match mode.as_str() {
+                                "replace" => 2u32,
+                                "mix" => 3u32,
+                                _ => 1u32,
+                            };
                             for p in &mut content.primitives {
                                 p.transform = base_xform * p.transform;
                                 self.apply_surface_appearance(p);
@@ -945,35 +952,63 @@ impl Entity {
                                         p.material.alpha_blend = true;
                                         p.material.base_color[3] *= c[3];
                                     }
-                                    match mode.as_str() {
-                                        "replace" => {
-                                            p.material = Default::default();
-                                            for v in &mut p.vertices {
-                                                v.color = c;
-                                            }
-                                        }
-                                        "mix" => {
-                                            for v in &mut p.vertices {
-                                                v.color = [
-                                                    v.color[0] * (1.0 - mix_t) + c[0] * mix_t,
-                                                    v.color[1] * (1.0 - mix_t) + c[1] * mix_t,
-                                                    v.color[2] * (1.0 - mix_t) + c[2] * mix_t,
-                                                    v.color[3] * (1.0 - mix_t) + c[3] * mix_t,
+                                    p.material.color_blend = Some((c, mode_id, mix_t));
+                                }
+                            }
+                            if let Some(sil_sz) = silhouette_size.filter(|&s| s > 0.0) {
+                                let sil_col = silhouette_color.unwrap_or([1.0, 0.0, 0.0, 1.0]);
+                                let mut sil_prims = Vec::with_capacity(content.primitives.len());
+                                for p in &content.primitives {
+                                    if p.material.topology != cesium_formats::PrimitiveTopology::Triangles || p.indices.len() < 3 || p.material.alpha_blend {
+                                        continue;
+                                    }
+                                    let mut sil = p.clone();
+                                    let mut smooth: std::collections::HashMap<[i32; 3], glam::Vec3> = std::collections::HashMap::new();
+                                    for tri in sil.indices.chunks_exact(3) {
+                                        let i0 = tri[0] as usize;
+                                        let i1 = tri[1] as usize;
+                                        let i2 = tri[2] as usize;
+                                        if i0 < sil.vertices.len() && i1 < sil.vertices.len() && i2 < sil.vertices.len() {
+                                            let p0 = glam::Vec3::from_array(sil.vertices[i0].position);
+                                            let p1 = glam::Vec3::from_array(sil.vertices[i1].position);
+                                            let p2 = glam::Vec3::from_array(sil.vertices[i2].position);
+                                            let fnrm = (p1 - p0).cross(p2 - p0);
+                                            for idx in [i0, i1, i2] {
+                                                let pos = sil.vertices[idx].position;
+                                                let key = [
+                                                    (pos[0] * 1e4).round() as i32,
+                                                    (pos[1] * 1e4).round() as i32,
+                                                    (pos[2] * 1e4).round() as i32,
                                                 ];
-                                            }
-                                        }
-                                        _ => {
-                                            for v in &mut p.vertices {
-                                                v.color = [
-                                                    v.color[0] * c[0],
-                                                    v.color[1] * c[1],
-                                                    v.color[2] * c[2],
-                                                    v.color[3] * c[3],
-                                                ];
+                                                *smooth.entry(key).or_insert(glam::Vec3::ZERO) += fnrm;
                                             }
                                         }
                                     }
+                                    for v in &mut sil.vertices {
+                                        let key = [
+                                            (v.position[0] * 1e4).round() as i32,
+                                            (v.position[1] * 1e4).round() as i32,
+                                            (v.position[2] * 1e4).round() as i32,
+                                        ];
+                                        if let Some(&n) = smooth.get(&key) {
+                                            let l = n.length();
+                                            if l > 1e-8 {
+                                                v.normal = (n / l).to_array();
+                                            }
+                                        }
+                                        v.color = [1.0; 4];
+                                    }
+                                    sil.material = cesium_formats::Material {
+                                        unlit: true,
+                                        base_color: sil_col,
+                                        alpha_blend: sil_col[3] < 1.0,
+                                        double_sided: true,
+                                        silhouette_size: sil_sz as f32,
+                                        ..Default::default()
+                                    };
+                                    sil_prims.push(sil);
                                 }
+                                content.primitives.extend(sil_prims);
                             }
                             if let Some(crate::entity_material::SurfaceMaterial::Image { image, .. }) = &self.material {
                                 if let Some(b64) = image.strip_prefix("data:").and_then(|s| s.split_once(";base64,")).map(|(_, b)| b) {

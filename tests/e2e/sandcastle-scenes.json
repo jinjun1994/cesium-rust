@@ -126,47 +126,7 @@
     ],
     "uiHtml": "<select style=\"width:200px\"><option>Aircraft</option></select>"
   },
-  "3d-models-coloring": {
-    "entities": [
-      {
-        "id": "3d-models-coloring-model",
-        "name": "3d-models-coloring",
-        "positionDegrees": [
-          -123.0744619,
-          44.0503706,
-          5000.0
-        ],
-        "shape": {
-          "type": "model",
-          "uri": "/tests/SampleData/models/CesiumAir/Cesium_Air.glb",
-          "scale": 1.0,
-          "minimumPixelSize": 128.0,
-          "maximumScale": 20000.0,
-          "colorBlendMode": "highlight",
-          "colorBlendAmount": 0.5
-        },
-        "color": [
-          1.0,
-          0.0,
-          0.0,
-          1.0
-        ],
-        "fill": true,
-        "outline": false,
-        "outlineColor": [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ],
-        "headingPitchRoll": [
-          2.356194490192345,
-          0.0,
-          0.0
-        ]
-      }
-    ]
-  },
+  "3d-models-coloring": {},
   "3d-models-dev": {
     "camera": {
       "lookAt": {

@@ -2666,16 +2666,23 @@ impl Renderer {
                     | (u32::from(p.material.face_forward) << 1)
                     | (u32::from(p.material.lambert) << 2)
                     | (u32::from(point && p.material.lambert) << 3),
-                u32::from(p.material.unlit),
+                u32::from(p.material.unlit)
+                    | (p.material.color_blend.map_or(0, |(_, m, _)| m & 3) << 1),
                 p.material.pattern.as_ref().map_or(0, |p| p.kind),
             ],
             secondary: p.material.pattern.as_ref().map_or(
-                [p.material.clearcoat_factor, p.material.clearcoat_roughness, 0.0, 0.0],
+                [
+                    p.material.clearcoat_factor,
+                    p.material.clearcoat_roughness,
+                    p.material.color_blend.map_or(0.0, |(_, _, a)| a),
+                    p.material.silhouette_size,
+                ],
                 |p| p.secondary,
             ),
-            pattern: p.material.pattern.as_ref().map_or([0.; 4], |p| {
-                [p.repeat[0], p.repeat[1], p.offset, p.axis as f32]
-            }),
+            pattern: p.material.pattern.as_ref().map_or(
+                p.material.color_blend.map_or([0.; 4], |(c, _, _)| c),
+                |p| [p.repeat[0], p.repeat[1], p.offset, p.axis as f32],
+            ),
         };
         let mb = self
             .device
