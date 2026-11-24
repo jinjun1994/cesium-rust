@@ -8394,6 +8394,14 @@
     "uiHtml": "<div style=\"position:fixed;inset:0;width:960px;height:540px;background:no-repeat center/30% url(/tests/sandcastle/images/cesium-logomark.svg),linear-gradient(to bottom,lightskyblue,lightgreen);z-index:5\"><div style=\"position:absolute;top:5px;left:5px;padding:8px;background:rgba(38,38,38,0.78);border-radius:4px;display:flex;flex-direction:column;gap:6px;width:196px;box-sizing:border-box;font-family:sans-serif;font-size:9pt;color:#eee\"><button style=\"background:#303336;color:#eee;border:1px solid #444;border-radius:3px;padding:4px 8px;font-size:9pt;cursor:pointer\">New Button</button><button style=\"background:#303336;color:#2ea44f;border:1px solid #2ea44f;border-radius:3px;padding:4px 8px;font-size:9pt;cursor:pointer;font-weight:bold\">Toggle</button><select style=\"background:#303336;color:#eee;border:1px solid #444;border-radius:3px;padding:4px 8px;font-size:9pt\"><option>Option 1</option></select></div></div>"
   },
   "web-map-tile-service-picking": {
+    "entities": [],
+    "imageryOverlays": [
+      {
+        "template": "https://wmts.marine.copernicus.eu/teroWmts?service=WMTS&request=GetTile&version=1.0.0&layer=NWSHELF_ANALYSISFORECAST_PHY_004_013/cmems_mod_nws_phy-cur_anfc_1.5km-3D_PT1H-i_202511/ubar&style=cmap:balance&format=image/png&TileMatrixSet=EPSG:3857&TileMatrix={z}&TileRow={y}&TileCol={x}",
+        "geographic": false,
+        "maxLevel": 10
+      }
+    ],
     "uiHtml": "<div style=\"width:155px;font-size:11.5px;line-height:1.8\"><div><select><option>KVP</option></select></div><div><span style=\"display:inline-block;width:24px;height:13px;border-radius:7px;background:#198754;vertical-align:middle;margin-right:6px;position:relative\"><span style=\"position:absolute;right:2px;top:2px;width:9px;height:9px;border-radius:50%;background:#fff\"></span></span>Enable Feature Picking</div></div>",
     "camera": {
       "setView": {

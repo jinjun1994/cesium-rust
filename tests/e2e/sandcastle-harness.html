@@ -119,6 +119,7 @@ window.runSandcastleCase = async (id) => {
   viewer.clearTileset();
   viewer.clearGeoJson();
   viewer.clearTerrain();
+  viewer.clearImageryOverlays();
   viewer.setPostProcess(null);
   viewer.setGlobeRender(null);
   viewer.setClippingPlanes(null);
@@ -173,6 +174,11 @@ window.runSandcastleCase = async (id) => {
   } else {
     await ensureWorldImagery();
   }
+  }
+  if (Array.isArray(override?.imageryOverlays)) {
+    for (const ov of override.imageryOverlays) {
+      viewer.addImageryOverlay(ov.template, ov.geographic !== false, ov.maxLevel ?? 10, ov.credit || 'Overlay imagery');
+    }
   }
 
   const sandcastlePageUrl = new URL('/bindings/web/sandcastle.html', location.href);

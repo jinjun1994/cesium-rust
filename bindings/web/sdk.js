@@ -686,6 +686,13 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
       invalidate();imageryHeaders={};if(typeof geographic!=='boolean'||!Number.isInteger(maxLevel)||maxLevel<0||maxLevel>20)throw Error('imagery options');
       const resolved=absolute.href.replace(/%7B(z|x|y|reverseY|quadkey|subdomain|culture)%7D/g,'{$1}');viewer.setImageryTemplate(resolved,geographic,maxLevel,credit);credits();
     },
+    addImageryOverlay(template,geographic=true,maxLevel=10,credit='Overlay imagery') {
+      if(destroyed)throw Error('viewer destroyed');const absolute=new URL(template,location.href);
+      if(!['http:','https:'].includes(absolute.protocol)||absolute.username||absolute.password||absolute.href.length>4096)throw Error('imagery URL');
+      if(typeof geographic!=='boolean'||!Number.isInteger(maxLevel)||maxLevel<0||maxLevel>20)throw Error('imagery options');
+      const resolved=absolute.href.replace(/%7B(z|x|y|reverseY|quadkey|subdomain|culture)%7D/g,'{$1}');viewer.addImageryOverlay(resolved,geographic,maxLevel,credit);credits();
+    },
+    clearImageryOverlays(){if(!destroyed)viewer.clearImageryOverlays();},
     useNaturalEarthImagery(){if(destroyed)throw Error('viewer destroyed');invalidate();imageryHeaders={};setNaturalEarth();},
     get resolutionScale(){return resolutionScale;},set resolutionScale(value){if(destroyed)throw Error('viewer destroyed');if(!Number.isFinite(value)||value<0.1||value>2)throw Error('resolutionScale must be finite in 0.1..2');resolutionScale=value;resize();},
     get useBrowserRecommendedResolution(){return useBrowserRecommendedResolution;},set useBrowserRecommendedResolution(value){if(destroyed)throw Error('viewer destroyed');if(typeof value!=='boolean')throw Error('boolean resolution mode required');useBrowserRecommendedResolution=value;resize();},

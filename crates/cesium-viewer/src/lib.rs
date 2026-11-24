@@ -622,6 +622,7 @@ pub struct Scene {
     globe_2d: Option<GpuMesh>,
     pub scene_mode: cesium_math::SceneMode,
     pub imagery: Option<imagery::Imagery>,
+    pub overlay_imagery: Vec<imagery::Imagery>,
     pub terrain: Option<terrain::Terrain>,
     poles: Vec<GpuMesh>,
     draws: Vec<usize>,
@@ -678,6 +679,7 @@ impl Scene {
             globe_2d: None,
             scene_mode: cesium_math::SceneMode::Scene3D,
             imagery: None,
+            overlay_imagery: Vec::new(),
             terrain: None,
             poles: Vec::new(),
             draws: Vec::new(),
@@ -961,14 +963,39 @@ impl Scene {
         }
         self.update_imagery(renderer)
     }
+    pub fn add_overlay_imagery(
+        &mut self,
+        renderer: &mut Renderer,
+        provider: imagery::Provider,
+    ) -> Result<(), RenderError> {
+        let base = self
+            .globe
+            .as_ref()
+            .ok_or_else(|| RenderError("imagery requires a globe scene".into()))?;
+        let mut layer = imagery::Imagery::overlay(provider);
+        if renderer.width > 0 && renderer.height > 0 {
+            layer.update(
+                renderer,
+                base,
+                self.orbit.camera(renderer.width, renderer.height),
+            )?;
+        }
+        self.overlay_imagery.push(layer);
+        Ok(())
+    }
+    pub fn clear_overlay_imagery(&mut self) {
+        self.overlay_imagery.clear();
+    }
     pub fn update_imagery(&mut self, renderer: &mut Renderer) -> Result<(), RenderError> {
         if renderer.width > 0 && renderer.height > 0 {
+            let cam = self.orbit.camera(renderer.width, renderer.height);
             if let (Some(layer), Some(base)) = (&mut self.imagery, &self.globe) {
-                layer.update(
-                    renderer,
-                    base,
-                    self.orbit.camera(renderer.width, renderer.height),
-                )?;
+                layer.update(renderer, base, cam)?;
+            }
+            if let Some(base) = &self.globe {
+                for overlay in &mut self.overlay_imagery {
+                    overlay.update(renderer, base, cam)?;
+                }
             }
         }
         Ok(())
@@ -1486,11 +1513,20 @@ impl Scene {
             }
         } else if let Some(terrain) = &self.terrain {
             meshes.extend(terrain.meshes());
+            for overlay in &self.overlay_imagery {
+                meshes.extend(overlay.meshes());
+            }
         } else if let Some(layer) = &self.imagery {
             meshes.extend(layer.meshes());
             meshes.extend(self.poles.iter());
+            for overlay in &self.overlay_imagery {
+                meshes.extend(overlay.meshes());
+            }
         } else if let Some(g) = &self.globe {
             meshes.push(g);
+            for overlay in &self.overlay_imagery {
+                meshes.extend(overlay.meshes());
+            }
         }
         let mut sorted_entities: Vec<&ResidentEntity> =
             self.entities.values().filter(|e| e.visible).collect();
@@ -2006,6 +2042,7 @@ mod earth_tests {
             globe_2d: None,
             scene_mode: cesium_math::SceneMode::Scene3D,
             imagery: None,
+            overlay_imagery: Vec::new(),
             terrain: None,
             poles: Vec::new(),
             draws: Vec::new(),

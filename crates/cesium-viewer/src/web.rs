@@ -954,6 +954,37 @@ impl WebViewer {
             .ok_or_else(|| js("viewer destroyed"))?;
         r.scene.set_imagery(&mut r.renderer, p).map_err(js)
     }
+    #[wasm_bindgen(js_name=addImageryOverlay)]
+    pub fn add_imagery_overlay(
+        &mut self,
+        template: &str,
+        geographic: bool,
+        max: u32,
+        credits: &str,
+    ) -> Result<(), JsValue> {
+        let p = crate::imagery::Provider::template(
+            template,
+            if geographic {
+                crate::imagery::Projection::Geographic
+            } else {
+                crate::imagery::Projection::Mercator
+            },
+            max,
+            credits,
+        )
+        .map_err(js)?;
+        let r = self
+            .running
+            .as_mut()
+            .ok_or_else(|| js("viewer destroyed"))?;
+        r.scene.add_overlay_imagery(&mut r.renderer, p).map_err(js)
+    }
+    #[wasm_bindgen(js_name=clearImageryOverlays)]
+    pub fn clear_imagery_overlays(&mut self) {
+        if let Some(r) = &mut self.running {
+            r.scene.clear_overlay_imagery();
+        }
+    }
     #[wasm_bindgen(js_name=setWorldImagery)]
     pub fn set_world_imagery(&mut self, endpoint: &str, metadata: &str) -> Result<(), JsValue> {
         let e = serde_json::from_str(endpoint).map_err(js)?;
@@ -970,6 +1001,9 @@ impl WebViewer {
         if let Some(r) = &mut self.running {
             if let Some(layer) = &mut r.scene.imagery {
                 layer.cancel_requests();
+            }
+            for overlay in &mut r.scene.overlay_imagery {
+                overlay.cancel_requests();
             }
             if let Some(layer) = &mut r.scene.terrain {
                 layer.cancel_requests();
@@ -989,24 +1023,49 @@ impl WebViewer {
             .running
             .as_mut()
             .ok_or_else(|| js("viewer destroyed"))?;
-        let Some(layer) = &mut r.scene.imagery else {
-            return Ok("[]".into());
-        };
-        let a: Vec<_> = layer
-            .take_requests(max as usize)
-            .into_iter()
-            .map(|(t, u)| serde_json::json!({"id":t.key(),"url":u.as_str()}))
-            .collect();
+        let mut a = Vec::new();
+        if let Some(layer) = &mut r.scene.imagery {
+            a.extend(
+                layer
+                    .take_requests(max as usize)
+                    .into_iter()
+                    .map(|(t, u)| serde_json::json!({"id":t.key(),"url":u.as_str()})),
+            );
+        }
+        for (idx, overlay) in r.scene.overlay_imagery.iter_mut().enumerate() {
+            a.extend(
+                overlay
+                    .take_requests(max as usize)
+                    .into_iter()
+                    .map(|(t, u)| serde_json::json!({"id":format!("ov:{idx}:{}", t.key()),"url":u.as_str()})),
+            );
+        }
         Ok(serde_json::to_string(&a).map_err(js)?)
     }
     #[wasm_bindgen(js_name=submitImagery)]
     pub fn submit_imagery(&mut self, key: &str, bytes: &[u8]) -> Result<(), JsValue> {
-        let tile = crate::imagery::Tile::parse(key).ok_or_else(|| js("invalid tile key"))?;
         let image = crate::imagery::decode(bytes).map_err(js)?;
         let r = self
             .running
             .as_mut()
             .ok_or_else(|| js("viewer destroyed"))?;
+        if let Some(rest) = key.strip_prefix("ov:") {
+            let (idx_str, tile_key) = rest
+                .split_once(':')
+                .ok_or_else(|| js("invalid overlay tile key"))?;
+            let idx: usize = idx_str
+                .parse()
+                .map_err(|_| js("invalid overlay layer index"))?;
+            let tile = crate::imagery::Tile::parse(tile_key)
+                .ok_or_else(|| js("invalid tile key"))?;
+            let layer = r
+                .scene
+                .overlay_imagery
+                .get_mut(idx)
+                .ok_or_else(|| js("no overlay imagery layer"))?;
+            return layer.submit(&mut r.renderer, tile, image).map_err(js);
+        }
+        let tile = crate::imagery::Tile::parse(key).ok_or_else(|| js("invalid tile key"))?;
         let layer = r
             .scene
             .imagery
@@ -1016,10 +1075,24 @@ impl WebViewer {
     }
     #[wasm_bindgen(js_name=failImagery)]
     pub fn fail_imagery(&mut self, key: &str) {
-        if let (Some(r), Some(t)) = (&mut self.running, crate::imagery::Tile::parse(key)) {
-            if let Some(i) = &mut r.scene.imagery {
-                i.fail(t);
+        let Some(r) = &mut self.running else {
+            return;
+        };
+        if let Some(rest) = key.strip_prefix("ov:") {
+            if let Some((idx_str, tile_key)) = rest.split_once(':') {
+                if let (Ok(idx), Some(t)) = (
+                    idx_str.parse::<usize>(),
+                    crate::imagery::Tile::parse(tile_key),
+                ) {
+                    if let Some(layer) = r.scene.overlay_imagery.get_mut(idx) {
+                        layer.fail(t);
+                    }
+                }
             }
+            return;
+        }
+        if let (Some(t), Some(i)) = (crate::imagery::Tile::parse(key), &mut r.scene.imagery) {
+            i.fail(t);
         }
     }
     #[wasm_bindgen(getter,js_name=imageryCredits)]

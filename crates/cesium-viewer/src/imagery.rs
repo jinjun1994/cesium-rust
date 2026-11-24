@@ -313,7 +313,7 @@ fn select(p: &Provider, c: Camera) -> Vec<Tile> {
     out
 }
 /// Geometry samples the ellipsoid exactly; parent UVs select just the covered quadrant.
-fn patch(t: Tile, p: Projection, ancestor: Option<Tile>) -> Primitive {
+fn patch(t: Tile, p: Projection, ancestor: Option<Tile>, height_m: f64, alpha_blend: bool) -> Primitive {
     let steps = (128u32 >> t.z.min(3)).max(16);
     let mut vertices = Vec::new();
     let mut indices = Vec::new();
@@ -322,7 +322,7 @@ fn patch(t: Tile, p: Projection, ancestor: Option<Tile>) -> Primitive {
             let u = x as f64 / steps as f64;
             let v = y as f64 / steps as f64;
             let (lon, lat) = coord(t, p, u, v);
-            let point = Cartographic::radians(lon, lat, 0.0).unwrap().to_ecef();
+            let point = Cartographic::radians(lon, lat, height_m).unwrap().to_ecef();
             let normal = DVec3::new(lat.cos() * lon.cos(), lat.cos() * lon.sin(), lat.sin());
             let uv = if let Some(a) = ancestor {
                 let scale = (1u32 << (t.z - a.z)) as f64;
@@ -385,6 +385,7 @@ fn patch(t: Tile, p: Projection, ancestor: Option<Tile>) -> Primitive {
             metallic: 0.0,
             roughness: 0.85,
             double_sided: true,
+            alpha_blend,
             ..Default::default()
         },
     }
@@ -423,6 +424,7 @@ struct RequestState {
 }
 pub struct Imagery {
     pub provider: Provider,
+    pub is_overlay: bool,
     resident: HashMap<Tile, Resident>,
     requests: HashMap<Tile, RequestState>,
     coverage: HashMap<(Tile, Option<Tile>), GpuMesh>,
@@ -436,6 +438,7 @@ impl Imagery {
     pub fn new(provider: Provider) -> Self {
         Self {
             provider,
+            is_overlay: false,
             resident: HashMap::new(),
             requests: HashMap::new(),
             coverage: HashMap::new(),
@@ -444,6 +447,12 @@ impl Imagery {
             frame: 0,
             errors: 0,
             revision: 0,
+        }
+    }
+    pub fn overlay(provider: Provider) -> Self {
+        Self {
+            is_overlay: true,
+            ..Self::new(provider)
         }
     }
     pub fn update(
@@ -465,12 +474,17 @@ impl Imagery {
             }
             if let Some(t) = a {
                 self.resident.get_mut(&t).unwrap().last = self.frame;
+            } else if self.is_overlay {
+                continue;
             }
             let key = (tile, a);
             if a != Some(tile) && !self.coverage.contains_key(&key) {
                 let source = a.map_or(base, |t| &self.resident[&t].mesh);
-                let mesh = renderer
-                    .upload_shared_globe(&patch(tile, self.provider.projection, a), source)?;
+                let height_m = if self.is_overlay { 120.0 } else { 0.0 };
+                let mesh = renderer.upload_shared_globe(
+                    &patch(tile, self.provider.projection, a, height_m, self.is_overlay),
+                    source,
+                )?;
                 self.coverage.insert(key, mesh);
             }
             self.draws.push(key);
@@ -563,7 +577,8 @@ impl Imagery {
         if image.width() > 1024 || image.height() > 1024 {
             return Err(RenderError("imagery dimensions exceed limits".into()));
         }
-        let primitive = patch(t, self.provider.projection, Some(t));
+        let height_m = if self.is_overlay { 120.0 } else { 0.0 };
+        let primitive = patch(t, self.provider.projection, Some(t), height_m, self.is_overlay);
         let bytes = primitive.vertices.len() * std::mem::size_of::<Vertex>()
             + primitive.indices.len() * 4
             + 128
@@ -915,6 +930,8 @@ mod tests {
             Tile { z: 2, x: 3, y: 1 },
             Projection::Mercator,
             Some(Tile { z: 1, x: 1, y: 0 }),
+            0.0,
+            false,
         );
         assert_eq!(mesh.vertices[0].uv, [0.5, 0.5]);
         let n = ((128u32 >> 2) + 1).pow(2) as usize;
