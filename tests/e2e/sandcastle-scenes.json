@@ -3877,6 +3877,7 @@
     "extraTilesets": [
       {
         "url": "/tests/SampleData/Cesium3DTiles/Classification/Photogrammetry/tileset.json",
+        "classification": true,
         "style": {
           "color": "rgba(255, 0, 0, 0.5)"
         }
@@ -3921,6 +3922,7 @@
     "extraTilesets": [
       {
         "url": "/tests/SampleData/Cesium3DTiles/Classification/PointCloud/tileset.json",
+        "classification": true,
         "style": {
           "color": {
             "conditions": [

@@ -374,9 +374,9 @@ window.runSandcastleCase = async (id) => {
         if (extra && extra.show !== false && (extra.ionAssetId || extra.url)) {
           try {
             if (extra.url) {
-              await viewer.addTilesetUrl(extra.url, { clip: extra.clip ?? false, style: extra.style, splitDirection: extra.splitDirection });
+              await viewer.addTilesetUrl(extra.url, { clip: extra.clip ?? false, style: extra.style, splitDirection: extra.splitDirection, classification: Boolean(extra.classification || extra.classificationType === 'CESIUM_3D_TILE') });
             } else {
-              await viewer.addIonTileset(extra.ionAssetId, ionToken, { clip: extra.clip ?? false, style: extra.style, splitDirection: extra.splitDirection });
+              await viewer.addIonTileset(extra.ionAssetId, ionToken, { clip: extra.clip ?? false, style: extra.style, splitDirection: extra.splitDirection, classification: Boolean(extra.classification || extra.classificationType === 'CESIUM_3D_TILE') });
             }
           } catch (err) {
             console.warn('Extra tileset fallback:', extra.ionAssetId || extra.url, err?.message || err);

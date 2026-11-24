@@ -30,140 +30,162 @@ async function maybeExpandImplicitTileset(bytes, baseUrl, headers, signal) {
     return bytes;
   }
   const root = json && json.root;
-  const imp = root && (root.implicitTiling || (root.extensions && root.extensions['3DTILES_implicit_tiling']));
-  if (!imp || !imp.subtrees || !imp.subtrees.uri) return bytes;
+  if (!root) return bytes;
 
-  const scheme = imp.subdivisionScheme === 'OCTREE' ? 'OCTREE' : 'QUADTREE';
-  const dim = scheme === 'OCTREE' ? 3 : 2;
-  const subtreeLevels = Math.max(1, Number(imp.subtreeLevels || 1));
-  const availLevels = Number(imp.availableLevels || subtreeLevels);
-  const subtreeTpl = imp.subtrees.uri;
-  const contentTpl = (root.content && (root.content.uri || root.content.url)) || (root.contents && root.contents[0] && root.contents[0].uri) || '';
-  if (!contentTpl) return bytes;
-
-  const resolveTpl = (tpl, l, x, y, z) => {
-    const s = tpl.replace(/\{level\}/g, String(l)).replace(/\{x\}/g, String(x)).replace(/\{y\}/g, String(y)).replace(/\{z\}/g, String(z));
-    return new URL(s, baseUrl).href;
-  };
-  const parseSubtree = (buf) => {
-    if (buf.length >= 24 && buf[0] === 115 && buf[1] === 117 && buf[2] === 98 && buf[3] === 116) {
-      const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
-      const jLen = Number(dv.getBigUint64(8, true));
-      const jEnd = 24 + jLen;
-      return {
-        json: JSON.parse(new TextDecoder().decode(buf.subarray(24, jEnd))),
-        bin: buf.subarray(jEnd),
-      };
-    }
-    return { json: JSON.parse(new TextDecoder().decode(buf)), bin: new Uint8Array(0) };
-  };
-  const morton2 = (x, y) => {
-    let r = 0;
-    for (let i = 0; i < 16; i++) r |= ((x >> i) & 1) << (2 * i) | ((y >> i) & 1) << (2 * i + 1);
-    return r >>> 0;
-  };
-  const morton3 = (x, y, z) => {
-    let r = 0;
-    for (let i = 0; i < 10; i++) r |= ((x >> i) & 1) << (3 * i) | ((y >> i) & 1) << (3 * i + 1) | ((z >> i) & 1) << (3 * i + 2);
-    return r >>> 0;
-  };
-  const levelOffset = (l) => (dim === 3 ? ((1 << (3 * l)) - 1) / 7 : ((1 << (2 * l)) - 1) / 3);
-  const isAvail = (avail, idx, sJson, sBin) => {
-    if (!avail) return false;
-    if (avail.constant !== undefined) return Boolean(avail.constant);
-    const bvIdx = avail.bitstream !== undefined ? avail.bitstream : avail.bufferView;
-    if (bvIdx === undefined) return false;
-    const bv = sJson.bufferViews && sJson.bufferViews[bvIdx];
-    if (!bv) return false;
-    const byteOff = Number(bv.byteOffset || 0) + (idx >> 3);
-    if (byteOff >= sBin.length) return false;
-    return (sBin[byteOff] & (1 << (idx & 7))) !== 0;
-  };
-  const subBounds = (bv, dx, dy, dz) => {
-    if (bv.region) {
-      const [w, s, e, n, minH, maxH] = bv.region;
-      const mw = (w + e) * 0.5, ms = (s + n) * 0.5, mh = (minH + maxH) * 0.5;
-      return {
-        region: [
-          dx ? mw : w, dy ? ms : s, dx ? e : mw, dy ? n : ms,
-          dim === 3 ? (dz ? mh : minH) : minH,
-          dim === 3 ? (dz ? maxH : mh) : maxH,
-        ],
-      };
-    }
-    if (bv.box) {
-      const b = bv.box.slice();
-      const sx = dx ? 0.5 : -0.5, sy = dy ? 0.5 : -0.5, sz = dim === 3 ? (dz ? 0.5 : -0.5) : 0;
-      for (let i = 0; i < 3; i++) {
-        b[i] += sx * b[3 + i] + sy * b[6 + i] + (dim === 3 ? sz * b[9 + i] : 0);
-        b[3 + i] *= 0.5;
-        b[6 + i] *= 0.5;
-        if (dim === 3) b[9 + i] *= 0.5;
+  const expandImplicitNode = async (node) => {
+    const imp = node && (node.implicitTiling || (node.extensions && node.extensions['3DTILES_implicit_tiling']));
+    if (!imp || !imp.subtrees || !imp.subtrees.uri) {
+      if (Array.isArray(node.children)) {
+        let changed = false;
+        const nextChildren = [];
+        for (const ch of node.children) {
+          const ex = await expandImplicitNode(ch);
+          if (ex !== ch) changed = true;
+          nextChildren.push(ex);
+        }
+        if (changed) {
+          node.children = nextChildren;
+          return node;
+        }
       }
-      return { box: b };
+      return node;
     }
-    return bv;
-  };
 
-  let fetchedSubtrees = 0;
-  const MAX_SUBTREES = 24;
-  const expandSubtree = async (sl, sx, sy, sz, bv, err) => {
-    if (fetchedSubtrees >= MAX_SUBTREES || sl >= availLevels) return null;
-    fetchedSubtrees++;
-    const sUrl = resolveTpl(subtreeTpl, sl, sx, sy, sz);
-    let sub;
-    try {
-      const sBuf = await boundedFetch(sUrl, signal, MAX_BYTES, headers);
-      sub = parseSubtree(sBuf);
-    } catch {
-      return null;
-    }
-    const cAvail = Array.isArray(sub.json.contentAvailability) ? sub.json.contentAvailability[0] : sub.json.contentAvailability;
-    const buildNode = async (rl, rx, ry, rz, nbv, nerr) => {
-      const mIdx = dim === 3 ? morton3(rx, ry, rz) : morton2(rx, ry);
-      const tIdx = levelOffset(rl) + mIdx;
-      if (!isAvail(sub.json.tileAvailability, tIdx, sub.json, sub.bin)) return null;
-      const gl = sl + rl, gx = (sx << rl) + rx, gy = (sy << rl) + ry, gz = dim === 3 ? (sz << rl) + rz : 0;
-      const node = { boundingVolume: nbv, geometricError: nerr };
-      if (isAvail(cAvail, tIdx, sub.json, sub.bin)) {
-        node.content = { uri: resolveTpl(contentTpl, gl, gx, gy, gz) };
+    const scheme = imp.subdivisionScheme === 'OCTREE' ? 'OCTREE' : 'QUADTREE';
+    const dim = scheme === 'OCTREE' ? 3 : 2;
+    const subtreeLevels = Math.max(1, Number(imp.subtreeLevels || 1));
+    const availLevels = Number(imp.availableLevels || subtreeLevels);
+    const subtreeTpl = imp.subtrees.uri;
+    const contentTpl = (node.content && (node.content.uri || node.content.url)) || (node.contents && node.contents[0] && node.contents[0].uri) || '';
+    if (!contentTpl) return node;
+
+    const resolveTpl = (tpl, l, x, y, z) => {
+      const s = tpl.replace(/\{level\}/g, String(l)).replace(/\{x\}/g, String(x)).replace(/\{y\}/g, String(y)).replace(/\{z\}/g, String(z));
+      return new URL(s, baseUrl).href;
+    };
+    const parseSubtree = (buf) => {
+      if (buf.length >= 24 && buf[0] === 115 && buf[1] === 117 && buf[2] === 98 && buf[3] === 116) {
+        const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+        const jLen = Number(dv.getBigUint64(8, true));
+        const jEnd = 24 + jLen;
+        return {
+          json: JSON.parse(new TextDecoder().decode(buf.subarray(24, jEnd))),
+          bin: buf.subarray(jEnd),
+        };
       }
-      const children = [];
-      if (rl + 1 < subtreeLevels) {
-        for (let dz = 0; dz < (dim === 3 ? 2 : 1); dz++) {
-          for (let dy = 0; dy < 2; dy++) {
-            for (let dx = 0; dx < 2; dx++) {
-              const ch = await buildNode(rl + 1, rx * 2 + dx, ry * 2 + dy, rz * 2 + dz, subBounds(nbv, dx, dy, dz), nerr * 0.5);
-              if (ch) children.push(ch);
+      return { json: JSON.parse(new TextDecoder().decode(buf)), bin: new Uint8Array(0) };
+    };
+    const morton2 = (x, y) => {
+      let r = 0;
+      for (let i = 0; i < 16; i++) r |= ((x >> i) & 1) << (2 * i) | ((y >> i) & 1) << (2 * i + 1);
+      return r >>> 0;
+    };
+    const morton3 = (x, y, z) => {
+      let r = 0;
+      for (let i = 0; i < 10; i++) r |= ((x >> i) & 1) << (3 * i) | ((y >> i) & 1) << (3 * i + 1) | ((z >> i) & 1) << (3 * i + 2);
+      return r >>> 0;
+    };
+    const levelOffset = (l) => (dim === 3 ? ((1 << (3 * l)) - 1) / 7 : ((1 << (2 * l)) - 1) / 3);
+    const isAvail = (avail, idx, sJson, sBin) => {
+      if (!avail) return false;
+      if (avail.constant !== undefined) return Boolean(avail.constant);
+      const bvIdx = avail.bitstream !== undefined ? avail.bitstream : avail.bufferView;
+      if (bvIdx === undefined) return false;
+      const bv = sJson.bufferViews && sJson.bufferViews[bvIdx];
+      if (!bv) return false;
+      const byteOff = Number(bv.byteOffset || 0) + (idx >> 3);
+      if (byteOff >= sBin.length) return false;
+      return (sBin[byteOff] & (1 << (idx & 7))) !== 0;
+    };
+    const subBounds = (bv, dx, dy, dz) => {
+      if (bv.region) {
+        const [w, s, e, n, minH, maxH] = bv.region;
+        const mw = (w + e) * 0.5, ms = (s + n) * 0.5, mh = (minH + maxH) * 0.5;
+        return {
+          region: [
+            dx ? mw : w, dy ? ms : s, dx ? e : mw, dy ? n : ms,
+            dim === 3 ? (dz ? mh : minH) : minH,
+            dim === 3 ? (dz ? maxH : mh) : maxH,
+          ],
+        };
+      }
+      if (bv.box) {
+        const b = bv.box.slice();
+        const sx = dx ? 0.5 : -0.5, sy = dy ? 0.5 : -0.5, sz = dim === 3 ? (dz ? 0.5 : -0.5) : 0;
+        for (let i = 0; i < 3; i++) {
+          b[i] += sx * b[3 + i] + sy * b[6 + i] + (dim === 3 ? sz * b[9 + i] : 0);
+          b[3 + i] *= 0.5;
+          b[6 + i] *= 0.5;
+          if (dim === 3) b[9 + i] *= 0.5;
+        }
+        return { box: b };
+      }
+      return bv;
+    };
+
+    let fetchedSubtrees = 0;
+    const MAX_SUBTREES = 48;
+    const expandSubtree = async (sl, sx, sy, sz, bv, err) => {
+      if (fetchedSubtrees >= MAX_SUBTREES || sl >= availLevels) return null;
+      fetchedSubtrees++;
+      const sUrl = resolveTpl(subtreeTpl, sl, sx, sy, sz);
+      let sub;
+      try {
+        const sBuf = await boundedFetch(sUrl, signal, MAX_BYTES, headers);
+        sub = parseSubtree(sBuf);
+      } catch {
+        return null;
+      }
+      const cAvail = Array.isArray(sub.json.contentAvailability) ? sub.json.contentAvailability[0] : sub.json.contentAvailability;
+      const buildNode = async (rl, rx, ry, rz, nbv, nerr) => {
+        const mIdx = dim === 3 ? morton3(rx, ry, rz) : morton2(rx, ry);
+        const tIdx = levelOffset(rl) + mIdx;
+        if (!isAvail(sub.json.tileAvailability, tIdx, sub.json, sub.bin)) return null;
+        const gl = sl + rl, gx = (sx << rl) + rx, gy = (sy << rl) + ry, gz = dim === 3 ? (sz << rl) + rz : 0;
+        const n = { boundingVolume: nbv, geometricError: nerr };
+        if (isAvail(cAvail, tIdx, sub.json, sub.bin)) {
+          n.content = { uri: resolveTpl(contentTpl, gl, gx, gy, gz) };
+        }
+        const children = [];
+        if (rl + 1 < subtreeLevels) {
+          for (let dz = 0; dz < (dim === 3 ? 2 : 1); dz++) {
+            for (let dy = 0; dy < 2; dy++) {
+              for (let dx = 0; dx < 2; dx++) {
+                const ch = await buildNode(rl + 1, rx * 2 + dx, ry * 2 + dy, rz * 2 + dz, subBounds(nbv, dx, dy, dz), nerr * 0.5);
+                if (ch) children.push(ch);
+              }
             }
           }
-        }
-      } else if (sub.json.childSubtreeAvailability && gl + 1 < availLevels) {
-        for (let dz = 0; dz < (dim === 3 ? 2 : 1); dz++) {
-          for (let dy = 0; dy < 2; dy++) {
-            for (let dx = 0; dx < 2; dx++) {
-              const cx = rx * 2 + dx, cy = ry * 2 + dy, cz = rz * 2 + dz;
-              const cm = dim === 3 ? morton3(cx, cy, cz) : morton2(cx, cy);
-              if (isAvail(sub.json.childSubtreeAvailability, cm, sub.json, sub.bin)) {
-                const subRoot = await expandSubtree(gl + 1, (sx << (rl + 1)) + cx, (sy << (rl + 1)) + cy, dim === 3 ? (sz << (rl + 1)) + cz : 0, subBounds(nbv, dx, dy, dz), nerr * 0.5);
-                if (subRoot) children.push(subRoot);
+        } else if (sub.json.childSubtreeAvailability && gl + 1 < availLevels) {
+          for (let dz = 0; dz < (dim === 3 ? 2 : 1); dz++) {
+            for (let dy = 0; dy < 2; dy++) {
+              for (let dx = 0; dx < 2; dx++) {
+                const cx = rx * 2 + dx, cy = ry * 2 + dy, cz = rz * 2 + dz;
+                const cm = dim === 3 ? morton3(cx, cy, cz) : morton2(cx, cy);
+                if (isAvail(sub.json.childSubtreeAvailability, cm, sub.json, sub.bin)) {
+                  const subRoot = await expandSubtree(gl + 1, (sx << (rl + 1)) + cx, (sy << (rl + 1)) + cy, dim === 3 ? (sz << (rl + 1)) + cz : 0, subBounds(nbv, dx, dy, dz), nerr * 0.5);
+                  if (subRoot) children.push(subRoot);
+                }
               }
             }
           }
         }
-      }
-      if (children.length > 0) node.children = children;
-      return node;
+        if (children.length > 0) n.children = children;
+        return n;
+      };
+      return await buildNode(0, 0, 0, 0, bv, err);
     };
-    return await buildNode(0, 0, 0, 0, bv, err);
+
+    const expanded = await expandSubtree(0, 0, 0, 0, node.boundingVolume, Number(node.geometricError || 0));
+    if (!expanded) return node;
+    if (node.transform) expanded.transform = node.transform;
+    if (node.refine) expanded.refine = node.refine;
+    console.log('IMPLICIT_TILESET_EXPANDED:', fetchedSubtrees, 'subtrees');
+    return expanded;
   };
 
-  const expandedRoot = await expandSubtree(0, 0, 0, 0, root.boundingVolume, Number(root.geometricError || 0));
-  if (!expandedRoot) return bytes;
-  if (root.transform) expandedRoot.transform = root.transform;
-  if (root.refine) expandedRoot.refine = root.refine;
+  const expandedRoot = await expandImplicitNode(root);
   json.root = expandedRoot;
-  console.log('IMPLICIT_TILESET_EXPANDED:', fetchedSubtrees, 'subtrees');
   return new TextEncoder().encode(JSON.stringify(json));
 }
 function uint8ArrayToBase64(bytes) {
@@ -873,6 +895,9 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
         const d = options.splitDirection === 'LEFT' || options.splitDirection === -1 ? -1 : (options.splitDirection === 'RIGHT' || options.splitDirection === 1 ? 1 : 0);
         viewer.setExtraTilesetSplitDirection(tsIdx, d);
       }
+      if (options.classification && typeof viewer.setExtraTilesetClassification === 'function') {
+        viewer.setExtraTilesetClassification(tsIdx, true);
+      }
       if (!raf) raf = requestAnimationFrame(frame);
       return tsIdx;
     },
@@ -889,6 +914,9 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
       if (options.splitDirection != null && typeof viewer.setExtraTilesetSplitDirection === 'function') {
         const d = options.splitDirection === 'LEFT' || options.splitDirection === -1 ? -1 : (options.splitDirection === 'RIGHT' || options.splitDirection === 1 ? 1 : 0);
         viewer.setExtraTilesetSplitDirection(tsIdx, d);
+      }
+      if (options.classification && typeof viewer.setExtraTilesetClassification === 'function') {
+        viewer.setExtraTilesetClassification(tsIdx, true);
       }
       if (!raf) raf = requestAnimationFrame(frame);
       return tsIdx;

@@ -1321,6 +1321,7 @@ pub struct GpuMesh {
     pub earth: bool,
     pub z_index: i32,
     pub split_direction: i8,
+    pub classification: bool,
 }
 
 impl GpuMesh {
@@ -1535,6 +1536,11 @@ pub struct Renderer {
     post_uniform: wgpu::Buffer,
     post_color: Option<(wgpu::TextureView, u32, u32)>,
     post_group: Option<wgpu::BindGroup>,
+    class_back_pipeline: wgpu::RenderPipeline,
+    class_front_pipeline: wgpu::RenderPipeline,
+    class_composite_pipeline: wgpu::RenderPipeline,
+    class_tex: Option<(wgpu::TextureView, u32, u32)>,
+    class_group: Option<wgpu::BindGroup>,
     depth: wgpu::TextureView,
     shadow_view: wgpu::TextureView,
     shadow_dummy_view: wgpu::TextureView,
@@ -1985,6 +1991,98 @@ impl Renderer {
             usage: wgpu::BufferUsages::UNIFORM | wgpu::BufferUsages::COPY_DST,
             mapped_at_creation: false,
         });
+        let class_attrs = wgpu::vertex_attr_array![
+            0 => Float32x3, 1 => Float32x3, 2 => Float32x2, 3 => Uint32,
+            4 => Float32x2, 5 => Float32x4, 6 => Float32x4
+        ];
+        let make_class_pipeline = |label: &str, cull: wgpu::Face, cmp: wgpu::CompareFunction, op: wgpu::BlendOperation| {
+            device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
+                label: Some(label),
+                layout: Some(&layout),
+                vertex: wgpu::VertexState {
+                    module: &shader,
+                    entry_point: Some("vs_main"),
+                    compilation_options: Default::default(),
+                    buffers: &[Some(wgpu::VertexBufferLayout {
+                        array_stride: std::mem::size_of::<cesium_formats::Vertex>() as u64,
+                        step_mode: wgpu::VertexStepMode::Vertex,
+                        attributes: &class_attrs,
+                    })],
+                },
+                fragment: Some(wgpu::FragmentState {
+                    module: &shader,
+                    entry_point: Some("fs_color"),
+                    compilation_options: Default::default(),
+                    targets: &[Some(wgpu::ColorTargetState {
+                        format: wgpu::TextureFormat::Rgba16Float,
+                        blend: Some(wgpu::BlendState {
+                            color: wgpu::BlendComponent {
+                                src_factor: wgpu::BlendFactor::SrcAlpha,
+                                dst_factor: wgpu::BlendFactor::One,
+                                operation: op,
+                            },
+                            alpha: wgpu::BlendComponent {
+                                src_factor: wgpu::BlendFactor::One,
+                                dst_factor: wgpu::BlendFactor::One,
+                                operation: op,
+                            },
+                        }),
+                        write_mask: wgpu::ColorWrites::ALL,
+                    })],
+                }),
+                primitive: wgpu::PrimitiveState {
+                    cull_mode: Some(cull),
+                    ..Default::default()
+                },
+                depth_stencil: Some(wgpu::DepthStencilState {
+                    format: wgpu::TextureFormat::Depth32Float,
+                    depth_write_enabled: Some(false),
+                    depth_compare: Some(cmp),
+                    stencil: Default::default(),
+                    bias: Default::default(),
+                }),
+                multisample: Default::default(),
+                multiview_mask: None,
+                cache: None,
+            })
+        };
+        let class_back_pipeline = make_class_pipeline(
+            "classification back pipeline",
+            wgpu::Face::Front,
+            wgpu::CompareFunction::LessEqual,
+            wgpu::BlendOperation::Add,
+        );
+        let class_front_pipeline = make_class_pipeline(
+            "classification front pipeline",
+            wgpu::Face::Back,
+            wgpu::CompareFunction::Less,
+            wgpu::BlendOperation::ReverseSubtract,
+        );
+        let class_composite_pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
+            label: Some("classification composite pipeline"),
+            layout: Some(&post_pipeline_layout),
+            vertex: wgpu::VertexState {
+                module: &post_shader,
+                entry_point: Some("vs_post"),
+                compilation_options: Default::default(),
+                buffers: &[],
+            },
+            fragment: Some(wgpu::FragmentState {
+                module: &post_shader,
+                entry_point: Some("fs_class_composite"),
+                compilation_options: Default::default(),
+                targets: &[Some(wgpu::ColorTargetState {
+                    format,
+                    blend: Some(wgpu::BlendState::ALPHA_BLENDING),
+                    write_mask: wgpu::ColorWrites::ALL,
+                })],
+            }),
+            primitive: wgpu::PrimitiveState::default(),
+            depth_stencil: None,
+            multisample: Default::default(),
+            multiview_mask: None,
+            cache: None,
+        });
 
         let dep = depth(&device, width, height);
         let pd = depth(&device, width, height);
@@ -2034,6 +2132,11 @@ impl Renderer {
             post_uniform,
             post_color: None,
             post_group: None,
+            class_back_pipeline,
+            class_front_pipeline,
+            class_composite_pipeline,
+            class_tex: None,
+            class_group: None,
             depth: dep,
             shadow_view,
             shadow_dummy_view,
@@ -2262,6 +2365,8 @@ impl Renderer {
         self.depth = depth(&self.device, w, h);
         self.post_color = None;
         self.post_group = None;
+        self.class_tex = None;
+        self.class_group = None;
         self.pick_depth = depth(&self.device, w, h);
         self.pick_texture = attachment(
             &self.device,
@@ -2671,6 +2776,7 @@ impl Renderer {
             earth,
             z_index: 0,
             split_direction: 0,
+            classification: false,
         })
     }
 
@@ -3163,6 +3269,9 @@ impl Renderer {
                     overlays: &overlays,
                 },
             );
+            if draws.iter().any(|m| m.classification) {
+                self.classification_pass(&mut encoder, &post_view, draws);
+            }
             let mut pp = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
                 label: Some("post process pass"),
                 color_attachments: &[Some(wgpu::RenderPassColorAttachment {
@@ -3192,6 +3301,9 @@ impl Renderer {
                     overlays: &overlays,
                 },
             );
+            if draws.iter().any(|m| m.classification) {
+                self.classification_pass(&mut encoder, target, draws);
+            }
         }
         let position = pick
             .filter(|(x, y)| *x < self.width && *y < self.height)
@@ -3298,6 +3410,110 @@ impl Renderer {
         Ok(())
     }
 
+    fn classification_pass(
+        &mut self,
+        encoder: &mut wgpu::CommandEncoder,
+        target: &wgpu::TextureView,
+        draws: &[&GpuMesh],
+    ) {
+        let needs_alloc = self
+            .class_tex
+            .as_ref()
+            .is_none_or(|(_, w, h)| *w != self.width || *h != self.height)
+            || self.class_group.is_none();
+        if needs_alloc {
+            let tex = attachment(
+                &self.device,
+                self.width,
+                self.height,
+                wgpu::TextureFormat::Rgba16Float,
+                wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::TEXTURE_BINDING,
+            );
+            let view = tex.create_view(&Default::default());
+            let group = self.device.create_bind_group(&wgpu::BindGroupDescriptor {
+                label: Some("classification composite group"),
+                layout: &self.post_layout,
+                entries: &[
+                    wgpu::BindGroupEntry {
+                        binding: 0,
+                        resource: wgpu::BindingResource::TextureView(&view),
+                    },
+                    wgpu::BindGroupEntry {
+                        binding: 1,
+                        resource: wgpu::BindingResource::TextureView(&self.depth),
+                    },
+                    wgpu::BindGroupEntry {
+                        binding: 2,
+                        resource: wgpu::BindingResource::Sampler(&self.color_sampler),
+                    },
+                    wgpu::BindGroupEntry {
+                        binding: 3,
+                        resource: self.post_uniform.as_entire_binding(),
+                    },
+                ],
+            });
+            self.class_tex = Some((view, self.width, self.height));
+            self.class_group = Some(group);
+        }
+        let class_view = self.class_tex.as_ref().unwrap().0.clone();
+        {
+            let mut cp = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+                label: Some("classification volume pass"),
+                color_attachments: &[Some(wgpu::RenderPassColorAttachment {
+                    view: &class_view,
+                    depth_slice: None,
+                    resolve_target: None,
+                    ops: wgpu::Operations {
+                        load: wgpu::LoadOp::Clear(wgpu::Color::TRANSPARENT),
+                        store: wgpu::StoreOp::Store,
+                    },
+                })],
+                depth_stencil_attachment: Some(wgpu::RenderPassDepthStencilAttachment {
+                    view: &self.depth,
+                    depth_ops: Some(wgpu::Operations {
+                        load: wgpu::LoadOp::Load,
+                        store: wgpu::StoreOp::Store,
+                    }),
+                    stencil_ops: None,
+                }),
+                ..Default::default()
+            });
+            cp.set_bind_group(0, &self.global_group, &[]);
+            for (i, m) in draws.iter().enumerate() {
+                if !m.classification {
+                    continue;
+                }
+                let (page_idx, offset) = self.paged_uniforms.slot_location(i);
+                let page = &self.paged_uniforms.pages[page_idx];
+                cp.set_bind_group(1, &page.bind_group, &[offset]);
+                cp.set_bind_group(2, &m.material, &[]);
+                cp.set_vertex_buffer(0, m.vertex.slice(..));
+                cp.set_index_buffer(m.index.slice(..), wgpu::IndexFormat::Uint32);
+                cp.set_pipeline(&self.class_back_pipeline);
+                cp.draw_indexed(0..m.count, 0, 0..1);
+                cp.set_pipeline(&self.class_front_pipeline);
+                cp.draw_indexed(0..m.count, 0, 0..1);
+            }
+        }
+        let mut comp = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+            label: Some("classification composite pass"),
+            color_attachments: &[Some(wgpu::RenderPassColorAttachment {
+                view: target,
+                depth_slice: None,
+                resolve_target: None,
+                ops: wgpu::Operations {
+                    load: wgpu::LoadOp::Load,
+                    store: wgpu::StoreOp::Store,
+                },
+            })],
+            depth_stencil_attachment: None,
+            ..Default::default()
+        });
+        comp.set_pipeline(&self.class_composite_pipeline);
+        comp.set_bind_group(0, self.class_group.as_ref().unwrap(), &[]);
+        comp.draw(0..3, 0..1);
+    }
+
     fn pass(
         &self,
         encoder: &mut wgpu::CommandEncoder,
@@ -3348,6 +3564,9 @@ impl Renderer {
         let split_x = ((self.split_position.clamp(0.0, 1.0) * self.width as f32).round() as u32)
             .min(self.width);
         for (i, m) in draws.iter().enumerate() {
+            if m.classification && !pick {
+                continue;
+            }
             if m.earth && !self.globe_render.show {
                 continue;
             }

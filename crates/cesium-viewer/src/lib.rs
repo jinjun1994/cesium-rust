@@ -582,6 +582,7 @@ pub struct ExtraTileset {
     pub last_selection: Option<Selection>,
     pub clip_enabled: bool,
     pub split_direction: i8,
+    pub classification: bool,
 }
 
 impl ExtraTileset {
@@ -599,6 +600,7 @@ impl ExtraTileset {
             last_selection: None,
             clip_enabled,
             split_direction: 0,
+            classification: false,
         }
     }
 }
@@ -1054,6 +1056,20 @@ impl Scene {
         self.request_render();
         Ok(())
     }
+    pub fn set_extra_tileset_classification(&mut self, idx: usize, classification: bool) -> Result<(), RenderError> {
+        let extra = self
+            .extra_tilesets
+            .get_mut(idx)
+            .ok_or_else(|| RenderError("no extra tileset".into()))?;
+        extra.classification = classification;
+        for c in extra.contents.values_mut() {
+            for m in &mut c.meshes {
+                m.classification = classification;
+            }
+        }
+        self.request_render();
+        Ok(())
+    }
     pub fn set_tileset_style(&mut self, style_json: Option<&str>) -> Result<(), RenderError> {
         let parsed = match style_json {
             Some(s) if !s.trim().is_empty() && s.trim() != "null" => {
@@ -1244,6 +1260,12 @@ impl Scene {
             .ok_or_else(|| RenderError("stale extra tile key".into()))?
             .world_transform;
         let model = world * DMat4::from_translation(content.rtc_center) * gltf_y_up_to_z_up();
+        let mut content = content;
+        if extra.classification {
+            for p in &mut content.primitives {
+                p.material.unlit = true;
+            }
+        }
         commit_content_to_slot(
             renderer,
             id,
@@ -1259,6 +1281,7 @@ impl Scene {
         if let Some(c) = extra.contents.get_mut(&id) {
             for m in &mut c.meshes {
                 m.split_direction = extra.split_direction;
+                m.classification = extra.classification;
             }
             for m in &mut c.edge_meshes {
                 m.split_direction = extra.split_direction;

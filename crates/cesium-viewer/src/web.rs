@@ -632,6 +632,24 @@ impl WebViewer {
             .set_extra_tileset_split_direction(idx, dir)
             .map_err(js)
     }
+    #[wasm_bindgen(js_name=setExtraTilesetClassification)]
+    pub fn set_extra_tileset_classification(
+        &mut self,
+        ts_index: u32,
+        classification: bool,
+    ) -> Result<(), JsValue> {
+        let r = self
+            .running
+            .as_mut()
+            .ok_or_else(|| js("viewer destroyed"))?;
+        let idx = usize::try_from(ts_index)
+            .ok()
+            .and_then(|v| v.checked_sub(1))
+            .ok_or_else(|| js("invalid extra tileset index"))?;
+        r.scene
+            .set_extra_tileset_classification(idx, classification)
+            .map_err(js)
+    }
     #[wasm_bindgen(js_name=setPostProcess)]
     pub fn set_post_process(&mut self, config_json: Option<String>) -> Result<(), JsValue> {
         let r = self

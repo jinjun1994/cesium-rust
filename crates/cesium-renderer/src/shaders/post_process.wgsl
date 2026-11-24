@@ -157,3 +157,17 @@ fn eye_distance(px: vec2<i32>) -> f32 {
 
     return vec4<f32>(col, 1.0);
 }
+
+@fragment fn fs_class_composite(v: PostOut) -> @location(0) vec4<f32> {
+    let p = vec2<i32>(v.clip.xy);
+    let d = textureLoad(depth_tex, p, 0);
+    if d <= 0.0 {
+        discard;
+    }
+    let c = textureLoad(color_tex, p, 0);
+    if c.a <= 0.001 {
+        discard;
+    }
+    let a = clamp(c.a, 0.0, 1.0);
+    return vec4<f32>(c.rgb / max(c.a, 0.001), a);
+}
