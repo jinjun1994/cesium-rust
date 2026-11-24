@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-24T01:54:42.796Z
+- 生成时间: 2026-11-24T02:02:31.041Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
 - 原版视觉误差 <= 10%: 220 / 309
-- 平均像素差异率 (threshold=0.25): 10.24%
-- 平均 RMSE: 0.1344
+- 平均像素差异率 (threshold=0.25): 10.23%
+- 平均 RMSE: 0.1343
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -273,7 +273,7 @@
 | material-with-custom-glsl | variants | passed | 62872 | yes | 5.83% | 0.0937 | [diff](../target/e2e-results/sandcastle-diff/material-with-custom-glsl.png) |
 | montreal-point-cloud | variants | passed | 495419 | yes | 49.13% | 0.2969 | [diff](../target/e2e-results/sandcastle-diff/montreal-point-cloud.png) |
 | moon | variants | passed | 44822 | yes | 5.88% | 0.1135 | [diff](../target/e2e-results/sandcastle-diff/moon.png) |
-| msaa | variants | passed | 438965 | yes | 11.33% | 0.1452 | [diff](../target/e2e-results/sandcastle-diff/msaa.png) |
+| msaa | variants | passed | 420602 | yes | 10.09% | 0.1341 | [diff](../target/e2e-results/sandcastle-diff/msaa.png) |
 | multifrustum-snapping-dev | variants | passed | 518236 | yes | 28.89% | 0.2279 | [diff](../target/e2e-results/sandcastle-diff/multifrustum-snapping-dev.png) |
 | multiple-shadows-dev | variants | passed | 518400 | yes | 16.88% | 0.2081 | [diff](../target/e2e-results/sandcastle-diff/multiple-shadows-dev.png) |
 | multiple-synced-views | variants | passed | 112585 | yes | 24.64% | 0.2100 | [diff](../target/e2e-results/sandcastle-diff/multiple-synced-views.png) |
