@@ -1015,7 +1015,13 @@ impl Scene {
         self.tileset = Some(t);
         self.tileset_style = default_style;
         self.release_camera();
-        self.orbit = Orbit::new(target, radius);
+        self.orbit = crate::camera_control::LookOffset {
+            heading: 0.0,
+            pitch: -0.5,
+            range: radius.clamp(100.0, 30_000_000.0),
+        }
+        .orbit(target)
+        .unwrap_or_else(|_| Orbit::new(target, radius));
     }
     pub fn clear_tileset(&mut self) {
         self.tileset = None;

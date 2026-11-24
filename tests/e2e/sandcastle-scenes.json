@@ -3768,21 +3768,7 @@
         "splitDirection": "RIGHT"
       }
     ],
-    "uiHtml": "<div style=\"position:fixed;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:#d3d3d3;pointer-events:none\"></div><div style=\"position:fixed;left:0;top:52%;transform:translateY(-50%);background:rgba(38,38,38,0.85);color:#fff;padding:10px 14px;border-radius:4px;font-size:15px;font-weight:bold;text-align:center\">3D Tiles<br>Mesh</div><div style=\"position:fixed;right:0;top:52%;transform:translateY(-50%);background:rgba(38,38,38,0.85);color:#fff;padding:10px 14px;border-radius:4px;font-size:15px;font-weight:bold;text-align:center\">3D Tiles<br>OSM buildings</div>",
-    "camera": {
-      "lookAt": {
-        "targetDegrees": [
-          144.956,
-          -37.821,
-          0.0
-        ],
-        "offset": {
-          "heading": 0.0,
-          "pitch": -0.52,
-          "range": 2500.0
-        }
-      }
-    }
+    "uiHtml": "<div style=\"position:fixed;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:#d3d3d3;pointer-events:none\"></div><div style=\"position:fixed;left:0;top:52%;transform:translateY(-50%);background:rgba(38,38,38,0.85);color:#fff;padding:10px 14px;border-radius:4px;font-size:15px;font-weight:bold;text-align:center\">3D Tiles<br>Mesh</div><div style=\"position:fixed;right:0;top:52%;transform:translateY(-50%);background:rgba(38,38,38,0.85);color:#fff;padding:10px 14px;border-radius:4px;font-size:15px;font-weight:bold;text-align:center\">3D Tiles<br>OSM buildings</div>"
   },
   "3d-tiles-edge-visibility": {
     "tileset": {
