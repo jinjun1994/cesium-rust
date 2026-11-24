@@ -9119,13 +9119,6 @@
       }
     }
   },
-  "spheres-and-ellipsoids": {
-    "globe": {
-      "skyAtmosphereShow": false,
-      "translucencyEnabled": true,
-      "frontFaceAlpha": 0.0
-    }
-  },
   "polyline-volume": {
     "globe": {
       "skyAtmosphereShow": false,
