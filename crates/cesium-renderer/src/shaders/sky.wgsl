@@ -49,7 +49,7 @@ struct SkyOut {
     let c_eye = -zenith * (earth_r + alt);
     let t_closest = dot(c_eye, ray);
     if global.globe_translucency.x > 0.5 && t_closest > 0.0 && length(ray * t_closest - c_eye) < earth_r {
-        return vec4<f32>(0.0, 0.0, 0.0, 1.0);
+        return vec4<f32>(global.globe_base_color.rgb * global.viewport_exposure.z, 1.0);
     }
 
     var sky = vec3<f32>(0.0);

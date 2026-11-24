@@ -8364,6 +8364,13 @@
     }
   },
   "underground-color": {
+    "globe": {
+      "translucencyEnabled": true,
+      "frontFaceAlphaByDistance": [1000, 0, 1000000, 1],
+      "frontFaceAlpha": 1.0,
+      "backFaceCulling": false,
+      "globeBaseColor": [0.184, 0.246, 0.319, 1]
+    },
     "entities": [
       {
         "id": "underground-color-model",
