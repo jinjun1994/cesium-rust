@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-24T03:39:19.250Z",
+  "generatedAt": "2026-11-24T03:43:45.610Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
   "refMatchedWithin2Pct": 81,
-  "refMatchedWithin10Pct": 221,
-  "avgDiffPixelRatio": 0.10161844135802474,
-  "avgRmse": 0.13408171334810498,
+  "refMatchedWithin10Pct": 222,
+  "avgDiffPixelRatio": 0.10141574523552684,
+  "avgRmse": 0.13393953105839615,
   "cases": [
     {
       "id": "box",
@@ -2890,8 +2890,8 @@
       "hasReference": true,
       "visiblePixels": 518400,
       "diffPixelRatio": 0.14006558641975309,
-      "mae": 0.12018337216576254,
-      "rmse": 0.1631149444128666,
+      "mae": 0.12018337468734729,
+      "rmse": 0.16311494571626775,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/depth-of-field.png",
       "error": null
     },
@@ -3655,10 +3655,10 @@
       "framing": "zoomToEntities",
       "rustStatus": "passed",
       "hasReference": true,
-      "visiblePixels": 184611,
-      "diffPixelRatio": 0.16138503086419753,
-      "mae": 0.0723123159243285,
-      "rmse": 0.1697996294335187,
+      "visiblePixels": 190217,
+      "diffPixelRatio": 0.09875192901234568,
+      "mae": 0.045703955862222166,
+      "rmse": 0.12586530061008375,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/projection.png",
       "error": null
     },
