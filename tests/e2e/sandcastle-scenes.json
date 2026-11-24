@@ -3142,19 +3142,201 @@
       "ionAssetId": 96188
     },
     "clouds": [
-      { "lon": -122.6908, "lat": 45.496, "height": 300, "scale": [1500, 250], "maximumSize": [50, 15, 13], "slice": 0.3 },
-      { "lon": -122.72, "lat": 45.5, "height": 335, "scale": [1500, 300], "maximumSize": [50, 12, 15], "slice": 0.36 },
-      { "lon": -122.72, "lat": 45.51, "height": 260, "scale": [2000, 300], "maximumSize": [50, 12, 15], "slice": 0.49 },
-      { "lon": -122.705, "lat": 45.52, "height": 250, "scale": [230, 110], "maximumSize": [13, 13, 13], "slice": 0.2 },
-      { "lon": -122.71, "lat": 45.522, "height": 270, "scale": [1700, 300], "maximumSize": [50, 12, 15], "slice": 0.6 },
-      { "lon": -122.705, "lat": 45.525, "height": 250, "scale": [230, 110], "maximumSize": [15, 13, 15], "slice": 0.35 },
-      { "lon": -122.721, "lat": 45.53, "height": 220, "scale": [1500, 500], "maximumSize": [30, 20, 17], "slice": 0.45 },
-      { "lon": -122.681, "lat": 45.515, "height": 140, "scale": [260, 110], "maximumSize": [22, 12, 14], "slice": 0.42 },
-      { "lon": -122.677, "lat": 45.521, "height": 180, "scale": [310, 130], "maximumSize": [26, 14, 16], "slice": 0.52 },
-      { "lon": -122.673, "lat": 45.513, "height": 120, "scale": [220, 95], "maximumSize": [18, 10, 12], "slice": 0.38 },
-      { "lon": -122.683, "lat": 45.523, "height": 210, "scale": [280, 120], "maximumSize": [24, 13, 15], "slice": 0.61 },
-      { "lon": -122.666, "lat": 45.5126, "height": 97, "scale": [400, 150], "maximumSize": [25, 12, 15], "slice": 0.36 },
-      { "lon": -122.6665, "lat": 45.5262, "height": 76, "scale": [450, 200], "maximumSize": [25, 14, 12], "slice": 0.3 }
+      {
+        "lon": -122.6908,
+        "lat": 45.496,
+        "height": 300,
+        "scale": [
+          1500,
+          250
+        ],
+        "maximumSize": [
+          50,
+          15,
+          13
+        ],
+        "slice": 0.3
+      },
+      {
+        "lon": -122.72,
+        "lat": 45.5,
+        "height": 335,
+        "scale": [
+          1500,
+          300
+        ],
+        "maximumSize": [
+          50,
+          12,
+          15
+        ],
+        "slice": 0.36
+      },
+      {
+        "lon": -122.72,
+        "lat": 45.51,
+        "height": 260,
+        "scale": [
+          2000,
+          300
+        ],
+        "maximumSize": [
+          50,
+          12,
+          15
+        ],
+        "slice": 0.49
+      },
+      {
+        "lon": -122.705,
+        "lat": 45.52,
+        "height": 250,
+        "scale": [
+          230,
+          110
+        ],
+        "maximumSize": [
+          13,
+          13,
+          13
+        ],
+        "slice": 0.2
+      },
+      {
+        "lon": -122.71,
+        "lat": 45.522,
+        "height": 270,
+        "scale": [
+          1700,
+          300
+        ],
+        "maximumSize": [
+          50,
+          12,
+          15
+        ],
+        "slice": 0.6
+      },
+      {
+        "lon": -122.705,
+        "lat": 45.525,
+        "height": 250,
+        "scale": [
+          230,
+          110
+        ],
+        "maximumSize": [
+          15,
+          13,
+          15
+        ],
+        "slice": 0.35
+      },
+      {
+        "lon": -122.721,
+        "lat": 45.53,
+        "height": 220,
+        "scale": [
+          1500,
+          500
+        ],
+        "maximumSize": [
+          30,
+          20,
+          17
+        ],
+        "slice": 0.45
+      },
+      {
+        "lon": -122.681,
+        "lat": 45.515,
+        "height": 140,
+        "scale": [
+          260,
+          110
+        ],
+        "maximumSize": [
+          22,
+          12,
+          14
+        ],
+        "slice": 0.42
+      },
+      {
+        "lon": -122.677,
+        "lat": 45.521,
+        "height": 180,
+        "scale": [
+          310,
+          130
+        ],
+        "maximumSize": [
+          26,
+          14,
+          16
+        ],
+        "slice": 0.52
+      },
+      {
+        "lon": -122.673,
+        "lat": 45.513,
+        "height": 120,
+        "scale": [
+          220,
+          95
+        ],
+        "maximumSize": [
+          18,
+          10,
+          12
+        ],
+        "slice": 0.38
+      },
+      {
+        "lon": -122.683,
+        "lat": 45.523,
+        "height": 210,
+        "scale": [
+          280,
+          120
+        ],
+        "maximumSize": [
+          24,
+          13,
+          15
+        ],
+        "slice": 0.61
+      },
+      {
+        "lon": -122.666,
+        "lat": 45.5126,
+        "height": 97,
+        "scale": [
+          400,
+          150
+        ],
+        "maximumSize": [
+          25,
+          12,
+          15
+        ],
+        "slice": 0.36
+      },
+      {
+        "lon": -122.6665,
+        "lat": 45.5262,
+        "height": 76,
+        "scale": [
+          450,
+          200
+        ],
+        "maximumSize": [
+          25,
+          14,
+          12
+        ],
+        "slice": 0.3
+      }
     ],
     "entities": [
       {
@@ -6876,7 +7058,7 @@
           40.68796762837349,
           34.0
         ],
-        "heading": 6.040,
+        "heading": 6.04,
         "pitch": -0.056832496140112765,
         "roll": 6.282360923090216
       }
@@ -9161,32 +9343,42 @@
     "uiHtml": "<div style=\"background:rgba(38,38,38,0.9);color:#edffff;padding:10px 12px;border-radius:4px;font-family:sans-serif;font-size:13px;display:flex;flex-direction:column;gap:10px;min-width:170px;\"><label style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:30px;height:16px;background:#fff;border-radius:999px;display:inline-flex;align-items:center;padding:2px;box-sizing:border-box;\"><span style=\"width:12px;height:12px;background:#26282b;border-radius:50%;\"></span></span>Clock synchronization</label><label style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:30px;height:16px;background:#1eb87e;border-radius:999px;display:inline-flex;align-items:center;justify-content:flex-end;padding:2px;box-sizing:border-box;\"><span style=\"width:12px;height:12px;background:#fff;border-radius:50%;\"></span></span>Image Repeat</label><label style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:30px;height:16px;background:#1eb87e;border-radius:999px;display:inline-flex;align-items:center;justify-content:flex-end;padding:2px;box-sizing:border-box;\"><span style=\"width:12px;height:12px;background:#fff;border-radius:50%;\"></span></span>Video Overlay</label></div><div style=\"position:fixed;top:75px;right:0;width:320px;height:180px;background:#ffffff;\"></div><div style=\"position:fixed;bottom:75px;right:0;width:320px;height:180px;background:#262626;display:flex;align-items:flex-end;padding:12px;box-sizing:border-box;color:#ddd;font-family:sans-serif;font-size:13px;\"><div style=\"width:100%;border-bottom:3px solid #555;padding-bottom:8px;display:flex;justify-content:space-between;\"><span>&#9654; &nbsp; 0:00</span><span>&#128263; &nbsp; &#9974; &nbsp; &#8942;</span></div></div>"
   },
   "volumecloud": {
-    "globe": {
-      "show": false,
-      "skyAtmosphereShow": false
-    },
     "entities": [],
     "clouds": [
-      { "positionDegrees": [0.0, 0.0, 25000000.0], "scale": [8000000.0, 8000000.0], "maximumSize": [8000000.0, 8000000.0, 8000000.0], "brightness": 0.75, "color": [0.78, 0.84, 0.92, 0.6] },
-      { "positionDegrees": [0.0, 4.0, 25500000.0], "scale": [5200000.0, 5200000.0], "maximumSize": [5200000.0, 5200000.0, 5200000.0], "brightness": 0.75, "color": [0.78, 0.84, 0.92, 0.55] },
-      { "positionDegrees": [4.0, 1.0, 25250000.0], "scale": [5500000.0, 5500000.0], "maximumSize": [5500000.0, 5500000.0, 5500000.0], "brightness": 0.75, "color": [0.78, 0.84, 0.92, 0.55] },
-      { "positionDegrees": [-4.0, 1.5, 24750000.0], "scale": [5500000.0, 5500000.0], "maximumSize": [5500000.0, 5500000.0, 5500000.0], "brightness": 0.75, "color": [0.78, 0.84, 0.92, 0.55] },
-      { "positionDegrees": [1.0, -4.0, 25125000.0], "scale": [5800000.0, 5800000.0], "maximumSize": [5800000.0, 5800000.0, 5800000.0], "brightness": 0.75, "color": [0.78, 0.84, 0.92, 0.55] },
-      { "positionDegrees": [-3.0, -3.5, 25375000.0], "scale": [5200000.0, 5200000.0], "maximumSize": [5200000.0, 5200000.0, 5200000.0], "brightness": 0.75, "color": [0.78, 0.84, 0.92, 0.5] },
-      { "positionDegrees": [3.5, -3.0, 24625000.0], "scale": [4800000.0, 4800000.0], "maximumSize": [4800000.0, 4800000.0, 4800000.0], "brightness": 0.75, "color": [0.78, 0.84, 0.92, 0.5] },
-      { "positionDegrees": [1.5, 6.0, 25000000.0], "scale": [4200000.0, 4200000.0], "maximumSize": [4200000.0, 4200000.0, 4200000.0], "brightness": 0.75, "color": [0.78, 0.84, 0.92, 0.45] },
-      { "positionDegrees": [-5.5, 0.0, 25000000.0], "scale": [4200000.0, 4200000.0], "maximumSize": [4200000.0, 4200000.0, 4200000.0], "brightness": 0.75, "color": [0.78, 0.84, 0.92, 0.45] }
+      {
+        "positionDegrees": [
+          113.0,
+          33.0,
+          20000.0
+        ],
+        "scale": [
+          10000.0,
+          10000.0
+        ],
+        "maximumSize": [
+          10000.0,
+          10000.0,
+          10000.0
+        ],
+        "brightness": 0.85,
+        "color": [
+          0.78,
+          0.84,
+          0.92,
+          0.65
+        ]
+      }
     ],
     "camera": {
-      "setView": {
-        "destinationDegrees": [
-          0.0,
-          0.0,
-          43000000.0
+      "lookAt": {
+        "targetDegrees": [
+          113.0,
+          33.0,
+          20000.0
         ],
-        "heading": 0.0,
-        "pitch": -1.57,
-        "roll": 0.0
+        "heading": 4.159717744111784,
+        "pitch": -0.4648127266675117,
+        "range": 20000.0
       }
     },
     "uiHtml": "<div style=\"background:rgba(38,38,38,0.9);color:#edffff;padding:10px 14px;border-radius:6px;font-family:sans-serif;font-size:13px;display:flex;flex-direction:column;gap:8px;width:230px;\"><div style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:64px;\">opacity</span><input type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0.25\" style=\"flex:1;accent-color:#1eb87e;\"><span>0.25</span></div><div style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:64px;\">range</span><input type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0.1\" style=\"flex:1;accent-color:#1eb87e;\"><span>0.1</span></div><div style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:64px;\">steps</span><input type=\"range\" min=\"10\" max=\"200\" value=\"100\" style=\"flex:1;accent-color:#1eb87e;\"><span>100</span></div><div style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:64px;\">threshold</span><input type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0.25\" style=\"flex:1;accent-color:#1eb87e;\"><span>0.25</span></div></div>"
