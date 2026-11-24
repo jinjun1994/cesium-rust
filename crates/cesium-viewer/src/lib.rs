@@ -317,8 +317,11 @@ fn commit_content_to_slot(
                 cesium_renderer::batch_table_hierarchy::BatchTableHierarchy::new(Some(ext), None)
                     .ok()
             });
+        let mut extra_prims = Vec::new();
         for p in &mut content.primitives {
             let mut styled_color = false;
+            let mut has_opaque = false;
+            let mut has_blend = false;
             let mut feature_cache: HashMap<u32, (bool, Option<[f32; 4]>)> = HashMap::new();
             for v in &mut p.vertices {
                 let (visible, color) = *feature_cache.entry(v.feature_id).or_insert_with(|| {
@@ -335,16 +338,14 @@ fn commit_content_to_slot(
                     v.color = [c[0], c[1], c[2], c[3]];
                     styled_color = true;
                     if c[3] < 1.0 {
-                        p.material.alpha_blend = true;
-                        p.material.double_sided = true;
+                        has_blend = true;
+                    } else {
+                        has_opaque = true;
                     }
                 }
             }
             if styled_color {
                 p.material.base_color = [1.0, 1.0, 1.0, 1.0];
-                if p.material.alpha_blend {
-                    p.material.unlit = true;
-                }
             }
             if !p.indices.is_empty() {
                 let step = match p.material.topology {
@@ -352,19 +353,55 @@ fn commit_content_to_slot(
                     cesium_formats::PrimitiveTopology::Points => 1,
                     _ => 3,
                 };
-                let mut filtered = Vec::with_capacity(p.indices.len());
-                for chunk in p.indices.chunks_exact(step) {
-                    let all_visible = chunk.iter().all(|&idx| {
-                        let f_id = p.vertices[idx as usize].feature_id;
-                        feature_cache.get(&f_id).map(|(v, _)| *v).unwrap_or(true)
-                    });
-                    if all_visible {
-                        filtered.extend_from_slice(chunk);
+                if has_opaque && has_blend {
+                    let mut opaque_idx = Vec::new();
+                    let mut blend_idx = Vec::new();
+                    for chunk in p.indices.chunks_exact(step) {
+                        let all_visible = chunk.iter().all(|&idx| {
+                            let f_id = p.vertices[idx as usize].feature_id;
+                            feature_cache.get(&f_id).map(|(v, _)| *v).unwrap_or(true)
+                        });
+                        if !all_visible {
+                            continue;
+                        }
+                        let is_blend = chunk.iter().any(|&idx| p.vertices[idx as usize].color[3] < 1.0);
+                        if is_blend {
+                            blend_idx.extend_from_slice(chunk);
+                        } else {
+                            opaque_idx.extend_from_slice(chunk);
+                        }
                     }
+                    p.indices = opaque_idx;
+                    p.material.alpha_blend = false;
+                    if !blend_idx.is_empty() {
+                        let mut bp = p.clone();
+                        bp.indices = blend_idx;
+                        bp.material.alpha_blend = true;
+                        extra_prims.push(bp);
+                    }
+                } else {
+                    if has_blend {
+                        p.material.alpha_blend = true;
+                        p.material.double_sided = true;
+                        if styled_color {
+                            p.material.unlit = true;
+                        }
+                    }
+                    let mut filtered = Vec::with_capacity(p.indices.len());
+                    for chunk in p.indices.chunks_exact(step) {
+                        let all_visible = chunk.iter().all(|&idx| {
+                            let f_id = p.vertices[idx as usize].feature_id;
+                            feature_cache.get(&f_id).map(|(v, _)| *v).unwrap_or(true)
+                        });
+                        if all_visible {
+                            filtered.extend_from_slice(chunk);
+                        }
+                    }
+                    p.indices = filtered;
                 }
-                p.indices = filtered;
             }
         }
+        content.primitives.extend(extra_prims);
         content
             .primitives
             .retain(|p| !p.indices.is_empty() && !p.vertices.is_empty());

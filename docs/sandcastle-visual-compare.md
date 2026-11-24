@@ -1,12 +1,12 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-23T10:06:31.705Z
+- 生成时间: 2026-11-24T01:54:42.796Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
-- 原版视觉误差 <= 10%: 219 / 309
-- 平均像素差异率 (threshold=0.25): 10.25%
+- 原版视觉误差 <= 10%: 220 / 309
+- 平均像素差异率 (threshold=0.25): 10.24%
 - 平均 RMSE: 0.1344
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
@@ -87,7 +87,7 @@
 | parallels-and-meridians | entities | passed | 108093 | yes | 2.34% | 0.1019 | [diff](../target/e2e-results/sandcastle-diff/parallels-and-meridians.png) |
 | polygon-texture-coordinates-dev | primitives | passed | 108093 | yes | 1.24% | 0.0756 | [diff](../target/e2e-results/sandcastle-diff/polygon-texture-coordinates-dev.png) |
 | czml-billboard-and-label | czml | passed | 108093 | yes | 1.80% | 0.0757 | [diff](../target/e2e-results/sandcastle-diff/czml-billboard-and-label.png) |
-| geometry-height-reference | entities | passed | 518246 | yes | 36.92% | 0.2484 | [diff](../target/e2e-results/sandcastle-diff/geometry-height-reference.png) |
+| geometry-height-reference | entities | passed | 518400 | yes | 36.36% | 0.2461 | [diff](../target/e2e-results/sandcastle-diff/geometry-height-reference.png) |
 | czml-path | czml | passed | 517603 | yes | 21.13% | 0.1950 | [diff](../target/e2e-results/sandcastle-diff/czml-path.png) |
 | czml-reference-properties | czml | passed | 108091 | yes | 1.79% | 0.0806 | [diff](../target/e2e-results/sandcastle-diff/czml-reference-properties.png) |
 | czml-polygon-interpolating-references | czml | passed | 108776 | yes | 3.31% | 0.1165 | [diff](../target/e2e-results/sandcastle-diff/czml-polygon-interpolating-references.png) |
@@ -286,7 +286,7 @@
 | pbr-lighting-dev | variants | passed | 511206 | yes | 20.58% | 0.2193 | [diff](../target/e2e-results/sandcastle-diff/pbr-lighting-dev.png) |
 | per-feature-post-processing | variants | passed | 506957 | yes | 3.50% | 0.0765 | [diff](../target/e2e-results/sandcastle-diff/per-feature-post-processing.png) |
 | physically-based-materials | variants | passed | 486038 | yes | 17.39% | 0.1744 | [diff](../target/e2e-results/sandcastle-diff/physically-based-materials.png) |
-| pick-from-ray-dev | variants | passed | 518391 | yes | 12.01% | 0.1308 | [diff](../target/e2e-results/sandcastle-diff/pick-from-ray-dev.png) |
+| pick-from-ray-dev | variants | passed | 518391 | yes | 9.80% | 0.1241 | [diff](../target/e2e-results/sandcastle-diff/pick-from-ray-dev.png) |
 | picking-dev | variants | passed | 108093 | yes | 3.01% | 0.0919 | [diff](../target/e2e-results/sandcastle-diff/picking-dev.png) |
 | polylines-on-3d-tiles | variants | passed | 518400 | yes | 8.01% | 0.1156 | [diff](../target/e2e-results/sandcastle-diff/polylines-on-3d-tiles.png) |
 | post-processing | variants | passed | 31804 | yes | 7.39% | 0.1496 | [diff](../target/e2e-results/sandcastle-diff/post-processing.png) |

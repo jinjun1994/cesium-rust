@@ -3908,13 +3908,34 @@
         "style": {
           "color": {
             "conditions": [
-              ["${id} === 'roof1'", "color('#004FFF', 0.5)"],
-              ["${id} === 'towerBottom1'", "color('#33BB66', 0.5)"],
-              ["${id} === 'towerTop1'", "color('#0099AA', 0.5)"],
-              ["${id} === 'roof2'", "color('#004FFF', 0.5)"],
-              ["${id} === 'tower3'", "color('#FF8833', 0.5)"],
-              ["${id} === 'tower4'", "color('#FFAA22', 0.5)"],
-              ["true", "color('#FFFF00', 0.5)"]
+              [
+                "${id} === 'roof1'",
+                "color('#004FFF', 0.5)"
+              ],
+              [
+                "${id} === 'towerBottom1'",
+                "color('#33BB66', 0.5)"
+              ],
+              [
+                "${id} === 'towerTop1'",
+                "color('#0099AA', 0.5)"
+              ],
+              [
+                "${id} === 'roof2'",
+                "color('#004FFF', 0.5)"
+              ],
+              [
+                "${id} === 'tower3'",
+                "color('#FF8833', 0.5)"
+              ],
+              [
+                "${id} === 'tower4'",
+                "color('#FFAA22', 0.5)"
+              ],
+              [
+                "true",
+                "color('#FFFF00', 0.5)"
+              ]
             ]
           }
         }
@@ -8965,12 +8986,12 @@
         "targetDegrees": [
           6.952,
           45.7966,
-          1750.0
+          1760.0
         ],
         "offset": {
           "heading": -1.5707963267948966,
-          "pitch": -0.7853981633974483,
-          "range": 150.0
+          "pitch": -0.68,
+          "range": 85.0
         }
       }
     },
