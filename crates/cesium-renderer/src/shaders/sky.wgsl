@@ -68,17 +68,30 @@ struct SkyOut {
 
     let space_fade = smoothstep(40000.0, 280000.0, alt);
     if space_fade > 0.001 && global.viewport_exposure.w >= 0.0 {
-        let earth_r = 6378137.0;
-        let c_eye = -zenith * (earth_r + alt);
+        let cam_ecef = vec3<f32>(global.eye_to_ecef_x.w, global.eye_to_ecef_y.w, global.eye_to_ecef_z.w);
+        let c_eye = -vec3<f32>(
+            dot(global.eye_to_ecef_x.xyz, cam_ecef),
+            dot(global.eye_to_ecef_y.xyz, cam_ecef),
+            dot(global.eye_to_ecef_z.xyz, cam_ecef),
+        );
         let t_closest = dot(c_eye, ray);
         if t_closest > 0.0 {
             let closest_vec = ray * t_closest - c_eye;
             let b = length(closest_vec);
+            let limb_n = closest_vec / max(b, 1.0);
+            let limb_ecef = global.eye_to_ecef_x.xyz * limb_n.x
+                + global.eye_to_ecef_y.xyz * limb_n.y
+                + global.eye_to_ecef_z.xyz * limb_n.z;
+            let earth_r = 6378137.0 / sqrt(max(
+                limb_ecef.x * limb_ecef.x
+                    + limb_ecef.y * limb_ecef.y
+                    + limb_ecef.z * limb_ecef.z * 1.0067395,
+                0.5,
+            ));
             let limb_alt = b - earth_r;
             if limb_alt > -24000.0 && limb_alt < 115000.0 {
                 let h_pos = max(limb_alt + 10000.0, 0.0);
                 let limb_t = exp(-h_pos / 28000.0) * smoothstep(115000.0, 0.0, limb_alt);
-                let limb_n = closest_vec / max(b, 1.0);
                 let sun_lit = clamp(dot(limb_n, sun_dir) * 0.45 + 0.75, 0.55, 1.0);
                 let limb_col = mix(vec3<f32>(0.28, 0.62, 0.98), vec3<f32>(0.86, 0.94, 1.0), limb_t);
                 sky += limb_col * (limb_t * sun_lit * space_fade * 1.85);
