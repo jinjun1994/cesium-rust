@@ -175,7 +175,7 @@ fn base_color(v:VertexOutput)->vec4<f32> {
   let phase=fract((coord-material.pattern.z)*material.pattern.x*0.5);
   color=select(material.base_color,material.secondary,phase>=0.5);
  } else if material.extras.w==2u {
-  let tile=floor(uv*material.pattern.xy);let odd=(i32(tile.x+tile.y)&1)==1;
+  let tile=floor(vec2<f32>(uv.x,1.0-uv.y)*material.pattern.xy);let odd=(i32(tile.x+tile.y)&1)==1;
   color=select(material.base_color,material.secondary,odd);
  } else if material.extras.w==3u {
   let grid=uv*material.pattern.xy;let distance=min(fract(grid),1.0-fract(grid));
