@@ -481,7 +481,7 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
   }
   if global.globe_imagery_adj2.y > 0.5 {
    let sun_dot = max(dot(normalize(n), normalize(global.sun_direction_eye.xyz)), 0.0);
-   let diffuse_intensity = clamp(sun_dot * 0.9 + 0.3, 0.0, 1.0);
+   let diffuse_intensity = clamp(sun_dot * 0.95 + 0.14, 0.0, 1.0);
    let light = pow(diffuse_intensity, 2.2);
    globe_rgb = globe_rgb * light;
    let is_water = (v.uv1.x < -27.0) && (base.b >= base.r * 0.95 || base.g >= base.r);
@@ -506,9 +506,10 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
   }
   let space_t=smoothstep(6000000.0,16000000.0,dist);
   if global.viewport_exposure.w >= 0.0 {
-   let base_atmo=vec3<f32>(0.010,0.036,0.092)*space_t;
-   let limb_haze=vec3<f32>(0.22,0.46,0.82)*pow(fresnel,3.5)*0.24*space_t;
-   let horizon_rim=vec3<f32>(0.35,0.62,0.98)*pow(fresnel,9.0)*0.38*space_t;
+   let atmo_day=select(1.0,clamp(dot(normalize(n),normalize(global.sun_direction_eye.xyz))*1.4+0.12,0.04,1.0),global.globe_imagery_adj2.y>0.5);
+   let base_atmo=vec3<f32>(0.010,0.036,0.092)*space_t*atmo_day;
+   let limb_haze=vec3<f32>(0.22,0.46,0.82)*pow(fresnel,3.5)*0.24*space_t*atmo_day;
+   let horizon_rim=vec3<f32>(0.35,0.62,0.98)*pow(fresnel,9.0)*0.38*space_t*atmo_day;
    color=globe_rgb*(1.0+0.05*space_t)+base_atmo+limb_haze+horizon_rim+emissive;
   } else {
    color=globe_rgb+emissive;
