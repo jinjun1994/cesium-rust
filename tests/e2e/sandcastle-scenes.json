@@ -4103,7 +4103,8 @@
     "tileset": {
       "url": "/tests/SampleData/Cesium3DTiles/PointCloud/PointCloudWithPerPointProperties/tileset.json",
       "style": {
-        "color": "${temperature} > 0.5 ? color('red') : color('blue')"
+        "color": "${temperature} > 0.5 ? color('red') : color('blue')",
+        "pointSize": 5.0
       }
     },
     "camera": {
