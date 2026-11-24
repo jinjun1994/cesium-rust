@@ -1,25 +1,25 @@
 {
-  "generatedAt": "2026-11-24T05:23:39.202Z",
+  "generatedAt": "2026-11-24T05:50:26.593Z",
   "totalSelected": 1,
   "rustRendered": 1,
   "rustFailed": 0,
   "withReference": 1,
   "refMatchedWithin2Pct": 0,
-  "refMatchedWithin10Pct": 0,
-  "avgDiffPixelRatio": 0.1581886574074074,
-  "avgRmse": 0.16120958847775566,
+  "refMatchedWithin10Pct": 1,
+  "avgDiffPixelRatio": 0.08690586419753087,
+  "avgRmse": 0.12052699144071428,
   "cases": [
     {
-      "id": "clouds",
+      "id": "3d-tiles-photogrammetry-classification",
       "format": "variants",
       "framing": "zoomToEntities",
       "rustStatus": "passed",
       "hasReference": true,
-      "visiblePixels": 517973,
-      "diffPixelRatio": 0.1581886574074074,
-      "mae": 0.11944295670945952,
-      "rmse": 0.16120958847775566,
-      "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/clouds.png",
+      "visiblePixels": 514744,
+      "diffPixelRatio": 0.08690586419753087,
+      "mae": 0.07333948852181774,
+      "rmse": 0.12052699144071428,
+      "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/3d-tiles-photogrammetry-classification.png",
       "error": null
     }
   ]

@@ -3864,7 +3864,7 @@
       "lookOffset": {
         "heading": 0.0,
         "pitch": -0.5,
-        "range": 520.0
+        "range": 380.0
       }
     }
   },
@@ -3887,7 +3887,7 @@
       "lookOffset": {
         "heading": 0.0,
         "pitch": -0.5,
-        "range": 520.0
+        "range": 380.0
       }
     },
     "uiHtml": "<label style=\"display:inline-flex;align-items:center;gap:8px;font-size:12px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked> Show classification</label>"
