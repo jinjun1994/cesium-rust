@@ -845,7 +845,7 @@ pub struct Terrain {
     polar: Vec<GpuMesh>,
     base: image::RgbaImage,
     draws: Vec<Tile>,
-    wanted: HashSet<Tile>,
+    wanted: HashMap<Tile, f64>,
     requests: HashMap<Tile, Request>,
     frame: u64,
     pub revision: u64,
@@ -866,7 +866,7 @@ impl Terrain {
             polar: Vec::new(),
             base,
             draws: Vec::new(),
-            wanted: HashSet::new(),
+            wanted: HashMap::new(),
             requests: HashMap::new(),
             frame: 0,
             revision: 0,
@@ -971,8 +971,8 @@ impl Terrain {
                 (c.sse(b, WGS84_A * angle / 128.0), t)
             })
             .collect();
-        for &(_, t) in &leaves {
-            self.wanted.insert(t);
+        for &(sse, t) in &leaves {
+            self.wanted.insert(t, sse);
         }
         while leaves.len() + self.draws.len() + 3 < MAX_DRAWS && self.wanted.len() < 512 {
             let Some((best_i, _)) = leaves
@@ -1002,7 +1002,8 @@ impl Terrain {
                     all = false;
                 }
                 if self.provider.available(child) {
-                    self.wanted.insert(child);
+                    let (b, angle) = self.bounds(child);
+                    self.wanted.insert(child, c.sse(b, WGS84_A * angle / 128.0));
                 }
             }
             if all {
@@ -1029,7 +1030,7 @@ impl Terrain {
         self.draws.clear();
         self.select_all(c);
         let revision = (self.revision, imagery.map_or(0, |i| i.revision()));
-        for &t in &self.wanted {
+        for &t in self.wanted.keys() {
             if let Some(r) = self.resident.get_mut(&t) {
                 r.last = self.frame;
             }
@@ -1061,15 +1062,15 @@ impl Terrain {
             r.revision = revision;
         }
         self.requests
-            .retain(|t, r| r.inflight || self.wanted.contains(t) || self.resident.contains_key(t));
+            .retain(|t, r| r.inflight || self.wanted.contains_key(t) || self.resident.contains_key(t));
         Ok(())
     }
     pub fn take_requests(&mut self, max: usize) -> Vec<(Tile, Url)> {
-        let mut order: Vec<_> = self.wanted.iter().copied().collect();
-        order.sort_unstable();
+        let mut order: Vec<(Tile, f64)> = self.wanted.iter().map(|(&t, &sse)| (t, sse)).collect();
+        order.sort_unstable_by(|a, b| a.0.z.cmp(&b.0.z).then_with(|| b.1.total_cmp(&a.1)));
         let mut out = Vec::new();
-        for t in order {
-            if out.len() >= max.min(8) {
+        for (t, _) in order {
+            if out.len() >= max.min(16) {
                 break;
             }
             if self.resident.contains_key(&t) || !self.provider.available(t) {
@@ -1103,7 +1104,7 @@ impl Terrain {
             let oldest = self
                 .resident
                 .iter()
-                .filter(|(t, _)| !self.wanted.contains(t))
+                .filter(|(t, _)| !self.wanted.contains_key(t))
                 .min_by_key(|(_, r)| r.last)
                 .map(|(t, _)| *t);
             if let Some(t) = oldest {

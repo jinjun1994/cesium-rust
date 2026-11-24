@@ -433,6 +433,7 @@ pub struct Imagery {
     frame: u64,
     pub errors: usize,
     revision: u64,
+    last_camera: Option<Camera>,
 }
 impl Imagery {
     pub fn new(provider: Provider) -> Self {
@@ -447,6 +448,7 @@ impl Imagery {
             frame: 0,
             errors: 0,
             revision: 0,
+            last_camera: None,
         }
     }
     pub fn overlay(provider: Provider) -> Self {
@@ -462,6 +464,7 @@ impl Imagery {
         camera: Camera,
     ) -> Result<(), RenderError> {
         self.frame = self.frame.wrapping_add(1);
+        self.last_camera = Some(camera);
         self.leaves = select(&self.provider, camera);
         self.draws.clear();
         for &tile in &self.leaves {
@@ -543,11 +546,20 @@ impl Imagery {
                 a = t.parent();
             }
         }
-        let mut order: Vec<_> = wanted.into_iter().collect();
-        order.sort_unstable();
+        let mut order: Vec<(Tile, f64)> = wanted
+            .into_iter()
+            .map(|t| {
+                let sse = self.last_camera.map_or(0.0, |c| {
+                    let (b, angle) = bounds(t, self.provider.projection);
+                    c.sse(b, WGS84_A * angle / 256.0)
+                });
+                (t, sse)
+            })
+            .collect();
+        order.sort_unstable_by(|a, b| a.0.z.cmp(&b.0.z).then_with(|| b.1.total_cmp(&a.1)));
         let mut out = Vec::new();
-        for t in order {
-            if out.len() >= max.min(12) {
+        for (t, _) in order {
+            if out.len() >= max.min(24) {
                 break;
             }
             if self.resident.contains_key(&t) {
