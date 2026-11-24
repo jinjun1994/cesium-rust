@@ -1,13 +1,13 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-24T04:20:08.787Z
+- 生成时间: 2026-11-24T04:25:40.553Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
 - 原版视觉误差 <= 2%: 81 / 309
-- 原版视觉误差 <= 10%: 224 / 309
-- 平均像素差异率 (threshold=0.25): 9.98%
-- 平均 RMSE: 0.1328
+- 原版视觉误差 <= 10%: 225 / 309
+- 平均像素差异率 (threshold=0.25): 9.95%
+- 平均 RMSE: 0.1327
 
 | 案例 ID | 格式 | Rust 状态 | 非空像素 | 原版基准 | 差异像素率 | RMSE | 差异图 |
 | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -171,7 +171,7 @@
 | imagery-layers | variants | passed | 108093 | yes | 20.32% | 0.1407 | [diff](../target/e2e-results/sandcastle-diff/imagery-layers.png) |
 | imagery-layers-manipulation | variants | passed | 108093 | yes | 20.21% | 0.1698 | [diff](../target/e2e-results/sandcastle-diff/imagery-layers-manipulation.png) |
 | 3d-tiles-1.1-cdb-yemen | variants | passed | 504339 | yes | 9.16% | 0.1322 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-1.1-cdb-yemen.png) |
-| 3d-tiles-1.1-photogrammetry | variants | passed | 514594 | yes | 17.79% | 0.1830 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-1.1-photogrammetry.png) |
+| 3d-tiles-1.1-photogrammetry | variants | passed | 514685 | yes | 8.01% | 0.1433 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-1.1-photogrammetry.png) |
 | 3d-tiles-1.1-photogrammetry-classification | variants | passed | 505198 | yes | 22.65% | 0.2409 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-1.1-photogrammetry-classification.png) |
 | 3d-tiles-1.1-s2-globe | variants | passed | 77960 | yes | 1.23% | 0.0679 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-1.1-s2-globe.png) |
 | 3d-tiles-3d-native-vector | variants | passed | 518400 | yes | 17.45% | 0.1630 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-3d-native-vector.png) |

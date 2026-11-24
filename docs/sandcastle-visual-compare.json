@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-24T04:20:08.787Z",
+  "generatedAt": "2026-11-24T04:25:40.553Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
   "refMatchedWithin2Pct": 81,
-  "refMatchedWithin10Pct": 224,
-  "avgDiffPixelRatio": 0.09982658241439935,
-  "avgRmse": 0.13282013361569683,
+  "refMatchedWithin10Pct": 225,
+  "avgDiffPixelRatio": 0.09950983109592876,
+  "avgRmse": 0.13269155022525547,
   "cases": [
     {
       "id": "box",
@@ -2095,10 +2095,10 @@
       "framing": "zoomToEntities",
       "rustStatus": "passed",
       "hasReference": true,
-      "visiblePixels": 514594,
-      "diffPixelRatio": 0.17792824074074073,
-      "mae": 0.1156665204148203,
-      "rmse": 0.1829845844699272,
+      "visiblePixels": 514685,
+      "diffPixelRatio": 0.08005208333333333,
+      "mae": 0.06906337499003783,
+      "rmse": 0.1432523168235482,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/3d-tiles-1.1-photogrammetry.png",
       "error": null
     },
