@@ -6506,7 +6506,7 @@
     }
   },
   "i3s-building-scene-layer": {
-    "terrain": true,
+    "terrain": false,
     "i3s": {
       "url": "https://tiles.arcgis.com/tiles/cFEFS0EWrhfDeVw9/arcgis/rest/services/Turanga_Library/SceneServer",
       "maxNodes": 32
