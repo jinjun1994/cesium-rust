@@ -1696,7 +1696,7 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
         .and_then(Value::as_array)
         .is_some_and(|arr| {
             arr.iter()
-                .any(|v| v.as_str() == Some("KHR_materials_unlit"))
+                .any(|v| v.as_str() == Some("KHR_materials_unlit") || v.as_str() == Some("EXT_mesh_polygon"))
         });
     let slice = repacked_glb.as_deref().unwrap_or(glb);
     let g = match gltf::Gltf::from_slice(slice) {

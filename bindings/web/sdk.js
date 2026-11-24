@@ -124,7 +124,8 @@ async function maybeExpandImplicitTileset(bytes, baseUrl, headers, signal) {
     };
 
     let fetchedSubtrees = 0;
-    const MAX_SUBTREES = 48;
+    const MAX_SUBTREES = 512;
+    const queue = [];
     const expandSubtree = async (sl, sx, sy, sz, bv, err) => {
       if (fetchedSubtrees >= MAX_SUBTREES || sl >= availLevels) return null;
       fetchedSubtrees++;
@@ -137,7 +138,7 @@ async function maybeExpandImplicitTileset(bytes, baseUrl, headers, signal) {
         return null;
       }
       const cAvail = Array.isArray(sub.json.contentAvailability) ? sub.json.contentAvailability[0] : sub.json.contentAvailability;
-      const buildNode = async (rl, rx, ry, rz, nbv, nerr) => {
+      const buildNode = (rl, rx, ry, rz, nbv, nerr) => {
         const mIdx = dim === 3 ? morton3(rx, ry, rz) : morton2(rx, ry);
         const tIdx = levelOffset(rl) + mIdx;
         if (!isAvail(sub.json.tileAvailability, tIdx, sub.json, sub.bin)) return null;
@@ -151,7 +152,7 @@ async function maybeExpandImplicitTileset(bytes, baseUrl, headers, signal) {
           for (let dz = 0; dz < (dim === 3 ? 2 : 1); dz++) {
             for (let dy = 0; dy < 2; dy++) {
               for (let dx = 0; dx < 2; dx++) {
-                const ch = await buildNode(rl + 1, rx * 2 + dx, ry * 2 + dy, rz * 2 + dz, subBounds(nbv, dx, dy, dz), nerr * 0.5);
+                const ch = buildNode(rl + 1, rx * 2 + dx, ry * 2 + dy, rz * 2 + dz, subBounds(nbv, dx, dy, dz), nerr * 0.5);
                 if (ch) children.push(ch);
               }
             }
@@ -163,8 +164,7 @@ async function maybeExpandImplicitTileset(bytes, baseUrl, headers, signal) {
                 const cx = rx * 2 + dx, cy = ry * 2 + dy, cz = rz * 2 + dz;
                 const cm = dim === 3 ? morton3(cx, cy, cz) : morton2(cx, cy);
                 if (isAvail(sub.json.childSubtreeAvailability, cm, sub.json, sub.bin)) {
-                  const subRoot = await expandSubtree(gl + 1, (sx << (rl + 1)) + cx, (sy << (rl + 1)) + cy, dim === 3 ? (sz << (rl + 1)) + cz : 0, subBounds(nbv, dx, dy, dz), nerr * 0.5);
-                  if (subRoot) children.push(subRoot);
+                  queue.push({ parent: n, sl: gl + 1, sx: (sx << (rl + 1)) + cx, sy: (sy << (rl + 1)) + cy, sz: dim === 3 ? (sz << (rl + 1)) + cz : 0, bv: subBounds(nbv, dx, dy, dz), err: nerr * 0.5 });
                 }
               }
             }
@@ -173,12 +173,36 @@ async function maybeExpandImplicitTileset(bytes, baseUrl, headers, signal) {
         if (children.length > 0) n.children = children;
         return n;
       };
-      return await buildNode(0, 0, 0, 0, bv, err);
+      return buildNode(0, 0, 0, 0, bv, err);
     };
 
     const expanded = await expandSubtree(0, 0, 0, 0, node.boundingVolume, Number(node.geometricError || 0));
     if (!expanded) return node;
-    if (node.transform) expanded.transform = node.transform;
+    while (queue.length > 0 && fetchedSubtrees < MAX_SUBTREES) {
+      const batch = queue.splice(0, Math.min(24, MAX_SUBTREES - fetchedSubtrees));
+      await Promise.all(batch.map(async (item) => {
+        const subRoot = await expandSubtree(item.sl, item.sx, item.sy, item.sz, item.bv, item.err);
+        if (subRoot) {
+          if (!item.parent.children) item.parent.children = [];
+          item.parent.children.push(subRoot);
+        }
+      }));
+    }
+    if (node.transform) {
+      expanded.transform = node.transform;
+    } else if (node.boundingVolume && node.boundingVolume.region && Math.abs(node.boundingVolume.region[5] - node.boundingVolume.region[4]) < 0.1) {
+      const [w, s, e, n] = node.boundingVolume.region;
+      const lon = (w + e) * 0.5, lat = (s + n) * 0.5, lift = 4.0;
+      expanded.transform = [
+        1, 0, 0, 0,
+        0, 1, 0, 0,
+        0, 0, 1, 0,
+        Math.cos(lat) * Math.cos(lon) * lift,
+        Math.cos(lat) * Math.sin(lon) * lift,
+        Math.sin(lat) * lift,
+        1,
+      ];
+    }
     if (node.refine) expanded.refine = node.refine;
     console.log('IMPLICIT_TILESET_EXPANDED:', fetchedSubtrees, 'subtrees');
     return expanded;
