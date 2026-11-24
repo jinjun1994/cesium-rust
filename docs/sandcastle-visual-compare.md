@@ -1,6 +1,6 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-24T02:36:26.809Z
+- 生成时间: 2026-11-24T03:01:29.712Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
@@ -87,7 +87,7 @@
 | parallels-and-meridians | entities | passed | 108093 | yes | 2.34% | 0.1019 | [diff](../target/e2e-results/sandcastle-diff/parallels-and-meridians.png) |
 | polygon-texture-coordinates-dev | primitives | passed | 108093 | yes | 1.24% | 0.0756 | [diff](../target/e2e-results/sandcastle-diff/polygon-texture-coordinates-dev.png) |
 | czml-billboard-and-label | czml | passed | 108093 | yes | 1.80% | 0.0757 | [diff](../target/e2e-results/sandcastle-diff/czml-billboard-and-label.png) |
-| geometry-height-reference | entities | passed | 518400 | yes | 36.36% | 0.2461 | [diff](../target/e2e-results/sandcastle-diff/geometry-height-reference.png) |
+| geometry-height-reference | entities | passed | 518342 | yes | 36.86% | 0.2506 | [diff](../target/e2e-results/sandcastle-diff/geometry-height-reference.png) |
 | czml-path | czml | passed | 517603 | yes | 21.13% | 0.1950 | [diff](../target/e2e-results/sandcastle-diff/czml-path.png) |
 | czml-reference-properties | czml | passed | 108091 | yes | 1.79% | 0.0806 | [diff](../target/e2e-results/sandcastle-diff/czml-reference-properties.png) |
 | czml-polygon-interpolating-references | czml | passed | 108776 | yes | 3.31% | 0.1165 | [diff](../target/e2e-results/sandcastle-diff/czml-polygon-interpolating-references.png) |
@@ -273,7 +273,7 @@
 | material-with-custom-glsl | variants | passed | 62872 | yes | 5.83% | 0.0937 | [diff](../target/e2e-results/sandcastle-diff/material-with-custom-glsl.png) |
 | montreal-point-cloud | variants | passed | 480797 | yes | 23.88% | 0.2387 | [diff](../target/e2e-results/sandcastle-diff/montreal-point-cloud.png) |
 | moon | variants | passed | 44822 | yes | 5.88% | 0.1135 | [diff](../target/e2e-results/sandcastle-diff/moon.png) |
-| msaa | variants | passed | 420602 | yes | 10.09% | 0.1341 | [diff](../target/e2e-results/sandcastle-diff/msaa.png) |
+| msaa | variants | passed | 438554 | yes | 10.90% | 0.1384 | [diff](../target/e2e-results/sandcastle-diff/msaa.png) |
 | multifrustum-snapping-dev | variants | passed | 518236 | yes | 28.89% | 0.2279 | [diff](../target/e2e-results/sandcastle-diff/multifrustum-snapping-dev.png) |
 | multiple-shadows-dev | variants | passed | 518400 | yes | 16.88% | 0.2081 | [diff](../target/e2e-results/sandcastle-diff/multiple-shadows-dev.png) |
 | multiple-synced-views | variants | passed | 112585 | yes | 24.64% | 0.2100 | [diff](../target/e2e-results/sandcastle-diff/multiple-synced-views.png) |

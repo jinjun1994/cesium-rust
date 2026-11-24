@@ -12,7 +12,7 @@ use std::{
 use url::Url;
 
 pub const MAX_IMAGE_BYTES: usize = 4 * 1024 * 1024;
-const GPU_BUDGET: usize = 256 * 1024 * 1024;
+const GPU_BUDGET: usize = 1024 * 1024 * 1024;
 const MAX_LEAVES: usize = 384;
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct Tile {
@@ -492,7 +492,14 @@ impl Imagery {
                 .iter()
                 .filter(|(t, _)| !pinned.contains(t))
                 .min_by_key(|(_, r)| r.last)
-                .map(|(t, _)| *t);
+                .map(|(t, _)| *t)
+                .or_else(|| {
+                    self.resident
+                        .iter()
+                        .filter(|(t, _)| !self.leaves.contains(t))
+                        .min_by_key(|(_, r)| r.last)
+                        .map(|(t, _)| *t)
+                });
             if let Some(t) = oldest {
                 self.resident.remove(&t);
                 self.revision = self.revision.wrapping_add(1);
@@ -583,7 +590,14 @@ impl Imagery {
                 .iter()
                 .filter(|(t, _)| !pinned.contains(t))
                 .min_by_key(|(_, r)| r.last)
-                .map(|(t, _)| *t);
+                .map(|(t, _)| *t)
+                .or_else(|| {
+                    self.resident
+                        .iter()
+                        .filter(|(t, _)| !self.leaves.contains(t))
+                        .min_by_key(|(_, r)| r.last)
+                        .map(|(t, _)| *t)
+                });
             if let Some(t) = oldest {
                 self.resident.remove(&t);
                 self.revision = self.revision.wrapping_add(1);
