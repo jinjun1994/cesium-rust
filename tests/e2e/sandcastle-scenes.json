@@ -168,39 +168,6 @@
     ]
   },
   "3d-models-dev": {
-    "entities": [
-      {
-        "id": "3d-models-dev-model",
-        "name": "3d-models-dev",
-        "positionDegrees": [
-          -123.0744619,
-          44.0503706,
-          5000.0
-        ],
-        "shape": {
-          "type": "model",
-          "uri": "/tests/SampleData/models/CesiumAir/Cesium_Air.glb",
-          "scale": 1.0,
-          "minimumPixelSize": 128.0,
-          "colorBlendMode": "highlight",
-          "colorBlendAmount": 0.5
-        },
-        "color": [
-          1.0,
-          1.0,
-          1.0,
-          1.0
-        ],
-        "fill": true,
-        "outline": false,
-        "outlineColor": [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      }
-    ],
     "camera": {
       "lookAt": {
         "targetDegrees": [
@@ -6151,8 +6118,7 @@
         0.5,
         800.0,
         1.0
-      ],
-      "frontFaceAlpha": 0.5
+      ]
     },
     "uiHtml": "<div style=\"position:absolute;top:8px;left:8px;background:rgba(38,38,38,0.9);color:#edffff;padding:10px 12px;border-radius:4px;font-family:sans-serif;font-size:13px;display:flex;flex-direction:column;gap:8px;min-width:300px;\"><div style=\"display:flex;align-items:center;gap:12px;\"><span style=\"width:120px;\">Translucency enabled</span><input type=\"checkbox\" checked style=\"accent-color:#1eb87e;\"></div><div style=\"display:flex;align-items:center;gap:12px;\"><span style=\"width:120px;\">Fade by distance</span><input type=\"checkbox\" checked style=\"accent-color:#1eb87e;\"></div><div style=\"display:flex;align-items:center;gap:12px;\"><span style=\"width:120px;\">Show vector data</span><input type=\"checkbox\" style=\"accent-color:#1eb87e;\"></div><div style=\"display:flex;align-items:center;gap:12px;\"><span style=\"width:120px;\">Alpha</span><input type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0.5\" style=\"width:110px;accent-color:#1eb87e;\"><input type=\"text\" value=\"0.5\" style=\"width:44px;background:#26282b;color:#edffff;border:1px solid #555;border-radius:4px;padding:4px 6px;\"></div></div>",
     "camera": {

@@ -643,8 +643,15 @@ impl Entity {
                 return Some(m);
             }
         }
-        let c = Cartographic::from_ecef(p).ok()?;
-        let mut m = c.enu_to_ecef();
+        let mut m = if let Ok(c) = Cartographic::from_ecef(p) {
+            c.enu_to_ecef()
+        } else if let Some(d) = self.position_degrees {
+            Cartographic::degrees(d[0], d[1], 0.0)
+                .map(|c| c.enu_to_ecef())
+                .unwrap_or(DMat4::IDENTITY)
+        } else {
+            DMat4::IDENTITY
+        };
         if let Some([h, pitch, r]) = self.heading_pitch_roll {
             if h.is_finite() && pitch.is_finite() && r.is_finite() {
                 let q = DQuat::from_rotation_z(-h)

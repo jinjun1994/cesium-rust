@@ -3591,7 +3591,17 @@ impl Renderer {
         }
         let split_x = ((self.split_position.clamp(0.0, 1.0) * self.width as f32).round() as u32)
             .min(self.width);
-        for (i, m) in draws.iter().enumerate() {
+        let order: Vec<usize> = if !pick && self.globe_render.translucency_enabled {
+            let mut v = Vec::with_capacity(draws.len());
+            v.extend((0..draws.len()).filter(|&i| !draws[i].earth && !draws[i].alpha_blend));
+            v.extend((0..draws.len()).filter(|&i| draws[i].earth));
+            v.extend((0..draws.len()).filter(|&i| !draws[i].earth && draws[i].alpha_blend));
+            v
+        } else {
+            (0..draws.len()).collect()
+        };
+        for i in order {
+            let m = draws[i];
             if m.classification && !pick {
                 continue;
             }
