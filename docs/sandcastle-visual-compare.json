@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-24T04:00:05.605Z",
+  "generatedAt": "2026-11-24T04:08:15.256Z",
   "totalSelected": 309,
   "rustRendered": 309,
   "rustFailed": 0,
   "withReference": 309,
   "refMatchedWithin2Pct": 81,
-  "refMatchedWithin10Pct": 223,
-  "avgDiffPixelRatio": 0.10119198604618648,
-  "avgRmse": 0.133733599735659,
+  "refMatchedWithin10Pct": 224,
+  "avgDiffPixelRatio": 0.10087961714411288,
+  "avgRmse": 0.13358208362522758,
   "cases": [
     {
       "id": "box",
@@ -3785,10 +3785,10 @@
       "framing": "zoomToEntities",
       "rustStatus": "passed",
       "hasReference": true,
-      "visiblePixels": 517922,
-      "diffPixelRatio": 0.17277391975308642,
-      "mae": 0.13366140916249317,
-      "rmse": 0.18562435001198405,
+      "visiblePixels": 517833,
+      "diffPixelRatio": 0.07625192901234568,
+      "mae": 0.09302026597684236,
+      "rmse": 0.1388058718886838,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/terrain-clipping-planes.png",
       "error": null
     },
