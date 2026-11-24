@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-24T06:44:09.189Z",
-  "totalSelected": 1,
-  "rustRendered": 1,
+  "generatedAt": "2026-11-24T06:51:06.325Z",
+  "totalSelected": 2,
+  "rustRendered": 2,
   "rustFailed": 0,
-  "withReference": 1,
+  "withReference": 2,
   "refMatchedWithin2Pct": 0,
   "refMatchedWithin10Pct": 1,
-  "avgDiffPixelRatio": 0.08530864197530864,
-  "avgRmse": 0.1393821303107413,
+  "avgDiffPixelRatio": 0.10165702160493827,
+  "avgRmse": 0.12625448611614087,
   "cases": [
     {
       "id": "bloom",
@@ -15,11 +15,24 @@
       "framing": "zoomToEntities",
       "rustStatus": "passed",
       "hasReference": true,
-      "visiblePixels": 518111,
-      "diffPixelRatio": 0.08530864197530864,
-      "mae": 0.08966995229169974,
-      "rmse": 0.1393821303107413,
+      "visiblePixels": 518117,
+      "diffPixelRatio": 0.17619598765432098,
+      "mae": 0.13242587297267402,
+      "rmse": 0.1749533690493016,
       "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/bloom.png",
+      "error": null
+    },
+    {
+      "id": "web-map-tile-service-picking",
+      "format": "variants",
+      "framing": "zoomToEntities",
+      "rustStatus": "passed",
+      "hasReference": true,
+      "visiblePixels": 493718,
+      "diffPixelRatio": 0.027118055555555555,
+      "mae": 0.03364441368118534,
+      "rmse": 0.07755560318298015,
+      "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/web-map-tile-service-picking.png",
       "error": null
     }
   ]

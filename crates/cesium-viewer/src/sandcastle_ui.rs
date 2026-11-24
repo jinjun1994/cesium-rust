@@ -120,6 +120,11 @@ impl SandcastleUi {
                     | "3d-tiles-point-cloud-classification"
                     | "terrain-exaggeration"
                     | "3d-tiles-inspector"
+                    | "many-clipping-planes-dev"
+                    | "terrain-clipping-planes"
+                    | "3d-tiles-clipping-planes"
+                    | "web-map-tile-service-picking"
+                    | "clamp-model-to-ground"
             )
         )
     }
@@ -138,8 +143,23 @@ pub struct UiActions {
 
 fn switch_row(ui: &mut egui::Ui, label: &str, value: &mut bool) -> bool {
     ui.horizontal(|ui| {
-        let resp = ui.checkbox(value, label);
-        resp.changed()
+        ui.label(label);
+        ui.checkbox(value, "").changed()
+    })
+    .inner
+}
+
+fn labeled_slider(
+    ui: &mut egui::Ui,
+    label: &str,
+    val: &mut f32,
+    range: std::ops::RangeInclusive<f32>,
+    show_value: bool,
+) -> bool {
+    ui.horizontal(|ui| {
+        ui.label(label);
+        ui.add(egui::Slider::new(val, range).show_value(show_value))
+            .changed()
     })
     .inner
 }
@@ -181,21 +201,11 @@ pub fn draw_sandcastle_ui(
                         let mut changed = false;
                         changed |= switch_row(ui, "Bloom", &mut state.bloom_enabled);
                         changed |= switch_row(ui, "Glow only", &mut state.bloom_glow_only);
-                        changed |= ui
-                            .add(egui::Slider::new(&mut state.bloom_contrast, -255.0..=255.0).text("Contrast"))
-                            .changed();
-                        changed |= ui
-                            .add(egui::Slider::new(&mut state.bloom_brightness, -1.0..=1.0).text("Brightness"))
-                            .changed();
-                        changed |= ui
-                            .add(egui::Slider::new(&mut state.bloom_delta, 0.1..=5.0).text("Delta"))
-                            .changed();
-                        changed |= ui
-                            .add(egui::Slider::new(&mut state.bloom_sigma, 0.5..=5.0).text("Sigma"))
-                            .changed();
-                        changed |= ui
-                            .add(egui::Slider::new(&mut state.bloom_step_size, 0.1..=5.0).text("Step Size"))
-                            .changed();
+                        changed |= labeled_slider(ui, "Contrast", &mut state.bloom_contrast, -255.0..=255.0, false);
+                        changed |= labeled_slider(ui, "Brightness", &mut state.bloom_brightness, -1.0..=1.0, false);
+                        changed |= labeled_slider(ui, "Delta", &mut state.bloom_delta, 0.1..=5.0, false);
+                        changed |= labeled_slider(ui, "Sigma", &mut state.bloom_sigma, 0.5..=5.0, false);
+                        changed |= labeled_slider(ui, "Step Size", &mut state.bloom_step_size, 0.1..=5.0, false);
                         if changed {
                             post_process.bloom = state.bloom_enabled;
                             post_process.bloom_intensity =
@@ -206,18 +216,10 @@ pub fn draw_sandcastle_ui(
                     "depth-of-field" => {
                         let mut changed = false;
                         changed |= switch_row(ui, "Depth of Field", &mut state.dof_enabled);
-                        changed |= ui
-                            .add(egui::Slider::new(&mut state.dof_focal_distance, 0.0..=500.0).text("Focal Distance"))
-                            .changed();
-                        changed |= ui
-                            .add(egui::Slider::new(&mut state.dof_delta, 0.1..=2.0).text("Delta"))
-                            .changed();
-                        changed |= ui
-                            .add(egui::Slider::new(&mut state.dof_sigma, 0.5..=5.0).text("Sigma"))
-                            .changed();
-                        changed |= ui
-                            .add(egui::Slider::new(&mut state.dof_step_size, 0.0..=10.0).text("Step Size"))
-                            .changed();
+                        changed |= labeled_slider(ui, "Focal Distance", &mut state.dof_focal_distance, 0.0..=500.0, false);
+                        changed |= labeled_slider(ui, "Delta", &mut state.dof_delta, 0.1..=2.0, false);
+                        changed |= labeled_slider(ui, "Sigma", &mut state.dof_sigma, 0.5..=5.0, false);
+                        changed |= labeled_slider(ui, "Step Size", &mut state.dof_step_size, 0.0..=10.0, false);
                         if changed {
                             post_process.depth_of_field = state.dof_enabled;
                             post_process.focal_distance = state.dof_focal_distance;
@@ -229,21 +231,11 @@ pub fn draw_sandcastle_ui(
                         let mut changed = false;
                         changed |= switch_row(ui, "Ambient Occlusion", &mut state.ao_enabled);
                         changed |= switch_row(ui, "Ambient Occlusion Only", &mut state.ao_only);
-                        changed |= ui
-                            .add(egui::Slider::new(&mut state.ao_intensity, 1.0..=10.0).text("Intensity"))
-                            .changed();
-                        changed |= ui
-                            .add(egui::Slider::new(&mut state.ao_length_cap, 0.0..=1.0).text("Length Cap"))
-                            .changed();
-                        changed |= ui
-                            .add(egui::Slider::new(&mut state.ao_step_count, 1.0..=64.0).text("Step Count"))
-                            .changed();
-                        changed |= ui
-                            .add(egui::Slider::new(&mut state.ao_direction_count, 1.0..=16.0).text("Direction Count"))
-                            .changed();
-                        changed |= ui
-                            .add(egui::Slider::new(&mut state.ao_bias, 0.0..=1.0).text("Bias"))
-                            .changed();
+                        changed |= labeled_slider(ui, "Intensity", &mut state.ao_intensity, 1.0..=10.0, true);
+                        changed |= labeled_slider(ui, "Length Cap", &mut state.ao_length_cap, 0.0..=1.0, true);
+                        changed |= labeled_slider(ui, "Step Count", &mut state.ao_step_count, 1.0..=64.0, true);
+                        changed |= labeled_slider(ui, "Direction Count", &mut state.ao_direction_count, 1.0..=16.0, true);
+                        changed |= labeled_slider(ui, "Bias", &mut state.ao_bias, 0.0..=1.0, true);
                         if changed {
                             post_process.ambient_occlusion = state.ao_enabled;
                             post_process.ao_only = state.ao_only;
@@ -355,6 +347,25 @@ pub fn draw_sandcastle_ui(
                             }
                             ui.checkbox(&mut state.inspector_wireframe, "Wireframe");
                         });
+                    }
+                    "many-clipping-planes-dev" => {
+                        labeled_slider(ui, "Distance", &mut state.clip_distance, -100.0..=100.0, true);
+                        switch_row(ui, "union", &mut state.clip_union);
+                        switch_row(ui, "enabled", &mut state.clip_enabled);
+                    }
+                    "terrain-clipping-planes" | "3d-tiles-clipping-planes" => {
+                        switch_row(ui, "Clipping Planes Enabled", &mut state.clip_enabled);
+                        switch_row(ui, "Edge Styling Enabled", &mut state.inspector_wireframe);
+                    }
+                    "web-map-tile-service-picking" => {
+                        ui.label("KVP");
+                        switch_row(ui, "Enable Feature Picking", &mut state.show_classification);
+                    }
+                    "clamp-model-to-ground" => {
+                        ui.label("Clamp to ground");
+                        switch_row(ui, "Show 3D tileset", &mut state.show_classification);
+                        switch_row(ui, "Show globe", &mut state.pc_attenuation);
+                        switch_row(ui, "Track entity", &mut state.pc_edl);
                     }
                     _ => {}
                 }
