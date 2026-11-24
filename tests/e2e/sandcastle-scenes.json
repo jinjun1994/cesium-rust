@@ -7825,13 +7825,20 @@
         "positionDegrees": [
           -123.0744619,
           44.0503706,
-          3.0
+          0.0
         ],
         "shape": {
           "type": "model",
           "uri": "/tests/SampleData/models/CesiumMan/Cesium_Man.glb",
           "scale": 1.0,
-          "minimumPixelSize": 128.0
+          "minimumPixelSize": 128.0,
+          "silhouetteSize": 2.0,
+          "silhouetteColor": [
+            1.0,
+            1.0,
+            0.0,
+            1.0
+          ]
         },
         "color": [
           1.0,
@@ -7848,22 +7855,7 @@
           1.0
         ]
       }
-    ],
-    "globe": {
-      "skyAtmosphereShow": false
-    },
-    "camera": {
-      "setView": {
-        "destinationDegrees": [
-          -123.07449,
-          44.050345,
-          2.8
-        ],
-        "heading": 0.7,
-        "pitch": 0.3,
-        "roll": 0.0
-      }
-    }
+    ]
   },
   "procedural-terrain": {
     "uiHtml": "<select><option>Noise</option><option>Sine</option></select>",
