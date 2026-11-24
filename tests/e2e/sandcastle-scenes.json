@@ -7536,6 +7536,7 @@
     "uiHtml": "<select><option>Comet Tail</option></select>"
   },
   "particle-system-weather": {
+    "terrain": true,
     "particles": [
       {
         "positionCartesian": [
