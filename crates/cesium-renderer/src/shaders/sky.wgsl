@@ -55,9 +55,9 @@ struct SkyOut {
     var sky = vec3<f32>(0.0);
     if alt_fade > 0.001 && global.viewport_exposure.w >= 0.0 {
         let elev = clamp(dot(ray, zenith), -0.2, 1.0);
-        let horizon_t = pow(clamp(1.0 - max(elev, 0.0) * 1.2, 0.0, 1.0), 1.8);
-        let zenith_col = vec3<f32>(0.42, 0.63, 0.86);
-        let horizon_col = vec3<f32>(0.48, 0.70, 0.92);
+        let horizon_t = exp(-max(elev, 0.0) * 4.5);
+        let zenith_col = vec3<f32>(0.055, 0.175, 0.44);
+        let horizon_col = vec3<f32>(0.58, 0.86, 0.92);
         let sun_glow = pow(max(dot(ray, sun_dir), 0.0), 40.0) * vec3<f32>(0.04, 0.03, 0.02);
         let haze_col = vec3<f32>(0.282, 0.329, 0.369);
         let sky_above = mix(zenith_col, horizon_col, horizon_t) + sun_glow;
