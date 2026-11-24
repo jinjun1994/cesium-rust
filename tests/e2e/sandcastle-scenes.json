@@ -3141,6 +3141,21 @@
     "tileset": {
       "ionAssetId": 96188
     },
+    "clouds": [
+      { "lon": -122.6908, "lat": 45.496, "height": 300, "scale": [1500, 250], "maximumSize": [50, 15, 13], "slice": 0.3 },
+      { "lon": -122.72, "lat": 45.5, "height": 335, "scale": [1500, 300], "maximumSize": [50, 12, 15], "slice": 0.36 },
+      { "lon": -122.72, "lat": 45.51, "height": 260, "scale": [2000, 300], "maximumSize": [50, 12, 15], "slice": 0.49 },
+      { "lon": -122.705, "lat": 45.52, "height": 250, "scale": [230, 110], "maximumSize": [13, 13, 13], "slice": 0.2 },
+      { "lon": -122.71, "lat": 45.522, "height": 270, "scale": [1700, 300], "maximumSize": [50, 12, 15], "slice": 0.6 },
+      { "lon": -122.705, "lat": 45.525, "height": 250, "scale": [230, 110], "maximumSize": [15, 13, 15], "slice": 0.35 },
+      { "lon": -122.721, "lat": 45.53, "height": 220, "scale": [1500, 500], "maximumSize": [30, 20, 17], "slice": 0.45 },
+      { "lon": -122.681, "lat": 45.515, "height": 140, "scale": [260, 110], "maximumSize": [22, 12, 14], "slice": 0.42 },
+      { "lon": -122.677, "lat": 45.521, "height": 180, "scale": [310, 130], "maximumSize": [26, 14, 16], "slice": 0.52 },
+      { "lon": -122.673, "lat": 45.513, "height": 120, "scale": [220, 95], "maximumSize": [18, 10, 12], "slice": 0.38 },
+      { "lon": -122.683, "lat": 45.523, "height": 210, "scale": [280, 120], "maximumSize": [24, 13, 15], "slice": 0.61 },
+      { "lon": -122.666, "lat": 45.5126, "height": 97, "scale": [400, 150], "maximumSize": [25, 12, 15], "slice": 0.36 },
+      { "lon": -122.6665, "lat": 45.5262, "height": 76, "scale": [450, 200], "maximumSize": [25, 14, 12], "slice": 0.3 }
+    ],
     "entities": [
       {
         "id": "balloon0",
