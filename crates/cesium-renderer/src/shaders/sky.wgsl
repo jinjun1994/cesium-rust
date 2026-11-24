@@ -88,13 +88,17 @@ struct SkyOut {
                     + limb_ecef.z * limb_ecef.z * 1.0067395,
                 0.5,
             ));
+            let high_alt = smoothstep(3000000.0, 6000000.0, global.sky_zenith_eye.w);
+            let max_limb = mix(115000.0, 105000.0, high_alt);
+            let scale_h = mix(28000.0, 25000.0, high_alt);
+            let limb_gain = mix(1.85, 1.40, high_alt);
             let limb_alt = b - earth_r;
-            if limb_alt > -22000.0 && limb_alt < 105000.0 {
-                let h_pos = max(limb_alt + 9000.0, 0.0);
-                let limb_t = exp(-h_pos / 25000.0) * smoothstep(105000.0, 0.0, limb_alt);
+            if limb_alt > -24000.0 && limb_alt < max_limb {
+                let h_pos = max(limb_alt + 9500.0, 0.0);
+                let limb_t = exp(-h_pos / scale_h) * smoothstep(max_limb, 0.0, limb_alt);
                 let sun_lit = clamp(dot(limb_n, sun_dir) * 0.45 + 0.75, 0.55, 1.0);
-                let limb_col = mix(vec3<f32>(0.26, 0.59, 0.96), vec3<f32>(0.78, 0.90, 0.99), limb_t);
-                sky += limb_col * (limb_t * sun_lit * space_fade * 1.40);
+                let limb_col = mix(vec3<f32>(0.27, 0.61, 0.97), vec3<f32>(0.82, 0.92, 1.0), limb_t);
+                sky += limb_col * (limb_t * sun_lit * space_fade * limb_gain);
             }
         }
     }
