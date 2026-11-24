@@ -273,6 +273,14 @@
     "camera": "default"
   },
   "clock": {
+    "globe": {
+      "enableLighting": true,
+      "lightDirection": [
+        0.794,
+        -0.459,
+        -0.397
+      ]
+    },
     "camera": "default"
   },
   "datasource-ordering": {
@@ -6930,9 +6938,8 @@
   },
   "moon": {
     "globe": {
-      "skyAtmosphereShow": false,
-      "translucencyEnabled": true,
-      "frontFaceAlpha": 0.0
+      "show": false,
+      "skyAtmosphereShow": false
     },
     "tileset": {
       "ionAssetId": 2684829
