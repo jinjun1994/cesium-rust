@@ -182,7 +182,7 @@ window.runSandcastleCase = async (id) => {
   }
   if (Array.isArray(override?.imageryOverlays)) {
     for (const ov of override.imageryOverlays) {
-      viewer.addImageryOverlay(ov.template, ov.geographic !== false, ov.maxLevel ?? 10, ov.credit || 'Overlay imagery');
+      viewer.addImageryOverlay(ov.template, ov.geographic !== false, ov.maxLevel ?? 10, ov.credit || 'Overlay imagery', ov.nearest ?? false, ov.splitDirection ?? 0);
     }
   }
 

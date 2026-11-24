@@ -9292,6 +9292,17 @@
       "maxLevel": 2,
       "credit": "Natural Earth II"
     },
+    "splitPosition": 0.5,
+    "imageryOverlays": [
+      {
+        "template": "/assets/NaturalEarthII/{z}/{x}/{reverseY}.jpg",
+        "geographic": true,
+        "maxLevel": 2,
+        "credit": "Natural Earth II",
+        "nearest": true,
+        "splitDirection": 1
+      }
+    ],
     "camera": {
       "setView": {
         "destinationDegrees": [

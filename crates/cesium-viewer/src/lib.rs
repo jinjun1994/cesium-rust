@@ -979,11 +979,20 @@ impl Scene {
         renderer: &mut Renderer,
         provider: imagery::Provider,
     ) -> Result<(), RenderError> {
+        self.add_overlay_imagery_with_options(renderer, provider, false, 0)
+    }
+    pub fn add_overlay_imagery_with_options(
+        &mut self,
+        renderer: &mut Renderer,
+        provider: imagery::Provider,
+        nearest: bool,
+        split_direction: i8,
+    ) -> Result<(), RenderError> {
         let base = self
             .globe
             .as_ref()
             .ok_or_else(|| RenderError("imagery requires a globe scene".into()))?;
-        let mut layer = imagery::Imagery::overlay(provider);
+        let mut layer = imagery::Imagery::overlay_with_options(provider, nearest, split_direction);
         if renderer.width > 0 && renderer.height > 0 {
             layer.update(
                 renderer,

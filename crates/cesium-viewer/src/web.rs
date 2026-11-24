@@ -1026,6 +1026,8 @@ impl WebViewer {
         geographic: bool,
         max: u32,
         credits: &str,
+        nearest: Option<bool>,
+        split_direction: Option<i8>,
     ) -> Result<(), JsValue> {
         let p = crate::imagery::Provider::template(
             template,
@@ -1042,7 +1044,14 @@ impl WebViewer {
             .running
             .as_mut()
             .ok_or_else(|| js("viewer destroyed"))?;
-        r.scene.add_overlay_imagery(&mut r.renderer, p).map_err(js)
+        r.scene
+            .add_overlay_imagery_with_options(
+                &mut r.renderer,
+                p,
+                nearest.unwrap_or(false),
+                split_direction.unwrap_or(0),
+            )
+            .map_err(js)
     }
     #[wasm_bindgen(js_name=clearImageryOverlays)]
     pub fn clear_imagery_overlays(&mut self) {

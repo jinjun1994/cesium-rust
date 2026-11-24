@@ -1256,6 +1256,7 @@ enum UploadMode {
     Points,
     Globe,
     Imagery,
+    ImageryNearest,
     Tileset,
     UnclippedTileset,
     TilesetPoints,
@@ -1534,6 +1535,7 @@ pub struct Renderer {
     white_texture: wgpu::TextureView,
     color_sampler: wgpu::Sampler,
     tile_sampler: wgpu::Sampler,
+    tile_nearest_sampler: wgpu::Sampler,
     pipeline_cache: PipelineCache,
     pipeline_layout: wgpu::PipelineLayout,
     custom_shaders: std::collections::HashMap<u64, wgpu::RenderPipeline>,
@@ -1726,6 +1728,15 @@ impl Renderer {
             address_mode_v: wgpu::AddressMode::ClampToEdge,
             mag_filter: wgpu::FilterMode::Linear,
             min_filter: wgpu::FilterMode::Linear,
+            ..Default::default()
+        });
+
+        let tile_nearest_sampler = device.create_sampler(&wgpu::SamplerDescriptor {
+            label: Some("imagery tile nearest sampler"),
+            address_mode_u: wgpu::AddressMode::ClampToEdge,
+            address_mode_v: wgpu::AddressMode::ClampToEdge,
+            mag_filter: wgpu::FilterMode::Nearest,
+            min_filter: wgpu::FilterMode::Nearest,
             ..Default::default()
         });
 
@@ -2132,6 +2143,7 @@ impl Renderer {
             white_texture,
             color_sampler,
             tile_sampler,
+            tile_nearest_sampler,
             pipeline_cache,
             pipeline_layout: layout,
             custom_shaders: std::collections::HashMap::new(),
@@ -2579,12 +2591,25 @@ impl Renderer {
         p: &FormatPrimitive,
         texture: &BaseColorTexture<'_>,
     ) -> Result<GpuMesh, RenderError> {
+        self.upload_imagery_filtered(p, texture, false)
+    }
+
+    pub fn upload_imagery_filtered(
+        &mut self,
+        p: &FormatPrimitive,
+        texture: &BaseColorTexture<'_>,
+        nearest: bool,
+    ) -> Result<GpuMesh, RenderError> {
         self.upload_material(
             p,
             DMat4::IDENTITY,
             false,
             Some(texture),
-            UploadMode::Imagery,
+            if nearest {
+                UploadMode::ImageryNearest
+            } else {
+                UploadMode::Imagery
+            },
         )
     }
 
@@ -2610,10 +2635,14 @@ impl Renderer {
         texture: Option<&BaseColorTexture<'_>>,
         mode: UploadMode,
     ) -> Result<GpuMesh, RenderError> {
-        let earth = matches!(mode, UploadMode::Globe | UploadMode::Imagery);
+        let earth = matches!(
+            mode,
+            UploadMode::Globe | UploadMode::Imagery | UploadMode::ImageryNearest
+        );
         let tileset = matches!(mode, UploadMode::Tileset | UploadMode::TilesetPoints);
         let unclipped_tileset = matches!(mode, UploadMode::UnclippedTileset);
-        let tile = matches!(mode, UploadMode::Imagery);
+        let tile = matches!(mode, UploadMode::Imagery | UploadMode::ImageryNearest);
+        let tile_nearest = matches!(mode, UploadMode::ImageryNearest);
         let line = matches!(mode, UploadMode::Lines);
         let point = matches!(mode, UploadMode::Points | UploadMode::TilesetPoints);
         self.check_health()?;
@@ -2725,7 +2754,9 @@ impl Renderer {
             if let Some(data) = texture.filter(|_| slot == 0) {
                 views.push(Some(color_texture(&self.device, &self.queue, data)?));
                 texture_bytes += data.rgba.len();
-                samplers.push(if tile {
+                samplers.push(if tile_nearest {
+                    self.tile_nearest_sampler.clone()
+                } else if tile {
                     self.tile_sampler.clone()
                 } else {
                     self.color_sampler.clone()

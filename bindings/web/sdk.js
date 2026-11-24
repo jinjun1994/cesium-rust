@@ -736,11 +736,11 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
       invalidate();imageryHeaders={};if(typeof geographic!=='boolean'||!Number.isInteger(maxLevel)||maxLevel<0||maxLevel>20)throw Error('imagery options');
       const resolved=absolute.href.replace(/%7B(z|x|y|reverseY|quadkey|subdomain|culture)%7D/g,'{$1}');viewer.setImageryTemplate(resolved,geographic,maxLevel,credit);credits();
     },
-    addImageryOverlay(template,geographic=true,maxLevel=10,credit='Overlay imagery') {
+    addImageryOverlay(template,geographic=true,maxLevel=10,credit='Overlay imagery',nearest=false,splitDirection=0) {
       if(destroyed)throw Error('viewer destroyed');const absolute=new URL(template,location.href);
       if(!['http:','https:'].includes(absolute.protocol)||absolute.username||absolute.password||absolute.href.length>4096)throw Error('imagery URL');
       if(typeof geographic!=='boolean'||!Number.isInteger(maxLevel)||maxLevel<0||maxLevel>20)throw Error('imagery options');
-      const resolved=absolute.href.replace(/%7B(z|x|y|reverseY|quadkey|subdomain|culture)%7D/g,'{$1}');viewer.addImageryOverlay(resolved,geographic,maxLevel,credit);credits();
+      const resolved=absolute.href.replace(/%7B(z|x|y|reverseY|quadkey|subdomain|culture)%7D/g,'{$1}');viewer.addImageryOverlay(resolved,geographic,maxLevel,credit,Boolean(nearest),Number(splitDirection)||0);credits();
     },
     clearImageryOverlays(){if(!destroyed)viewer.clearImageryOverlays();},
     useNaturalEarthImagery(){if(destroyed)throw Error('viewer destroyed');invalidate();imageryHeaders={};setNaturalEarth();},

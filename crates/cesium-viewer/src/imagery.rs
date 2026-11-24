@@ -425,6 +425,8 @@ struct RequestState {
 pub struct Imagery {
     pub provider: Provider,
     pub is_overlay: bool,
+    pub nearest: bool,
+    pub split_direction: i8,
     resident: HashMap<Tile, Resident>,
     requests: HashMap<Tile, RequestState>,
     coverage: HashMap<(Tile, Option<Tile>), GpuMesh>,
@@ -440,6 +442,8 @@ impl Imagery {
         Self {
             provider,
             is_overlay: false,
+            nearest: false,
+            split_direction: 0,
             resident: HashMap::new(),
             requests: HashMap::new(),
             coverage: HashMap::new(),
@@ -454,6 +458,14 @@ impl Imagery {
     pub fn overlay(provider: Provider) -> Self {
         Self {
             is_overlay: true,
+            ..Self::new(provider)
+        }
+    }
+    pub fn overlay_with_options(provider: Provider, nearest: bool, split_direction: i8) -> Self {
+        Self {
+            is_overlay: true,
+            nearest,
+            split_direction,
             ..Self::new(provider)
         }
     }
@@ -484,10 +496,11 @@ impl Imagery {
             if a != Some(tile) && !self.coverage.contains_key(&key) {
                 let source = a.map_or(base, |t| &self.resident[&t].mesh);
                 let height_m = if self.is_overlay { 120.0 } else { 0.0 };
-                let mesh = renderer.upload_shared_globe(
+                let mut mesh = renderer.upload_shared_globe(
                     &patch(tile, self.provider.projection, a, height_m, self.is_overlay),
                     source,
                 )?;
+                mesh.split_direction = self.split_direction;
                 self.coverage.insert(key, mesh);
             }
             self.draws.push(key);
@@ -634,14 +647,16 @@ impl Imagery {
                 ));
             }
         }
-        let mesh = renderer.upload_imagery(
+        let mut mesh = renderer.upload_imagery_filtered(
             &primitive,
             &BaseColorTexture {
                 width: image.width(),
                 height: image.height(),
                 rgba: image.as_raw(),
             },
+            self.nearest,
         )?;
+        mesh.split_direction = self.split_direction;
         self.resident.insert(
             t,
             Resident {
