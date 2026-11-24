@@ -448,6 +448,8 @@ pub struct Entity {
     #[serde(default = "shown")]
     pub fill: bool,
     #[serde(default)]
+    pub classification: bool,
+    #[serde(default)]
     pub outline: bool,
     #[serde(default = "outline_color", rename = "outlineColor")]
     pub outline_color: [f32; 4],
@@ -1843,6 +1845,7 @@ fn geographic_packet(packet: &Value, key: &str) -> Result<Entity, String> {
         shape,
         screen: Default::default(),
         fill: g.get("fill").map(boolean).transpose()?.unwrap_or(true),
+        classification: false,
         outline: g.get("outline").map(boolean).transpose()?.unwrap_or(false),
         outline_color: g
             .get("outlineColor")
@@ -2466,6 +2469,7 @@ fn decode_screen_or_model_packet(
             Default::default()
         },
         fill: g.get("fill").map(boolean).transpose()?.unwrap_or(true),
+        classification: false,
         outline: g.get("outline").map(boolean).transpose()?.unwrap_or(false),
         outline_color: g
             .get("outlineColor")

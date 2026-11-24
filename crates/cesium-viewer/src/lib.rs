@@ -540,6 +540,7 @@ fn upload_entity(
         renderer.upload(&first, base_model * local_transform, true)?
     };
     mesh.z_index = spec.z_index;
+    mesh.classification = spec.classification;
     if spec.shape.screen() {
         Renderer::configure_screen_distance(
             &mut mesh,
@@ -553,6 +554,7 @@ fn upload_entity(
         let local = p.transform;
         let mut m = renderer.upload(&p, base_model * local, true)?;
         m.z_index = spec.z_index;
+        m.classification = spec.classification;
         extra_meshes.push((m, local));
     }
     let mut outline = crate::outline::primitive(&resolved)

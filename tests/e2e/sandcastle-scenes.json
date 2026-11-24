@@ -4765,6 +4765,7 @@
       {
         "id": "tree-1",
         "name": "tree 1",
+        "classification": true,
         "positionDegrees": [
           -75.59607150086372,
           40.03940221129264,
@@ -4796,6 +4797,7 @@
       {
         "id": "tree-2",
         "name": "tree 2",
+        "classification": true,
         "positionDegrees": [
           -75.59612758320205,
           40.03937955343275,
@@ -4827,6 +4829,7 @@
       {
         "id": "tree-3",
         "name": "tree 3",
+        "classification": true,
         "positionDegrees": [
           -75.5962044980561,
           40.03934490264319,
@@ -4858,6 +4861,7 @@
       {
         "id": "tree-4",
         "name": "tree 4",
+        "classification": true,
         "positionDegrees": [
           -75.59626853413401,
           40.0393185230505,
