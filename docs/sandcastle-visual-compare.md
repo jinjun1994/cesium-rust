@@ -1,6 +1,6 @@
 # Sandcastle 同场景视觉对照报告
 
-- 生成时间: 2026-11-24T03:01:29.712Z
+- 生成时间: 2026-11-24T03:07:29.681Z
 - 测试案例数: 309
 - Rust WebGPU 渲染成功: 309 / 309
 - 已有原版 CesiumJS 基准图: 309
@@ -190,7 +190,7 @@
 | 3d-tiles-inspector | variants | passed | 518263 | yes | 29.07% | 0.1988 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-inspector.png) |
 | 3d-tiles-interactivity | variants | passed | 518399 | yes | 5.71% | 0.1141 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-interactivity.png) |
 | 3d-tiles-interior | variants | passed | 460913 | yes | 1.47% | 0.0932 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-interior.png) |
-| 3d-tiles-nga-gpm-visualization | variants | passed | 517627 | yes | 27.76% | 0.2449 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-nga-gpm-visualization.png) |
+| 3d-tiles-nga-gpm-visualization | variants | passed | 517908 | yes | 26.24% | 0.2299 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-nga-gpm-visualization.png) |
 | 3d-tiles-performance-testing-dev | variants | passed | 108093 | yes | 1.57% | 0.0891 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-performance-testing-dev.png) |
 | 3d-tiles-photogrammetry | variants | passed | 516078 | yes | 24.90% | 0.1907 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-photogrammetry.png) |
 | 3d-tiles-photogrammetry-classification | variants | passed | 516124 | yes | 25.51% | 0.1891 | [diff](../target/e2e-results/sandcastle-diff/3d-tiles-photogrammetry-classification.png) |
