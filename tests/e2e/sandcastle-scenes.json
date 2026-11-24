@@ -3599,13 +3599,13 @@
       "lookAt": {
         "targetDegrees": [
           -95.08952,
-          29.73535,
+          29.7351,
           5.0
         ],
         "offset": {
           "heading": 0.0,
-          "pitch": -0.68,
-          "range": 215.0
+          "pitch": -0.65,
+          "range": 190.0
         }
       }
     },
