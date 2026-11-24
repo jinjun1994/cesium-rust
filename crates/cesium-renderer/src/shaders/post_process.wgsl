@@ -4,6 +4,7 @@ struct PostUniform {
     dof_ao: vec4<f32>,
     fog_color: vec4<f32>,
     edl: vec4<f32>,
+    fog_by_distance: vec4<f32>,
 };
 
 @group(0) @binding(0) var color_tex: texture_2d<f32>;
@@ -141,11 +142,20 @@ fn eye_distance(px: vec2<i32>) -> f32 {
 
     if (flag & 8u) != 0u {
         let d = textureLoad(depth_tex, px, 0);
-        if d > 0.000001 {
+        var f = 0.0;
+        if params.fog_by_distance.z > params.fog_by_distance.x {
+            if d > 0.000001 {
+                let dist = params.dof_ao.w / d;
+                let t = clamp((dist - params.fog_by_distance.x) / (params.fog_by_distance.z - params.fog_by_distance.x), 0.0, 1.0);
+                f = mix(params.fog_by_distance.y, params.fog_by_distance.w, t);
+            } else {
+                f = params.fog_by_distance.w;
+            }
+        } else if d > 0.000001 {
             let dist = params.dof_ao.w / d;
-            let f = 1.0 - exp(-pow(dist * params.fog_color.w, 2.0));
-            col = mix(col, params.fog_color.rgb, clamp(f, 0.0, 1.0));
+            f = 1.0 - exp(-pow(dist * params.fog_color.w, 2.0));
         }
+        col = mix(col, params.fog_color.rgb, clamp(f, 0.0, 1.0));
     }
 
     if (flag & 16u) != 0u {

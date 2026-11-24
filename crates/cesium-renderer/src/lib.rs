@@ -1354,6 +1354,7 @@ pub struct PostProcessConfig {
     pub fog: bool,
     pub fog_density: f32,
     pub fog_color: [f32; 4],
+    pub fog_by_distance: [f32; 4],
     pub black_and_white: bool,
     pub bw_gradations: f32,
     pub brightness: Option<f32>,
@@ -1379,6 +1380,7 @@ impl Default for PostProcessConfig {
             fog: false,
             fog_density: 0.0002,
             fog_color: [0.7, 0.78, 0.88, 1.0],
+            fog_by_distance: [0.0; 4],
             black_and_white: false,
             bw_gradations: 8.0,
             brightness: None,
@@ -1412,6 +1414,7 @@ struct PostUniform {
     dof_ao: [f32; 4],
     fog_color: [f32; 4],
     edl: [f32; 4],
+    fog_by_distance: [f32; 4],
 }
 
 fn default_edge_color() -> [f32; 4] {
@@ -3307,6 +3310,7 @@ impl Renderer {
                     0.0,
                     0.0,
                 ],
+                fog_by_distance: self.post_process.fog_by_distance,
             };
             self.queue
                 .write_buffer(&self.post_uniform, 0, bytemuck::bytes_of(&uniform));

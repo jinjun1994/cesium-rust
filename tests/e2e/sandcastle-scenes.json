@@ -2904,6 +2904,12 @@
     "postProcess": {
       "fog": true,
       "fogDensity": 0.0064,
+      "fogByDistance": [
+        10.0,
+        0.0,
+        200.0,
+        1.0
+      ],
       "fogColor": [
         0.0,
         0.0,
