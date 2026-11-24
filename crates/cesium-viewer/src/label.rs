@@ -150,17 +150,22 @@ pub fn css_font(v: &serde_json::Value) -> Result<f32, String> {
         v.as_str()
     }
     .ok_or("constant label font string required")?;
-    let (size, family) = if let Some(p) = raw.split_once("px ") {
-        (p.0.parse::<f32>().map_err(|_| "label font size")?, p.1)
+    let (size_prefix, scale, family) = if let Some(p) = raw.split_once("px ") {
+        (p.0, 1.0_f32, p.1)
     } else if let Some(p) = raw.split_once("pt ") {
-        (
-            p.0.parse::<f32>().map_err(|_| "label font size")? * (4.0 / 3.0),
-            p.1,
-        )
+        (p.0, 4.0 / 3.0, p.1)
     } else {
         return Err("label font must specify size in px or pt followed by family".into());
     };
-    if !matches!(family, "sans-serif" | "Globe Sans" | "Lucida Console") {
+    let size_token = size_prefix
+        .split_whitespace()
+        .last()
+        .unwrap_or(size_prefix);
+    let size = size_token.parse::<f32>().map_err(|_| "label font size")? * scale;
+    if !matches!(
+        family,
+        "sans-serif" | "Globe Sans" | "Lucida Console" | "Segoe UI" | "Segoe UI Semibold"
+    ) {
         return Err("label font family is unsupported".into());
     }
     Ok(size)

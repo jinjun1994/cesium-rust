@@ -1509,8 +1509,12 @@ pub(crate) fn known(v: &Value, keys: &[&str]) -> Result<(), String> {
     Ok(())
 }
 pub(crate) fn number(v: &Value) -> Result<f64, String> {
+    if let Some(arr) = v.as_array() {
+        let first = arr.first().ok_or("number intervals array not empty")?;
+        return number(first);
+    }
     if v.is_object() {
-        known(v, &["number"])?;
+        known(v, &["number", "interval"])?;
         return number(&v["number"]);
     }
     v.as_f64()
@@ -1532,8 +1536,12 @@ fn triple(v: &Value) -> Result<[f64; 3], String> {
     Ok([number(&a[0])?, number(&a[1])?, number(&a[2])?])
 }
 pub(crate) fn boolean(v: &Value) -> Result<bool, String> {
+    if let Some(arr) = v.as_array() {
+        let first = arr.first().ok_or("boolean intervals array not empty")?;
+        return boolean(first);
+    }
     if v.is_object() {
-        known(v, &["boolean"])?;
+        known(v, &["boolean", "interval"])?;
         return boolean(&v["boolean"]);
     }
     v.as_bool().ok_or("constant boolean required".into())
@@ -2551,6 +2559,7 @@ pub fn czml(bytes: &[u8]) -> Result<(Vec<Entity>, crate::clock::Clock), String> 
                 "description",
                 "parent",
                 "position",
+                "orientation",
                 "viewFrom",
                 "trackingReferenceFrame",
                 "availability",
@@ -2636,6 +2645,18 @@ pub fn czml(bytes: &[u8]) -> Result<(Vec<Entity>, crate::clock::Clock), String> 
             && shapes.len() == 3
         {
             entities.push(decode_screen_or_model_packet(packet, "billboard", id_str)?);
+            entities.push(decode_screen_or_model_packet(
+                packet,
+                "label",
+                &format!("{id_str}-label"),
+            )?);
+            entities.push(crate::wide_polyline::path_czml(packet)?);
+        } else if packet.get("model").is_some()
+            && packet.get("label").is_some()
+            && packet.get("path").is_some()
+            && shapes.len() == 3
+        {
+            entities.push(decode_screen_or_model_packet(packet, "model", id_str)?);
             entities.push(decode_screen_or_model_packet(
                 packet,
                 "label",

@@ -220,6 +220,10 @@ window.runSandcastleCase = async (id) => {
         viewer.lookOffset(camera.lookOffset);
         return;
       }
+      if (camera.trackedEntity) {
+        viewer.trackEntity(camera.trackedEntity, camera.offset || {});
+        return;
+      }
       if (camera === 'zoomToEntities') {
         if (viewer.entities.length > 0) viewer.zoomToEntities();
         return;
@@ -390,7 +394,7 @@ window.runSandcastleCase = async (id) => {
     } else {
       viewer.clearDrapeImagery();
     }
-    if (override.camera) {
+    if (override.camera && !override.czml) {
       applyOverrideCamera(override.camera, null, !override.tileset);
     }
     if (Array.isArray(override.extraTilesets)) {

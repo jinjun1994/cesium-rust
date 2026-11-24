@@ -9049,17 +9049,14 @@
     "uiHtml": "<select style=\"margin-right:4px\"><option>Polygons</option><option>Boxes, Cylinders and Ellipsoids</option></select><select><option>Terrain Enabled</option><option>Terrain Disabled</option></select>"
   },
   "multi-part-czml": {
+    "czml": {
+      "url": "/tests/SampleData/MultipartVehicle_part1.czml"
+    },
+    "clock": {
+      "currentTime": 1344096000
+    },
     "camera": {
-      "setView": {
-        "destinationDegrees": [
-          -116.52,
-          35.02,
-          6000000.0
-        ],
-        "heading": 0.0,
-        "pitch": -0.85,
-        "roll": 0.0
-      }
+      "trackedEntity": "Vehicle"
     },
     "uiHtml": "<button style=\"padding:4px 8px;margin-bottom:6px\">Reset demo</button><div style=\"background:rgba(42,42,42,0.7);padding:5px 10px;margin-bottom:5px;font-family:sans-serif;font-size:12px;line-height:1.4\">MultipartVehicle_part1.czml - Loaded.<br/>MultipartVehicle_part2.czml - Not needed yet.<br/>MultipartVehicle_part3.czml - Not needed yet.</div><div style=\"background:rgba(42,42,42,0.7);padding:5px 10px;font-family:sans-serif;font-size:12px\">Fuel: 20.00 gal</div>"
   },
