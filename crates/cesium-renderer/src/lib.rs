@@ -2938,7 +2938,8 @@ impl Renderer {
         let altitude = (camera.eye.length() - 6_378_137.0).max(0.0) as f32;
         let c2e = camera.camera_to_ecef;
         let eye_pos = camera.eye.as_vec3();
-        let (tr_en, tr_near, tr_near_a, tr_far, tr_far_a) = if self.globe_render.translucency_enabled {
+        let (tr_en, tr_near, tr_near_a, tr_far, tr_far_a) =
+            if self.globe_render.show && self.globe_render.translucency_enabled {
             if let Some([n, na, f, fa]) = self.globe_render.front_face_alpha_by_distance {
                 (1.0, n, na, f, fa)
             } else {

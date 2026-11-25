@@ -48,7 +48,7 @@ struct SkyOut {
     let earth_r = 6378137.0;
     let c_eye = -zenith * (earth_r + alt);
     let t_closest = dot(c_eye, ray);
-    if global.globe_translucency.x > 0.5 && t_closest > 0.0 && length(ray * t_closest - c_eye) < earth_r {
+    if global.globe_translucency.x > 0.5 && global.globe_base_color.a > 0.004 && t_closest > 0.0 && length(ray * t_closest - c_eye) < earth_r {
         return vec4<f32>(global.globe_base_color.rgb * global.viewport_exposure.z, 1.0);
     }
 
@@ -62,7 +62,7 @@ struct SkyOut {
         let haze_col = vec3<f32>(0.282, 0.329, 0.369);
         let sky_above = mix(zenith_col, horizon_col, horizon_t) + sun_glow;
         let ground_blend = smoothstep(-0.05, -0.25, dot(ray, zenith));
-        let day_fade = select(1.0, smoothstep(-0.18, 0.06, dot(zenith, sun_dir)), global.globe_imagery_adj2.y > 0.5);
+        let day_fade = select(1.0, smoothstep(-0.18, 0.06, dot(zenith, sun_dir)), (u32(global.globe_imagery_adj2.y + 0.5) & 1u) != 0u);
         sky += mix(sky_above, haze_col, ground_blend) * alt_fade * day_fade;
     }
 

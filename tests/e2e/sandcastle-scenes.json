@@ -6907,6 +6907,7 @@
   },
   "mars": {
     "globe": {
+      "show": false,
       "skyAtmosphereShow": false,
       "translucencyEnabled": true,
       "frontFaceAlpha": 0.0
