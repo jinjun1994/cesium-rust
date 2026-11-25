@@ -121,7 +121,7 @@ impl Scene {
             (0.5 - center.height).max(0.0) * std::f64::consts::SQRT_2
         };
         let radius = if b.radius <= 0.01 { 1.5 } else { b.radius };
-        let range = (radius / vertical.min(horizontal).tan())
+        let range = (radius / vertical.min(horizontal).sin())
             .max(clearance_range)
             .min(29_000_000.);
         let orbit = LookOffset {
