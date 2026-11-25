@@ -529,6 +529,9 @@ pub fn primitive(e: &Entity) -> Result<Primitive, String> {
                 .filter(|h| *h != *height)
                 .map(|h| h.min(*height));
             surface(&mut out, vec![ring], bottom, origin, e.color, STEP)?;
+            if bottom.is_some() {
+                out.material.double_sided = false;
+            }
         }
         Shape::PolygonSurface { data } => return crate::polygon_surface::primitive(e, data),
         Shape::LineSet { .. } => {
