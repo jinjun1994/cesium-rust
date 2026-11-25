@@ -8599,6 +8599,9 @@
     }
   },
   "edge-visibility-dev": {
+    "globe": {
+      "depthTestAgainstTerrain": false
+    },
     "entities": [
       {
         "id": "edge-vis-1",
@@ -8606,7 +8609,7 @@
         "positionDegrees": [
           -123.0744619,
           44.0503706,
-          1.5
+          0.0
         ],
         "shape": {
           "type": "model",
@@ -8634,7 +8637,7 @@
         "positionDegrees": [
           -123.0740619,
           44.0503706,
-          1.5
+          0.0
         ],
         "shape": {
           "type": "model",
@@ -8662,7 +8665,7 @@
         "targetDegrees": [
           -123.0742619,
           44.0503706,
-          1.5
+          0.0
         ],
         "offset": {
           "heading": 4.014257279586958,

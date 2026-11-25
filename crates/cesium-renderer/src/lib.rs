@@ -1488,6 +1488,8 @@ pub struct GlobeRenderConfig {
     pub vertical_exaggeration_relative_height: f32,
     #[serde(default = "default_vertical_exaggeration")]
     pub ibl_intensity: f32,
+    #[serde(default = "default_vertical_exaggeration_bool")]
+    pub depth_test_against_terrain: bool,
 }
 
 fn default_vertical_exaggeration() -> f32 {
@@ -1523,6 +1525,7 @@ impl Default for GlobeRenderConfig {
             vertical_exaggeration: 1.0,
             vertical_exaggeration_relative_height: 0.0,
             ibl_intensity: 1.0,
+            depth_test_against_terrain: true,
         }
     }
 }
@@ -3746,7 +3749,8 @@ impl Renderer {
                 point: m.point,
                 variant: if m.earth && !self.globe_render.back_face_culling { 0 } else { m.variant },
                 overlay: overlays[i],
-                no_depth_write: m.z_index != 0
+                no_depth_write: (m.z_index != 0
+                    || (m.earth && !self.globe_render.depth_test_against_terrain))
                     && !pick
                     && !blend
                     && !overlays[i]
