@@ -3383,7 +3383,7 @@
       "lookOffset": {
         "heading": 0.5,
         "pitch": -0.2,
-        "range": 0.0
+        "range": -4.0
       }
     }
   },
@@ -3678,7 +3678,7 @@
       "lookOffset": {
         "heading": 0.5,
         "pitch": -0.2,
-        "range": 0.0
+        "range": -4.0
       }
     }
   },
@@ -3691,7 +3691,7 @@
       "lookOffset": {
         "heading": 0.5,
         "pitch": -0.2,
-        "range": 0.0
+        "range": -4.0
       }
     }
   },
@@ -3902,15 +3902,10 @@
       "debugColorizeTiles": true
     },
     "camera": {
-      "setView": {
-        "destinationDegrees": [
-          -73.988,
-          40.668,
-          2100.0
-        ],
-        "heading": -0.35,
-        "pitch": -0.32,
-        "roll": 0.0
+      "lookOffset": {
+        "heading": 0.0,
+        "pitch": -0.5,
+        "range": -0.25
       }
     },
     "uiHtml": "<div style=\"position:fixed;top:52px;right:12px;width:300px;background:rgba(38,38,38,0.88);border:1px solid #555;border-radius:5px;color:#eee;font-size:12px;padding:10px 12px;box-sizing:border-box\"><div style=\"text-align:center;font-size:13px;padding-bottom:8px;border-bottom:1px solid #888;margin-bottom:8px\">3D Tiles Inspector</div><div style=\"padding:6px 0;font-weight:bold\">+ Tileset</div><div style=\"padding:6px 0;font-weight:bold\">+ Display</div><div style=\"padding:6px 0;font-weight:bold\">+ Update</div><div style=\"padding:6px 0;font-weight:bold\">+ Logging</div><div style=\"padding:6px 0;font-weight:bold\">+ Tile Debug Labels</div><div style=\"padding:6px 0;font-weight:bold\">+ Style</div><div style=\"padding:6px 0;font-weight:bold\">+ Optimization</div></div>"
@@ -8185,7 +8180,7 @@
       "lookOffset": {
         "heading": 0.5,
         "pitch": -0.2,
-        "range": 0.0
+        "range": -4.0
       }
     }
   },

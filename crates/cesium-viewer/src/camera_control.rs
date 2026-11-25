@@ -458,7 +458,15 @@ impl Scene {
                 if self.orbit.target.length() < 100. {
                     return Ok(());
                 }
-                if offset.range <= 0. {
+                if offset.range < 0. {
+                    let mult = -offset.range;
+                    let r = self
+                        .tileset
+                        .as_ref()
+                        .map(|t| t.tiles[t.root].bounds.radius * mult)
+                        .unwrap_or(self.orbit.distance);
+                    offset.range = r.clamp(0.1, 30000000.);
+                } else if offset.range == 0. {
                     let r = self
                         .tileset
                         .as_ref()
