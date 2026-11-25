@@ -1320,6 +1320,7 @@ pub struct GpuMesh {
     screen_offset: [f32; 2],
     screen_rotation: f32,
     center: DVec3,
+    radius: f32,
     feature_count: u32,
     pub earth: bool,
     pub z_index: i32,
@@ -1889,7 +1890,7 @@ impl Renderer {
             },
             fragment: None,
             primitive: wgpu::PrimitiveState {
-                cull_mode: Some(wgpu::Face::Back),
+                cull_mode: None,
                 ..Default::default()
             },
             depth_stencil: Some(wgpu::DepthStencilState {
@@ -1897,11 +1898,7 @@ impl Renderer {
                 depth_write_enabled: Some(true),
                 depth_compare: Some(wgpu::CompareFunction::LessEqual),
                 stencil: Default::default(),
-                bias: wgpu::DepthBiasState {
-                    constant: 2,
-                    slope_scale: 2.0,
-                    clamp: 0.0,
-                },
+                bias: wgpu::DepthBiasState::default(),
             }),
             multisample: Default::default(),
             multiview_mask: None,
@@ -2855,6 +2852,22 @@ impl Renderer {
                 }
                 (min + max) * 0.5
             },
+            radius: if matches!(mode, UploadMode::Screen) || p.vertices.is_empty() {
+                0.0
+            } else {
+                let mut min = DVec3::splat(f64::INFINITY);
+                let mut max = DVec3::splat(f64::NEG_INFINITY);
+                for v in &p.vertices {
+                    let p = DVec3::from_array(v.position.map(f64::from));
+                    min = min.min(p);
+                    max = max.max(p);
+                }
+                let scale = model.x_axis.truncate().length()
+                    .max(model.y_axis.truncate().length())
+                    .max(model.z_axis.truncate().length())
+                    .max(1e-6);
+                ((max - min).length() * 0.5 * scale) as f32
+            },
             feature_count,
             earth,
             z_index: 0,
@@ -3100,20 +3113,29 @@ impl Renderer {
                 self.globe_render.contour_spacing,
             ],
             shadow_matrix: if self.globe_render.shadows {
-                let mut sum = glam::Vec3::ZERO;
+                let mut bmin = glam::Vec3::splat(f32::INFINITY);
+                let mut bmax = glam::Vec3::splat(f32::NEG_INFINITY);
                 let mut count = 0usize;
-                let max_r = 120.0f32;
                 for m in draws.iter() {
-                    if !m.earth && !m.screen && !m.line && !m.point {
-                        let mv = relative_model_view(m.model, camera.eye, camera.camera_to_ecef);
-                        let p = mv.w_axis.truncate();
-                        if p.length() < 2000.0 {
-                            sum += p;
+                    if !m.earth && !m.screen && !m.line && !m.point && !m.alpha_blend {
+                        let world_center = m.model.transform_point3(m.center);
+                        let p = (camera.camera_to_ecef.transpose() * (world_center - camera.eye))
+                            .as_vec3();
+                        if p.is_finite() && p.length() < 10_000.0 {
+                            let r = glam::Vec3::splat(m.radius.min(2000.0));
+                            bmin = bmin.min(p - r);
+                            bmax = bmax.max(p + r);
                             count += 1;
                         }
                     }
                 }
-                let center = if count > 0 { sum / count as f32 } else { glam::Vec3::new(0.0, 0.0, -50.0) };
+                let (center, max_r) = if count > 0 {
+                    let c = (bmin + bmax) * 0.5;
+                    let r = ((bmax - bmin).length() * 0.5).clamp(120.0, 2500.0);
+                    (c, r)
+                } else {
+                    (glam::Vec3::new(0.0, 0.0, -50.0), 120.0)
+                };
                 let ldir = glam::Vec3::new(sun[0], sun[1], sun[2]).normalize_or_zero();
                 let light_eye = center + ldir * (max_r * 2.0);
                 let up = if ldir.y.abs() > 0.99 { glam::Vec3::X } else { glam::Vec3::Y };

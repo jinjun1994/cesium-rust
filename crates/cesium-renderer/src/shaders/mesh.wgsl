@@ -123,11 +123,12 @@ fn shadow_factor(eye_pos:vec3<f32>)->f32 {
  let sc=global.shadow_matrix*vec4<f32>(eye_pos,1.0);
  let suv=sc.xy*vec2<f32>(0.5,-0.5)+vec2<f32>(0.5,0.5);
  if suv.x<0.0 || suv.x>1.0 || suv.y<0.0 || suv.y>1.0 || sc.z<0.0 || sc.z>1.0 {return 1.0;}
- let texel=global.shadow_params.z;
  var vis=0.0;
+ let base_coord=vec2<i32>(suv*1024.0);
  for (var dx=-1;dx<=1;dx=dx+1) {
   for (var dy=-1;dy<=1;dy=dy+1) {
-   vis+=textureSampleCompareLevel(shadow_tex,shadow_sampler,suv+vec2<f32>(f32(dx),f32(dy))*texel,sc.z-0.0025);
+   let sd=textureLoad(shadow_tex,clamp(base_coord+vec2<i32>(dx,dy),vec2<i32>(0),vec2<i32>(1023)),0);
+   vis+=select(0.0,1.0,sc.z-0.0005<=sd);
   }
  }
  return mix(global.shadow_params.y,1.0,vis/9.0);
@@ -501,9 +502,10 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
     let wave_highlight = vec3<f32>(0.065, 0.13, 0.19) * (diffuse_intensity * 0.7 + 0.3);
     globe_rgb = mix(globe_rgb, vec3<f32>(0.01, 0.02, 0.03), 0.6) + wave_highlight + vec3<f32>(spec);
    }
-  } else if global.shadow_params.x > 0.5 {
+  }
+  if global.shadow_params.x > 0.5 {
    let sh = shadow_factor(v.eye_position);
-   globe_rgb = globe_rgb * mix(0.35, 1.0, sh);
+   globe_rgb = globe_rgb * sh;
   }
   let fresnel=1.0-nv;
   let dist=length(v.eye_position);
