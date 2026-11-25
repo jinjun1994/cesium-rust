@@ -120,6 +120,10 @@ window.runSandcastleCase = async (id) => {
   viewer.setTilesetStyle(null);
   viewer.setEdgeDisplayMode(0);
   viewer.setTilesetSplitDirection(0);
+  viewer.setDebugColorizeTiles(false);
+  viewer.setMaxSse(16);
+  viewer.setPointCloudOptions({});
+  viewer.clearDrapeImagery();
   viewer.setSplitPosition(0.5);
   viewer.clearGeoJson();
   viewer.clearTerrain();
