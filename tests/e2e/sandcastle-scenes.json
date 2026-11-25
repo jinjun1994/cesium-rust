@@ -3728,17 +3728,10 @@
       "edgeDisplayMode": "EDGES_ONLY"
     },
     "camera": {
-      "lookAt": {
-        "targetDegrees": [
-          -95.08952,
-          29.7351,
-          5.0
-        ],
-        "offset": {
-          "heading": 0.0,
-          "pitch": -0.65,
-          "range": 190.0
-        }
+      "lookOffset": {
+        "heading": 0.0,
+        "pitch": -0.5,
+        "range": 0.0
       }
     },
     "uiHtml": "<div style=\"width:205px;font-size:11px;line-height:1.8\"><div><select style=\"width:100%\"><option>Edges Only</option></select></div><div><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\"> Show Tile Bounds</label></div><div style=\"display:flex;gap:4px;margin-top:4px;white-space:nowrap\"><button type=\"button\">Zoom to Pipes</button><button type=\"button\">Zoom to Tileset</button></div></div>"
