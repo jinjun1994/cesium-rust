@@ -87,6 +87,9 @@ impl Scene {
                         let dh = extruded_height.map_or(0.0, |eh| (eh - h0).abs() * 0.5);
                         bs.radius = bs.radius.max(semi_major + dh);
                     }
+                    crate::entities::Shape::Point { .. } => {
+                        bs.radius = bs.radius.max(50.0);
+                    }
                     _ => {}
                 }
                 spheres.push(bs);
