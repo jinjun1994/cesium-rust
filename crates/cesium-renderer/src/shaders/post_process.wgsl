@@ -176,6 +176,26 @@ fn eye_distance(px: vec2<i32>) -> f32 {
         col = avg / 256.0;
     }
 
+    if (flag & 512u) != 0u {
+        let aspect = dims.x / max(dims.y, 1.0);
+        let intensity = params.edl.z;
+        let halo_w = max(params.edl.w, 0.05);
+        let d_center = (v.uv - vec2<f32>(0.5)) * vec2<f32>(aspect, 1.0);
+        let r = length(d_center);
+        let r_ell = length(vec2<f32>(d_center.x * 0.55, d_center.y * 1.15));
+        let ang = atan2(d_center.y, d_center.x);
+        let rays = 0.45 + 0.30 * sin(ang * 48.0) + 0.25 * cos(ang * 73.0);
+        let center_s = textureSampleLevel(color_tex, post_sampler, vec2<f32>(0.5), 0.0).rgb;
+        let center_lum = max(dot(center_s, vec3<f32>(0.2126, 0.7152, 0.0722)), 0.25);
+        let halo_r = exp(-pow((r_ell - halo_w * 0.62) / 0.04, 2.0));
+        let halo_g = exp(-pow((r_ell - halo_w * 0.58) / 0.04, 2.0));
+        let halo_b = exp(-pow((r_ell - halo_w * 0.54) / 0.04, 2.0));
+        let halo = vec3<f32>(halo_r, halo_g, halo_b) * 0.35;
+        let core = exp(-r * 6.5) * vec3<f32>(0.82, 0.94, 1.0) * 3.2;
+        let glow = exp(-r_ell * 5.2) * rays * vec3<f32>(0.72, 0.86, 1.0) * 0.65;
+        col += (halo + core + glow) * center_lum * intensity;
+    }
+
     return vec4<f32>(col, 1.0);
 }
 

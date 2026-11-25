@@ -6772,6 +6772,11 @@
     }
   },
   "lensflare": {
+    "postProcess": {
+      "lensFlare": true,
+      "lensFlareIntensity": 2.0,
+      "lensFlareHaloWidth": 0.4
+    },
     "camera": {
       "setView": {
         "destinationDegrees": [

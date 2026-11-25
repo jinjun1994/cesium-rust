@@ -1364,6 +1364,9 @@ pub struct PostProcessConfig {
     pub edl_radius: f32,
     pub mosaic: bool,
     pub mosaic_block_size: f32,
+    pub lens_flare: bool,
+    pub lens_flare_intensity: f32,
+    pub lens_flare_halo_width: f32,
 }
 
 impl Default for PostProcessConfig {
@@ -1390,6 +1393,9 @@ impl Default for PostProcessConfig {
             edl_radius: 1.0,
             mosaic: false,
             mosaic_block_size: 8.0,
+            lens_flare: false,
+            lens_flare_intensity: 2.0,
+            lens_flare_halo_width: 0.4,
         }
     }
 }
@@ -1404,6 +1410,7 @@ impl PostProcessConfig {
             || self.brightness.is_some()
             || self.edl
             || self.mosaic
+            || self.lens_flare
     }
 }
 
@@ -3324,6 +3331,9 @@ impl Renderer {
             if self.post_process.mosaic {
                 flag |= 256;
             }
+            if self.post_process.lens_flare {
+                flag |= 512;
+            }
             let uniform = PostUniform {
                 flags: [flag, self.width, self.height, self.post_process.mosaic_block_size.round().max(1.0) as u32],
                 bloom_bw: [
@@ -3347,8 +3357,8 @@ impl Renderer {
                 edl: [
                     self.post_process.edl_strength,
                     self.post_process.edl_radius,
-                    0.0,
-                    0.0,
+                    self.post_process.lens_flare_intensity,
+                    self.post_process.lens_flare_halo_width,
                 ],
                 fog_by_distance: self.post_process.fog_by_distance,
             };
