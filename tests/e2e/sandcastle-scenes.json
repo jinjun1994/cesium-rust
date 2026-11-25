@@ -2891,7 +2891,7 @@
     ]
   },
   "atmosphere": {
-    "terrain": true,
+    "terrain": false,
     "clock": {
       "currentTime": 1648035102.342
     },
