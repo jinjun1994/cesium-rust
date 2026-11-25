@@ -1454,6 +1454,8 @@ pub struct GlobeRenderConfig {
     pub cartographic_limit_rect: Option<[f32; 4]>,
     pub back_face_culling: bool,
     pub sky_atmosphere_show: bool,
+    #[serde(default = "default_vertical_exaggeration_bool")]
+    pub show_ground_atmosphere: bool,
     pub color_to_alpha: Option<[f32; 4]>,
     pub globe_base_color: [f32; 4],
     pub translucency_enabled: bool,
@@ -1484,6 +1486,10 @@ fn default_vertical_exaggeration() -> f32 {
     1.0
 }
 
+fn default_vertical_exaggeration_bool() -> bool {
+    true
+}
+
 impl Default for GlobeRenderConfig {
     fn default() -> Self {
         Self {
@@ -1491,6 +1497,7 @@ impl Default for GlobeRenderConfig {
             cartographic_limit_rect: None,
             back_face_culling: true,
             sky_atmosphere_show: true,
+            show_ground_atmosphere: true,
             color_to_alpha: None,
             globe_base_color: [0.0, 0.0, 1.0, 1.0],
             translucency_enabled: false,
@@ -3079,7 +3086,8 @@ impl Renderer {
             globe_imagery_adj: self.globe_render.imagery_adjustment,
             globe_imagery_adj2: [
                 self.globe_render.imagery_gamma,
-                if self.globe_render.enable_lighting { 1.0 } else { 0.0 },
+                (if self.globe_render.enable_lighting { 1.0 } else { 0.0 })
+                    + (if self.globe_render.show_ground_atmosphere { 2.0 } else { 0.0 }),
                 self.globe_render.elevation_ramp_mode,
                 self.globe_render.contour_spacing,
             ],

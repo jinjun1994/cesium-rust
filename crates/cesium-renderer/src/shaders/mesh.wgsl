@@ -484,7 +484,10 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
    }
    globe_rgb = pow(clamp(ramp, vec3<f32>(0.0), vec3<f32>(1.0)), vec3<f32>(2.2));
   }
-  if global.globe_imagery_adj2.y > 0.5 {
+  let globe_flags = u32(global.globe_imagery_adj2.y + 0.5);
+  let enable_lighting = (globe_flags & 1u) != 0u;
+  let show_ground_atmo = (globe_flags & 2u) != 0u;
+  if enable_lighting {
    let sun_dot = max(dot(normalize(n), normalize(global.sun_direction_eye.xyz)), 0.0);
    let diffuse_intensity = clamp(sun_dot * 0.95 + 0.14, 0.0, 1.0);
    let light = pow(diffuse_intensity, 2.2);
@@ -504,14 +507,14 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
   }
   let fresnel=1.0-nv;
   let dist=length(v.eye_position);
-  if global.globe_imagery_adj2.y > 0.5 && dist > 2000.0 {
+  if enable_lighting && dist > 2000.0 {
    let fog_t = 1.0 - exp(-pow((dist - 2000.0) * 0.00004, 1.2));
    let fog_color = vec3<f32>(0.014, 0.014, 0.009);
    globe_rgb = mix(globe_rgb, fog_color, clamp(fog_t * 0.85, 0.0, 0.85));
   }
   let space_t=smoothstep(6000000.0,16000000.0,dist);
-  if global.viewport_exposure.w >= 0.0 {
-   let atmo_day=select(1.0,clamp(dot(normalize(n),normalize(global.sun_direction_eye.xyz))*1.4+0.12,0.04,1.0),global.globe_imagery_adj2.y>0.5);
+  if show_ground_atmo && front {
+   let atmo_day=select(1.0,clamp(dot(normalize(n),normalize(global.sun_direction_eye.xyz))*1.4+0.12,0.04,1.0),enable_lighting);
    let base_atmo=vec3<f32>(0.010,0.036,0.092)*space_t*atmo_day;
    let limb_haze=vec3<f32>(0.22,0.46,0.82)*pow(fresnel,3.5)*0.24*space_t*atmo_day;
    let horizon_rim=vec3<f32>(0.35,0.62,0.98)*pow(fresnel,9.0)*0.38*space_t*atmo_day;
