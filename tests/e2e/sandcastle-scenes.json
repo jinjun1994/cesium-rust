@@ -3686,6 +3686,58 @@
     "tileset": {
       "ionAssetId": 2464651
     },
+    "clippingPlanes": {
+      "target": "tileset",
+      "modelMatrixDegrees": [
+        -76.36002929203354,
+        34.949999999997424,
+        121.75768056232482
+      ],
+      "planes": [
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "edgeWidth": 1.0,
+      "edgeColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "entities": [
+      {
+        "id": "clip-plane-preview",
+        "shape": {
+          "type": "rectangle",
+          "coordinatesDegrees": [
+            -76.36285766490873,
+            34.9476817177437,
+            -76.35720091915836,
+            34.95231828225115
+          ],
+          "height": 121.75768056232482
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          0.1
+        ],
+        "fill": true,
+        "outline": true,
+        "outlineColor": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
     "uiHtml": "<div style=\"min-width:295px;padding:6px 8px\"><select><option>BIM</option></select> <label><input type=\"checkbox\"> Show bounding volume</label> <label><input type=\"checkbox\" checked> Enable edge styling</label></div>",
     "camera": {
       "lookOffset": {
@@ -4191,6 +4243,14 @@
     "uiHtml": "<div style=\"position:fixed;top:10px;left:10px;width:150px;box-sizing:border-box;padding:10px 12px;background:rgba(0,0,0,0.6);color:#fff;font:12px/1.4 sans-serif;border-radius:6px;pointer-events:none\"><div style=\"font-weight:bold;text-align:center;margin-bottom:4px\">ORD_FLOW</div><div style=\"font-size:11px;opacity:0.85;margin-bottom:8px;line-height:1.3\">Indicator of river order using river flow to distinguish logarithmic size classes, smaller value means bigger river <a href=\"#\" style=\"color:#8cf;text-decoration:underline\">Learn more</a></div><div style=\"display:flex;align-items:center;gap:8px;margin:3px 0\"><span style=\"display:inline-block;width:28px;height:6px;background:navy;border-radius:1px;flex:none\"></span><span>1</span></div><div style=\"display:flex;align-items:center;gap:8px;margin:3px 0\"><span style=\"display:inline-block;width:28px;height:5.6px;background:blue;border-radius:1px;flex:none\"></span><span>2</span></div><div style=\"display:flex;align-items:center;gap:8px;margin:3px 0\"><span style=\"display:inline-block;width:28px;height:5.2px;background:dodgerblue;border-radius:1px;flex:none\"></span><span>3</span></div><div style=\"display:flex;align-items:center;gap:8px;margin:3px 0\"><span style=\"display:inline-block;width:28px;height:4.8px;background:cyan;border-radius:1px;flex:none\"></span><span>4</span></div><div style=\"display:flex;align-items:center;gap:8px;margin:3px 0\"><span style=\"display:inline-block;width:28px;height:4.4px;background:limegreen;border-radius:1px;flex:none\"></span><span>5</span></div><div style=\"display:flex;align-items:center;gap:8px;margin:3px 0\"><span style=\"display:inline-block;width:28px;height:4px;background:yellow;border-radius:1px;flex:none\"></span><span>6</span></div><div style=\"display:flex;align-items:center;gap:8px;margin:3px 0\"><span style=\"display:inline-block;width:28px;height:3.6px;background:gold;border-radius:1px;flex:none\"></span><span>7</span></div><div style=\"display:flex;align-items:center;gap:8px;margin:3px 0\"><span style=\"display:inline-block;width:28px;height:3.2px;background:orange;border-radius:1px;flex:none\"></span><span>8</span></div><div style=\"display:flex;align-items:center;gap:8px;margin:3px 0\"><span style=\"display:inline-block;width:28px;height:2.8px;background:orangered;border-radius:1px;flex:none\"></span><span>9</span></div><div style=\"display:flex;align-items:center;gap:8px;margin:3px 0\"><span style=\"display:inline-block;width:28px;height:2.4px;background:red;border-radius:1px;flex:none\"></span><span>10</span></div></div>"
   },
   "3d-tiles-split-dev": {
+    "globe": {
+      "shadows": true
+    },
+    "clock": {
+      "currentTime": 1463154174.0288,
+      "multiplier": 1,
+      "shouldAnimate": false
+    },
     "tileset": {
       "url": "/tests/SampleData/Cesium3DTiles/Tilesets/Tileset/tileset.json",
       "style": {
