@@ -3646,6 +3646,9 @@
     }
   },
   "3d-tiles-batch-table-hierarchy": {
+    "globe": {
+      "lightDirection": [0.534, -0.784, 0.317]
+    },
     "tileset": {
       "url": "/tests/SampleData/Cesium3DTiles/Hierarchy/BatchTableHierarchy/tileset.json",
       "style": {
