@@ -6219,10 +6219,6 @@
     }
   },
   "pbr-lighting-dev": {
-    "terrain": true,
-    "globe": {
-      "exposure": 0.72
-    },
     "entities": [
       {
         "id": "pbr-model",
@@ -6741,13 +6737,12 @@
         "positionDegrees": [
           -75.152408,
           39.946975,
-          100.0
+          50.0
         ],
         "shape": {
           "type": "model",
           "uri": "/tests/SampleData/models/PrimitiveRestart/PrimitiveRestartLineStrip.glb",
-          "scale": 1.0,
-          "minimumPixelSize": 128.0
+          "scale": 1.0
         },
         "color": [
           1.0,
@@ -6765,18 +6760,15 @@
         ]
       }
     ],
-    "globe": {
-      "skyAtmosphereShow": false
-    },
     "camera": {
       "setView": {
         "destinationDegrees": [
           -75.152408,
           39.946708,
-          70.3
+          79.7
         ],
         "heading": 0.0,
-        "pitch": 0.7853981633974483,
+        "pitch": -0.7853981633974483,
         "roll": 0.0
       }
     }
