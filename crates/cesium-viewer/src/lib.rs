@@ -1088,9 +1088,10 @@ impl Scene {
             .get_mut(idx)
             .ok_or_else(|| RenderError("no extra tileset".into()))?;
         extra.classification = classification;
+        let mesh_cls = classification && extra.style.is_none();
         for c in extra.contents.values_mut() {
             for m in &mut c.meshes {
-                m.classification = classification;
+                m.classification = mesh_cls;
             }
         }
         self.request_render();
@@ -1305,9 +1306,10 @@ impl Scene {
             Some(&mut extra.tileset),
         )?;
         if let Some(c) = extra.contents.get_mut(&id) {
+            let mesh_cls = extra.classification && extra.style.is_none();
             for m in &mut c.meshes {
                 m.split_direction = extra.split_direction;
-                m.classification = extra.classification;
+                m.classification = mesh_cls;
             }
             for m in &mut c.edge_meshes {
                 m.split_direction = extra.split_direction;
