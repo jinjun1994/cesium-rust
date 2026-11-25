@@ -3038,37 +3038,6 @@
     "camera": "default"
   },
   "export-kml": {
-    "entities": [
-      {
-        "id": "export-kml-model",
-        "name": "export-kml",
-        "positionDegrees": [
-          -123.0744619,
-          44.0503706,
-          0.0
-        ],
-        "shape": {
-          "type": "model",
-          "uri": "/tests/SampleData/models/CesiumMilkTruck/CesiumMilkTruck.glb",
-          "scale": 1.0,
-          "minimumPixelSize": 128.0
-        },
-        "color": [
-          1.0,
-          1.0,
-          1.0,
-          1.0
-        ],
-        "fill": true,
-        "outline": false,
-        "outlineColor": [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      }
-    ],
     "camera": "default"
   },
   "ground-polyline-material-dev": {

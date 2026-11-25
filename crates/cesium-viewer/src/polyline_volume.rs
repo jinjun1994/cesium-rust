@@ -81,7 +81,19 @@ fn clean_shape(shape_positions: &[[f64; 2]]) -> Result<(Vec<[f64; 2]>, f64, f64)
     let width = (max_x - min_x).max(1.0);
     let height = (max_y - min_y).max(1.0);
 
-    let centered: Vec<[f64; 2]> = shape.iter().map(|p| [p[0] - cx, p[1] - cy]).collect();
+    let mut centered: Vec<[f64; 2]> = shape.iter().map(|p| [p[0] - cx, p[1] - cy]).collect();
+    // Normalize 2D cross-section to counter-clockwise winding so extruded walls and end caps
+    // consistently face outward under right-handed (left, up, forward) slice frames.
+    let area2: f64 = (0..centered.len())
+        .map(|i| {
+            let a = centered[i];
+            let b = centered[(i + 1) % centered.len()];
+            a[0] * b[1] - b[0] * a[1]
+        })
+        .sum();
+    if area2 < 0.0 {
+        centered.reverse();
+    }
     Ok((centered, width, height))
 }
 
@@ -135,7 +147,7 @@ fn compute_slices(
 
             let up = geodetic_surface_normal(center);
             let left = up.cross(forward).normalize();
-            let true_up = left.cross(forward).normalize();
+            let true_up = forward.cross(left).normalize();
 
             slices.push(Slice {
                 center,
@@ -167,13 +179,17 @@ fn compute_slices(
                 let scalar = (1.0 / sin_half).min(4.0);
 
                 let left_in = n.cross(f_in).normalize();
-                let up_in = left_in.cross(f_in).normalize();
+                let up_in = f_in.cross(left_in).normalize();
                 let left_out = n.cross(f_out).normalize();
-                let up_out = left_out.cross(f_out).normalize();
+                let up_out = f_out.cross(left_out).normalize();
 
                 match corner_type {
                     CornerType::Mitered => {
-                        let miter_left = corner_dir;
+                        let miter_left = if corner_dir.dot(left_in + left_out) < 0.0 {
+                            -corner_dir
+                        } else {
+                            corner_dir
+                        };
                         let miter_up = n;
                         slices.push(Slice {
                             center: p_curr,
@@ -362,7 +378,7 @@ pub fn primitive(
             base_color: e.color,
             alpha_blend: e.color[3] < 1.0,
             metallic: 0.0,
-            double_sided: true,
+            double_sided: false,
             lambert: true,
             ..Default::default()
         },
