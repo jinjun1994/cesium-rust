@@ -3706,6 +3706,9 @@
     }
   },
   "3d-tiles-compare": {
+    "globe": {
+      "depthTestAgainstTerrain": false
+    },
     "splitPosition": 0.5,
     "tileset": {
       "ionAssetId": 69380,
@@ -5496,6 +5499,9 @@
     }
   },
   "custom-shaders-3d-tiles": {
+    "globe": {
+      "depthTestAgainstTerrain": false
+    },
     "tileset": {
       "ionAssetId": 75343
     },
