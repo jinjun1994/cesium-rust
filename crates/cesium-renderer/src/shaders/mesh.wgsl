@@ -491,7 +491,7 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
   if enable_lighting {
    let sun_dot = max(dot(normalize(n), normalize(global.sun_direction_eye.xyz)), 0.0);
    let diffuse_intensity = clamp(sun_dot * 0.95 + 0.14, 0.0, 1.0);
-   let light = pow(diffuse_intensity, 2.2);
+   let light = diffuse_intensity;
    globe_rgb = globe_rgb * light;
    let is_water = (v.uv1.x < -27.0) && (base.b >= base.r * 0.95 || base.g >= base.r);
    if is_water {
