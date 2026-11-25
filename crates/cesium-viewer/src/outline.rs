@@ -341,12 +341,16 @@ pub fn primitive(e: &Entity) -> Result<Option<Primitive>, String> {
             near,
             far,
         } => {
-            let half_fov = fov * 0.5;
-            let tan_fov = half_fov.tan();
-            let y_near = near * tan_fov;
-            let x_near = y_near * aspect_ratio;
-            let y_far = far * tan_fov;
-            let x_far = y_far * aspect_ratio;
+            let tan_fov = (fov * 0.5).tan();
+            let (tan_x, tan_y) = if *aspect_ratio >= 1.0 {
+                (tan_fov, tan_fov / *aspect_ratio)
+            } else {
+                (tan_fov * *aspect_ratio, tan_fov)
+            };
+            let x_near = near * tan_x;
+            let y_near = near * tan_y;
+            let x_far = far * tan_x;
+            let y_far = far * tan_y;
             let v = [
                 DVec3::new(-x_near, -y_near, *near),
                 DVec3::new(x_near, -y_near, *near),
