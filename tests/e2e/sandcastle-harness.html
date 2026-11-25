@@ -113,6 +113,8 @@ window.waitSettled = async (maxWaitMs = 4500) => {
 window.runSandcastleCase = async (id) => {
   cleanup();
   cleanup = () => {};
+  canvas.style.visibility = '';
+  document.getElementById('viewport').style.background = '';
   overlay.hidden = true;
   toolbar.innerHTML = '';
   viewer.clearEntities();
@@ -186,8 +188,19 @@ window.runSandcastleCase = async (id) => {
   }
   if (Array.isArray(override?.imageryOverlays)) {
     for (const ov of override.imageryOverlays) {
-      viewer.addImageryOverlay(ov.template, ov.geographic !== false, ov.maxLevel ?? 10, ov.credit || 'Overlay imagery', ov.nearest ?? false, ov.splitDirection ?? 0);
+      if (ov.ionAssetId) {
+        try {
+          await viewer.addIonImageryOverlay(ov.ionAssetId, ionToken, ov);
+        } catch (err) {
+          console.warn('Ion overlay fallback:', ov.ionAssetId, err?.message || err);
+        }
+      } else {
+        viewer.addImageryOverlay(ov.template, ov.geographic !== false, ov.maxLevel ?? 10, ov.credit || 'Overlay imagery', ov.nearest ?? false, ov.splitDirection ?? 0);
+      }
     }
+  }
+  if (override?.splitPosition != null) {
+    viewer.setSplitPosition(override.splitPosition);
   }
 
   const sandcastlePageUrl = new URL('/bindings/web/sandcastle.html', location.href);
@@ -288,6 +301,18 @@ window.runSandcastleCase = async (id) => {
     toolbar.style.margin = '';
   }
 
+  if (id === 'viewerless') {
+    canvas.style.visibility = 'hidden';
+    document.getElementById('viewport').style.background = 'no-repeat center/30% url(/tests/sandcastle/images/cesium-logomark.svg), linear-gradient(to bottom, lightskyblue, lightgreen)';
+    await window.waitFrames(4);
+    return {
+      id: entry.id,
+      format: entry.format,
+      framing: entry.framing,
+      entityCount: 0,
+    };
+  }
+
   if (override?.dualView) {
     canvas.style.position = 'absolute';
     canvas.style.left = '0';
@@ -330,9 +355,15 @@ window.runSandcastleCase = async (id) => {
     }
     if (override.dualView.right?.camera?.lookOffset) {
       viewer2.lookOffset(override.dualView.right.camera.lookOffset);
+    } else if (override.dualView.right?.camera?.lookAt) {
+      viewer2.lookAt(override.dualView.right.camera.lookAt.targetDegrees, override.dualView.right.camera.lookAt.offset || {});
     } else if (override.dualView.right?.camera?.setView) {
-      const [lon, lat, h] = override.dualView.right.camera.setView.destinationDegrees || [0, 0, 20000000];
-      viewer2.setView2D(lon, lat, h, override.dualView.right.camera.setView.heading || 0);
+      if (override.dualView.right?.sceneMode === '2D') {
+        const [lon, lat, h] = override.dualView.right.camera.setView.destinationDegrees || [0, 0, 20000000];
+        viewer2.setView2D(lon, lat, h, override.dualView.right.camera.setView.heading || 0);
+      } else {
+        viewer2.setView(override.dualView.right.camera.setView);
+      }
     }
 
     const prevCleanup = cleanup;
@@ -486,7 +517,7 @@ window.runSandcastleCase = async (id) => {
   if (entry.format === 'scene') {
     viewer.clearEntities();
     viewer.useBrowserRecommendedResolution = true;
-    if (data.type === 'offline') {
+    if (data.type === 'offline' && !override?.imagery) {
       viewer.setImageryTemplate(new URL(data.template, sandcastlePageUrl).href, true, 2, 'Natural Earth II');
       worldImageryActive = false;
     } else if (data.type === 'html-overlays') {
@@ -534,6 +565,10 @@ window.runSandcastleCase = async (id) => {
   }
 
   await window.waitSettled(override?.tileset ? 45000 : (override?.terrain ? 20000 : 8000));
+  if (override?.camera) {
+    applyOverrideCamera(override.camera);
+    await window.waitFrames(4);
+  }
   return {
     id: entry.id,
     format: entry.format,

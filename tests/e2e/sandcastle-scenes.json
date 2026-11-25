@@ -18,7 +18,7 @@
         "shape": {
           "type": "model",
           "ionAssetId": 2584329,
-          "scale": 10.0
+          "scale": 11.62
         },
         "color": [
           1.0,
@@ -35,12 +35,12 @@
         "targetDegrees": [
           -123.0744619,
           44.0503706,
-          25.0
+          25.81
         ],
         "offset": {
           "heading": 4.71238898038469,
           "pitch": 0.0,
-          "range": 18.0
+          "range": 20.0
         }
       }
     }
@@ -50,9 +50,9 @@
     "camera": {
       "setView": {
         "destinationDegrees": [
-          -95.0,
-          38.0,
-          10800000.0
+          -82.5,
+          35.1626,
+          13064000.0
         ],
         "heading": 0.0,
         "pitch": -1.5707963267948966,
@@ -65,9 +65,9 @@
         "camera": {
           "setView": {
             "destinationDegrees": [
-              -82.0,
-              36.0,
-              13500000.0
+              -82.5,
+              35.1626,
+              13064000.0
             ],
             "heading": 0.0
           }
@@ -548,6 +548,11 @@
           34.8916408,
           0.0
         ],
+        "headingPitchRoll": [
+          1.562687,
+          0.0,
+          0.0
+        ],
         "shape": {
           "type": "model",
           "uri": "/tests/SampleData/models/CesiumMan/Cesium_Man.glb",
@@ -573,7 +578,7 @@
         "positionDegrees": [
           -117.0229208,
           34.8916408,
-          8.5
+          7.2
         ],
         "shape": {
           "type": "label",
@@ -594,14 +599,14 @@
     "camera": {
       "lookAt": {
         "targetDegrees": [
-          -117.0229208,
-          34.8916408,
-          3.5
+          -117.02292079,
+          34.89164085,
+          0.0
         ],
         "offset": {
-          "heading": 1.23,
-          "pitch": -0.44,
-          "range": 24.0
+          "heading": 1.2490458,
+          "pitch": -0.3062774,
+          "range": 33.16625
         }
       }
     }
@@ -3455,16 +3460,12 @@
       "ionAssetId": 3891169
     },
     "camera": {
-      "setView": {
-        "destinationDegrees": [
-          -75.1180145,
-          40.002498,
-          43000.0
-        ],
-        "heading": 0.0,
-        "pitch": -1.5707963267948966,
-        "roll": 0.0
-      }
+      "rectangleDegrees": [
+        -75.280266,
+        39.867004,
+        -74.955763,
+        40.137992
+      ]
     }
   },
   "3d-tiles-nga-gpm-visualization": {
@@ -6618,13 +6619,21 @@
     "uiHtml": "<select style=\"width:220px\"><option>Google Maps 2D Contour</option><option>Google Maps 2D Labels Only</option><option>Google Maps 2D Roadmap</option><option>Google Maps 2D Satellite</option><option>Google Maps 2D Satellite with Labels</option><option>Azure Maps Aerial</option><option>Azure Maps Roads</option><option>Azure Maps Labels Only</option><option>Sentinel-2</option></select>"
   },
   "imagery-layers-split": {
+    "entities": [],
     "camera": "default",
-    "globe": {
-      "exposure": 1.7
-    },
+    "splitPosition": 0.5,
     "imagery": {
-      "ionAssetId": 3812
+      "template": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+      "geographic": false,
+      "maxLevel": 19,
+      "credit": "ArcGIS World Street Map"
     },
+    "imageryOverlays": [
+      {
+        "ionAssetId": 3812,
+        "splitDirection": -1
+      }
+    ],
     "uiHtml": "<div style=\"position:fixed;left:50%;top:0;height:100%;width:5px;background:#d3d3d3;pointer-events:none;z-index:9999\"></div><div style=\"position:fixed;left:0;top:50%;transform:translateY(-50%);background:rgba(42,42,42,0.8);color:#fff;padding:8px;border-radius:4px;font-size:large;font-weight:bold;text-align:center;font-family:sans-serif\">Earth at Night</div><div style=\"position:fixed;right:0;top:50%;transform:translateY(-50%);background:rgba(42,42,42,0.8);color:#fff;padding:8px;border-radius:4px;font-size:large;font-weight:bold;text-align:center;font-family:sans-serif\">Arc GIS World<br />Street Map</div>"
   },
   "imodel-mesh-export-service": {
@@ -7834,26 +7843,19 @@
   },
   "washington-dc-2017": {
     "entities": [],
-    "globe": {
-      "imageryAdjustment": [
-        0.75,
-        0.9,
-        0.0,
-        1.0
-      ],
-      "imageryGamma": 1.0
-    },
-    "camera": {
-      "setView": {
-        "destinationDegrees": [
-          -77.008,
-          38.91,
-          45200.0
-        ],
-        "heading": 0.0,
-        "pitch": -1.5707963267948966,
-        "roll": 0.0
+    "imageryOverlays": [
+      {
+        "ionAssetId": 3827,
+        "splitDirection": 0
       }
+    ],
+    "camera": {
+      "rectangleDegrees": [
+        -77.12237331552723,
+        38.78548120381974,
+        -76.90071578827998,
+        39.00174571146076
+      ]
     }
   },
   "polylines-on-3d-tiles": {
@@ -8181,6 +8183,20 @@
         "heading": 0.5,
         "pitch": -0.2,
         "range": -4.0
+      }
+    },
+    "dualView": {
+      "right": {
+        "tileset": {
+          "ionAssetId": 2464651
+        },
+        "camera": {
+          "lookOffset": {
+            "heading": 0.5,
+            "pitch": -0.2,
+            "range": -4.0
+          }
+        }
       }
     }
   },
@@ -8780,18 +8796,29 @@
   },
   "bing-maps-labels-only": {
     "entities": [],
+    "splitPosition": 0.5,
+    "imageryOverlays": [
+      {
+        "ionAssetId": 3,
+        "splitDirection": -1
+      },
+      {
+        "ionAssetId": 3827,
+        "splitDirection": 0
+      },
+      {
+        "ionAssetId": 2411391,
+        "splitDirection": 1
+      }
+    ],
     "uiHtml": "<label><input type=\"checkbox\" checked> Show Bing Maps Labels Only</label><div style=\"position:fixed;left:50%;top:0;bottom:0;width:5px;margin-left:-2.5px;background:#d3d3d3;pointer-events:none\"></div><div style=\"position:fixed;left:0;top:52%;transform:translateY(-50%);background:rgba(38,38,38,0.85);color:#fff;padding:10px 12px;border-radius:4px;font-size:14px;text-align:center\">Bing Maps (labeled)<br>+<br>Washington Imagery</div><div style=\"position:fixed;right:0;top:52%;transform:translateY(-50%);background:rgba(38,38,38,0.85);color:#fff;padding:10px 12px;border-radius:4px;font-size:14px;text-align:center\">Bing Maps (unlabeled)<br>+<br>Washington Imagery<br>+<br>Bing Maps (labels only)</div>",
     "camera": {
-      "setView": {
-        "destinationDegrees": [
-          -76.98,
-          38.88,
-          35000.0
-        ],
-        "heading": 0.0,
-        "pitch": -1.5707963267948966,
-        "roll": 0.0
-      }
+      "rectangleDegrees": [
+        -77.12237331552723,
+        38.78548120381974,
+        -76.90071578827998,
+        39.00174571146076
+      ]
     }
   },
   "timeline": {
@@ -9089,14 +9116,14 @@
     "camera": {
       "lookAt": {
         "targetDegrees": [
-          6.952,
-          45.7966,
-          1760.0
+          6.950615989890521,
+          45.79546589994886,
+          1500.0
         ],
         "offset": {
           "heading": -1.5707963267948966,
-          "pitch": -0.68,
-          "range": 85.0
+          "pitch": -0.7853981633974483,
+          "range": 2000.0
         }
       }
     },
@@ -9316,6 +9343,7 @@
     }
   },
   "imagery-layers-texture-filters": {
+    "entities": [],
     "imagery": {
       "template": "/assets/NaturalEarthII/{z}/{x}/{reverseY}.jpg",
       "geographic": true,
@@ -9334,16 +9362,12 @@
       }
     ],
     "camera": {
-      "setView": {
-        "destinationDegrees": [
-          -82.0,
-          45.0,
-          420000.0
-        ],
-        "heading": 0.0,
-        "pitch": -1.57,
-        "roll": 0.0
-      }
+      "rectangleDegrees": [
+        -84.0,
+        43.0,
+        -80.0,
+        47.0
+      ]
     },
     "uiHtml": "<div style=\"position:fixed;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#d3d3d3;pointer-events:none\"></div><div style=\"position:fixed;left:0;top:50%;transform:translateY(-50%);background:rgba(38,38,38,0.85);color:#fff;padding:8px 14px;border-radius:4px;font-family:sans-serif;font-size:14px;font-weight:bold;text-align:center\">Magnification<br>Linear</div><div style=\"position:fixed;right:0;top:50%;transform:translateY(-50%);background:rgba(38,38,38,0.85);color:#fff;padding:8px 14px;border-radius:4px;font-family:sans-serif;font-size:14px;font-weight:bold;text-align:center\">Magnification<br>Nearest</div>"
   }

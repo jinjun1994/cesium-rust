@@ -905,14 +905,21 @@ impl Terrain {
         Ok(out)
     }
     fn atlas(&self, t: Tile, imagery: Option<&imagery::Imagery>) -> image::RgbaImage {
-        let mut out = image::RgbaImage::new(256, 256);
+        let dim = if imagery.is_some() && t.z >= 12 {
+            512u32
+        } else {
+            256u32
+        };
+        let denom = (dim - 1) as f64;
+        let lons: Vec<f64> = (0..dim)
+            .map(|x| coord(t, self.provider.projection, x as f64 / denom, 0.5).0)
+            .collect();
+        let lats: Vec<f64> = (0..dim)
+            .map(|y| coord(t, self.provider.projection, 0.5, y as f64 / denom).1)
+            .collect();
+        let mut out = image::RgbaImage::new(dim, dim);
         for (x, y, pixel) in out.enumerate_pixels_mut() {
-            let (lon, lat) = coord(
-                t,
-                self.provider.projection,
-                x as f64 / 255.0,
-                y as f64 / 255.0,
-            );
+            let (lon, lat) = (lons[x as usize], lats[y as usize]);
             *pixel = imagery
                 .and_then(|i| i.sample_color(lon, lat))
                 .unwrap_or_else(|| {
@@ -1045,7 +1052,7 @@ impl Terrain {
             .iter()
             .copied()
             .filter(|t| self.resident.get(t).is_some_and(|r| r.revision != revision))
-            .take(32)
+            .take(6)
             .collect();
         for tile in unrefreshed {
             let p = self.resident[&tile].data.primitive(
@@ -1104,7 +1111,8 @@ impl Terrain {
             return Err(RenderError("stale terrain response".into()));
         }
         let p = data.primitive(t, self.provider.projection, self.exaggeration);
-        let estimate = data.bytes() + p.gpu_bytes() + 256 * 256 * 4;
+        let image = self.atlas(t, imagery);
+        let estimate = data.bytes() + p.gpu_bytes() + image.as_raw().len();
         while self.bytes() + estimate > CACHE_BUDGET {
             let oldest = self
                 .resident
@@ -1126,12 +1134,11 @@ impl Terrain {
                     .map_err(RenderError)?;
             }
         }
-        let image = self.atlas(t, imagery);
         let mesh = renderer.upload_terrain(
             &p,
             &BaseColorTexture {
-                width: 256,
-                height: 256,
+                width: image.width(),
+                height: image.height(),
                 rgba: image.as_raw(),
             },
         )?;

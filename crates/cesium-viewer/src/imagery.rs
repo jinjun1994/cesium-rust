@@ -161,21 +161,30 @@ impl Provider {
             return Err("unsupported ion imagery provider; expected BING".into());
         }
         let o = &endpoint["options"];
-        let base = o["url"].as_str().ok_or("missing Bing URL")?;
+        let raw_base = o["url"].as_str().ok_or("missing Bing URL")?.trim_end_matches('/');
+        let base = if raw_base.starts_with("//") {
+            format!("https:{raw_base}")
+        } else {
+            raw_base.to_owned()
+        };
         let mut u = Url::parse(&format!(
-            "{}/REST/v1/Imagery/Metadata/{}",
-            base.trim_end_matches('/'),
+            "{base}/REST/v1/Imagery/Metadata/{}",
             o["mapStyle"].as_str().unwrap_or("Aerial")
         ))
         .map_err(|_| "invalid Bing URL")?;
         if u.scheme() != "https" {
             u.set_scheme("https").map_err(|_| "invalid Bing scheme")?;
         }
-        u.query_pairs_mut()
-            .append_pair("incl", "ImageryProviders")
-            .append_pair("uriScheme", "https")
-            .append_pair("key", o["key"].as_str().ok_or("missing Bing key")?)
-            .append_pair("culture", o["culture"].as_str().unwrap_or("en-US"));
+        {
+            let mut q = u.query_pairs_mut();
+            q.append_pair("incl", "ImageryProviders")
+                .append_pair("uriScheme", "https")
+                .append_pair("key", o["key"].as_str().ok_or("missing Bing key")?)
+                .append_pair("culture", o["culture"].as_str().unwrap_or("en-US"));
+            if let Some(ml) = o["mapLayer"].as_str().filter(|s| !s.is_empty()) {
+                q.append_pair("mapLayer", ml);
+            }
+        }
         Ok(u)
     }
     pub fn from_bing(endpoint: &Value, metadata: &Value) -> Result<Self, String> {
@@ -200,16 +209,16 @@ impl Provider {
                 }
             }
         }
+        let img_url = r["imageUrl"].as_str().ok_or("missing Bing tile template")?;
+        let template_str = if img_url.contains("n=z") {
+            img_url.to_owned()
+        } else if img_url.contains('?') {
+            format!("{img_url}&n=z")
+        } else {
+            format!("{img_url}?n=z")
+        };
         let mut p = Self::template(
-            &format!(
-                "{}{}n=z",
-                r["imageUrl"].as_str().ok_or("missing Bing tile template")?,
-                if r["imageUrl"].as_str().unwrap().contains('?') {
-                    "&"
-                } else {
-                    "?"
-                }
-            ),
+            &template_str,
             Projection::Mercator,
             r["zoomMax"]
                 .as_u64()
@@ -251,22 +260,35 @@ fn coord(t: Tile, p: Projection, u: f64, v: f64) -> (f64, f64) {
         },
     )
 }
-fn bounds(t: Tile, p: Projection) -> (Sphere, f64) {
+fn bounds_at(t: Tile, p: Projection, surface_h: f64) -> (Sphere, f64) {
     let (lon, lat) = coord(t, p, 0.5, 0.5);
     let (w, s) = coord(t, p, 0.0, 1.0);
     let (e, n) = coord(t, p, 1.0, 0.0);
     let angle = ((e - w).abs() + (n - s).abs()) * 0.5;
+    let h = if surface_h == 0.0 {
+        0.0
+    } else {
+        surface_h * (-angle * 8.0).exp()
+    };
     (
         Sphere {
-            center: Cartographic::radians(lon, lat, 0.0).unwrap().to_ecef(),
+            center: Cartographic::radians(lon, lat, h).unwrap().to_ecef(),
             radius: WGS84_A * angle.min(2.0),
         },
         angle,
     )
 }
-fn visible(t: Tile, p: Projection, c: Camera) -> bool {
-    let (b, angle) = bounds(t, p);
-    if !c.visible(b) {
+fn visible(t: Tile, p: Projection, c: Camera, surface_h: f64) -> bool {
+    let (b, angle) = bounds_at(t, p, surface_h);
+    let vis_sphere = if surface_h != 0.0 {
+        Sphere {
+            center: b.center,
+            radius: b.radius + surface_h.abs().max(500.0),
+        }
+    } else {
+        b
+    };
+    if !c.visible(vis_sphere) {
         return false;
     }
     let horizon = (cesium_math::WGS84_B / c.eye.length())
@@ -280,13 +302,13 @@ fn visible(t: Tile, p: Projection, c: Camera) -> bool {
         <= horizon + angle + 0.02
 }
 /// Disjoint adaptive coverage, limited independently of network availability.
-fn select(p: &Provider, c: Camera) -> Vec<Tile> {
+fn select(p: &Provider, c: Camera, surface_h: f64) -> Vec<Tile> {
     let mut leaves: Vec<(f64, Tile)> = p
         .roots()
         .into_iter()
         .filter_map(|t| {
-            visible(t, p.projection, c).then(|| {
-                let (b, angle) = bounds(t, p.projection);
+            visible(t, p.projection, c, surface_h).then(|| {
+                let (b, angle) = bounds_at(t, p.projection, surface_h);
                 (c.sse(b, WGS84_A * angle / 256.0), t)
             })
         })
@@ -302,8 +324,8 @@ fn select(p: &Provider, c: Camera) -> Vec<Tile> {
         };
         let (_, t) = leaves.swap_remove(best_i);
         for child in t.children() {
-            if visible(child, p.projection, c) {
-                let (b, angle) = bounds(child, p.projection);
+            if visible(child, p.projection, c, surface_h) {
+                let (b, angle) = bounds_at(child, p.projection, surface_h);
                 leaves.push((c.sse(b, WGS84_A * angle / 256.0), child));
             }
         }
@@ -427,6 +449,8 @@ pub struct Imagery {
     pub is_overlay: bool,
     pub nearest: bool,
     pub split_direction: i8,
+    pub z_index: i32,
+    pub surface_height: f64,
     resident: HashMap<Tile, Resident>,
     requests: HashMap<Tile, RequestState>,
     coverage: HashMap<(Tile, Option<Tile>), GpuMesh>,
@@ -444,6 +468,8 @@ impl Imagery {
             is_overlay: false,
             nearest: false,
             split_direction: 0,
+            z_index: 0,
+            surface_height: 0.0,
             resident: HashMap::new(),
             requests: HashMap::new(),
             coverage: HashMap::new(),
@@ -477,7 +503,7 @@ impl Imagery {
     ) -> Result<(), RenderError> {
         self.frame = self.frame.wrapping_add(1);
         self.last_camera = Some(camera);
-        self.leaves = select(&self.provider, camera);
+        self.leaves = select(&self.provider, camera, self.surface_height);
         self.draws.clear();
         for &tile in &self.leaves {
             let mut a = Some(tile);
@@ -495,12 +521,18 @@ impl Imagery {
             let key = (tile, a);
             if a != Some(tile) && !self.coverage.contains_key(&key) {
                 let source = a.map_or(base, |t| &self.resident[&t].mesh);
-                let height_m = if self.is_overlay { 120.0 } else { 0.0 };
+                let height_m = if self.is_overlay {
+                    (4000.0 / (1u32 << tile.z.min(6)) as f64).max(120.0)
+                        + (self.z_index as f64) * 20.0
+                } else {
+                    0.0
+                };
                 let mut mesh = renderer.upload_shared_globe(
                     &patch(tile, self.provider.projection, a, height_m, self.is_overlay),
                     source,
                 )?;
                 mesh.split_direction = self.split_direction;
+                mesh.z_index = self.z_index;
                 self.coverage.insert(key, mesh);
             }
             self.draws.push(key);
@@ -563,7 +595,7 @@ impl Imagery {
             .into_iter()
             .map(|t| {
                 let sse = self.last_camera.map_or(0.0, |c| {
-                    let (b, angle) = bounds(t, self.provider.projection);
+                    let (b, angle) = bounds_at(t, self.provider.projection, self.surface_height);
                     c.sse(b, WGS84_A * angle / 256.0)
                 });
                 (t, sse)
@@ -602,7 +634,11 @@ impl Imagery {
         if image.width() > 1024 || image.height() > 1024 {
             return Err(RenderError("imagery dimensions exceed limits".into()));
         }
-        let height_m = if self.is_overlay { 120.0 } else { 0.0 };
+        let height_m = if self.is_overlay {
+            (4000.0 / (1u32 << t.z.min(6)) as f64).max(120.0) + (self.z_index as f64) * 20.0
+        } else {
+            0.0
+        };
         let primitive = patch(t, self.provider.projection, Some(t), height_m, self.is_overlay);
         let bytes = primitive.vertices.len() * std::mem::size_of::<Vertex>()
             + primitive.indices.len() * 4
@@ -657,6 +693,7 @@ impl Imagery {
             self.nearest,
         )?;
         mesh.split_direction = self.split_direction;
+        mesh.z_index = self.z_index;
         self.resident.insert(
             t,
             Resident {
@@ -724,9 +761,32 @@ impl Imagery {
                 y: y.floor() as u32,
             };
             if let Some(r) = self.resident.get(&t) {
-                let px = ((x - x.floor()) * (r.image.width() - 1) as f64).round() as u32;
-                let py = ((y - y.floor()) * (r.image.height() - 1) as f64).round() as u32;
-                return Some(*r.image.get_pixel(px, py));
+                let w_max = r.image.width().saturating_sub(1);
+                let h_max = r.image.height().saturating_sub(1);
+                let u = (x - x.floor()) * w_max as f64;
+                let v = (y - y.floor()) * h_max as f64;
+                if self.nearest {
+                    let px = (u.round() as u32).min(w_max);
+                    let py = (v.round() as u32).min(h_max);
+                    return Some(*r.image.get_pixel(px, py));
+                }
+                let x0 = (u.floor() as u32).min(w_max);
+                let y0 = (v.floor() as u32).min(h_max);
+                let x1 = (x0 + 1).min(w_max);
+                let y1 = (y0 + 1).min(h_max);
+                let fx = u - x0 as f64;
+                let fy = v - y0 as f64;
+                let p00 = r.image.get_pixel(x0, y0).0;
+                let p10 = r.image.get_pixel(x1, y0).0;
+                let p01 = r.image.get_pixel(x0, y1).0;
+                let p11 = r.image.get_pixel(x1, y1).0;
+                let mut out = [0u8; 4];
+                for c in 0..4 {
+                    let top = p00[c] as f64 * (1.0 - fx) + p10[c] as f64 * fx;
+                    let bot = p01[c] as f64 * (1.0 - fx) + p11[c] as f64 * fx;
+                    out[c] = (top * (1.0 - fy) + bot * fy).round().clamp(0.0, 255.0) as u8;
+                }
+                return Some(image::Rgba(out));
             }
         }
         None
@@ -949,8 +1009,8 @@ mod tests {
         let far = crate::Orbit::earth().camera(1280, 800);
         let mut orbit = crate::Orbit::earth();
         orbit.zoom(100.0);
-        let a = select(&p, far);
-        let b = select(&p, orbit.camera(1280, 800));
+        let a = select(&p, far, 0.0);
+        let b = select(&p, orbit.camera(1280, 800), 0.0);
         assert!(a.len() <= MAX_LEAVES && b.len() <= MAX_LEAVES);
         assert!(b.iter().map(|t| t.z).max() > a.iter().map(|t| t.z).max());
         let mesh = patch(

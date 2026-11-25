@@ -455,7 +455,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
   let terrainConfig=terrain ? {kind:"public"} : null;
   let terrainCompleted=0,terrainFailed=0;
   let terrainOptions={exaggeration:1,sse:8};
-  let tileRequested=0,tileCompleted=0,tileFailed=0,tileErrors=[],tilesetHeaders={},tilesetHeadersMap={},tilesetQuery='',imageryHeaders={},imageryOverlayFetcher=null;
+  let tileRequested=0,tileCompleted=0,tileFailed=0,tileErrors=[],tilesetHeaders={},tilesetHeadersMap={},tilesetQuery='',imageryHeaders={},imageryHeaderRules=[],imageryOverlayFetcher=null;
   let controller = new AbortController(); const cleanups = [];
   function invalidateEntities(){entityRevision++;entityController.abort();entityController=new AbortController();}
   async function imageFetch(url,signal,maxBytes){
@@ -537,14 +537,21 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
       return baseBytes;
     }
   }
+  function headersForImageryUrl(reqUrl) {
+    for (const rule of imageryHeaderRules) {
+      if (reqUrl.startsWith(rule.prefix)) return rule.headers;
+    }
+    return imageryHeaders;
+  }
   function streamImagery() {
     for (const request of JSON.parse(viewer.takeImageryRequests(12-imageryActive))) {
       const generation=epoch; const signal=controller.signal; imageryActive++;
+      const reqHeaders = headersForImageryUrl(request.url);
       const ovUrl = imageryOverlayFetcher ? imageryOverlayFetcher(request.url) : null;
       if (ovUrl) {
         Promise.all([
-          boundedFetch(request.url, signal, 4*1024*1024, imageryHeaders),
-          boundedFetch(ovUrl, signal, 4*1024*1024, imageryHeaders).catch(() => null)
+          boundedFetch(request.url, signal, 4*1024*1024, reqHeaders),
+          boundedFetch(ovUrl, signal, 4*1024*1024, reqHeaders).catch(() => null)
         ]).then(async ([baseBytes, ovBytes]) => {
           if (!destroyed && generation===epoch) {
             if (ovBytes && ovBytes.length > 0) {
@@ -560,7 +567,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
           }
         }).finally(() => {if(generation===epoch)imageryActive--;});
       } else {
-        boundedFetch(request.url,signal,4*1024*1024,imageryHeaders).then(bytes => {
+        boundedFetch(request.url,signal,4*1024*1024,reqHeaders).then(bytes => {
           if (!destroyed && generation===epoch) viewer.submitImagery(request.id,bytes);
         }).catch(error => {
           if (!destroyed && generation===epoch && error?.name!=='AbortError') {
@@ -631,6 +638,43 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
       throw new Error('默认全球影像初始化失败，请检查 ion token、访问权限和网络');
     }
   }
+  async function resolveIonImagerySource(assetId, token, signal) {
+    if (!token?.trim()) throw new Error('需要 Cesium ion access token');
+    const url=new URL(`https://api.cesium.com/v1/assets/${assetId}/endpoint`);url.searchParams.set('access_token',token);
+    const ep=JSON.parse(new TextDecoder().decode(await boundedFetch(url.href,signal,1024*1024)));
+    if(ep.type!=='IMAGERY')throw new Error(`Ion asset ${assetId} is not IMAGERY`);
+    if(ep.externalType==='GOOGLE_2D_MAPS'&&ep.options){
+      const {url:optUrl,session,key}=ep.options;
+      const base=(optUrl||'https://assets.ion.cesium.com/proxy/'+assetId).replace(/\/?$/,'/');
+      const template=`${base}v1/2dtiles/{z}/{x}/{y}?session=${encodeURIComponent(session)}&key=${encodeURIComponent(key)}`;
+      return {kind:'template',template,geographic:false,maxLevel:20,credit:`Google 2D Maps ${assetId}`,headers:{},prefix:base};
+    }
+    if(ep.externalType==='AZURE_MAPS'&&ep.options){
+      const {url:optUrl,tilesetId}=ep.options;
+      const subKey=ep.options['subscription-key'];
+      const base=(optUrl||'https://assets.ion.cesium.com/proxy/'+assetId).replace(/\/?$/,'/');
+      const template=`${base}map/tile?api-version=2024-04-01&tilesetId=${tilesetId}&subscription-key=${encodeURIComponent(subKey)}&zoom={z}&x={x}&y={y}`;
+      return {kind:'template',template,geographic:false,maxLevel:20,credit:`Azure Maps ${assetId}`,headers:{},prefix:base};
+    }
+    if(ep.externalType==='BING'){
+      const epStr=JSON.stringify(ep);
+      const metadata=new TextDecoder().decode(await boundedFetch(bingMetadataUrl(epStr),signal,1024*1024));
+      const res=JSON.parse(metadata)?.resourceSets?.[0]?.resources?.[0];
+      const sub=res?.imageUrlSubdomains?.[0]||'t0';
+      let template=(res?.imageUrl||'').replace('{subdomain}',sub).replace('{culture}',ep.options?.culture||'en-US').replace(/^http:/,'https:');
+      if(template&&!template.includes('n=z'))template+=template.includes('?')?'&n=z':'?n=z';
+      return {kind:'bing',epStr,metadata,template,geographic:false,maxLevel:Math.min(20,res?.zoomMax||19),credit:`Bing Maps ${assetId}`,headers:{},prefix:''};
+    }
+    if(!ep.url)throw new Error(`Ion asset ${assetId} has no url`);
+    const prefix=ep.url.replace(/\/?$/,'/');
+    const headers=ep.accessToken?{Authorization:`Bearer ${ep.accessToken}`}:{};
+    const xml=new TextDecoder().decode(await boundedFetch(new URL('tilemapresource.xml',ep.url).href,signal,1024*1024,headers));
+    const geographic=/profile\s*=\s*["']geodetic["']/i.test(xml);
+    const ext=(xml.match(/<TileFormat[^>]*extension\s*=\s*["']([^"']+)["']/i)||[])[1]||'png';
+    const orders=[...xml.matchAll(/<TileSet[^>]*order\s*=\s*["'](\d+)["']/gi)].map(m=>Number(m[1]));
+    const maxLevel=Math.min(20,orders.length?Math.max(...orders):18);
+    return {kind:'template',template:`${prefix}{z}/{x}/{reverseY}.${ext}`,geographic,maxLevel,credit:`Cesium ion ${assetId}`,headers,prefix};
+  }
   async function loadIonImagery(assetId, token, options = {}) {
     if (!token?.trim()) throw new Error('需要 Cesium ion access token');
     invalidate(); imageryHeaders={}; viewer.showGlobe(); applyTerrain(); const generation=epoch, signal=controller.signal;
@@ -664,48 +708,16 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
         return;
       }
     }
-    const url=new URL(`https://api.cesium.com/v1/assets/${assetId}/endpoint`);url.searchParams.set('access_token',token);
-    const ep=JSON.parse(new TextDecoder().decode(await boundedFetch(url.href,signal,1024*1024)));
+    const src=await resolveIonImagerySource(assetId,token,signal);
     if(destroyed || generation!==epoch)return;
-    if(ep.type!=='IMAGERY')throw new Error(`Ion asset ${assetId} is not IMAGERY`);
-    if(ep.externalType==='GOOGLE_2D_MAPS'&&ep.options){
-      const {url,session,key}=ep.options;
-      const base=(url||'https://assets.ion.cesium.com/proxy/'+assetId).replace(/\/?$/,'/');
-      const tmpl=`${base}v1/2dtiles/{z}/{x}/{y}?session=${encodeURIComponent(session)}&key=${encodeURIComponent(key)}`;
+    if(src.kind==='bing'){
       imageryHeaders={};
-      viewer.setImageryTemplate(tmpl,false,20,`Google 2D Maps ${assetId}`);
+      viewer.setWorldImagery(src.epStr,src.metadata);
       credits();
       return;
     }
-    if(ep.externalType==='AZURE_MAPS'&&ep.options){
-      const {url,tilesetId}=ep.options;
-      const subKey=ep.options['subscription-key'];
-      const base=(url||'https://assets.ion.cesium.com/proxy/'+assetId).replace(/\/?$/,'/');
-      const tmpl=`${base}map/tile?api-version=2024-04-01&tilesetId=${tilesetId}&subscription-key=${encodeURIComponent(subKey)}&zoom={z}&x={x}&y={y}`;
-      imageryHeaders={};
-      viewer.setImageryTemplate(tmpl,false,20,`Azure Maps ${assetId}`);
-      credits();
-      return;
-    }
-    if(ep.externalType==='BING'){
-      const epStr=JSON.stringify(ep);
-      const metadata=new TextDecoder().decode(await boundedFetch(bingMetadataUrl(epStr),signal,1024*1024));
-      if(destroyed || generation!==epoch)return;
-      imageryHeaders={};
-      viewer.setWorldImagery(epStr,metadata);
-      credits();
-      return;
-    }
-    if(!ep.url)throw new Error(`Ion asset ${assetId} has no url`);
-    const headers=ep.accessToken?{Authorization:`Bearer ${ep.accessToken}`}:{};
-    const xml=new TextDecoder().decode(await boundedFetch(new URL('tilemapresource.xml',ep.url).href,signal,1024*1024,headers));
-    if(destroyed || generation!==epoch)return;
-    const geographic=/profile\s*=\s*["']geodetic["']/i.test(xml);
-    const ext=(xml.match(/<TileFormat[^>]*extension\s*=\s*["']([^"']+)["']/i)||[])[1]||'png';
-    const orders=[...xml.matchAll(/<TileSet[^>]*order\s*=\s*["'](\d+)["']/gi)].map(m=>Number(m[1]));
-    const maxLevel=Math.min(20,orders.length?Math.max(...orders):18);
-    imageryHeaders=headers;
-    viewer.setImageryTemplate(`${ep.url.replace(/\/?$/,'/')}{z}/{x}/{reverseY}.${ext}`,geographic,maxLevel,`Cesium ion ${assetId}`);
+    imageryHeaders=src.headers;
+    viewer.setImageryTemplate(src.template,src.geographic,src.maxLevel,src.credit);
     credits();
   }
   setNaturalEarth();applyTerrain();
@@ -742,7 +754,15 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
       if(typeof geographic!=='boolean'||!Number.isInteger(maxLevel)||maxLevel<0||maxLevel>20)throw Error('imagery options');
       const resolved=absolute.href.replace(/%7B(z|x|y|reverseY|quadkey|subdomain|culture)%7D/g,'{$1}');viewer.addImageryOverlay(resolved,geographic,maxLevel,credit,Boolean(nearest),Number(splitDirection)||0);credits();
     },
-    clearImageryOverlays(){if(!destroyed)viewer.clearImageryOverlays();},
+    async addIonImageryOverlay(assetId,token=ionToken,{nearest=false,splitDirection=0}={}) {
+      if(destroyed)throw Error('viewer destroyed');const generation=epoch,signal=controller.signal;
+      const src=await resolveIonImagerySource(assetId,token,signal);
+      if(destroyed||generation!==epoch)return;
+      if(src.prefix&&Object.keys(src.headers||{}).length>0){imageryHeaderRules.push({prefix:src.prefix,headers:src.headers});}
+      viewer.addImageryOverlay(src.template,src.geographic,src.maxLevel,src.credit,Boolean(nearest),Number(splitDirection)||0);
+      credits();
+    },
+    clearImageryOverlays(){if(!destroyed){imageryHeaderRules=[];viewer.clearImageryOverlays();}},
     useNaturalEarthImagery(){if(destroyed)throw Error('viewer destroyed');invalidate();imageryHeaders={};setNaturalEarth();},
     get resolutionScale(){return resolutionScale;},set resolutionScale(value){if(destroyed)throw Error('viewer destroyed');if(!Number.isFinite(value)||value<0.1||value>2)throw Error('resolutionScale must be finite in 0.1..2');resolutionScale=value;resize();},
     get useBrowserRecommendedResolution(){return useBrowserRecommendedResolution;},set useBrowserRecommendedResolution(value){if(destroyed)throw Error('viewer destroyed');if(typeof value!=='boolean')throw Error('boolean resolution mode required');useBrowserRecommendedResolution=value;resize();},

@@ -993,6 +993,7 @@ impl Scene {
             .as_ref()
             .ok_or_else(|| RenderError("imagery requires a globe scene".into()))?;
         let mut layer = imagery::Imagery::overlay_with_options(provider, nearest, split_direction);
+        layer.z_index = (self.overlay_imagery.len() as i32) + 1;
         if renderer.width > 0 && renderer.height > 0 {
             layer.update(
                 renderer,
@@ -1009,11 +1010,40 @@ impl Scene {
     pub fn update_imagery(&mut self, renderer: &mut Renderer) -> Result<(), RenderError> {
         if renderer.width > 0 && renderer.height > 0 {
             let cam = self.orbit.camera(renderer.width, renderer.height);
+            let surface_h = self
+                .terrain
+                .as_ref()
+                .and_then(|t| {
+                    let eye_c = cesium_math::Cartographic::from_ecef(cam.eye).ok()?;
+                    let max_h = (eye_c.height - 150.0).max(0.0);
+                    if max_h <= 0.0 {
+                        return Some(0.0);
+                    }
+                    let h_eye = t
+                        .height_at(eye_c.longitude, eye_c.latitude)
+                        .map(|h| h * t.exaggeration);
+                    let h_tgt = cesium_math::Cartographic::from_ecef(self.orbit.target)
+                        .ok()
+                        .and_then(|tc| {
+                            t.height_at(tc.longitude, tc.latitude)
+                                .map(|h| h * t.exaggeration)
+                        });
+                    let h = match (h_eye, h_tgt) {
+                        (Some(a), Some(b)) => a.min(b),
+                        (Some(a), None) => a,
+                        (None, Some(b)) => b,
+                        (None, None) => return Some(0.0),
+                    };
+                    Some(h.clamp(0.0, max_h.min(9000.0)))
+                })
+                .unwrap_or(0.0);
             if let (Some(layer), Some(base)) = (&mut self.imagery, &self.globe) {
+                layer.surface_height = surface_h;
                 layer.update(renderer, base, cam)?;
             }
             if let Some(base) = &self.globe {
                 for overlay in &mut self.overlay_imagery {
+                    overlay.surface_height = surface_h;
                     overlay.update(renderer, base, cam)?;
                 }
             }
