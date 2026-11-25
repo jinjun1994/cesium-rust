@@ -45,28 +45,21 @@ fn eye_distance(px: vec2<i32>) -> f32 {
 
     if (flag & 2u) != 0u {
         let dist = eye_distance(px);
-        let coc = clamp(abs(dist - params.dof_ao.x) / max(params.dof_ao.x * 0.5, 1.0), 0.0, 1.0) * params.dof_ao.y;
-        if coc > 0.05 {
-            var blur = col;
-            let r = min(coc, 2.0) * 5.0 * texel;
-            let r_in = r * 0.45;
-            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>( r.x,  0.0), 0.0).rgb;
-            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>(-r.x,  0.0), 0.0).rgb;
-            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>( 0.0,  r.y), 0.0).rgb;
-            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>( 0.0, -r.y), 0.0).rgb;
-            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>( r.x,  r.y) * 0.7, 0.0).rgb;
-            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>(-r.x,  r.y) * 0.7, 0.0).rgb;
-            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>( r.x, -r.y) * 0.7, 0.0).rgb;
-            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>(-r.x, -r.y) * 0.7, 0.0).rgb;
-            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>( r_in.x,  0.0), 0.0).rgb;
-            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>(-r_in.x,  0.0), 0.0).rgb;
-            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>( 0.0,  r_in.y), 0.0).rgb;
-            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>( 0.0, -r_in.y), 0.0).rgb;
-            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>( r_in.x,  r_in.y) * 0.7, 0.0).rgb;
-            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>(-r_in.x,  r_in.y) * 0.7, 0.0).rgb;
-            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>( r_in.x, -r_in.y) * 0.7, 0.0).rgb;
-            blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>(-r_in.x, -r_in.y) * 0.7, 0.0).rgb;
-            col = mix(col, blur / 17.0, clamp(coc, 0.0, 1.0));
+        let d_rel = abs(dist - params.dof_ao.x) / max(params.dof_ao.x, 1.0);
+        let coc = smoothstep(0.0, max(params.dof_ao.y, 0.01), d_rel);
+        if coc > 0.02 {
+            var blur = vec3<f32>(0.0);
+            var wsum = 0.0;
+            let step = min(coc, 1.0) * 2.2 * texel;
+            for (var x = -2; x <= 2; x = x + 1) {
+                for (var y = -2; y <= 2; y = y + 1) {
+                    let d2 = f32(x * x + y * y);
+                    let w = exp(-d2 * 0.25);
+                    blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>(f32(x), f32(y)) * step, 0.0).rgb * w;
+                    wsum += w;
+                }
+            }
+            col = mix(col, blur / max(wsum, 1e-4), clamp(coc, 0.0, 1.0));
         }
     }
 

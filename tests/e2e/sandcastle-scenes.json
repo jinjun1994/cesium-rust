@@ -5568,8 +5568,8 @@
     },
     "postProcess": {
       "depthOfField": true,
-      "focalDistance": 40.0,
-      "dofDelta": 2.0
+      "focalDistance": 87.0,
+      "dofDelta": 1.0
     },
     "entities": [
       {
