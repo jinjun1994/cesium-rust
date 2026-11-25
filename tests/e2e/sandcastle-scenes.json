@@ -5071,17 +5071,10 @@
       "edgeDisplayMode": "EDGES_ONLY"
     },
     "camera": {
-      "lookAt": {
-        "targetDegrees": [
-          -95.08935,
-          29.73535,
-          5.0
-        ],
-        "offset": {
-          "heading": 0.0,
-          "pitch": -0.5,
-          "range": 170.0
-        }
+      "lookOffset": {
+        "heading": 0.0,
+        "pitch": -0.5,
+        "range": 0.0
       }
     },
     "uiHtml": "<div style=\"display:flex;flex-direction:column;gap:6px;width:170px;font-size:12px\"><select><option>Edges Only</option></select><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\"> Show Tile Bounds</label></div>"
