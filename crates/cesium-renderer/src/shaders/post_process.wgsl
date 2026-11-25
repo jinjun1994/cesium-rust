@@ -117,20 +117,25 @@ fn eye_distance(px: vec2<i32>) -> f32 {
     }
 
     if (flag & 1u) != 0u {
-        var glow = vec3<f32>(0.0);
+        var glow_srgb = vec3<f32>(0.0);
         var wsum = 0.0;
-        let step = 4.5 * texel;
+        let step = 5.5 * texel;
+        let lo = vec3<f32>(params.bloom_bw.y - 0.04);
+        let hi = vec3<f32>(params.bloom_bw.y + 0.24);
         for (var x = -2; x <= 2; x = x + 1) {
             for (var y = -2; y <= 2; y = y + 1) {
                 let d2 = f32(x * x + y * y);
-                let w = exp(-d2 * 0.28);
+                let w = exp(-d2 * 0.24);
                 let s = textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>(f32(x), f32(y)) * step, 0.0).rgb;
-                let lum = dot(s, vec3<f32>(0.2126, 0.7152, 0.0722));
-                glow += s * smoothstep(params.bloom_bw.y - 0.15, params.bloom_bw.y + 0.25, lum) * w;
+                let s_srgb = pow(clamp(s, vec3<f32>(0.0), vec3<f32>(1.0)), vec3<f32>(1.0 / 2.2));
+                let hp = s_srgb * smoothstep(lo, hi, s_srgb);
+                glow_srgb += hp * w;
                 wsum += w;
             }
         }
-        col += (glow / max(wsum, 1e-4)) * params.bloom_bw.x;
+        let col_srgb = pow(clamp(col, vec3<f32>(0.0), vec3<f32>(1.0)), vec3<f32>(1.0 / 2.2));
+        let comp_srgb = clamp(col_srgb + (glow_srgb / max(wsum, 1e-4)) * params.bloom_bw.x * 0.65, vec3<f32>(0.0), vec3<f32>(1.0));
+        col = pow(comp_srgb, vec3<f32>(2.2));
     }
 
     if (flag & 8u) != 0u {
@@ -187,12 +192,12 @@ fn eye_distance(px: vec2<i32>) -> f32 {
         let rays = 0.45 + 0.30 * sin(ang * 48.0) + 0.25 * cos(ang * 73.0);
         let center_s = textureSampleLevel(color_tex, post_sampler, vec2<f32>(0.5), 0.0).rgb;
         let center_lum = max(dot(center_s, vec3<f32>(0.2126, 0.7152, 0.0722)), 0.25);
-        let halo_r = exp(-pow((r_ell - halo_w * 0.62) / 0.04, 2.0));
-        let halo_g = exp(-pow((r_ell - halo_w * 0.58) / 0.04, 2.0));
-        let halo_b = exp(-pow((r_ell - halo_w * 0.54) / 0.04, 2.0));
-        let halo = vec3<f32>(halo_r, halo_g, halo_b) * 0.35;
-        let core = exp(-r * 6.5) * vec3<f32>(0.82, 0.94, 1.0) * 3.2;
-        let glow = exp(-r_ell * 5.2) * rays * vec3<f32>(0.72, 0.86, 1.0) * 0.65;
+        let halo_r = exp(-pow((r_ell - halo_w * 0.78) / 0.035, 2.0));
+        let halo_g = exp(-pow((r_ell - halo_w * 0.75) / 0.035, 2.0));
+        let halo_b = exp(-pow((r_ell - halo_w * 0.72) / 0.035, 2.0));
+        let halo = vec3<f32>(halo_r * 0.9, halo_g * 1.1, halo_b) * 0.11 * smoothstep(0.50, 0.28, r_ell);
+        let core = exp(-r * 7.5) * vec3<f32>(0.78, 0.94, 1.0) * 2.9 * smoothstep(0.42, 0.10, r);
+        let glow = exp(-r_ell * r_ell * 13.0) * smoothstep(0.52, 0.15, r_ell) * rays * vec3<f32>(0.62, 0.76, 0.68) * 0.44;
         col += (halo + core + glow) * center_lum * intensity;
     }
 

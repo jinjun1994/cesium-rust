@@ -329,7 +329,7 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
  if clip_res.clipped { discard; }
  var base=base_color(v);
  if (object.feature_params.w==2u || object.feature_params.w==3u) && base.a<0.0039215686 {discard;}
- if abs(material.factors.w - 1.0) > 0.25 && global.drape_rect.z > global.drape_rect.x && object.feature_params.w == 0u {
+ if global.drape_rect.z > global.drape_rect.x && object.feature_params.w == 0u {
   let cam_ecef = vec3<f32>(global.eye_to_ecef_x.w, global.eye_to_ecef_y.w, global.eye_to_ecef_z.w);
   let world_ecef = cam_ecef + global.eye_to_ecef_x.xyz * v.eye_position.x + global.eye_to_ecef_y.xyz * v.eye_position.y + global.eye_to_ecef_z.xyz * v.eye_position.z;
   let lon = atan2(world_ecef.y, world_ecef.x);

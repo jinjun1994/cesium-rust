@@ -846,9 +846,14 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
         return q;
       };
       let urlTemplate = tpl;
-      if (ep.type === 'BING' || ep.externalType === 'BING' || (ep.options?.url || '').includes('virtualearth.net')) {
+      if (ep.externalType === 'AZURE_MAPS' && ep.options) {
+        const { url, tilesetId } = ep.options;
+        const subKey = ep.options['subscription-key'];
+        const base = (url || `https://assets.ion.cesium.com/proxy/${assetId}`).replace(/\/?$/, '/');
+        urlTemplate = `${base}map/tile?api-version=2024-04-01&tilesetId=${tilesetId}&subscription-key=${encodeURIComponent(subKey)}&zoom={z}&x={x}&y={y}`;
+      } else if (ep.type === 'BING' || ep.externalType === 'BING' || (ep.options?.url || '').includes('virtualearth.net')) {
         const layerParam = ep.options?.mapLayer ? `&mapLayer=${encodeURIComponent(ep.options.mapLayer)}` : '';
-        const metaUrl = `https://dev.virtualearth.net/REST/v1/Imagery/Metadata/${encodeURIComponent(mapStyle)}?incl=ImageryProviders${layerParam}&key=${encodeURIComponent(key)}`;
+        const metaUrl = `https://dev.virtualearth.net/REST/v1/Imagery/Metadata/${encodeURIComponent(mapStyle)}?incl=ImageryProviders&uriScheme=https${layerParam}&key=${encodeURIComponent(key)}`;
         const metaRes = await fetch(metaUrl, { signal: controller.signal });
         if (metaRes.ok) {
           const meta = await metaRes.json();

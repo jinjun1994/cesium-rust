@@ -8008,6 +8008,7 @@
     "camera": "default"
   },
   "shadows-dev": {
+    "terrain": true,
     "globe": {
       "shadows": true
     },
@@ -8016,9 +8017,9 @@
       {
         "id": "shadow-floor",
         "positionDegrees": [
-          -75.597,
-          40.038,
-          100.0
+          -76.34327,
+          39.84477,
+          229.14
         ],
         "shape": {
           "type": "box",
@@ -8040,9 +8041,9 @@
       {
         "id": "shadow-sphere",
         "positionDegrees": [
-          -75.59705,
-          40.03802,
-          108.0
+          -76.34332,
+          39.84479,
+          237.14
         ],
         "shape": {
           "type": "ellipsoid",
@@ -8064,9 +8065,9 @@
       {
         "id": "shadow-red-sphere",
         "positionDegrees": [
-          -75.59696,
-          40.03803,
-          107.0
+          -76.34323,
+          39.84480,
+          236.14
         ],
         "shape": {
           "type": "ellipsoid",
@@ -8088,9 +8089,9 @@
       {
         "id": "shadow-box",
         "positionDegrees": [
-          -75.59688,
-          40.03805,
-          110.0
+          -76.34315,
+          39.84482,
+          239.14
         ],
         "shape": {
           "type": "box",
@@ -8112,9 +8113,9 @@
       {
         "id": "shadow-cone",
         "positionDegrees": [
-          -75.59712,
-          40.03792,
-          106.0
+          -76.34339,
+          39.84469,
+          235.14
         ],
         "shape": {
           "type": "cylinder",
@@ -8134,9 +8135,9 @@
       {
         "id": "shadow-blue-cube",
         "positionDegrees": [
-          -75.59702,
-          40.03805,
-          132.0
+          -76.34329,
+          39.84482,
+          261.14
         ],
         "shape": {
           "type": "box",
@@ -8159,9 +8160,9 @@
     "camera": {
       "lookAt": {
         "targetDegrees": [
-          -75.597,
-          40.038,
-          104.0
+          -76.34327,
+          39.84477,
+          233.14
         ],
         "offset": {
           "heading": -0.78,
@@ -9181,9 +9182,7 @@
   },
   "video": {
     "globe": {
-      "show": false,
-      "skyAtmosphereShow": false,
-      "exposure": 1.4
+      "exposure": 1.15
     },
     "clock": {
       "currentTime": 64800
@@ -9222,15 +9221,17 @@
       }
     ],
     "camera": {
-      "setView": {
-        "destinationDegrees": [
+      "lookAt": {
+        "targetDegrees": [
           -79.0,
-          38.972,
+          39.0,
           1000.0
         ],
-        "heading": 0.0,
-        "pitch": 0.0,
-        "roll": 0.0
+        "offset": {
+          "heading": 1.8157749899217608,
+          "pitch": -0.7703208926845238,
+          "range": 2900.0
+        }
       }
     },
     "uiHtml": "<div style=\"background:rgba(38,38,38,0.9);color:#edffff;padding:10px 12px;border-radius:4px;font-family:sans-serif;font-size:13px;display:flex;flex-direction:column;gap:10px;min-width:170px;\"><label style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:30px;height:16px;background:#fff;border-radius:999px;display:inline-flex;align-items:center;padding:2px;box-sizing:border-box;\"><span style=\"width:12px;height:12px;background:#26282b;border-radius:50%;\"></span></span>Clock synchronization</label><label style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:30px;height:16px;background:#1eb87e;border-radius:999px;display:inline-flex;align-items:center;justify-content:flex-end;padding:2px;box-sizing:border-box;\"><span style=\"width:12px;height:12px;background:#fff;border-radius:50%;\"></span></span>Image Repeat</label><label style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:30px;height:16px;background:#1eb87e;border-radius:999px;display:inline-flex;align-items:center;justify-content:flex-end;padding:2px;box-sizing:border-box;\"><span style=\"width:12px;height:12px;background:#fff;border-radius:50%;\"></span></span>Video Overlay</label></div><div style=\"position:fixed;top:75px;right:0;width:320px;height:180px;background:#ffffff;\"></div><div style=\"position:fixed;bottom:75px;right:0;width:320px;height:180px;background:#262626;display:flex;align-items:flex-end;padding:12px;box-sizing:border-box;color:#ddd;font-family:sans-serif;font-size:13px;\"><div style=\"width:100%;border-bottom:3px solid #555;padding-bottom:8px;display:flex;justify-content:space-between;\"><span>&#9654; &nbsp; 0:00</span><span>&#128263; &nbsp; &#9974; &nbsp; &#8942;</span></div></div>"
