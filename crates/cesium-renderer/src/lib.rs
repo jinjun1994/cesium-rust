@@ -3786,7 +3786,12 @@ impl Renderer {
                     pass.set_pipeline(p2);
                 }
                 pass.draw_indexed(0..m.count, 0, 0..1);
-                if let Some(pipeline) = self.pipeline_cache.get(&key) {
+                let front_key = if key.variant == 0 {
+                    PipelineKey { variant: 1, ..key }
+                } else {
+                    key
+                };
+                if let Some(pipeline) = self.pipeline_cache.get(&front_key) {
                     pass.set_pipeline(pipeline);
                 }
             }
