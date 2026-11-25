@@ -542,13 +542,15 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
   let sky_zen=vec3<f32>(0.24,0.46,0.78);
   let sky_hor=vec3<f32>(0.55,0.74,0.92);
   let sky_col=mix(sky_hor,sky_zen,pow(clamp(refl_up,0.0,1.0),0.65));
-  let ground_col=vec3<f32>(0.22,0.19,0.14);
+  let ground_col=select(vec3<f32>(0.22,0.19,0.14),vec3<f32>(0.30,0.23,0.15),ibl>1.2);
   let band=0.04+rough*0.28;
   let env_spec_col=mix(ground_col,sky_col,smoothstep(-band,band,refl_up));
   let f_env=f0+(max(vec3<f32>(1.0-rough),f0)-f0)*pow(1.0-nv,5.0);
   let env_spec=env_spec_col*f_env*(1.0-rough*0.65)*0.85*ao*ibl;
-  let hemi_amb=mix(vec3<f32>(0.075,0.08,0.085),vec3<f32>(0.12,0.15,0.19),n_up*0.5+0.5)*ibl;
-  let sun_scale=1.1*mix(1.0,ibl,0.65);
+  let base_amb=mix(vec3<f32>(0.075,0.08,0.085),vec3<f32>(0.12,0.15,0.19),n_up*0.5+0.5);
+  let warm_amb=mix(vec3<f32>(0.28,0.21,0.14),vec3<f32>(0.36,0.30,0.25),n_up*0.5+0.5);
+  let hemi_amb=select(base_amb,warm_amb,ibl>1.2)*ibl;
+  let sun_scale=1.1*mix(1.0,ibl,0.65)*select(1.0,0.35,ibl>1.2);
   color=(diffuse+specular)*nl*sun_scale*sh+base.rgb*(1.0-metal*0.85)*hemi_amb*ao+env_spec+emissive;
   if material.extras.w==0u && material.secondary.x>0.001 {
    let cc_factor=material.secondary.x;

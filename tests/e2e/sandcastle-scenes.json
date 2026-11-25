@@ -785,6 +785,621 @@
           -1.5707963267948966,
           0.0
         ]
+      },
+      {
+        "id": "ltff-axis-0-x",
+        "positionDegrees": null,
+        "shape": {
+          "type": "widePolyline",
+          "data": {
+            "positions": [
+              [
+                -123.075,
+                44.045,
+                5000.0
+              ],
+              [
+                -123.07125973749038,
+                44.04499993878267,
+                5000.00703863427
+              ]
+            ],
+            "width": 10.0
+          }
+        },
+        "color": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "ltff-axis-0-y",
+        "positionDegrees": null,
+        "shape": {
+          "type": "widePolyline",
+          "data": {
+            "positions": [
+              [
+                -123.075,
+                44.045,
+                5000.0
+              ],
+              [
+                -123.075,
+                44.04769783169501,
+                5000.007063120604
+              ]
+            ],
+            "width": 10.0
+          }
+        },
+        "color": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "ltff-axis-0-z",
+        "positionDegrees": null,
+        "shape": {
+          "type": "widePolyline",
+          "data": {
+            "positions": [
+              [
+                -123.075,
+                44.045,
+                5000.0
+              ],
+              [
+                -123.075,
+                44.045000000002254,
+                5300.000000242144
+              ]
+            ],
+            "width": 10.0
+          }
+        },
+        "color": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "ltff-label-0",
+        "positionDegrees": [
+          -123.075,
+          44.04693912187508,
+          5208.570586561225
+        ],
+        "shape": {
+          "type": "label",
+          "text": "Classical East North Up\nlocal Frame",
+          "fontSize": 18.0,
+          "pixelOffset": [
+            -90.0,
+            0.0
+          ],
+          "showBackground": false,
+          "outlineColor": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "outlineWidth": 2.0
+        },
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "ltff-axis-1-x",
+        "positionDegrees": null,
+        "shape": {
+          "type": "widePolyline",
+          "data": {
+            "positions": [
+              [
+                -123.075,
+                44.05,
+                5500.0
+              ],
+              [
+                -123.075,
+                44.05269761762682,
+                5500.0070626065135
+              ]
+            ],
+            "width": 10.0
+          }
+        },
+        "color": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "ltff-axis-1-y",
+        "positionDegrees": null,
+        "shape": {
+          "type": "widePolyline",
+          "data": {
+            "positions": [
+              [
+                -123.075,
+                44.05,
+                5500.0
+              ],
+              [
+                -123.07874028464434,
+                44.04999993878206,
+                5500.0070381267
+              ]
+            ],
+            "width": 10.0
+          }
+        },
+        "color": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "ltff-axis-1-z",
+        "positionDegrees": null,
+        "shape": {
+          "type": "widePolyline",
+          "data": {
+            "positions": [
+              [
+                -123.075,
+                44.05,
+                5500.0
+              ],
+              [
+                -123.075,
+                44.05000000000268,
+                5800.00000028871
+              ]
+            ],
+            "width": 10.0
+          }
+        },
+        "color": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "ltff-label-1",
+        "positionDegrees": [
+          -123.075,
+          44.05193880434304,
+          5708.5894028916955
+        ],
+        "shape": {
+          "type": "label",
+          "text": "North West Up\nlocal Frame",
+          "fontSize": 18.0,
+          "pixelOffset": [
+            -90.0,
+            0.0
+          ],
+          "showBackground": false,
+          "outlineColor": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "outlineWidth": 2.0
+        },
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "ltff-axis-2-x",
+        "positionDegrees": null,
+        "shape": {
+          "type": "widePolyline",
+          "data": {
+            "positions": [
+              [
+                -123.075,
+                44.04,
+                4500.0
+              ],
+              [
+                -123.075,
+                44.037301952927734,
+                4500.007063644007
+              ]
+            ],
+            "width": 10.0
+          }
+        },
+        "color": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "ltff-axis-2-y",
+        "positionDegrees": null,
+        "shape": {
+          "type": "widePolyline",
+          "data": {
+            "positions": [
+              [
+                -123.075,
+                44.04,
+                4500.0
+              ],
+              [
+                -123.075,
+                44.04000000000185,
+                4800.000000198372
+              ]
+            ],
+            "width": 10.0
+          }
+        },
+        "color": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "ltff-axis-2-z",
+        "positionDegrees": null,
+        "shape": {
+          "type": "widePolyline",
+          "data": {
+            "positions": [
+              [
+                -123.075,
+                44.04,
+                4500.0
+              ],
+              [
+                -123.07874024045324,
+                44.03999993878331,
+                4500.007039146498
+              ]
+            ],
+            "width": 10.0
+          }
+        },
+        "color": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "ltff-label-2",
+        "positionDegrees": [
+          -123.075,
+          44.04193943944277,
+          4708.551768648438
+        ],
+        "shape": {
+          "type": "label",
+          "text": "South Up West\nlocal Frame",
+          "fontSize": 18.0,
+          "pixelOffset": [
+            -90.0,
+            0.0
+          ],
+          "showBackground": false,
+          "outlineColor": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "outlineWidth": 2.0
+        },
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "ltff-axis-3-x",
+        "positionDegrees": null,
+        "shape": {
+          "type": "widePolyline",
+          "data": {
+            "positions": [
+              [
+                -123.075,
+                44.05,
+                4500.0
+              ],
+              [
+                -123.075,
+                44.05000000000183,
+                4800.00000019744
+              ]
+            ],
+            "width": 10.0
+          }
+        },
+        "color": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "ltff-axis-3-y",
+        "positionDegrees": null,
+        "shape": {
+          "type": "widePolyline",
+          "data": {
+            "positions": [
+              [
+                -123.075,
+                44.05,
+                4500.0
+              ],
+              [
+                -123.0712591302947,
+                44.04999993876206,
+                4500.00703914091
+              ]
+            ],
+            "width": 10.0
+          }
+        },
+        "color": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "ltff-axis-3-z",
+        "positionDegrees": null,
+        "shape": {
+          "type": "widePolyline",
+          "data": {
+            "positions": [
+              [
+                -123.075,
+                44.05,
+                4500.0
+              ],
+              [
+                -123.075,
+                44.05269804105927,
+                4500.007063630037
+              ]
+            ],
+            "width": 10.0
+          }
+        },
+        "color": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "ltff-label-3",
+        "positionDegrees": [
+          -123.075,
+          44.051939108657926,
+          4708.589403375983
+        ],
+        "shape": {
+          "type": "label",
+          "text": "Up East North\nlocal Frame",
+          "fontSize": 18.0,
+          "pixelOffset": [
+            -90.0,
+            0.0
+          ],
+          "showBackground": false,
+          "outlineColor": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "outlineWidth": 2.0
+        },
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "ltff-axis-4-x",
+        "positionDegrees": null,
+        "shape": {
+          "type": "widePolyline",
+          "data": {
+            "positions": [
+              [
+                -123.075,
+                44.04,
+                5500.0
+              ],
+              [
+                -123.075,
+                44.04000000000218,
+                5200.000000233762
+              ]
+            ],
+            "width": 10.0
+          }
+        },
+        "color": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "ltff-axis-4-y",
+        "positionDegrees": null,
+        "shape": {
+          "type": "widePolyline",
+          "data": {
+            "positions": [
+              [
+                -123.075,
+                44.04,
+                5500.0
+              ],
+              [
+                -123.07126034450967,
+                44.0399999388033,
+                5500.007038132288
+              ]
+            ],
+            "width": 10.0
+          }
+        },
+        "color": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "ltff-axis-4-z",
+        "positionDegrees": null,
+        "shape": {
+          "type": "widePolyline",
+          "data": {
+            "positions": [
+              [
+                -123.075,
+                44.04,
+                5500.0
+              ],
+              [
+                -123.075,
+                44.03730237636388,
+                5500.007062622346
+              ]
+            ],
+            "width": 10.0
+          }
+        },
+        "color": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "ltff-label-4",
+        "positionDegrees": [
+          -123.075,
+          44.04193913507544,
+          5708.55176816415
+        ],
+        "shape": {
+          "type": "label",
+          "text": "Down East South\nlocal Frame",
+          "fontSize": 18.0,
+          "pixelOffset": [
+            -90.0,
+            0.0
+          ],
+          "showBackground": false,
+          "outlineColor": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "outlineWidth": 2.0
+        },
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "fill": true,
+        "outline": false
       }
     ],
     "camera": {
@@ -2852,7 +3467,7 @@
     "camera": {
       "lookAt": {
         "targetDegrees": [
-          -75.61209525464897,
+          -75.61209525464896,
           40.0425297942707,
           94.14210186070714
         ],
@@ -2868,7 +3483,7 @@
         "id": "shadows-model",
         "name": "shadows",
         "positionDegrees": [
-          -75.61209525464897,
+          -75.61209525464896,
           40.0425297942707,
           94.14210186070714
         ],
@@ -3627,7 +4242,11 @@
   "3d-tiles-adjust-height": {
     "globe": {
       "shadows": true,
-      "lightDirection": [0.7948, -0.4589, -0.3971]
+      "lightDirection": [
+        0.7948,
+        -0.4589,
+        -0.3971
+      ]
     },
     "tileset": {
       "url": "/tests/SampleData/Cesium3DTiles/Tilesets/Tileset/tileset.json"
@@ -3642,7 +4261,11 @@
   },
   "3d-tiles-batch-table-hierarchy": {
     "globe": {
-      "lightDirection": [0.534, -0.784, 0.317]
+      "lightDirection": [
+        0.534,
+        -0.784,
+        0.317
+      ]
     },
     "tileset": {
       "url": "/tests/SampleData/Cesium3DTiles/Hierarchy/BatchTableHierarchy/tileset.json",
@@ -8128,7 +8751,7 @@
         "id": "shadow-red-sphere",
         "positionDegrees": [
           -76.34323,
-          39.84480,
+          39.8448,
           236.14
         ],
         "shape": {
@@ -8500,10 +9123,20 @@
   "underground-color": {
     "globe": {
       "translucencyEnabled": true,
-      "frontFaceAlphaByDistance": [1000, 0, 1000000, 1],
+      "frontFaceAlphaByDistance": [
+        1000,
+        0,
+        1000000,
+        1
+      ],
       "frontFaceAlpha": 1.0,
       "backFaceCulling": false,
-      "globeBaseColor": [0.184, 0.246, 0.319, 1]
+      "globeBaseColor": [
+        0.184,
+        0.246,
+        0.319,
+        1
+      ]
     },
     "entities": [
       {
