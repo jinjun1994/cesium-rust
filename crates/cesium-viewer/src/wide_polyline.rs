@@ -357,7 +357,7 @@ pub fn primitive_on_terrain(
             }
             if i + 1 < s.len() {
                 let b = p.vertices.len() as u32 - 2;
-                p.indices.extend([b, b + 1, b + 2, b + 2, b + 1, b + 3]);
+                p.indices.extend([b, b + 1, b + 2, b + 1, b + 3, b + 2]);
             }
         }
     }
