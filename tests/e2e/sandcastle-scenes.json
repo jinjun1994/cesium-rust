@@ -3380,15 +3380,10 @@
     },
     "uiHtml": "<div style=\"width:430px;font-size:11px;line-height:1.55\"><div style=\"margin-bottom:6px\">Scenario &nbsp; <select style=\"width:180px\"><option>Power plant asset</option></select></div><div style=\"font-weight:700;text-align:center;margin-bottom:4px\">Camera Controls</div><table style=\"width:100%;border-collapse:collapse;font-size:10.5px\"><tr><td><b>Pan</b></td><td>Left click + drag</td><td></td></tr><tr><td><b>Tilt</b></td><td>Right click + vertical drag</td><td>ctrl + Right click + vertical drag</td></tr><tr><td><b>Orbit</b></td><td>Right click + horizontal drag</td><td>ctrl + Right click + horizontal drag</td></tr><tr><td><b>Zoom</b></td><td>Middle click + vertical drag</td><td>Mouse wheel / Scroll</td></tr></table></div>",
     "camera": {
-      "setView": {
-        "destinationDegrees": [
-          -3.835515936690741,
-          53.12347145969866,
-          15.0
-        ],
-        "heading": 2.0,
+      "lookOffset": {
+        "heading": 0.5,
         "pitch": -0.2,
-        "roll": 0.0
+        "range": 0.0
       }
     }
   },
@@ -4082,6 +4077,9 @@
   },
   "3d-tiles-point-cloud-shading": {
     "terrain": true,
+    "globe": {
+      "depthTestAgainstTerrain": false
+    },
     "postProcess": {
       "edl": true,
       "edlStrength": 1.0,
