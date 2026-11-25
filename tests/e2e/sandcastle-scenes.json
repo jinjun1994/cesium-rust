@@ -2847,9 +2847,9 @@
     "camera": {
       "lookAt": {
         "targetDegrees": [
-          -123.0744619,
-          44.0503706,
-          100.0
+          -75.61209525464897,
+          40.0425297942707,
+          94.14210186070714
         ],
         "offset": {
           "heading": 0.0,
@@ -2863,15 +2863,14 @@
         "id": "shadows-model",
         "name": "shadows",
         "positionDegrees": [
-          -123.0744619,
-          44.0503706,
-          100.0
+          -75.61209525464897,
+          40.0425297942707,
+          94.14210186070714
         ],
         "shape": {
           "type": "model",
           "uri": "/tests/SampleData/models/CesiumAir/Cesium_Air.glb",
-          "scale": 1.0,
-          "minimumPixelSize": 128.0
+          "scale": 1.0
         },
         "color": [
           1.0,
