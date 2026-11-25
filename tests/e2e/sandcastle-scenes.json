@@ -3680,15 +3680,10 @@
     },
     "uiHtml": "<span style=\"display:inline-block;width:24px;height:13px;border-radius:7px;background:#6c757d;vertical-align:middle;margin-right:6px;position:relative\"><span style=\"position:absolute;left:2px;top:2px;width:9px;height:9px;border-radius:50%;background:#fff\"></span></span>Per-feature selection",
     "camera": {
-      "setView": {
-        "destinationDegrees": [
-          -3.835515936690741,
-          53.12347145969866,
-          15.0
-        ],
-        "heading": 2.0,
+      "lookOffset": {
+        "heading": 0.5,
         "pitch": -0.2,
-        "roll": 0.0
+        "range": 0.0
       }
     }
   },
