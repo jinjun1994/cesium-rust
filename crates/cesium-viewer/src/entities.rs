@@ -1096,17 +1096,17 @@ impl Entity {
                 ..Default::default()
             },
         };
-        let mut triangle = |a: DVec3, b: DVec3, c: DVec3| {
+        let mut triangle_uv = |(a, ua): (DVec3, [f32; 2]), (b, ub): (DVec3, [f32; 2]), (c, uc): (DVec3, [f32; 2])| {
             let cross = (b - a).cross(c - a);
             let Some(n) = cross.try_normalize() else {
                 return;
             };
             let first = p.vertices.len() as u32;
-            for v in [a, b, c] {
+            for (v, uv) in [(a, ua), (b, ub), (c, uc)] {
                 p.vertices.push(Vertex {
                     position: v.as_vec3().to_array(),
                     normal: n.as_vec3().to_array(),
-                    uv: [0.; 2],
+                    uv,
                     uv1: [0.; 2],
                     color: [1.; 4],
                     tangent: [1., 0., 0., 1.],
@@ -1114,6 +1114,9 @@ impl Entity {
                 });
             }
             p.indices.extend([first, first + 1, first + 2]);
+        };
+        let mut triangle = |a: DVec3, b: DVec3, c: DVec3| {
+            triangle_uv((a, [0.; 2]), (b, [0.; 2]), (c, [0.; 2]));
         };
         match self.shape {
             Shape::Box { dimensions, .. } => {
@@ -1136,8 +1139,8 @@ impl Entity {
                     [2, 3, 7, 6],
                     [3, 0, 4, 7],
                 ] {
-                    triangle(v[a], v[b], v[c]);
-                    triangle(v[a], v[c], v[d]);
+                    triangle_uv((v[a], [0., 0.]), (v[b], [1., 0.]), (v[c], [1., 1.]));
+                    triangle_uv((v[a], [0., 0.]), (v[c], [1., 1.]), (v[d], [0., 1.]));
                 }
             }
             Shape::Model { scale, .. } => {

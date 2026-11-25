@@ -7676,9 +7676,46 @@
   "physically-based-materials": {
     "terrain": true,
     "globe": {
-      "skyAtmosphereShow": false
+      "enableLighting": true,
+      "depthTestAgainstTerrain": true
     },
-    "entities": [],
+    "entities": [
+      {
+        "id": "physically-based-materials-truck",
+        "name": "truck",
+        "positionDegrees": [
+          -103.97688256411966,
+          27.231301354427934,
+          1742.7099464479834
+        ],
+        "headingPitchRoll": [
+          3.141592653589793,
+          0.03490658503988659,
+          -0.10471975511965978
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/GroundVehicle/GroundVehicle.glb",
+          "scale": 8.0,
+          "minimumPixelSize": 128.0,
+          "maximumScale": 20.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
     "camera": {
       "setView": {
         "destinationDegrees": [
