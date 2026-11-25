@@ -1373,6 +1373,7 @@ impl Entity {
                     triangle(DVec3::new(0., 0., -length / 2.), b, a);
                     triangle(DVec3::new(0., 0., length / 2.), d, c);
                 }
+                p.material.double_sided = false;
             }
             _ => unreachable!("geographic geometry handled above"),
         }
@@ -1395,6 +1396,7 @@ impl Entity {
                     .abs()
                     <= 1e-4;
             if is_full {
+                p.material.double_sided = false;
                 let r2 = DVec3::from_array(radii).powf(2.);
                 for v in &mut p.vertices {
                     v.normal = (DVec3::from_array(v.position.map(f64::from)) / r2)

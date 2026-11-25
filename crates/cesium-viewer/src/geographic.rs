@@ -606,8 +606,8 @@ pub fn primitive(e: &Entity) -> Result<Primitive, String> {
             if extruded_height.is_some() {
                 out.material.unlit = false;
                 out.material.lambert = true;
+                out.material.double_sided = false;
                 if e.color[3] < 1.0 {
-                    out.material.double_sided = true;
                     out.material.two_pass = false;
                 }
             } else if e.color[3] < 1.0 {
@@ -637,6 +637,9 @@ pub fn primitive(e: &Entity) -> Result<Primitive, String> {
                     e.color,
                     STEP,
                 )?;
+                if extruded_height.is_some() {
+                    out.material.double_sided = false;
+                }
                 if let Some(rot) = st_rotation.filter(|r| r.is_finite() && r.abs() > 1e-6) {
                     apply_st_rotation(&mut out, origin, rot);
                 }
@@ -690,8 +693,8 @@ pub fn primitive(e: &Entity) -> Result<Primitive, String> {
                     origin,
                     false,
                 )?;
+                out.material.double_sided = false;
                 if e.color[3] < 1.0 {
-                    out.material.double_sided = true;
                     out.material.two_pass = false;
                 }
                 out.material.unlit = false;
