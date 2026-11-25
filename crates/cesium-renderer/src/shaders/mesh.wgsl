@@ -507,8 +507,8 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
   }
   let fresnel=1.0-nv;
   let dist=length(v.eye_position);
-  if enable_lighting && dist > 2000.0 {
-   let fog_t = 1.0 - exp(-pow((dist - 2000.0) * 0.00004, 1.2));
+  if enable_lighting && dist > 2000.0 && dist < 1000000.0 {
+   let fog_t = (1.0 - exp(-pow((dist - 2000.0) * 0.00004, 1.2))) * (1.0 - smoothstep(200000.0, 1000000.0, dist));
    let fog_color = vec3<f32>(0.014, 0.014, 0.009);
    globe_rgb = mix(globe_rgb, fog_color, clamp(fog_t * 0.85, 0.0, 0.85));
   }
