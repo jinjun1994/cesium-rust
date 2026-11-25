@@ -886,7 +886,7 @@
         "shape": {
           "type": "label",
           "text": "Classical East North Up\nlocal Frame",
-          "fontSize": 18.0,
+          "fontSize": 14.0,
           "pixelOffset": [
             -90.0,
             0.0
@@ -1009,7 +1009,7 @@
         "shape": {
           "type": "label",
           "text": "North West Up\nlocal Frame",
-          "fontSize": 18.0,
+          "fontSize": 14.0,
           "pixelOffset": [
             -90.0,
             0.0
@@ -1132,7 +1132,7 @@
         "shape": {
           "type": "label",
           "text": "South Up West\nlocal Frame",
-          "fontSize": 18.0,
+          "fontSize": 14.0,
           "pixelOffset": [
             -90.0,
             0.0
@@ -1255,7 +1255,7 @@
         "shape": {
           "type": "label",
           "text": "Up East North\nlocal Frame",
-          "fontSize": 18.0,
+          "fontSize": 14.0,
           "pixelOffset": [
             -90.0,
             0.0
@@ -1378,7 +1378,7 @@
         "shape": {
           "type": "label",
           "text": "Down East South\nlocal Frame",
-          "fontSize": 18.0,
+          "fontSize": 14.0,
           "pixelOffset": [
             -90.0,
             0.0
@@ -1411,8 +1411,8 @@
         ],
         "offset": {
           "heading": 1.5707963267948966,
-          "pitch": -0.001,
-          "range": 2520.0
+          "pitch": -0.0001,
+          "range": 2500.0
         }
       }
     },
