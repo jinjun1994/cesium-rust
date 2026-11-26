@@ -1894,6 +1894,7 @@ impl Scene {
     ) -> Result<(), RenderError> {
         self.scene_mode = mode;
         let flat_2d = mode != cesium_math::SceneMode::Scene3D;
+        renderer.globe_render.show_ground_atmosphere = !flat_2d;
         if let Some(layer) = &mut self.imagery {
             layer.set_flat_2d(flat_2d);
         }
