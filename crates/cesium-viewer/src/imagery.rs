@@ -720,8 +720,10 @@ impl Imagery {
             s.inflight = false;
             s.retry_at = if s.attempts >= 3 {
                 u64::MAX
+            } else if s.attempts <= 1 {
+                self.frame + 12
             } else {
-                self.frame + 120 * (s.attempts as u64)
+                self.frame + 60 * (s.attempts as u64)
             };
             self.errors += 1;
         }

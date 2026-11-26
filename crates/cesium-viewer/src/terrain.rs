@@ -1159,7 +1159,7 @@ impl Terrain {
     pub fn fail(&mut self, t: Tile) {
         if let Some(r) = self.requests.get_mut(&t) {
             r.inflight = false;
-            r.retry = self.frame + 120 * r.attempts as u64;
+            r.retry = self.frame + if r.attempts <= 1 { 12 } else { 60 * r.attempts as u64 };
             self.errors += 1;
         }
     }
