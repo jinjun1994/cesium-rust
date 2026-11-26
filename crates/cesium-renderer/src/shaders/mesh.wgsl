@@ -517,7 +517,8 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
   let space_t=smoothstep(6000000.0,16000000.0,dist);
   if show_ground_atmo && front {
    let atmo_day=select(1.0,clamp(dot(normalize(n),normalize(global.sun_direction_eye.xyz))*1.4+0.12,0.04,1.0),enable_lighting);
-   let base_atmo=vec3<f32>(0.024,0.078,0.185)*space_t*atmo_day;
+   let atmo_col=select(vec3<f32>(0.008,0.028,0.075),vec3<f32>(0.024,0.078,0.185),enable_lighting);
+   let base_atmo=atmo_col*space_t*atmo_day;
    let limb_haze=vec3<f32>(0.24,0.52,0.88)*pow(fresnel,3.2)*0.40*space_t*atmo_day;
    let horizon_rim=vec3<f32>(0.38,0.68,1.00)*pow(fresnel,8.5)*0.65*space_t*atmo_day;
    color=globe_rgb*(1.0+0.05*space_t)+base_atmo+limb_haze+horizon_rim+emissive;
