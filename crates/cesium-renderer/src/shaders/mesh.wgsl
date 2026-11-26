@@ -30,7 +30,7 @@ fn vertex_main(v:VertexInput)->VertexOutput {
  var out:VertexOutput;var eye=object.model_view_relative*vec4<f32>(v.position,1.0);
  if object.feature_params.w==2u {eye=object.model_view_relative*vec4<f32>(0.0,0.0,0.0,1.0);}
  let ve=global.globe_translucency2.z;
- if abs(ve-1.0)>0.0001 {
+ if material.factors.w > 0.5 && material.factors.w < 1.5 && abs(ve-1.0)>0.0001 {
   let cam_ecef=vec3<f32>(global.eye_to_ecef_x.w,global.eye_to_ecef_y.w,global.eye_to_ecef_z.w);
   let world_ecef=cam_ecef+global.eye_to_ecef_x.xyz*eye.x+global.eye_to_ecef_y.xyz*eye.y+global.eye_to_ecef_z.xyz*eye.z;
   let inv_scale2=vec3<f32>(1.0,1.0,1.0067395);
