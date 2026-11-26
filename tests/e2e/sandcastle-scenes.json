@@ -7102,7 +7102,60 @@
   },
   "ground-primitive-materials-dev": {
     "terrain": true,
-    "camera": "default"
+    "globe": {
+      "enableLighting": true
+    },
+    "entities": [
+      {
+        "id": "ground-primitive-rect",
+        "shape": {
+          "type": "polygon",
+          "positionsDegrees": [
+            [
+              -122.204061,
+              46.186842,
+              0.0
+            ],
+            [
+              -122.187003,
+              46.181479,
+              0.0
+            ],
+            [
+              -122.178447,
+              46.20131,
+              0.0
+            ],
+            [
+              -122.197442,
+              46.197913,
+              0.0
+            ]
+          ],
+          "heightReference": "CLAMP_TO_GROUND"
+        },
+        "color": [
+          1.0,
+          0.0,
+          0.0,
+          0.85
+        ],
+        "fill": true,
+        "outline": false
+      }
+    ],
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -122.297114767259,
+          46.24560247384771,
+          5743.394497982162
+        ],
+        "heading": 1.972151660600119,
+        "pitch": -0.37252142636179975,
+        "roll": 0.00125131715632687
+      }
+    }
   },
   "high-dynamic-range": {
     "terrain": true,
