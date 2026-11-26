@@ -15,7 +15,7 @@ pub const MAX_TILE_BYTES: usize = 8 * 1024 * 1024;
 const MAX_VERTICES: usize = 262_144;
 const MAX_INDICES: usize = 1_500_000;
 const CACHE_BUDGET: usize = 128 * 1024 * 1024;
-const MAX_DRAWS: usize = 256;
+const MAX_DRAWS: usize = 512;
 const ACCEPT: &str = "application/vnd.quantized-mesh,application/octet-stream;q=0.9";
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Format {
@@ -986,7 +986,7 @@ impl Terrain {
         for &(sse, t) in &leaves {
             self.wanted.insert(t, sse);
         }
-        while leaves.len() + self.draws.len() + 3 < MAX_DRAWS && self.wanted.len() < 512 {
+        while leaves.len() + self.draws.len() + 3 < MAX_DRAWS && self.wanted.len() < 1024 {
             let Some((best_i, _)) = leaves
                 .iter()
                 .enumerate()
