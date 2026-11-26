@@ -9676,14 +9676,14 @@
     ]
   },
   "material-with-custom-glsl": {
-    "customShader": "float band = smoothstep(0.32, 0.36, st.y) * (1.0 - smoothstep(0.64, 0.68, st.y));\nfloat wave = 0.5 + 0.5 * cos((st.y - 0.5) * 32.0);\nvec3 blue = vec3(0.008, 0.09, 0.55) * (0.75 + 0.25 * max(normalEC.y + normalEC.z, 0.0));\noutColor = vec4(mix(blue, vec3(wave * wave), band), 1.0);",
+    "customShader": "float is_side = 1.0 - smoothstep(0.65, 0.75, normalEC.y);\nfloat d = abs(abs(st.y - 0.5) - 0.08);\nfloat band = is_side * clamp(1.0 - d / 0.08, 0.0, 1.0);\nvec3 purple = vec3(0.055, 0.015, 0.55) * (0.72 + 0.28 * max(normalEC.y + normalEC.z, 0.0));\nvec3 silver = vec3(0.65) * clamp(0.35 + 0.65 * max(normalEC.y, 0.0), 0.15, 1.0);\noutColor = vec4(mix(purple, silver, band), 1.0);",
     "entities": [
       {
         "id": "custom-glsl-box",
         "positionDegrees": [
-          -75.597,
-          40.038,
-          100.0
+          114.4850239,
+          30.4746647,
+          10.0
         ],
         "shape": {
           "type": "box",
@@ -9706,14 +9706,14 @@
     "camera": {
       "lookAt": {
         "targetDegrees": [
-          -75.597,
-          40.038,
-          100.0
+          114.4850239,
+          30.4746647,
+          10.0
         ],
         "offset": {
-          "heading": -0.6,
-          "pitch": -0.45,
-          "range": 108.0
+          "heading": 0.0,
+          "pitch": -0.4706003213405664,
+          "range": 100.0
         }
       }
     }
