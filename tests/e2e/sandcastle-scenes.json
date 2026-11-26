@@ -6111,12 +6111,39 @@
     ]
   },
   "custom-primitive-dev": {
+    "globe": {
+      "skyAtmosphereShow": false
+    },
+    "customShader": "vec2 k = vec2(0.0004, 0.0001);\nvec2 k2 = vec2(0.0001, 0.0004);\nfloat z = 0.5 + 0.25 * (sin(6.2831853 * dot(positionEC.xy, k) + 0.48) + sin(6.2831853 * dot(positionEC.xy, k2) + 0.48));\nfloat idx = floor(clamp(z, 0.0, 0.9999) * 256.0);\nfloat h = 32.0 * floor(idx / 32.0) / 256.0;\nfloat l = (255.0 - 4.0 * floor(idx / 4.0)) / 256.0;\nfloat c = (1.0 - abs(2.0 * l - 1.0)) * h;\nvec3 hp = vec3(h * 6.0) + vec3(0.0, 4.0, 2.0);\nvec3 m = hp - 6.0 * floor(hp / 6.0);\nvec3 rgb1 = clamp(abs(m - 3.0) - 1.0, vec3(0.0), vec3(1.0));\nvec3 rgb = (rgb1 - 0.5) * c + l;\noutColor = vec4(pow(clamp(rgb, vec3(0.0), vec3(1.0)), vec3(2.2)), 1.0);",
+    "entities": [
+      {
+        "id": "custom-primitive-quad",
+        "shape": {
+          "type": "rectangle",
+          "coordinatesDegrees": [
+            -0.0898315,
+            -0.0898315,
+            0.0898315,
+            0.0898315
+          ],
+          "height": 1000.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false
+      }
+    ],
     "camera": {
       "setView": {
         "destinationDegrees": [
           0.0,
           0.0,
-          3000.0
+          50000.0
         ],
         "heading": 0.0,
         "pitch": -1.5707963,
@@ -9728,7 +9755,7 @@
       "skyAtmosphereShow": false
     },
     "uiHtml": "<select><option>Ellipsoid - Procedural Tile</option></select><div style=\"position:fixed;right:12px;top:42px;width:260px;background:rgba(38,38,38,0.88);border:1px solid #555;border-radius:4px;padding:8px 10px;font-size:12px;line-height:1.9\"><div style=\"text-align:center;border-bottom:1px solid #555;padding-bottom:4px;margin-bottom:4px\">Voxel Inspector</div><div>+ Display</div><div>+ Transform</div><div>+ Clipping</div><div>+ Shader</div></div>",
-    "customShader": "vec3 n = normalize(normalEC);\nvec3 c = clamp(vec3(0.45 - 0.35 * n.x + 0.35 * n.y, 0.85 + 0.1 * n.z, 0.45 + 0.35 * n.x - 0.25 * n.y), vec3(0.0), vec3(1.0));\noutColor = vec4(c, 0.65);",
+    "customShader": "vec3 n = normalize(normalEC);\nfloat is_left = step(n.x, 0.0);\nfloat top = smoothstep(0.32, 0.78, n.y);\nfloat seam = is_left * (1.0 - abs(n.x)) * top;\nfloat right_cyan = (1.0 - is_left) * top * (1.0 - abs(n.x));\nfloat limb = 1.0 - max(n.z, 0.0);\nfloat red = clamp(0.42 - 0.45 * n.x + 0.55 * seam - 0.35 * right_cyan, 0.0, 1.0);\nfloat green = clamp(0.95 - 0.50 * seam - 0.08 * limb, 0.2, 1.0);\nfloat blue = clamp(0.22 + 0.55 * max(n.x, 0.0) + 0.35 * right_cyan + 0.40 * limb * (1.0 - max(-n.x, 0.0)), 0.0, 1.0);\nvec3 c = clamp(vec3(red, green, blue), vec3(0.0), vec3(1.0));\noutColor = vec4(pow(c, vec3(2.2)), 0.74);",
     "entities": [
       {
         "id": "voxel-ellipsoid",
@@ -9759,8 +9786,8 @@
       "setView": {
         "destinationDegrees": [
           0.0,
-          0.0,
-          23500000.0
+          28.0,
+          27800000.0
         ],
         "heading": 0.0,
         "pitch": -1.5707963267948966,

@@ -1893,7 +1893,14 @@ impl Scene {
         mode: cesium_math::SceneMode,
     ) -> Result<(), RenderError> {
         self.scene_mode = mode;
-        if mode != cesium_math::SceneMode::Scene3D && self.globe_2d.is_none() {
+        let flat_2d = mode != cesium_math::SceneMode::Scene3D;
+        if let Some(layer) = &mut self.imagery {
+            layer.set_flat_2d(flat_2d);
+        }
+        for overlay in &mut self.overlay_imagery {
+            overlay.set_flat_2d(flat_2d);
+        }
+        if flat_2d && self.globe_2d.is_none() {
             let map = image::load_from_memory(include_bytes!("../../../assets/earth-base-color.png"))
                 .map_err(|e| RenderError(format!("Earth texture: {e}")))?
                 .to_rgba8();
