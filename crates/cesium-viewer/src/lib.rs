@@ -485,6 +485,10 @@ fn upload_entity(
     let draped = spec.is_ground_draped_polygon();
     let resolved = if draped {
         spec.clone()
+    } else if let Some((min_h, max_h)) = terrain.and_then(|t| {
+        spec.polygon_ground_range(|lon, lat| t.height_at(lon, lat).map(|h| h * t.exaggeration))
+    }) {
+        spec.with_ground_heights(min_h, max_h)
     } else {
         ground_height.map_or_else(|| spec.clone(), |g| spec.with_ground_height(g))
     };

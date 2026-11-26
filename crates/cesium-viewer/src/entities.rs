@@ -533,8 +533,57 @@ impl Entity {
         ) || matches!(&self.shape, Shape::WidePolyline { data } if data.clamp_to_ground)
     }
 
+    /// Returns `(min_ground, max_ground)` across centroid and vertices for ground-referenced polygons.
+    pub fn polygon_ground_range(&self, sample: impl Fn(f64, f64) -> Option<f64>) -> Option<(f64, f64)> {
+        let Shape::Polygon {
+            positions,
+            height_reference,
+            extruded_height_reference,
+            ..
+        } = &self.shape
+        else {
+            return None;
+        };
+        let uses_ground = |r: Option<HeightReference>| {
+            matches!(
+                r,
+                Some(HeightReference::ClampToGround | HeightReference::RelativeToGround)
+            )
+        };
+        if !(uses_ground(*height_reference) || uses_ground(*extruded_height_reference))
+            || positions.is_empty()
+        {
+            return None;
+        }
+        let n = positions.len() as f64;
+        let cx = (positions.iter().map(|p| p[0]).sum::<f64>() / n).to_radians();
+        let cy = (positions.iter().map(|p| p[1]).sum::<f64>() / n).to_radians();
+        let mut min_h = f64::INFINITY;
+        let mut max_h = f64::NEG_INFINITY;
+        for (lon, lat) in std::iter::once((cx, cy)).chain(
+            positions
+                .iter()
+                .map(|p| (p[0].to_radians(), p[1].to_radians())),
+        ) {
+            if let Some(h) = sample(lon, lat) {
+                min_h = min_h.min(h);
+                max_h = max_h.max(h);
+            }
+        }
+        if min_h.is_finite() && max_h.is_finite() {
+            Some((min_h, max_h))
+        } else {
+            None
+        }
+    }
+
     /// Returns a copy with polygon `height` and `extruded_height` resolved against `ground`.
     pub fn with_ground_height(&self, ground: f64) -> Self {
+        self.with_ground_heights(ground, ground)
+    }
+
+    /// Returns a copy with polygon `height` resolved against `max_ground` and `extruded_height` against `min_ground`.
+    pub fn with_ground_heights(&self, min_ground: f64, max_ground: f64) -> Self {
         let mut out = self.clone();
         if let Shape::Polygon {
             height,
@@ -545,16 +594,16 @@ impl Entity {
         } = &mut out.shape
         {
             match height_reference {
-                Some(HeightReference::ClampToGround) => *height = Some(ground),
+                Some(HeightReference::ClampToGround) => *height = Some(max_ground),
                 Some(HeightReference::RelativeToGround) => {
-                    *height = Some(ground + height.unwrap_or(0.0));
+                    *height = Some(max_ground + height.unwrap_or(0.0));
                 }
                 Some(HeightReference::None) | None => {}
             }
             match extruded_height_reference {
-                Some(HeightReference::ClampToGround) => *extruded_height = Some(ground),
+                Some(HeightReference::ClampToGround) => *extruded_height = Some(min_ground),
                 Some(HeightReference::RelativeToGround) => {
-                    *extruded_height = Some(ground + extruded_height.unwrap_or(0.0));
+                    *extruded_height = Some(min_ground + extruded_height.unwrap_or(0.0));
                 }
                 Some(HeightReference::None) | None => {}
             }
