@@ -3486,9 +3486,9 @@
     "globe": {
       "enableLighting": true,
       "lightDirection": [
-        0.9922,
-        0.1231,
-        0.0192
+        0.99,
+        -0.09,
+        0.12
       ]
     },
     "camera": "default"
