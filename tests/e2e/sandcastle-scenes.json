@@ -10007,8 +10007,8 @@
     },
     "camera": {
       "lookOffset": {
-        "heading": -0.035,
-        "pitch": -0.764,
+        "heading": -0.045,
+        "pitch": -0.745,
         "range": 0.0
       }
     }
