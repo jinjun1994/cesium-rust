@@ -9804,31 +9804,13 @@
     "uiHtml": "<button style=\"padding:4px 8px;margin-bottom:6px\">Reset demo</button><div style=\"background:rgba(42,42,42,0.7);padding:5px 10px;margin-bottom:5px;font-family:sans-serif;font-size:12px;line-height:1.4\">MultipartVehicle_part1.czml - Loaded.<br/>MultipartVehicle_part2.czml - Not needed yet.<br/>MultipartVehicle_part3.czml - Not needed yet.</div><div style=\"background:rgba(42,42,42,0.7);padding:5px 10px;font-family:sans-serif;font-size:12px\">Fuel: 20.00 gal</div>"
   },
   "web-map-service-wms": {
-    "globe": {
-      "colorToAlpha": [
-        0.5,
-        0.5,
-        0.5,
-        1.0
-      ],
-      "globeBaseColor": [
-        0.00026,
-        0.001,
-        0.2835,
-        1.0
-      ]
-    },
     "camera": {
-      "setView": {
-        "destinationDegrees": [
-          131.7805,
-          -25.7835,
-          6000000.0
-        ],
-        "heading": 0.0,
-        "pitch": -1.5707963267948966,
-        "roll": 0.0
-      }
+      "rectangleDegrees": [
+        114.591,
+        -45.837,
+        148.97,
+        -5.73
+      ]
     }
   },
   "web-map-tile-service-with-time": {
