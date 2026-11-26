@@ -4552,11 +4552,16 @@
       "lookOffset": {
         "heading": 0.0,
         "pitch": -1.5707963,
-        "range": 920.0
+        "range": 870.0
       }
     },
     "globe": {
-      "shadows": true
+      "shadows": true,
+      "lightDirection": [
+        0.7948,
+        -0.4589,
+        -0.3971
+      ]
     }
   },
   "3d-tiles-gaussian-splats-with-lod": {
