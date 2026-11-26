@@ -135,6 +135,13 @@
   },
   "3d-models-coloring": {},
   "3d-models-dev": {
+    "globe": {
+      "lightDirection": [
+        0.39,
+        0.60,
+        -0.70
+      ]
+    },
     "camera": {
       "lookAt": {
         "targetDegrees": [
@@ -145,7 +152,7 @@
         "offset": {
           "heading": 4.014257279586958,
           "pitch": -0.3490658503988659,
-          "range": 54.0
+          "range": 60.0
         }
       }
     }
@@ -6131,9 +6138,9 @@
           0.75
         ],
         "offset": {
-          "heading": 0.0,
+          "heading": 0.15,
           "pitch": -0.48,
-          "range": 3.6
+          "range": 3.35
         }
       }
     }
