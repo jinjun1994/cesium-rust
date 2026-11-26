@@ -9935,8 +9935,8 @@
           20000.0
         ],
         "scale": [
-          10000.0,
-          10000.0
+          17500.0,
+          17500.0
         ],
         "maximumSize": [
           10000.0,
@@ -9959,9 +9959,11 @@
           33.0,
           20000.0
         ],
-        "heading": 4.159717744111784,
-        "pitch": -0.4648127266675117,
-        "range": 20000.0
+        "offset": {
+          "heading": 4.159717744111784,
+          "pitch": -0.4648127266675117,
+          "range": 20000.0
+        }
       }
     },
     "uiHtml": "<div style=\"background:rgba(38,38,38,0.9);color:#edffff;padding:10px 14px;border-radius:6px;font-family:sans-serif;font-size:13px;display:flex;flex-direction:column;gap:8px;width:230px;\"><div style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:64px;\">opacity</span><input type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0.25\" style=\"flex:1;accent-color:#1eb87e;\"><span>0.25</span></div><div style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:64px;\">range</span><input type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0.1\" style=\"flex:1;accent-color:#1eb87e;\"><span>0.1</span></div><div style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:64px;\">steps</span><input type=\"range\" min=\"10\" max=\"200\" value=\"100\" style=\"flex:1;accent-color:#1eb87e;\"><span>100</span></div><div style=\"display:flex;align-items:center;gap:8px;\"><span style=\"width:64px;\">threshold</span><input type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0.25\" style=\"flex:1;accent-color:#1eb87e;\"><span>0.25</span></div></div>"
