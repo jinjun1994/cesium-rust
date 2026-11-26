@@ -3553,9 +3553,9 @@
     "globe": {
       "enableLighting": true,
       "lightDirection": [
-        0.2454278300540191,
-        0.8842635425193919,
-        0.39729481195458805
+        -0.2454278300540191,
+        -0.8842635425193919,
+        -0.39729481195458805
       ]
     },
     "uiHtml": "<select><option>Fixed lighting</option></select>",
