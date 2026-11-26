@@ -6072,7 +6072,21 @@
           1.0
         ]
       }
-    ]
+    ],
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          -123.0744619,
+          44.0503706,
+          0.75
+        ],
+        "offset": {
+          "heading": 0.0,
+          "pitch": -0.48,
+          "range": 3.6
+        }
+      }
+    }
   },
   "custom-post-process": {
     "postProcess": {
@@ -6108,7 +6122,21 @@
           1.0
         ]
       }
-    ]
+    ],
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          -123.0744619,
+          44.0503706,
+          0.7
+        ],
+        "offset": {
+          "heading": 0.0,
+          "pitch": -0.35,
+          "range": 4.2
+        }
+      }
+    }
   },
   "custom-primitive-dev": {
     "globe": {
