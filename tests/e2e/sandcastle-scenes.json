@@ -6897,6 +6897,9 @@
       "show": false,
       "skyAtmosphereShow": true
     },
+    "tileset": {
+      "ionAssetId": 2275207
+    },
     "camera": {
       "setView": {
         "destinationDegrees": [
@@ -6908,8 +6911,7 @@
         "pitch": -0.2863894863138836,
         "roll": 0.0
       }
-    },
-    "uiHtml": "<div style=\"position:fixed;left:0;right:0;top:264px;bottom:0;background:#ffffff;pointer-events:none\"></div>"
+    }
   },
   "google-photorealistic-3d-tiles-with-building-insert": {
     "camera": "default",
