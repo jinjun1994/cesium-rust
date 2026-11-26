@@ -9363,7 +9363,12 @@
   },
   "edge-visibility-dev": {
     "globe": {
-      "depthTestAgainstTerrain": false
+      "depthTestAgainstTerrain": false,
+      "lightDirection": [
+        0.55,
+        -0.65,
+        0.52
+      ]
     },
     "entities": [
       {
@@ -9432,7 +9437,7 @@
         ],
         "offset": {
           "heading": 4.014257279586958,
-          "pitch": -0.3490658503988659,
+          "pitch": -0.335,
           "range": 55.0
         }
       }
