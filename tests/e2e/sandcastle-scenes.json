@@ -1520,8 +1520,8 @@
     "uiHtml": "<div style=\"width:170px;font-size:11px;line-height:1.7\"><div><label><input type=\"checkbox\" checked> Bloom</label></div><div><label><input type=\"checkbox\"> Glow only</label></div><div>Contrast <input type=\"range\" value=\"75\" style=\"width:75px\"></div><div>Brightness <input type=\"range\" value=\"35\" style=\"width:70px\"></div><div>Delta <input type=\"range\" value=\"10\" style=\"width:88px\"></div><div>Sigma <input type=\"range\" value=\"35\" style=\"width:86px\"></div><div>Step Size <input type=\"range\" value=\"75\" style=\"width:72px\"></div></div>",
     "postProcess": {
       "bloom": true,
-      "bloomIntensity": 1.0,
-      "bloomThreshold": 0.72
+      "bloomIntensity": 1.35,
+      "bloomThreshold": 0.58
     },
     "entities": [
       {
@@ -7103,7 +7103,8 @@
   "ground-primitive-materials-dev": {
     "terrain": true,
     "globe": {
-      "enableLighting": true
+      "enableLighting": true,
+      "lightDirection": [-0.97646, -0.142359, 0.162049]
     },
     "entities": [
       {
@@ -8789,7 +8790,7 @@
         "id": "shadow-red-sphere",
         "positionDegrees": [
           -76.34323,
-          39.8448,
+          39.84486,
           236.14
         ],
         "shape": {
@@ -8812,8 +8813,8 @@
       {
         "id": "shadow-box",
         "positionDegrees": [
-          -76.34315,
-          39.84482,
+          -76.34308,
+          39.84486,
           239.14
         ],
         "shape": {
@@ -8860,7 +8861,7 @@
         "positionDegrees": [
           -76.34329,
           39.84482,
-          261.14
+          236.14
         ],
         "shape": {
           "type": "box",
