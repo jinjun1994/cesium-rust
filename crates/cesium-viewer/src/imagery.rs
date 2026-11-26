@@ -334,9 +334,84 @@ fn select(p: &Provider, c: Camera, surface_h: f64) -> Vec<Tile> {
     out.sort_unstable();
     out
 }
-/// Geometry samples the ellipsoid exactly; parent UVs select just the covered quadrant.
-fn patch(t: Tile, p: Projection, ancestor: Option<Tile>, height_m: f64, alpha_blend: bool) -> Primitive {
-    let steps = (128u32 >> t.z.min(3)).max(16);
+fn tile_2d_bounds(t: Tile, p: Projection) -> (f64, f64, f64, f64, f64) {
+    let (w, s) = coord(t, p, 0.0, 1.0);
+    let (e, n) = coord(t, p, 1.0, 0.0);
+    let min_x = w.min(e) * WGS84_A;
+    let max_x = w.max(e) * WGS84_A;
+    let min_y = s.min(n) * WGS84_A;
+    let max_y = s.max(n) * WGS84_A;
+    let angle = (e - w).abs().max((n - s).abs());
+    (min_x, max_x, min_y, max_y, angle)
+}
+
+fn sse_2d(t: Tile, p: Projection, c: Camera) -> f64 {
+    let (_, _, _, _, angle) = tile_2d_bounds(t, p);
+    let meters_per_texel = WGS84_A * angle / 256.0;
+    let world_per_px = if c.fovy < 0.0 {
+        2.0 * (-c.fovy) / (c.height.max(1) as f64)
+    } else {
+        2.0 * c.eye.z.abs() * (c.fovy * 0.5).tan() / (c.height.max(1) as f64)
+    };
+    meters_per_texel / world_per_px.max(1e-6)
+}
+
+fn visible_2d(t: Tile, p: Projection, c: Camera) -> bool {
+    let (min_x, max_x, min_y, max_y, _) = tile_2d_bounds(t, p);
+    let aspect = (c.width.max(1) as f64) / (c.height.max(1) as f64);
+    let half_h = if c.fovy < 0.0 {
+        (-c.fovy) * 1.25
+    } else {
+        c.eye.z.abs() * (c.fovy * 0.5).tan() * 1.25
+    };
+    let half_w = half_h * aspect;
+    max_x >= c.eye.x - half_w
+        && min_x <= c.eye.x + half_w
+        && max_y >= c.eye.y - half_h
+        && min_y <= c.eye.y + half_h
+}
+
+fn select_2d(p: &Provider, c: Camera) -> Vec<Tile> {
+    let mut leaves: Vec<(f64, Tile)> = p
+        .roots()
+        .into_iter()
+        .filter_map(|t| visible_2d(t, p.projection, c).then(|| (sse_2d(t, p.projection, c), t)))
+        .collect();
+    while leaves.len() + 3 <= MAX_LEAVES {
+        let Some((best_i, _)) = leaves
+            .iter()
+            .enumerate()
+            .filter(|(_, (sse, t))| t.z < p.max_level && *sse > 2.0)
+            .max_by(|a, b| a.1 .0.total_cmp(&b.1 .0))
+        else {
+            break;
+        };
+        let (_, t) = leaves.swap_remove(best_i);
+        for child in t.children() {
+            if visible_2d(child, p.projection, c) {
+                leaves.push((sse_2d(child, p.projection, c), child));
+            }
+        }
+    }
+    let mut out: Vec<Tile> = leaves.into_iter().map(|(_, t)| t).collect();
+    out.sort_unstable();
+    out
+}
+
+/// Geometry samples the ellipsoid (or 2D flat plane) and parent UVs select just the covered quadrant.
+fn patch(
+    t: Tile,
+    p: Projection,
+    ancestor: Option<Tile>,
+    height_m: f64,
+    alpha_blend: bool,
+    flat_2d: bool,
+) -> Primitive {
+    let steps = if flat_2d {
+        4
+    } else {
+        (128u32 >> t.z.min(3)).max(16)
+    };
     let mut vertices = Vec::new();
     let mut indices = Vec::new();
     for y in 0..=steps {
@@ -344,8 +419,17 @@ fn patch(t: Tile, p: Projection, ancestor: Option<Tile>, height_m: f64, alpha_bl
             let u = x as f64 / steps as f64;
             let v = y as f64 / steps as f64;
             let (lon, lat) = coord(t, p, u, v);
-            let point = Cartographic::radians(lon, lat, height_m).unwrap().to_ecef();
-            let normal = DVec3::new(lat.cos() * lon.cos(), lat.cos() * lon.sin(), lat.sin());
+            let (point, normal) = if flat_2d {
+                (
+                    DVec3::new(lon * WGS84_A, lat * WGS84_A, if height_m > 0.0 { 100.0 } else { 0.0 }),
+                    DVec3::Z,
+                )
+            } else {
+                (
+                    Cartographic::radians(lon, lat, height_m).unwrap().to_ecef(),
+                    DVec3::new(lat.cos() * lon.cos(), lat.cos() * lon.sin(), lat.sin()),
+                )
+            };
             let uv = if let Some(a) = ancestor {
                 let scale = (1u32 << (t.z - a.z)) as f64;
                 [
@@ -451,6 +535,7 @@ pub struct Imagery {
     pub split_direction: i8,
     pub z_index: i32,
     pub surface_height: f64,
+    pub flat_2d: bool,
     resident: HashMap<Tile, Resident>,
     requests: HashMap<Tile, RequestState>,
     coverage: HashMap<(Tile, Option<Tile>), GpuMesh>,
@@ -470,6 +555,7 @@ impl Imagery {
             split_direction: 0,
             z_index: 0,
             surface_height: 0.0,
+            flat_2d: false,
             resident: HashMap::new(),
             requests: HashMap::new(),
             coverage: HashMap::new(),
@@ -495,6 +581,17 @@ impl Imagery {
             ..Self::new(provider)
         }
     }
+    pub fn set_flat_2d(&mut self, flat_2d: bool) {
+        if self.flat_2d != flat_2d {
+            self.flat_2d = flat_2d;
+            self.resident.clear();
+            self.coverage.clear();
+            self.draws.clear();
+            self.requests.clear();
+            self.leaves.clear();
+            self.revision = self.revision.wrapping_add(1);
+        }
+    }
     pub fn update(
         &mut self,
         renderer: &mut Renderer,
@@ -503,7 +600,11 @@ impl Imagery {
     ) -> Result<(), RenderError> {
         self.frame = self.frame.wrapping_add(1);
         self.last_camera = Some(camera);
-        self.leaves = select(&self.provider, camera, self.surface_height);
+        self.leaves = if self.flat_2d {
+            select_2d(&self.provider, camera)
+        } else {
+            select(&self.provider, camera, self.surface_height)
+        };
         self.draws.clear();
         for &tile in &self.leaves {
             let mut a = Some(tile);
@@ -528,7 +629,14 @@ impl Imagery {
                     0.0
                 };
                 let mut mesh = renderer.upload_shared_globe(
-                    &patch(tile, self.provider.projection, a, height_m, self.is_overlay),
+                    &patch(
+                        tile,
+                        self.provider.projection,
+                        a,
+                        height_m,
+                        self.is_overlay,
+                        self.flat_2d,
+                    ),
                     source,
                 )?;
                 mesh.split_direction = self.split_direction;
@@ -595,8 +703,12 @@ impl Imagery {
             .into_iter()
             .map(|t| {
                 let sse = self.last_camera.map_or(0.0, |c| {
-                    let (b, angle) = bounds_at(t, self.provider.projection, self.surface_height);
-                    c.sse(b, WGS84_A * angle / 256.0)
+                    if self.flat_2d {
+                        sse_2d(t, self.provider.projection, c)
+                    } else {
+                        let (b, angle) = bounds_at(t, self.provider.projection, self.surface_height);
+                        c.sse(b, WGS84_A * angle / 256.0)
+                    }
                 });
                 (t, sse)
             })
@@ -611,7 +723,7 @@ impl Imagery {
                 continue;
             }
             let s = self.requests.entry(t).or_default();
-            if s.inflight || s.attempts >= 3 || self.frame < s.retry_at {
+            if s.inflight || s.attempts >= 6 || self.frame < s.retry_at {
                 continue;
             }
             if let Ok(url) = self.provider.url(t) {
@@ -639,7 +751,14 @@ impl Imagery {
         } else {
             0.0
         };
-        let primitive = patch(t, self.provider.projection, Some(t), height_m, self.is_overlay);
+        let primitive = patch(
+            t,
+            self.provider.projection,
+            Some(t),
+            height_m,
+            self.is_overlay,
+            self.flat_2d,
+        );
         let bytes = primitive.vertices.len() * std::mem::size_of::<Vertex>()
             + primitive.indices.len() * 4
             + 128
@@ -1020,6 +1139,7 @@ mod tests {
             Projection::Mercator,
             Some(Tile { z: 1, x: 1, y: 0 }),
             0.0,
+            false,
             false,
         );
         assert_eq!(mesh.vertices[0].uv, [0.5, 0.5]);

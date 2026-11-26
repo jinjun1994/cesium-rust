@@ -1041,12 +1041,20 @@ impl Scene {
                     Some(h.clamp(0.0, max_h.min(9000.0)))
                 })
                 .unwrap_or(0.0);
-            if let (Some(layer), Some(base)) = (&mut self.imagery, &self.globe) {
+            let flat_2d = self.scene_mode != cesium_math::SceneMode::Scene3D;
+            let base_opt = if flat_2d {
+                self.globe_2d.as_ref()
+            } else {
+                self.globe.as_ref()
+            };
+            if let (Some(layer), Some(base)) = (&mut self.imagery, base_opt) {
+                layer.set_flat_2d(flat_2d);
                 layer.surface_height = surface_h;
                 layer.update(renderer, base, cam)?;
             }
-            if let Some(base) = &self.globe {
+            if let Some(base) = base_opt {
                 for overlay in &mut self.overlay_imagery {
+                    overlay.set_flat_2d(flat_2d);
                     overlay.surface_height = surface_h;
                     overlay.update(renderer, base, cam)?;
                 }
@@ -1591,7 +1599,9 @@ impl Scene {
     ) -> Result<(), RenderError> {
         let mut meshes = Vec::new();
         if self.scene_mode != cesium_math::SceneMode::Scene3D {
-            if let Some(g2) = &self.globe_2d {
+            if let Some(layer) = &self.imagery {
+                meshes.extend(layer.meshes());
+            } else if let Some(g2) = &self.globe_2d {
                 meshes.push(g2);
             }
         } else if let Some(terrain) = &self.terrain {
@@ -1684,7 +1694,9 @@ impl Scene {
         let res = {
             let mut meshes = Vec::new();
             if self.scene_mode != cesium_math::SceneMode::Scene3D {
-                if let Some(g2) = &self.globe_2d {
+                if let Some(layer) = &self.imagery {
+                    meshes.extend(layer.meshes());
+                } else if let Some(g2) = &self.globe_2d {
                     meshes.push(g2);
                 }
             } else if let Some(terrain) = &self.terrain {
