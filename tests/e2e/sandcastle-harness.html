@@ -99,7 +99,7 @@ window.waitSettled = async (maxWaitMs = 4500) => {
     const pending1 = d.imageryPending === 0 && d.tilePending === 0 && d.terrainPending === 0;
     const pending2 = !d2 || (d2.imageryPending === 0 && d2.tilePending === 0 && d2.terrainPending === 0);
     if (pending1 && pending2) {
-      await window.waitFrames(4);
+      await window.waitFrames(15);
       const da = viewer.diagnostics;
       const db = window.viewer2 ? window.viewer2.diagnostics : null;
       const pa = da.imageryPending === 0 && da.tilePending === 0 && da.terrainPending === 0;
