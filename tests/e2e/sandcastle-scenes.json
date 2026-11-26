@@ -6329,7 +6329,12 @@
   },
   "depth-of-field": {
     "globe": {
-      "exposure": 0.72
+      "exposure": 1.35,
+      "lightDirection": [
+        0.39,
+        0.60,
+        -0.70
+      ]
     },
     "postProcess": {
       "depthOfField": true,
