@@ -9980,6 +9980,27 @@
   },
   "circles-and-ellipses": {},
   "czml-circles-and-ellipses": {},
+  "czml-model": {
+    "globe": {
+      "lightDirection": [
+        -0.18,
+        0.78,
+        -0.60
+      ]
+    },
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -77.00003658569196,
+          36.99932,
+          10076.0
+        ],
+        "heading": 0.0,
+        "pitch": -0.7854216574048517,
+        "roll": 0.0
+      }
+    }
+  },
   "czml-polyline-volume": {
     "globe": {
       "exposure": 1.18
