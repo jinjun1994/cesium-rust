@@ -8756,7 +8756,21 @@
           1.0
         ]
       }
-    ]
+    ],
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          -123.0744619,
+          44.0503706,
+          0.75
+        ],
+        "offset": {
+          "heading": 0.0,
+          "pitch": -0.35,
+          "range": 3.35
+        }
+      }
+    }
   },
   "procedural-terrain": {
     "uiHtml": "<select><option>Noise</option><option>Sine</option></select>",
