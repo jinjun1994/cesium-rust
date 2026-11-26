@@ -195,10 +195,11 @@ fn eye_distance(px: vec2<i32>) -> f32 {
         let halo_r = exp(-pow((r_ell - halo_w * 0.78) / 0.035, 2.0));
         let halo_g = exp(-pow((r_ell - halo_w * 0.75) / 0.035, 2.0));
         let halo_b = exp(-pow((r_ell - halo_w * 0.72) / 0.035, 2.0));
-        let halo = vec3<f32>(halo_r * 0.9, halo_g * 1.1, halo_b) * 0.11 * smoothstep(0.50, 0.28, r_ell);
-        let core = exp(-r * 7.5) * vec3<f32>(0.78, 0.94, 1.0) * 2.9 * smoothstep(0.42, 0.10, r);
-        let glow = exp(-r_ell * r_ell * 13.0) * smoothstep(0.52, 0.15, r_ell) * rays * vec3<f32>(0.62, 0.76, 0.68) * 0.44;
-        col += (halo + core + glow) * center_lum * intensity;
+        let halo = vec3<f32>(halo_r * 0.85, halo_g * 1.15, halo_b * 1.1) * 0.18 * smoothstep(0.58, 0.26, r_ell);
+        let inner_ring = exp(-pow((r - 0.19) / 0.04, 2.0)) * vec3<f32>(0.18, 0.72, 1.0) * 0.65;
+        let core = exp(-r * 5.6) * vec3<f32>(0.70, 0.92, 1.0) * 3.3 * smoothstep(0.45, 0.10, r);
+        let glow = exp(-r_ell * r_ell * 6.5) * smoothstep(0.60, 0.15, r_ell) * rays * vec3<f32>(0.58, 0.78, 0.72) * 0.36;
+        col += (halo + inner_ring + core + glow) * center_lum * intensity;
     }
 
     return vec4<f32>(col, 1.0);
