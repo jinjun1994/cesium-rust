@@ -183,7 +183,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-14T22:51:49.060Z",
+      "capturedAt": "2026-11-26T02:07:27.116Z",
       "file": "3d-tiles-1.1-s2-globe.png"
     },
     "3d-tiles-1.1-photogrammetry-classification": {
@@ -472,7 +472,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-14T23:09:09.557Z",
+      "capturedAt": "2026-11-26T02:07:01.697Z",
       "file": "bathymetry.png"
     },
     "billboardclamptoground-dev": {
@@ -656,7 +656,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-14T23:13:52.840Z",
+      "capturedAt": "2026-11-26T02:07:01.961Z",
       "file": "clamp-entities-to-ground.png"
     },
     "classification": {
@@ -719,7 +719,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-19T06:56:50.547Z",
+      "capturedAt": "2026-11-26T02:06:36.008Z",
       "file": "clipping-regions.png"
     },
     "coplanar-polygon-dev": {
@@ -1055,7 +1055,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-14T23:19:00.592Z",
+      "capturedAt": "2026-11-26T02:07:01.522Z",
       "file": "earth-at-night.png"
     },
     "drawing-on-terrain": {
@@ -1069,7 +1069,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-14T23:19:25.610Z",
+      "capturedAt": "2026-11-26T01:54:40.546Z",
       "file": "elevation-band-material.png"
     },
     "ellipse-dev": {
@@ -1139,7 +1139,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-14T23:20:07.322Z",
+      "capturedAt": "2026-11-26T01:54:40.428Z",
       "file": "fog.png"
     },
     "frustum-dev": {
@@ -1465,7 +1465,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-15T20:01:23.357Z",
+      "capturedAt": "2026-11-26T02:07:02.086Z",
       "file": "ground-primitive-materials-dev.png"
     },
     "headingpitchroll": {
@@ -1634,12 +1634,9 @@
     },
     "imagery-layers-split": {
       "status": "ok",
-      "consoleErrors": [
-        "RuntimeError",
-        "Failed to load resource: net::ERR_CONNECTION_REFUSED"
-      ],
+      "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-15T18:57:40.848Z",
+      "capturedAt": "2026-11-26T02:07:26.703Z",
       "file": "imagery-layers-split.png"
     },
     "interpolation": {
@@ -1743,7 +1740,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-16T02:03:25.480Z",
+      "capturedAt": "2026-11-26T02:06:36.383Z",
       "file": "many-clipping-planes-dev.png"
     },
     "manually-controlled-animation": {
@@ -1798,7 +1795,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-15T18:29:55.846Z",
+      "capturedAt": "2026-11-26T02:06:35.828Z",
       "file": "moon.png"
     },
     "montreal-point-cloud": {
@@ -1819,7 +1816,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-18T23:23:52.875Z",
+      "capturedAt": "2026-11-26T02:06:36.202Z",
       "file": "multiple-shadows-dev.png"
     },
     "multi-part-czml": {
@@ -2424,14 +2421,14 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-19T07:47:19.587Z",
+      "capturedAt": "2026-11-26T01:54:40.319Z",
       "file": "terrain-clipping-planes.png"
     },
     "terrain-exaggeration": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-16T02:03:37.607Z",
+      "capturedAt": "2026-11-26T01:54:40.644Z",
       "file": "terrain-exaggeration.png"
     },
     "terrain-performance-dev": {

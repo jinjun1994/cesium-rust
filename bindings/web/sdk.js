@@ -1269,9 +1269,25 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
               ctx.fillStyle=color||'#7e7e7e';ctx.fill();
               ctx.lineWidth=1.5;ctx.strokeStyle='rgba(255,255,255,0.85)';ctx.stroke();
               if(symbol){
-                const label=String(symbol).slice(0,2).toUpperCase();
-                ctx.fillStyle='#ffffff';ctx.font=`bold ${Math.round(bw*0.52)}px sans-serif`;
-                ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,s/2,pad+bh/2+1);
+                let drewMaki=false;
+                const symStr=String(symbol);
+                if(symStr.length>1){
+                  try{
+                    const makiRes=await fetch(`/assets/maki/${encodeURIComponent(symStr)}.png`);
+                    if(makiRes.ok){
+                      const bmp=await createImageBitmap(await makiRes.blob());
+                      const iconPad=3;
+                      ctx.drawImage(bmp,pad+iconPad,pad+iconPad,bw-iconPad*2,bh-iconPad*2);
+                      bmp.close();
+                      drewMaki=true;
+                    }
+                  }catch{}
+                }
+                if(!drewMaki){
+                  const label=symStr.slice(0,2).toUpperCase();
+                  ctx.fillStyle='#ffffff';ctx.font=`bold ${Math.round(bw*0.52)}px sans-serif`;
+                  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,s/2,pad+bh/2+1);
+                }
               }
               const buf=new Uint8Array(await(await oc.convertToBlob({type:'image/png'})).arrayBuffer());
               let bin='';for(let i=0;i<buf.length;i+=8192)bin+=String.fromCharCode(...buf.subarray(i,i+8192));

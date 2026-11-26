@@ -64,6 +64,13 @@ test.describe('Sandcastle same-scene screenshot comparison', () => {
           return route.fulfill({ path: localPath });
         }
       }
+      if ((url.hostname === '127.0.0.1' || url.hostname === 'localhost') && url.pathname.startsWith('/assets/maki/')) {
+        const sub = url.pathname.slice('/assets/maki/'.length);
+        const localPath = path.join('/Users/jinjun/study/cesium-rust/cesium/Source/Assets/Textures/maki', sub);
+        if (fs.existsSync(localPath) && fs.statSync(localPath).isFile()) {
+          return route.fulfill({ path: localPath });
+        }
+      }
       if (url.hostname === '127.0.0.1' || url.protocol === 'data:') return route.continue();
       if (process.env.OFFLINE_ONLY === '1') return route.abort();
       return route.continue();

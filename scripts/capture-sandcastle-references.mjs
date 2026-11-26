@@ -238,26 +238,25 @@ async function main() {
 
       let status = 'ok';
       try {
-        await page.clock.install({ time: new Date('2023-12-25T14:00:00Z') });
-        await page.clock.resume();
         await page.goto(`${BASE_URL}/Apps/Sandcastle2/standalone.html?id=${encodeURIComponent(id)}`, { timeout: 30000 });
         let idleTicks = 0;
         for (let step = 0; step < 60; step++) {
-          await page.waitForTimeout(250);
+          await page.waitForTimeout(300);
           let loaded = false;
           for (const frame of page.frames()) {
             const u = frame.url();
             if (!u || u === 'about:blank' || frame === page.mainFrame()) continue;
+            if (!u.includes('bucket.html') && !u.includes('8081')) continue;
             loaded = await frame.evaluate(() => {
               const text = document.body?.innerText || '';
-              const hasCanvas = Boolean(document.querySelector('canvas'));
-              return document.readyState === 'complete' && hasCanvas && !text.includes('Loading...');
+              const c = document.querySelector('canvas');
+              return document.readyState === 'complete' && Boolean(c && c.width > 100) && !text.includes('Loading...');
             }).catch(() => false);
             if (loaded) break;
           }
-          if (loaded && inFlight === 0) {
+          if (loaded && inFlight === 0 && step >= 15) {
             idleTicks++;
-            if (idleTicks >= 5) break;
+            if (idleTicks >= 4) break;
           } else {
             idleTicks = 0;
           }
