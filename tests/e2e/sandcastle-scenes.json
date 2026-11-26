@@ -6190,7 +6190,7 @@
   },
   "custom-shaders-property-textures": {
     "terrain": true,
-    "customShader": "vec3 base = mix(vec3(0.22), vec3(0.48), clamp(0.5 + 0.5 * normalEC.y, 0.0, 1.0));\noutColor = vec4(pow(base, vec3(2.2)), 1.0);",
+    "customShader": "vec3 base = mix(vec3(0.18), vec3(0.44), clamp(0.5 + 0.5 * normalEC.y, 0.0, 1.0));\noutColor = vec4(pow(base, vec3(2.2)), 1.0);",
     "tileset": {
       "ionAssetId": 2342602
     }
