@@ -2,23 +2,38 @@ import {attachControls} from './controls.js';
 import {hydrateImages} from './resources.js';
 import init, { attach_canvas, bingMetadataUrl } from './pkg/cesium_viewer.js';
 const MAX_BYTES = 64 * 1024 * 1024;
-async function boundedFetch(url, signal, maxBytes = MAX_BYTES, headers = {}) {
-  const response = await fetch(url, { signal, credentials: 'omit', redirect: 'error', headers });
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  if (Number(response.headers.get('content-length')) > maxBytes) throw new Error('Input byte limit');
-  if (!response.body) throw new Error('Streaming response body unavailable');
-  const reader = response.body.getReader(); const chunks = []; let size = 0;
-  try {
-    while (true) {
-      const {done, value} = await reader.read(); if (done) break;
-      size += value.byteLength; if (size > maxBytes) throw new Error('Input byte limit');
-      chunks.push(value);
+async function boundedFetch(url, signal, maxBytes = MAX_BYTES, headers = {}, retries = 2) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const response = await fetch(url, { signal, credentials: 'omit', redirect: 'error', headers });
+      if (!response.ok) {
+        if (response.status >= 500 && attempt < retries && !signal?.aborted) {
+          await new Promise(r => setTimeout(r, 150 * (attempt + 1)));
+          continue;
+        }
+        throw new Error(`HTTP ${response.status}`);
+      }
+      if (Number(response.headers.get('content-length')) > maxBytes) throw new Error('Input byte limit');
+      if (!response.body) throw new Error('Streaming response body unavailable');
+      const reader = response.body.getReader(); const chunks = []; let size = 0;
+      try {
+        while (true) {
+          const {done, value} = await reader.read(); if (done) break;
+          size += value.byteLength; if (size > maxBytes) throw new Error('Input byte limit');
+          chunks.push(value);
+        }
+      } catch (e) { await reader.cancel().catch(() => {}); throw e; }
+      finally { reader.releaseLock(); }
+      const bytes = new Uint8Array(size); let offset = 0;
+      for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+      return bytes;
+    } catch (e) {
+      if (e?.name === 'AbortError' || signal?.aborted || attempt >= retries || /^HTTP 4\d\d$/.test(e?.message || '') || e?.message === 'Input byte limit') {
+        throw e;
+      }
+      await new Promise(r => setTimeout(r, 150 * (attempt + 1)));
     }
-  } catch (e) { await reader.cancel().catch(() => {}); throw e; }
-  finally { reader.releaseLock(); }
-  const bytes = new Uint8Array(size); let offset = 0;
-  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
-  return bytes;
+  }
 }
 
 async function maybeExpandImplicitTileset(bytes, baseUrl, headers, signal) {
