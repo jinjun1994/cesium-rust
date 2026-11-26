@@ -132,7 +132,8 @@ async function hideUiChrome(page) {
         .cesium-viewer-timelineContainer,
         .cesium-viewer-bottom,
         .cesium-viewer-fullscreenContainer,
-        .cesium-navigationHelpButton-wrapper { display: none !important; }
+        .cesium-navigationHelpButton-wrapper,
+        #loadingOverlay { display: none !important; }
       `;
       document.head?.appendChild(s);
     }).catch(() => {});
@@ -198,7 +199,6 @@ async function main() {
               .cesium-viewer-fullscreenContainer,
               .cesium-navigationHelpButton-wrapper,
               #toolbar, .toolbar, #loadingOverlay, #slider,
-              #cesiumContainer > div:not(.cesium-widget),
               body > div[style*="position: absolute"],
               .cesium-performanceDisplay-defaultContainer,
               .cesium-viewer-cesium3DTilesInspectorContainer,
@@ -254,25 +254,41 @@ async function main() {
             }).catch(() => false);
             if (loaded) break;
           }
-          if (loaded && inFlight === 0 && step >= 15) {
+          if (loaded && inFlight === 0 && step >= 22) {
             idleTicks++;
-            if (idleTicks >= 4) break;
+            if (idleTicks >= 5) break;
           } else {
             idleTicks = 0;
           }
         }
         if (!opts.keepUi) await hideUiChrome(page);
-        await page.waitForTimeout(400);
-        let buf = await page.screenshot();
+        await page.waitForTimeout(800);
+        const takeShot = async () => {
+          for (const frame of page.frames()) {
+            const u = frame.url();
+            if (!u || u === 'about:blank' || frame === page.mainFrame()) continue;
+            if (!u.includes('bucket.html') && !u.includes('8081')) continue;
+            const canvas = frame.locator('canvas').first();
+            if (await canvas.count().catch(() => 0)) {
+              const box = await canvas.boundingBox().catch(() => null);
+              if (box && box.width >= 900 && box.height >= 500) {
+                return await canvas.screenshot();
+              }
+            }
+          }
+          return await page.screenshot();
+        };
+        let buf = await takeShot();
         if (needsRecapture(buf)) {
           for (let extra = 0; extra < 24; extra++) {
-            await page.waitForTimeout(250);
+            await page.waitForTimeout(300);
+            if (!opts.keepUi) await hideUiChrome(page);
             if (inFlight === 0 && extra >= 8) {
-              const b2 = await page.screenshot();
+              const b2 = await takeShot();
               if (!needsRecapture(b2)) { buf = b2; break; }
             }
           }
-          if (needsRecapture(buf)) buf = await page.screenshot();
+          if (needsRecapture(buf)) buf = await takeShot();
         }
         fs.writeFileSync(outPath, buf);
         completed++;
