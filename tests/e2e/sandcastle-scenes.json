@@ -7627,28 +7627,32 @@
         "color": {
           "conditions": [
             [
+              "${Classification} === 1",
+              "color('#FFDEAD')"
+            ],
+            [
               "${Classification} === 2",
-              "color('brown')"
+              "color('#FFDEAD')"
             ],
             [
               "${Classification} === 3",
-              "color('greenyellow')"
+              "color('#63FF7E')"
             ],
             [
               "${Classification} === 4",
-              "color('green')"
+              "color('#63FF7E')"
             ],
             [
               "${Classification} === 5",
-              "color('darkgreen')"
+              "color('#22B33A')"
             ],
             [
               "${Classification} === 6",
-              "color('tan')"
+              "color('#efefef')"
             ],
             [
               "true",
-              "color('beige')"
+              "color('#808080')"
             ]
           ]
         }
