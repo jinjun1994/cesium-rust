@@ -7385,6 +7385,14 @@
     }
   },
   "image-based-lighting": {
+    "globe": {
+      "exposure": 1.35,
+      "lightDirection": [
+        -0.39,
+        -0.60,
+        0.70
+      ]
+    },
     "entities": [
       {
         "id": "image-based-lighting-model",
@@ -7423,7 +7431,7 @@
           44.0504005,
           2.43
         ],
-        "heading": 4.014257279586958,
+        "heading": 4.045,
         "pitch": -0.3490658503988659,
         "roll": 0.0
       }
