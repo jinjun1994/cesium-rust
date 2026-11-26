@@ -124,6 +124,13 @@
         ]
       }
     ],
+    "globe": {
+      "lightDirection": [
+        0.39,
+        0.60,
+        -0.70
+      ]
+    },
     "uiHtml": "<select style=\"width:200px\"><option>Aircraft</option></select>"
   },
   "3d-models-coloring": {},
@@ -232,9 +239,21 @@
           0.0,
           0.0,
           1.0
+        ],
+        "headingPitchRoll": [
+          -1.5707963267948966,
+          0.0,
+          0.0
         ]
       }
     ],
+    "globe": {
+      "lightDirection": [
+        0.39,
+        0.60,
+        -0.70
+      ]
+    },
     "camera": {
       "lookAt": {
         "targetDegrees": [
@@ -2339,21 +2358,52 @@
           0.0,
           1.0
         ]
+      },
+      {
+        "id": "time-dynamic-wheels-label",
+        "name": "time-dynamic-wheels-label",
+        "positionDegrees": [
+          -123.0744619,
+          44.0503706,
+          8.65
+        ],
+        "shape": {
+          "type": "label",
+          "text": "96 km/hr",
+          "fontSize": 20.0,
+          "showBackground": true
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false
       }
     ],
     "globe": {
-      "skyAtmosphereShow": false
+      "show": false,
+      "skyAtmosphereShow": false,
+      "lightDirection": [
+        -0.39,
+        -0.60,
+        0.70
+      ]
     },
     "camera": {
-      "setView": {
-        "destinationDegrees": [
-          -123.07462,
-          44.0503,
-          2.0
+      "lookAt": {
+        "targetDegrees": [
+          -123.0744619,
+          44.0503706,
+          5.55
         ],
-        "heading": 1.12,
-        "pitch": 0.32,
-        "roll": 0.0
+        "offset": {
+          "heading": 0.76,
+          "pitch": -0.22,
+          "range": 12.8
+        }
       }
     }
   },
