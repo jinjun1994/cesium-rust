@@ -5303,8 +5303,8 @@
     "camera": {
       "lookOffset": {
         "heading": 0.0,
-        "pitch": -0.45,
-        "range": 110.0
+        "pitch": -0.42,
+        "range": 65.0
       }
     },
     "uiHtml": "<div style=\"width:280px;max-height:460px;overflow:hidden;font-size:11px;line-height:1.65;color:#eee\"><div style=\"color:#68b0ff;margin-bottom:6px\">Categories</div><div style=\"display:flex;gap:8px;margin-bottom:6px\"><button style=\"flex:1;text-align:left\">Hide by Pick</button><button style=\"flex:1;text-align:left\">Reset</button></div><div style=\"color:#ccc;margin-bottom:6px\">CTRL+click a checkbox to isolate that category.</div><div><label><input type=\"checkbox\" checked> OST_Areas</label></div><div><label><input type=\"checkbox\" checked> \u25b8 OST_AreaSchemes</label></div><div><label><input type=\"checkbox\" checked> \u25b8 OST_Casework</label></div><div><label><input type=\"checkbox\" checked> OST_Ceilings</label></div><div><label><input type=\"checkbox\" checked> OST_Columns</label></div><div><label><input type=\"checkbox\" checked> \u25b8 OST_Cornices</label></div><div><label><input type=\"checkbox\" checked> OST_CurtainWallMullions</label></div><div><label><input type=\"checkbox\" checked> OST_CurtainWallPanels</label></div><div><label><input type=\"checkbox\" checked> \u25b8 OST_Doors</label></div><div><label><input type=\"checkbox\" checked> OST_EdgeSlab</label></div><div><label><input type=\"checkbox\" checked> OST_Entourage</label></div><div><label><input type=\"checkbox\" checked> OST_Floors</label></div><div><label><input type=\"checkbox\" checked> OST_FoodServiceEquipment</label></div><div><label><input type=\"checkbox\" checked> \u25b8 OST_Furniture</label></div><div><label><input type=\"checkbox\" checked> \u25b8 OST_GenericModel</label></div></div>"
