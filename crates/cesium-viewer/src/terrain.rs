@@ -1079,7 +1079,7 @@ impl Terrain {
     }
     pub fn take_requests(&mut self, max: usize) -> Vec<(Tile, Url)> {
         let mut order: Vec<(Tile, f64)> = self.wanted.iter().map(|(&t, &sse)| (t, sse)).collect();
-        order.sort_unstable_by(|a, b| a.0.z.cmp(&b.0.z).then_with(|| b.1.total_cmp(&a.1)));
+        order.sort_unstable_by(|a, b| b.1.total_cmp(&a.1).then_with(|| a.0.z.cmp(&b.0.z)));
         let mut out = Vec::new();
         for (t, _) in order {
             if out.len() >= max.min(16) {
