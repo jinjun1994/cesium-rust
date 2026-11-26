@@ -166,6 +166,13 @@
   },
   "3d-models-node-explorer-dev": {
     "uiHtml": "<div style=\"width:205px;font-size:12px;line-height:2.0\"><div>+ Translation</div><div>+ Rotation</div><div>+ Scale</div><div><select style=\"width:100%\"><option>Cesium_Man</option></select></div><div style=\"margin-top:4px\"><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked> Show Node</label></div></div>",
+    "globe": {
+      "lightDirection": [
+        -0.75,
+        0.35,
+        0.56
+      ]
+    },
     "camera": {
       "lookAt": {
         "targetDegrees": [
@@ -193,7 +200,8 @@
           "type": "model",
           "uri": "/tests/SampleData/models/CesiumMan/Cesium_Man.glb",
           "scale": 1.0,
-          "minimumPixelSize": 128.0
+          "minimumPixelSize": 128.0,
+          "runAnimations": false
         },
         "color": [
           1.0,
@@ -210,7 +218,7 @@
           1.0
         ],
         "headingPitchRoll": [
-          1.5,
+          0.45,
           0.0,
           0.0
         ]
@@ -2318,13 +2326,13 @@
             ]
           ],
           "height": 0.0,
-          "extrudedHeight": 44192.0
+          "extrudedHeight": 46800.0
         },
         "color": [
           0.0,
-          0.85,
+          0.78,
           0.0,
-          0.588
+          0.82
         ],
         "fill": true,
         "outline": false
