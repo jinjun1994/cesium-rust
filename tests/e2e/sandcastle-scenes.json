@@ -7792,8 +7792,17 @@
   },
   "montreal-point-cloud": {
     "terrain": true,
+    "postProcess": {
+      "edl": true,
+      "edlStrength": 1.0,
+      "edlRadius": 1.0
+    },
     "tileset": {
       "ionAssetId": 28945,
+      "pointCloudShading": {
+        "attenuation": true,
+        "maximumAttenuation": 2
+      },
       "style": {
         "color": {
           "conditions": [
