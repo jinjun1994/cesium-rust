@@ -228,6 +228,132 @@
           }
         },
         {
+          "id": "geo-striped-rect-mid",
+          "name": "Striped Rectangle Mid",
+          "show": true,
+          "positionDegrees": null,
+          "shape": {
+            "type": "rectangle",
+            "coordinatesDegrees": [-92, 30, -85, 40],
+            "height": 0
+          },
+          "color": [0.2, 0.4, 0.8, 0.7],
+          "fill": true,
+          "outline": false,
+          "material": {
+            "type": "stripe",
+            "evenColor": [1.0, 1.0, 1.0, 0.5],
+            "oddColor": [0.0, 0.0, 1.0, 0.5],
+            "repeat": 5.0
+          }
+        },
+        {
+          "id": "geo-striped-poly-nested-outer",
+          "name": "Nested Polygon Outer Ring",
+          "show": true,
+          "positionDegrees": null,
+          "shape": {
+            "type": "polygon",
+            "positionsDegrees": [
+              [-109, 30, 0],
+              [-95, 30, 0],
+              [-95, 40, 0],
+              [-109, 40, 0]
+            ],
+            "holesDegrees": [
+              [
+                [-107, 31, 0],
+                [-107, 39, 0],
+                [-97, 39, 0],
+                [-97, 31, 0]
+              ]
+            ]
+          },
+          "color": [0.2, 0.4, 0.8, 0.7],
+          "fill": true,
+          "outline": false,
+          "material": {
+            "type": "stripe",
+            "evenColor": [1.0, 1.0, 1.0, 0.5],
+            "oddColor": [0.0, 0.0, 1.0, 0.5],
+            "repeat": 5.0
+          }
+        },
+        {
+          "id": "geo-striped-poly-nested-inner",
+          "name": "Nested Polygon Inner Ring",
+          "show": true,
+          "positionDegrees": null,
+          "shape": {
+            "type": "polygon",
+            "positionsDegrees": [
+              [-105, 33, 0],
+              [-99, 33, 0],
+              [-99, 37, 0],
+              [-105, 37, 0]
+            ],
+            "holesDegrees": [
+              [
+                [-103, 34, 0],
+                [-101, 34, 0],
+                [-101, 36, 0],
+                [-103, 36, 0]
+              ]
+            ]
+          },
+          "color": [0.2, 0.4, 0.8, 0.7],
+          "fill": true,
+          "outline": false,
+          "material": {
+            "type": "stripe",
+            "evenColor": [1.0, 1.0, 1.0, 0.5],
+            "oddColor": [0.0, 0.0, 1.0, 0.5],
+            "repeat": 5.0
+          }
+        },
+        {
+          "id": "geo-striped-ellipse-mid",
+          "name": "Striped Ellipse Mid",
+          "show": true,
+          "positionDegrees": [-80, 35, 0],
+          "shape": {
+            "type": "ellipse",
+            "semiMinorAxis": 200000,
+            "semiMajorAxis": 500000,
+            "rotation": 0.523599
+          },
+          "color": [0.2, 0.4, 0.8, 0.7],
+          "fill": true,
+          "outline": false,
+          "material": {
+            "type": "stripe",
+            "evenColor": [1.0, 1.0, 1.0, 0.5],
+            "oddColor": [0.0, 0.0, 1.0, 0.5],
+            "repeat": 5.0
+          }
+        },
+        {
+          "id": "geo-striped-circle-mid",
+          "name": "Striped Circle Mid",
+          "show": true,
+          "positionDegrees": [-72, 35, 0],
+          "shape": {
+            "type": "ellipse",
+            "semiMinorAxis": 200000,
+            "semiMajorAxis": 200000,
+            "rotation": 0.523599
+          },
+          "color": [0.2, 0.4, 0.8, 0.7],
+          "fill": true,
+          "outline": false,
+          "material": {
+            "type": "stripe",
+            "evenColor": [1.0, 1.0, 1.0, 0.5],
+            "oddColor": [0.0, 0.0, 1.0, 0.5],
+            "repeat": 5.0
+          }
+        },
+        {
           "id": "geo-extruded-rectangle",
           "name": "Extruded Rectangle",
           "show": true,
@@ -2049,6 +2175,12 @@
             0
           ],
           "outlineWidth": 1,
+          "material": {
+            "type": "checkerboard",
+            "evenColor": [1.0, 1.0, 1.0, 1.0],
+            "oddColor": [0.0, 0.0, 0.0, 1.0],
+            "repeat": [20.0, 6.0]
+          },
           "properties": {
             "material": "CheckerboardMaterial",
             "repeat": [
@@ -2528,6 +2660,12 @@
             0
           ],
           "outlineWidth": 1,
+          "material": {
+            "type": "checkerboard",
+            "evenColor": [1.0, 1.0, 1.0, 1.0],
+            "oddColor": [0.0, 0.0, 0.0, 1.0],
+            "repeat": [20.0, 6.0]
+          },
           "properties": {
             "material": "CheckerboardMaterial",
             "repeat": [
