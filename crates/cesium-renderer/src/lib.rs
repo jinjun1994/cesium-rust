@@ -1316,6 +1316,7 @@ pub struct GpuMesh {
     point_style: PointStyle,
     screen: bool,
     wide_line: bool,
+    depth_fail: bool,
     screen_distance: ScreenDistance,
     screen_offset: [f32; 2],
     screen_rotation: f32,
@@ -2840,6 +2841,7 @@ impl Renderer {
             point_style: PointStyle::default(),
             screen: matches!(mode, UploadMode::Screen),
             wide_line: matches!(mode, UploadMode::WideLine),
+            depth_fail: p.material.depth_fail,
             screen_distance: ScreenDistance::default(),
             screen_offset: [0.; 2],
             screen_rotation: 0.,
@@ -2911,9 +2913,10 @@ impl Renderer {
         // Stage 1: Prepare & Sort
         let prepare_timer = StageTimer::start();
         let overlay = |m: &GpuMesh| {
-            m.screen
-                && m.screen_distance
-                    .overlay(m.model.transform_point3(DVec3::ZERO).distance(camera.eye))
+            m.depth_fail
+                || (m.screen
+                    && m.screen_distance
+                        .overlay(m.model.transform_point3(DVec3::ZERO).distance(camera.eye)))
         };
         let is_blend = |m: &GpuMesh| m.alpha_blend || (m.earth && self.globe_render.translucency_enabled);
         let mut ordered = draws.to_vec();

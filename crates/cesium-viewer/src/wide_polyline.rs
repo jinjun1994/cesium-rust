@@ -26,6 +26,8 @@ pub struct Polyline {
     #[serde(default)]
     pub colors_per_vertex: bool,
     #[serde(default)]
+    pub depth_fail: bool,
+    #[serde(default)]
     pub material: LineMaterial,
 }
 #[derive(Clone, Debug, Default, Deserialize, Serialize)]
@@ -195,6 +197,7 @@ pub fn primitive_on_terrain(
             unlit: true,
             double_sided: true,
             alpha_blend: true,
+            depth_fail: d.depth_fail,
             ..Default::default()
         },
     };
@@ -860,6 +863,20 @@ mod source_tests {
             .to_ecef();
         let w_geo = world(p, false, &Arc::GEODESIC, None).unwrap();
         assert!((w_geo - lifted).length() < 1e-6);
+        let df_entity: Entity = serde_json::from_value(json!({
+            "id": "df",
+            "shape": {
+                "type": "widePolyline",
+                "data": {
+                    "positions": [[-75.59, 40.03, 99.0], [-75.60, 40.04, 97.0]],
+                    "width": 2.0,
+                    "arcType": "NONE",
+                    "depthFail": true
+                }
+            }
+        }))
+        .unwrap();
+        assert!(df_entity.primitive().unwrap().material.depth_fail);
     }
 }
 #[cfg(test)]

@@ -730,6 +730,7 @@ pub struct Material {
     pub clearcoat_factor: f32,
     pub clearcoat_roughness: f32,
     pub silhouette_size: f32,
+    pub depth_fail: bool,
     pub color_blend: Option<([f32; 4], u32, f32)>,
     pub textures: [Option<Texture>; 5], // baseColor, metallicRoughness, normal, occlusion, emissive
 }
@@ -755,6 +756,7 @@ impl Default for Material {
             clearcoat_factor: 0.0,
             clearcoat_roughness: 0.0,
             silhouette_size: 0.0,
+            depth_fail: false,
             color_blend: None,
             textures: std::array::from_fn(|_| None),
         }
@@ -2511,6 +2513,7 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                     clearcoat_factor,
                     clearcoat_roughness,
                     silhouette_size: 0.0,
+                    depth_fail: false,
                     color_blend: None,
                     alpha_mask: (mat.alpha_mode() == gltf::material::AlphaMode::Mask)
                         .then(|| mat.alpha_cutoff().unwrap_or(0.5)),
