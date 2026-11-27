@@ -7308,7 +7308,13 @@
   "high-dynamic-range": {
     "terrain": true,
     "globe": {
-      "exposure": 0.72
+      "shadows": true,
+      "exposure": 1.0,
+      "lightDirection": [
+        0.0,
+        -0.9851,
+        0.1719
+      ]
     },
     "uiHtml": "<div style=\"width:240px;font-size:12px;line-height:1.8\"><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked> HDR</label><div>Tonemap <select style=\"width:140px;margin-left:8px\"><option>PBR Neutral</option></select></div><div>Exposure <input type=\"range\" value=\"15\" style=\"width:110px;vertical-align:middle\"> <input type=\"text\" value=\"1\" style=\"width:40px\"></div></div>",
     "entities": [
@@ -8032,7 +8038,12 @@
           1.0
         ],
         "fill": true,
-        "outline": false
+        "outline": false,
+        "headingPitchRoll": [
+          1.738,
+          0.0,
+          0.0
+        ]
       }
     ],
     "particles": [
@@ -8040,6 +8051,11 @@
         "positionDegrees": [
           -75.15787310614596,
           39.97862668312678,
+          1.4
+        ],
+        "offset": [
+          0.7,
+          4.0,
           1.4
         ],
         "emitter": "circle",

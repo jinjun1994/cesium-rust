@@ -299,7 +299,12 @@ impl ParticleManager {
                 let g = p.start_color.green + (p.end_color.green - p.start_color.green) * age as f32;
                 let b = p.start_color.blue + (p.end_color.blue - p.start_color.blue) * age as f32;
                 let a = p.start_color.alpha + (p.end_color.alpha - p.start_color.alpha) * age as f32;
-                let color = [r, g, b, a];
+                let color = [
+                    r.clamp(0.0, 1.0).powf(2.2),
+                    g.clamp(0.0, 1.0).powf(2.2),
+                    b.clamp(0.0, 1.0).powf(2.2),
+                    a.clamp(0.0, 1.0),
+                ];
 
                 let rel = pos - anchor;
                 let rx = camera_right * half_w;
@@ -366,7 +371,9 @@ fn build_soft_particle_image(size: u32) -> TextureImage {
             let dx = (x as f32 - half) / half;
             let dy = (y as f32 - half) / half;
             let dist = (dx * dx + dy * dy).sqrt().min(1.0);
-            let alpha = ((1.0 - dist) * (1.0 - dist) * 255.0).round() as u8;
+            let t = (1.0 - dist).clamp(0.0, 1.0);
+            let smooth = t * t * (3.0 - 2.0 * t);
+            let alpha = (smooth.powf(0.75) * 255.0).round() as u8;
             rgba.extend_from_slice(&[255, 255, 255, alpha]);
         }
     }
