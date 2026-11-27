@@ -6114,9 +6114,9 @@
     "camera": {
       "lookAt": {
         "targetDegrees": [
-          -105.0086,
-          39.7504,
-          1640.0
+          -105.0085,
+          39.75072,
+          1686.0
         ],
         "offset": {
           "heading": 1.6580627893946132,
@@ -7863,6 +7863,13 @@
   },
   "msaa": {
     "terrain": true,
+    "globe": {
+      "lightDirection": [
+        -0.9511,
+        0.0,
+        0.309
+      ]
+    },
     "tileset": {
       "ionAssetId": 75343
     },
