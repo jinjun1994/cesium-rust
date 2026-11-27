@@ -8521,9 +8521,18 @@
   },
   "physically-based-materials": {
     "terrain": true,
+    "clock": {
+      "currentTime": 1499803200
+    },
     "globe": {
       "enableLighting": true,
-      "depthTestAgainstTerrain": true
+      "depthTestAgainstTerrain": true,
+      "exposure": 1.25,
+      "lightDirection": [
+        -0.4439,
+        -0.8141,
+        0.3745
+      ]
     },
     "entities": [
       {
@@ -10193,7 +10202,7 @@
         "offset": {
           "heading": 1.8157749899217608,
           "pitch": -0.7703208926845238,
-          "range": 2900.0
+          "range": 3400.0
         }
       }
     },
