@@ -7735,8 +7735,8 @@
         ],
         "offset": {
           "heading": 1.57,
-          "pitch": -1.1,
-          "range": 42.0
+          "pitch": -1.25,
+          "range": 68.0
         }
       }
     },
@@ -7897,7 +7897,12 @@
   "multiple-shadows-dev": {
     "terrain": true,
     "globe": {
-      "exposure": 1.8
+      "exposure": 1.8,
+      "lightDirection": [
+        -0.173,
+        -0.942,
+        -0.287
+      ]
     },
     "entities": [
       {
