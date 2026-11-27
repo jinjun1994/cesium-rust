@@ -14,6 +14,7 @@ pub struct VoxelSpec {
     pub seed: u32,
     pub density: f32,
     pub unlit: bool,
+    pub cesium_multi_tile: bool,
 }
 
 impl Default for VoxelSpec {
@@ -25,8 +26,79 @@ impl Default for VoxelSpec {
             seed: 1,
             density: 0.5,
             unlit: false,
+            cesium_multi_tile: false,
         }
     }
+}
+
+/// Minimal MT19937 generator matching Cesium's `MersenneTwister(seed).random()`.
+struct Mt19937 {
+    mt: [u32; 624],
+    mti: usize,
+}
+
+impl Mt19937 {
+    fn new(seed: u32) -> Self {
+        let mut mt = [0u32; 624];
+        mt[0] = seed;
+        for i in 1..624 {
+            let s = mt[i - 1] ^ (mt[i - 1] >> 30);
+            mt[i] = 1812433253u32
+                .wrapping_mul(s)
+                .wrapping_add(i as u32);
+        }
+        Self { mt, mti: 624 }
+    }
+
+    fn next_u32(&mut self) -> u32 {
+        if self.mti >= 624 {
+            const UPPER_MASK: u32 = 0x8000_0000;
+            const LOWER_MASK: u32 = 0x7fff_ffff;
+            const MATRIX_A: u32 = 0x9908_b0df;
+            for kk in 0..227 {
+                let y = (self.mt[kk] & UPPER_MASK) | (self.mt[kk + 1] & LOWER_MASK);
+                self.mt[kk] = self.mt[kk + 397] ^ (y >> 1) ^ if y & 1 != 0 { MATRIX_A } else { 0 };
+            }
+            for kk in 227..623 {
+                let y = (self.mt[kk] & UPPER_MASK) | (self.mt[kk + 1] & LOWER_MASK);
+                self.mt[kk] = self.mt[kk - 227] ^ (y >> 1) ^ if y & 1 != 0 { MATRIX_A } else { 0 };
+            }
+            let y = (self.mt[623] & UPPER_MASK) | (self.mt[0] & LOWER_MASK);
+            self.mt[623] = self.mt[396] ^ (y >> 1) ^ if y & 1 != 0 { MATRIX_A } else { 0 };
+            self.mti = 0;
+        }
+        let mut y = self.mt[self.mti];
+        self.mti += 1;
+        y ^= y >> 11;
+        y ^= (y << 7) & 0x9d2c_5680;
+        y ^= (y << 15) & 0xefc6_0000;
+        y ^= y >> 18;
+        y
+    }
+
+    fn next_f32(&mut self) -> f32 {
+        (self.next_u32() as f64 * (1.0 / 4294967296.0)) as f32
+    }
+}
+
+fn hsl_to_linear_rgb(h: f32, s: f32, l: f32) -> [f32; 3] {
+    let c = (1.0 - (2.0 * l - 1.0).abs()) * s;
+    let hp = h.rem_euclid(1.0) * 6.0;
+    let x = c * (1.0 - ((hp % 2.0) - 1.0).abs());
+    let (r1, g1, b1) = match hp as u32 {
+        0 => (c, x, 0.0),
+        1 => (x, c, 0.0),
+        2 => (0.0, c, x),
+        3 => (0.0, x, c),
+        4 => (x, 0.0, c),
+        _ => (c, 0.0, x),
+    };
+    let m = l - 0.5 * c;
+    [
+        (r1 + m).clamp(0.0, 1.0).powf(2.2),
+        (g1 + m).clamp(0.0, 1.0).powf(2.2),
+        (b1 + m).clamp(0.0, 1.0).powf(2.2),
+    ]
 }
 
 pub struct VoxelManager {
@@ -52,20 +124,50 @@ impl VoxelManager {
         let nz = spec.dimensions[2].clamp(1, 32) as usize;
 
         let mut grid = vec![None; nx * ny * nz];
-        let mut state = spec.seed.max(1) as u64;
-        let mut next_f32 = || -> f32 {
-            state = state.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
-            ((state >> 32) as u32) as f32 / (u32::MAX as f32)
-        };
+        if spec.cesium_multi_tile && nx == 16 && ny == 16 && nz == 16 {
+            for tz in 0..4usize {
+                for ty in 0..4usize {
+                    for tx in 0..4usize {
+                        let seed = (tz * 16 + ty * 4 + tx) as u32;
+                        let mut rng = Mt19937::new(seed);
+                        for cz in 0..4usize {
+                            for cy in 0..4usize {
+                                let lerper_y = cy as f32 / 3.0;
+                                for cx in 0..4usize {
+                                    let h = rng.next_f32();
+                                    let s = 1.0 - lerper_y * 0.2;
+                                    let alpha = (rng.next_f32() + 0.5).floor();
+                                    if alpha > 0.0 {
+                                        let [r, g, b] = hsl_to_linear_rgb(h, s, 0.5);
+                                        let gx = tx * 4 + cx;
+                                        let gy = ty * 4 + cy;
+                                        let gz = tz * 4 + cz;
+                                        grid[gz * ny * nx + gy * nx + gx] = Some([r, g, b, 1.0]);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            let mut state = spec.seed.max(1) as u64;
+            let mut next_f32 = || -> f32 {
+                state = state.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+                ((state >> 32) as u32) as f32 / (u32::MAX as f32)
+            };
 
-        for z in 0..nz {
-            for y in 0..ny {
-                for x in 0..nx {
-                    if next_f32() <= spec.density {
-                        let r = next_f32();
-                        let g = next_f32();
-                        let b = next_f32();
-                        grid[z * ny * nx + y * nx + x] = Some([r, g, b, 1.0]);
+            for z in 0..nz {
+                for y in 0..ny {
+                    let lerper_y = if ny > 1 { y as f32 / (ny - 1) as f32 } else { 0.0 };
+                    for x in 0..nx {
+                        let h = next_f32();
+                        let s = 1.0 - lerper_y * 0.2;
+                        let l = 0.5;
+                        if next_f32() <= spec.density {
+                            let [r, g, b] = hsl_to_linear_rgb(h, s, l);
+                            grid[z * ny * nx + y * nx + x] = Some([r, g, b, 1.0]);
+                        }
                     }
                 }
             }

@@ -573,13 +573,16 @@
     }
   },
   "manually-controlled-animation": {
+    "globe": {
+      "exposure": 0.91
+    },
     "entities": [
       {
         "id": "manually-controlled-animation-model",
         "name": "manually-controlled-animation",
         "positionDegrees": [
-          -117.0229208,
-          34.8916408,
+          -117.0229206,
+          34.8916328,
           0.0
         ],
         "headingPitchRoll": [
@@ -610,8 +613,8 @@
       {
         "id": "manually-controlled-animation-label",
         "positionDegrees": [
-          -117.0229208,
-          34.8916408,
+          -117.0229206,
+          34.8916328,
           7.2
         ],
         "shape": {
@@ -633,14 +636,14 @@
     "camera": {
       "lookAt": {
         "targetDegrees": [
-          -117.02292079,
-          34.89164085,
+          -117.0229206,
+          34.8916328,
           0.0
         ],
         "offset": {
           "heading": 1.2490458,
-          "pitch": -0.3062774,
-          "range": 33.16625
+          "pitch": -0.314,
+          "range": 32.5
         }
       }
     }
@@ -9863,7 +9866,10 @@
     }
   },
   "material-with-custom-glsl": {
-    "customShader": "float is_side = 1.0 - smoothstep(0.65, 0.75, normalEC.y);\nfloat d = abs(abs(st.y - 0.5) - 0.095);\nfloat band = is_side * clamp(1.0 - d / 0.085, 0.0, 1.0);\nfloat shade = clamp(0.45 + 0.55 * max(-normalEC.x, 0.0) + 0.35 * max(normalEC.y, 0.0), 0.25, 1.0);\nvec3 purple = vec3(0.055, 0.015, 0.55) * shade;\nvec3 silver = vec3(0.95) * clamp(0.35 + 0.65 * max(-normalEC.x, 0.0), 0.2, 1.0);\noutColor = vec4(mix(purple, silver, band), 1.0);",
+    "globe": {
+      "depthTestAgainstTerrain": false
+    },
+    "customShader": "float is_side = 1.0 - smoothstep(0.65, 0.75, normalEC.y);\nfloat d = abs(abs(st.y - 0.5) - 0.088);\nfloat s = clamp(1.0 - d / 0.078, 0.0, 1.0);\nfloat in_band = step(0.001, s) * is_side;\nfloat shade = clamp(0.45 + 0.55 * max(-normalEC.x, 0.0) + 0.35 * max(normalEC.y, 0.0), 0.25, 1.0);\nvec3 purple = vec3(0.055, 0.015, 0.55) * shade;\nvec3 silver = vec3(0.95) * clamp(0.32 + 0.68 * max(-normalEC.x, 0.0), 0.22, 1.0);\nvec3 band_col = mix(vec3(0.11, 0.12, 0.10), silver, s);\noutColor = vec4(mix(purple, band_col, in_band), 1.0);",
     "entities": [
       {
         "id": "custom-glsl-box",
@@ -10305,7 +10311,8 @@
         6378137.0
       ],
       "seed": 42,
-      "density": 0.55
+      "density": 0.5,
+      "cesiumMultiTile": true
     }
   },
   "imagery-layers-texture-filters": {
