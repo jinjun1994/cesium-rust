@@ -3011,7 +3011,8 @@ fn extract_edge_primitive(
                                     break;
                                 }
                                 let vis_type = (vis_bytes[byte_idx] >> shift) & 0x3;
-                                if vis_type >= 1 {
+                                // 0=hidden, 1=silhouette-only, 2+=crease/always-visible
+                                if vis_type >= 2 {
                                     let key = (a.min(b), a.max(b));
                                     if seen.insert(key) {
                                         edge_indices.push(a);

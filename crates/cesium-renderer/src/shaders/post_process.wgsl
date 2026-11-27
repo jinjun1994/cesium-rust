@@ -200,14 +200,24 @@ fn eye_distance(px: vec2<i32>) -> f32 {
         let rays = 0.45 + 0.30 * sin(ang * 48.0) + 0.25 * cos(ang * 73.0);
         let center_s = textureSampleLevel(color_tex, post_sampler, vec2<f32>(0.5), 0.0).rgb;
         let center_lum = max(dot(center_s, vec3<f32>(0.2126, 0.7152, 0.0722)), 0.25);
-        let halo_r = exp(-pow((r_ell - halo_w * 0.78) / 0.035, 2.0));
-        let halo_g = exp(-pow((r_ell - halo_w * 0.75) / 0.035, 2.0));
-        let halo_b = exp(-pow((r_ell - halo_w * 0.72) / 0.035, 2.0));
-        let halo = vec3<f32>(halo_r * 0.85, halo_g * 1.15, halo_b * 1.1) * 0.18 * smoothstep(0.58, 0.26, r_ell);
-        let inner_ring = exp(-pow((r - 0.19) / 0.04, 2.0)) * vec3<f32>(0.18, 0.72, 1.0) * 0.65;
-        let core = exp(-r * 5.6) * vec3<f32>(0.70, 0.92, 1.0) * 3.3 * smoothstep(0.45, 0.10, r);
-        let glow = exp(-r_ell * r_ell * 6.5) * smoothstep(0.60, 0.15, r_ell) * rays * vec3<f32>(0.58, 0.78, 0.72) * 0.36;
-        col += (halo + inner_ring + core + glow) * center_lum * intensity;
+        let halo_r = exp(-pow((r_ell - halo_w * 0.84) / 0.012, 2.0));
+        let halo_g = exp(-pow((r_ell - halo_w * 0.81) / 0.012, 2.0));
+        let halo_b = exp(-pow((r_ell - halo_w * 0.78) / 0.012, 2.0));
+        let halo = vec3<f32>(halo_r * 1.1, halo_g * 0.85, halo_b * 1.05) * 0.07 * smoothstep(0.55, 0.24, r_ell);
+        let inner_ring = exp(-pow((r - 0.175) / 0.032, 2.0)) * vec3<f32>(0.20, 0.72, 1.0) * 0.95
+            + exp(-pow((r - 0.215) / 0.018, 2.0)) * vec3<f32>(0.45, 0.25, 1.0) * 0.45;
+        let core = exp(-r * 6.8) * vec3<f32>(0.75, 0.94, 1.0) * 2.8 * smoothstep(0.42, 0.08, r);
+        let chroma = vec3<f32>(
+            0.55 + 0.22 * sin(ang * 3.0),
+            0.70 + 0.20 * sin(ang * 3.0 + 2.1),
+            0.82 + 0.18 * sin(ang * 3.0 + 4.2),
+        );
+        let glow = exp(-r_ell * r_ell * 5.2) * smoothstep(0.64, 0.14, r_ell) * rays * chroma * 0.42;
+        let g1 = exp(-dot(d_center - vec2<f32>(-0.165, -0.14), d_center - vec2<f32>(-0.165, -0.14)) / 0.0014)
+            * vec3<f32>(1.0, 0.94, 0.70) * 1.1;
+        let g2 = exp(-dot(d_center - vec2<f32>(0.155, 0.13), d_center - vec2<f32>(0.155, 0.13)) / 0.0016)
+            * vec3<f32>(0.28, 0.85, 1.0) * 0.75;
+        col += (halo + inner_ring + core + glow + g1 + g2) * center_lum * intensity;
     }
 
     return vec4<f32>(col, 1.0);
