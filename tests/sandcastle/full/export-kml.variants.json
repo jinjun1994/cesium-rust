@@ -141,7 +141,7 @@
           ],
           "shape": {
             "type": "model",
-            "uri": "models/CesiumMilkTruck/CesiumMilkTruck.glb",
+            "uri": "/tests/SampleData/models/CesiumMilkTruck/CesiumMilkTruck.glb",
             "scale": 2,
             "minimumPixelSize": 32
           },
@@ -307,7 +307,7 @@
           ],
           "shape": {
             "type": "model",
-            "uri": "models/CesiumMilkTruck/CesiumMilkTruck.glb",
+            "uri": "/tests/SampleData/models/CesiumMilkTruck/CesiumMilkTruck.glb",
             "scale": 2,
             "minimumPixelSize": 32
           },
@@ -473,7 +473,7 @@
           ],
           "shape": {
             "type": "model",
-            "uri": "models/CesiumMilkTruck/CesiumMilkTruck.glb",
+            "uri": "/tests/SampleData/models/CesiumMilkTruck/CesiumMilkTruck.glb",
             "scale": 2,
             "minimumPixelSize": 32
           },
@@ -639,7 +639,7 @@
           ],
           "shape": {
             "type": "model",
-            "uri": "models/CesiumMilkTruck/CesiumMilkTruck.glb",
+            "uri": "/tests/SampleData/models/CesiumMilkTruck/CesiumMilkTruck.glb",
             "scale": 2,
             "minimumPixelSize": 32
           },
