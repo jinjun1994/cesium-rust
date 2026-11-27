@@ -3077,6 +3077,8 @@ fn extract_edge_primitive(
     if edge_indices.is_empty() {
         return None;
     }
+    let is_cesium_outline = exts.get("EXT_mesh_primitive_edge_visibility").is_none()
+        && exts.get("CESIUM_primitive_outline").is_some();
     Some(Primitive {
         vertices: vertices.to_vec(),
         indices: edge_indices,
@@ -3084,6 +3086,7 @@ fn extract_edge_primitive(
         material: Material {
             base_color: edge_color,
             unlit: true,
+            alpha_blend: is_cesium_outline,
             topology: PrimitiveTopology::Lines,
             ..Material::default()
         },

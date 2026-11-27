@@ -350,6 +350,11 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
   }
   if object.feature_params.y==v.feature_id {color=mix(color,vec3<f32>(1.0,0.7,0.05),0.7);}
   if clip_res.edge_tint {color=global.clipping_edge_style.rgb;}
+  if object.feature_params.w==1u && material.factors.z== -2.0 {
+   let fade=(1.0-smoothstep(550.0,1650.0,length(v.eye_position)))*0.85;
+   if fade<0.02 {discard;}
+   return vec4<f32>(color*global.viewport_exposure.z,base.a*fade);
+  }
   return vec4<f32>(color*global.viewport_exposure.z,select(1.0,base.a,material.factors.z>=0.0 || material.factors.z== -2.0));
  }
  let mr=textureSample(mr_texture,mr_sampler,tex_uv(v,material.uv_sets.y));
