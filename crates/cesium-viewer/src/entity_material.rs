@@ -310,9 +310,19 @@ pub fn apply(entity: &crate::entities::Entity, p: &mut Primitive) -> Result<(), 
             max = max.max(x);
         }
         let extent = (max - min).max(DVec3::splat(1e-6));
+        let keep_rotated_cap_uv = matches!(
+            entity.shape,
+            crate::entities::Shape::Rectangle {
+                st_rotation: Some(st),
+                ..
+            } if st.is_finite() && st.abs() > 1e-6
+        );
         for v in &mut p.vertices {
             let point = (local(v.position) - min) / extent;
             let n = local(v.normal).abs();
+            if keep_rotated_cap_uv && n.z >= n.x.max(n.y) {
+                continue;
+            }
             let mut uv = if n.z >= n.x.max(n.y) {
                 [point.x, point.y]
             } else if n.y >= n.x {
@@ -321,20 +331,6 @@ pub fn apply(entity: &crate::entities::Entity, p: &mut Primitive) -> Result<(), 
                 [point.y, 1.0 - point.z]
             };
             if n.z >= n.x.max(n.y) {
-                if let crate::entities::Shape::Rectangle {
-                    st_rotation: Some(st),
-                    ..
-                } = entity.shape
-                {
-                    if st.abs() > 1e-8 {
-                        let cos_st = st.cos();
-                        let sin_st = st.sin();
-                        let du = uv[0] - 0.5;
-                        let dv = uv[1] - 0.5;
-                        uv[0] = 0.5 + du * cos_st + dv * sin_st;
-                        uv[1] = 0.5 - du * sin_st + dv * cos_st;
-                    }
-                }
                 uv[1] = 1.0 - uv[1];
             }
             v.uv = uv.map(|x| x as f32);
@@ -624,5 +620,46 @@ mod tests {
         };
         assert!(invalid.parameters().is_err());
         assert!(czml(&serde_json::json!({"material":{"image":{"image":"foo.png"}}})).is_err());
+    }
+    #[test]
+    fn st_rotation_preserves_rotated_rectangle_cap_uvs() {
+        let json = serde_json::json!([{
+            "id": "rect-st",
+            "positionDegrees": null,
+            "shape": {
+                "type": "rectangle",
+                "coordinatesDegrees": [-92.0, 30.0, -76.0, 40.0],
+                "height": 0.0,
+                "extrudedHeight": null,
+                "rotation": std::f64::consts::FRAC_PI_2,
+                "stRotation": std::f64::consts::FRAC_PI_2
+            },
+            "color": [1.0, 1.0, 1.0, 1.0],
+            "fill": true,
+            "outline": false,
+            "material": {
+                "type": "stripe",
+                "evenColor": [1.0, 0.0, 0.0, 1.0],
+                "oddColor": [0.0, 0.0, 1.0, 1.0],
+                "repeat": 4.0
+            }
+        }]);
+        let e = crate::entities::decode(serde_json::to_vec(&json).unwrap().as_slice())
+            .unwrap()
+            .remove(0);
+        let p = e.primitive().unwrap();
+        assert!(!p.vertices.is_empty());
+        for v in &p.vertices {
+            assert!(
+                v.uv[0] >= -1e-4 && v.uv[0] <= 1.0 + 1e-4,
+                "uv[0] out of [0,1]: {}",
+                v.uv[0]
+            );
+            assert!(
+                v.uv[1] >= -1e-4 && v.uv[1] <= 1.0 + 1e-4,
+                "uv[1] out of [0,1]: {}",
+                v.uv[1]
+            );
+        }
     }
 }
