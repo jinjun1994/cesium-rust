@@ -204,15 +204,15 @@ fn eye_distance(px: vec2<i32>) -> f32 {
         let halo_g = exp(-pow((r_ell - halo_w * 0.81) / 0.012, 2.0));
         let halo_b = exp(-pow((r_ell - halo_w * 0.78) / 0.012, 2.0));
         let halo = vec3<f32>(halo_r * 1.1, halo_g * 0.85, halo_b * 1.05) * 0.07 * smoothstep(0.55, 0.24, r_ell);
-        let inner_ring = exp(-pow((r - 0.175) / 0.032, 2.0)) * vec3<f32>(0.20, 0.72, 1.0) * 0.95
-            + exp(-pow((r - 0.215) / 0.018, 2.0)) * vec3<f32>(0.45, 0.25, 1.0) * 0.45;
-        let core = exp(-r * 6.8) * vec3<f32>(0.75, 0.94, 1.0) * 2.8 * smoothstep(0.42, 0.08, r);
+        let inner_ring = exp(-pow((r - 0.175) / 0.042, 2.0)) * vec3<f32>(0.20, 0.72, 1.0) * 1.15
+            + exp(-pow((r - 0.215) / 0.022, 2.0)) * vec3<f32>(0.45, 0.25, 1.0) * 0.55;
+        let core = exp(-r * 5.8) * vec3<f32>(0.75, 0.94, 1.0) * 3.1 * smoothstep(0.45, 0.08, r);
         let chroma = vec3<f32>(
             0.55 + 0.22 * sin(ang * 3.0),
             0.70 + 0.20 * sin(ang * 3.0 + 2.1),
             0.82 + 0.18 * sin(ang * 3.0 + 4.2),
         );
-        let glow = exp(-r_ell * r_ell * 5.2) * smoothstep(0.64, 0.14, r_ell) * rays * chroma * 0.42;
+        let glow = exp(-r_ell * r_ell * 4.8) * smoothstep(0.66, 0.14, r_ell) * rays * chroma * 0.48;
         let g1 = exp(-dot(d_center - vec2<f32>(-0.165, -0.14), d_center - vec2<f32>(-0.165, -0.14)) / 0.0014)
             * vec3<f32>(1.0, 0.94, 0.70) * 1.1;
         let g2 = exp(-dot(d_center - vec2<f32>(0.155, 0.13), d_center - vec2<f32>(0.155, 0.13)) / 0.0016)
