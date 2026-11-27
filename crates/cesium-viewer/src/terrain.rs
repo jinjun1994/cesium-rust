@@ -14,7 +14,7 @@ use url::Url;
 pub const MAX_TILE_BYTES: usize = 8 * 1024 * 1024;
 const MAX_VERTICES: usize = 262_144;
 const MAX_INDICES: usize = 1_500_000;
-const CACHE_BUDGET: usize = 128 * 1024 * 1024;
+const CACHE_BUDGET: usize = 512 * 1024 * 1024;
 const MAX_DRAWS: usize = 512;
 const ACCEPT: &str = "application/vnd.quantized-mesh,application/octet-stream;q=0.9";
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -941,14 +941,28 @@ impl Terrain {
         let (w, s) = coord(t, self.provider.projection, 0.0, 1.0);
         let (e, n) = coord(t, self.provider.projection, 1.0, 0.0);
         let angle = ((e - w).abs() + (n - s).abs()) * 0.5;
-        let margin = self.resident.get(&t).map_or(12_000.0, |r| {
-            r.data.min_height.abs().max(r.data.max_height.abs()) as f64
-        }) * self.exaggeration.max(1.0)
-            + 1000.0;
-        let radius = WGS84_A * angle.min(2.0) + margin;
+        let exag = self.exaggeration.max(1.0);
+        let mut ancestor = Some(t);
+        let mut height_range = None;
+        while let Some(a) = ancestor {
+            if let Some(r) = self.resident.get(&a) {
+                height_range = Some((r.data.min_height as f64, r.data.max_height as f64));
+                break;
+            }
+            ancestor = a.parent();
+        }
+        let (mid_h, half_h) = match height_range {
+            Some((min_h, max_h)) => (
+                (min_h + max_h) * 0.5 * exag,
+                ((max_h - min_h) * 0.5 * exag).max(50.0) + 100.0,
+            ),
+            None => (0.0, 12_000.0 * exag + 1000.0),
+        };
+        let horiz = WGS84_A * angle.min(2.0);
+        let radius = (horiz * 0.85).hypot(half_h);
         (
             Sphere {
-                center: Cartographic::radians(lon, lat, 0.0).unwrap().to_ecef(),
+                center: Cartographic::radians(lon, lat, mid_h).unwrap().to_ecef(),
                 radius,
             },
             angle,
@@ -1052,7 +1066,7 @@ impl Terrain {
             .iter()
             .copied()
             .filter(|t| self.resident.get(t).is_some_and(|r| r.revision != revision))
-            .take(6)
+            .take(24)
             .collect();
         for tile in unrefreshed {
             let p = self.resident[&tile].data.primitive(
