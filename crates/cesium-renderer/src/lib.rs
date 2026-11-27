@@ -3111,7 +3111,8 @@ impl Renderer {
             globe_imagery_adj2: [
                 self.globe_render.imagery_gamma,
                 (if self.globe_render.enable_lighting { 1.0 } else { 0.0 })
-                    + (if self.globe_render.show_ground_atmosphere { 2.0 } else { 0.0 }),
+                    + (if self.globe_render.show_ground_atmosphere { 2.0 } else { 0.0 })
+                    + (if !self.globe_render.show { 4.0 } else { 0.0 }),
                 self.globe_render.elevation_ramp_mode,
                 self.globe_render.contour_spacing,
             ],

@@ -59,7 +59,8 @@ struct SkyOut {
         let zenith_col = vec3<f32>(0.055, 0.175, 0.44);
         let horizon_col = vec3<f32>(0.58, 0.86, 0.92);
         let sun_glow = pow(max(dot(ray, sun_dir), 0.0), 40.0) * vec3<f32>(0.04, 0.03, 0.02);
-        let haze_col = vec3<f32>(0.282, 0.329, 0.369);
+        let globe_hidden = (u32(global.globe_imagery_adj2.y + 0.5) & 4u) != 0u;
+        let haze_col = select(vec3<f32>(0.282, 0.329, 0.369), vec3<f32>(1.0, 1.0, 1.0), globe_hidden);
         let sky_above = mix(zenith_col, horizon_col, horizon_t) + sun_glow;
         let ground_blend = smoothstep(-0.05, -0.25, dot(ray, zenith));
         let day_fade = select(1.0, smoothstep(-0.18, 0.06, dot(zenith, sun_dir)), (u32(global.globe_imagery_adj2.y + 0.5) & 1u) != 0u);

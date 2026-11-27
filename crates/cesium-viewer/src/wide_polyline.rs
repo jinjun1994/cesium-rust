@@ -129,6 +129,7 @@ impl Polyline {
 fn world(
     p: [f64; 3],
     clamp: bool,
+    arc_type: &Arc,
     terrain: Option<&crate::terrain::Terrain>,
 ) -> Result<DVec3, String> {
     let h = if clamp {
@@ -138,6 +139,8 @@ fn world(
                     .map(|h| h * t.exaggeration + 18.0)
             })
             .unwrap_or(10.5)
+    } else if *arc_type == Arc::NONE {
+        p[2]
     } else {
         p[2] + 10.5
     };
@@ -240,8 +243,8 @@ pub fn primitive_on_terrain(
     let mut total = 0.;
     let mut sampled_count = 0;
     for pair in d.positions.windows(2) {
-        let a = world(pair[0], d.clamp_to_ground, terrain)?;
-        let b = world(pair[1], d.clamp_to_ground, terrain)?;
+        let a = world(pair[0], d.clamp_to_ground, &d.arc_type, terrain)?;
+        let b = world(pair[1], d.clamp_to_ground, &d.arc_type, terrain)?;
         if a.distance(b) < 1e-3 {
             if d.positions.len() == 2 {
                 return Err("distinct line positions required".into());
@@ -292,18 +295,25 @@ pub fn primitive_on_terrain(
                                 0.0,
                             ],
                             true,
+                            &d.arc_type,
                             terrain,
                         )?
                     } else {
                         a.lerp(b, t)
                     }
                 }
-                Arc::RHUMB => world(rhumb(pair[0], pair[1], t), d.clamp_to_ground, terrain)?,
+                Arc::RHUMB => world(
+                    rhumb(pair[0], pair[1], t),
+                    d.clamp_to_ground,
+                    &d.arc_type,
+                    terrain,
+                )?,
                 Arc::GEODESIC => {
                     let [lon, lat] = arc.as_ref().unwrap().at(t);
                     world(
                         [lon, lat, pair[0][2] + (pair[1][2] - pair[0][2]) * t],
                         d.clamp_to_ground,
+                        &d.arc_type,
                         terrain,
                     )?
                 }
@@ -838,6 +848,18 @@ mod source_tests {
             pattern: 255,
         };
         assert!(e(&p).primitive().is_err());
+    }
+    #[test]
+    fn arc_none_preserves_exact_altitude_without_surface_lift() {
+        let p = [-75.59646928, 40.03872190, 100.0];
+        let exact = Cartographic::degrees(p[0], p[1], p[2]).unwrap().to_ecef();
+        let w_none = world(p, false, &Arc::NONE, None).unwrap();
+        assert!((w_none - exact).length() < 1e-6);
+        let lifted = Cartographic::degrees(p[0], p[1], p[2] + 10.5)
+            .unwrap()
+            .to_ecef();
+        let w_geo = world(p, false, &Arc::GEODESIC, None).unwrap();
+        assert!((w_geo - lifted).length() < 1e-6);
     }
 }
 #[cfg(test)]

@@ -6115,8 +6115,8 @@
       "lookAt": {
         "targetDegrees": [
           -105.0085,
-          39.75072,
-          1686.0
+          39.75079,
+          1684.5
         ],
         "offset": {
           "heading": 1.6580627893946132,
@@ -8937,6 +8937,159 @@
     "tileset": {
       "ionAssetId": 40866
     },
+    "entities": [
+      {
+        "id": "sample-height-pt-0",
+        "positionDegrees": [
+          -75.59646928,
+          40.03872190,
+          99.06
+        ],
+        "shape": {
+          "type": "ellipsoid",
+          "radii": [
+            0.2,
+            0.2,
+            0.2
+          ]
+        },
+        "color": [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "sample-height-pt-1",
+        "positionDegrees": [
+          -75.59648867,
+          40.03874887,
+          100.12
+        ],
+        "shape": {
+          "type": "ellipsoid",
+          "radii": [
+            0.2,
+            0.2,
+            0.2
+          ]
+        },
+        "color": [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "sample-height-pt-2",
+        "positionDegrees": [
+          -75.59650805,
+          40.03877584,
+          97.14
+        ],
+        "shape": {
+          "type": "ellipsoid",
+          "radii": [
+            0.2,
+            0.2,
+            0.2
+          ]
+        },
+        "color": [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "sample-height-pt-4",
+        "positionDegrees": [
+          -75.59654682,
+          40.03882978,
+          97.14
+        ],
+        "shape": {
+          "type": "ellipsoid",
+          "radii": [
+            0.2,
+            0.2,
+            0.2
+          ]
+        },
+        "color": [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "sample-height-polyline",
+        "shape": {
+          "type": "widePolyline",
+          "data": {
+            "positions": [
+              [
+                -75.59646928,
+                40.03872190,
+                99.14
+              ],
+              [
+                -75.59648867,
+                40.03874887,
+                100.20
+              ],
+              [
+                -75.59650805,
+                40.03877584,
+                97.22
+              ],
+              [
+                -75.59654682,
+                40.03882978,
+                97.22
+              ],
+              [
+                -75.59656620,
+                40.03885675,
+                97.40
+              ]
+            ],
+            "width": 2.0,
+            "arcType": "NONE",
+            "material": {
+              "type": "outline",
+              "outlineColor": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "outlineWidth": 1.0
+            }
+          }
+        },
+        "color": [
+          1.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false
+      }
+    ],
     "camera": {
       "setView": {
         "destinationDegrees": [
