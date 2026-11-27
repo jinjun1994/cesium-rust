@@ -3279,9 +3279,7 @@
   },
   "drawing-on-terrain": {
     "terrain": true,
-    "globe": {
-      "exposure": 1.35
-    },
+    "entities": [],
     "camera": {
       "lookAt": {
         "targetDegrees": [
@@ -7844,9 +7842,6 @@
   },
   "msaa": {
     "terrain": true,
-    "globe": {
-      "exposure": 0.72
-    },
     "tileset": {
       "ionAssetId": 75343
     },
@@ -7855,9 +7850,9 @@
         "destinationDegrees": [
           -74.0439246207824,
           40.68796762837349,
-          34.0
+          35.3071894813329
         ],
-        "heading": 6.04,
+        "heading": 6.032455545102689,
         "pitch": -0.056832496140112765,
         "roll": 6.282360923090216
       }
