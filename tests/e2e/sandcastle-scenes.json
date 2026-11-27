@@ -4034,7 +4034,7 @@
         ],
         "heading": -2.474238531482025,
         "pitch": -0.32006043553812463,
-        "roll": 0.0
+        "roll": -0.002052346611264017
       }
     },
     "uiHtml": "<div style=\"width:245px;font-size:11px;line-height:1.8\"><div><label><input type=\"checkbox\" checked> Ambient Occlusion</label></div><div><label><input type=\"checkbox\"> Ambient Occlusion Only</label></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Intensity</span><input type=\"range\" min=\"1\" max=\"10\" value=\"3\" style=\"width:125px\"></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Length Cap</span><input type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0.26\" style=\"width:125px\"></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Step Count</span><input type=\"range\" min=\"1\" max=\"64\" value=\"32\" style=\"width:125px\"></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Direction Count</span><input type=\"range\" min=\"1\" max=\"16\" value=\"8\" style=\"width:125px\"></div><div style=\"display:flex;justify-content:space-between;align-items:center\"><span>Bias</span><input type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0.1\" style=\"width:125px\"></div></div>"
@@ -9214,7 +9214,7 @@
         "offset": {
           "heading": 0.0,
           "pitch": -0.8,
-          "range": 5200.0
+          "range": 5950.0
         }
       }
     },

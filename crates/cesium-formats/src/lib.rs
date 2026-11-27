@@ -2002,7 +2002,13 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
         .and_then(|idx| g.scenes().nth(idx as usize))
         .or_else(|| g.scenes().next())
         .ok_or_else(|| invalid("no glTF scene"))?;
-    let (world_mats, _) = compute_gltf_world_transforms(&g, &scene, container.binary, limits)?;
+    let json_nodes = container
+        .json
+        .get("nodes")
+        .and_then(Value::as_array)
+        .map(Vec::as_slice);
+    let (world_mats, _) =
+        compute_gltf_world_transforms(&g, &scene, json_nodes, container.binary, limits)?;
     let mut stack: Vec<_> = scene
         .nodes()
         .map(|n| (n, DMat4::IDENTITY, 0usize, Vec::<usize>::new()))
@@ -2589,9 +2595,82 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
     })
 }
 
+fn json_node_local_matrix(node_json: &Value) -> Option<DMat4> {
+    if let Some(arr) = node_json.get("matrix").and_then(Value::as_array) {
+        if arr.len() == 16 {
+            let mut vals = [0.0f64; 16];
+            if arr.iter().enumerate().all(|(i, v)| match v.as_f64() {
+                Some(x) if x.is_finite() => {
+                    vals[i] = x;
+                    true
+                }
+                _ => false,
+            }) {
+                return Some(DMat4::from_cols_array(&vals));
+            }
+        }
+    }
+    let has_t = node_json.get("translation").is_some();
+    let has_r = node_json.get("rotation").is_some();
+    let has_s = node_json.get("scale").is_some();
+    if !has_t && !has_r && !has_s {
+        return None;
+    }
+    let t = if let Some(arr) = node_json.get("translation").and_then(Value::as_array) {
+        if arr.len() != 3 {
+            return None;
+        }
+        let x = arr[0].as_f64()?;
+        let y = arr[1].as_f64()?;
+        let z = arr[2].as_f64()?;
+        if !x.is_finite() || !y.is_finite() || !z.is_finite() {
+            return None;
+        }
+        DVec3::new(x, y, z)
+    } else {
+        DVec3::ZERO
+    };
+    let r = if let Some(arr) = node_json.get("rotation").and_then(Value::as_array) {
+        if arr.len() != 4 {
+            return None;
+        }
+        let x = arr[0].as_f64()?;
+        let y = arr[1].as_f64()?;
+        let z = arr[2].as_f64()?;
+        let w = arr[3].as_f64()?;
+        if !x.is_finite() || !y.is_finite() || !z.is_finite() || !w.is_finite() {
+            return None;
+        }
+        let q = glam::DQuat::from_xyzw(x, y, z, w);
+        if q.length_squared() <= 0.0 {
+            glam::DQuat::IDENTITY
+        } else {
+            q.normalize()
+        }
+    } else {
+        glam::DQuat::IDENTITY
+    };
+    let s = if let Some(arr) = node_json.get("scale").and_then(Value::as_array) {
+        if arr.len() != 3 {
+            return None;
+        }
+        let x = arr[0].as_f64()?;
+        let y = arr[1].as_f64()?;
+        let z = arr[2].as_f64()?;
+        if !x.is_finite() || !y.is_finite() || !z.is_finite() {
+            return None;
+        }
+        DVec3::new(x, y, z)
+    } else {
+        DVec3::ONE
+    };
+    Some(DMat4::from_scale_rotation_translation(s, r, t))
+}
+
 fn compute_gltf_world_transforms(
     g: &gltf::Gltf,
     scene: &gltf::Scene,
+    json_nodes: Option<&[Value]>,
     binary: Option<&[u8]>,
     limits: &DecodeLimits,
 ) -> Result<(Vec<DMat4>, Vec<DMat4>), DecodeError> {
@@ -2599,6 +2678,12 @@ fn compute_gltf_world_transforms(
     let mut local_mats: Vec<DMat4> = g
         .nodes()
         .map(|node| {
+            if let Some(m) = json_nodes
+                .and_then(|nodes| nodes.get(node.index()))
+                .and_then(json_node_local_matrix)
+            {
+                return m;
+            }
             let m = node.transform().matrix();
             DMat4::from_cols_array(&[
                 m[0][0] as f64, m[0][1] as f64, m[0][2] as f64, m[0][3] as f64,
@@ -3842,5 +3927,17 @@ mod tests {
             PrimitiveTopology::Lines
         );
         assert!(!content.primitives[0].indices.is_empty());
+    }
+    #[test]
+    fn json_node_local_matrix_preserves_f64_ecef_translation() {
+        let tx = 1234127.2294710164_f64;
+        let ty = -5086011.666443127_f64;
+        let tz = 3633337.0413351045_f64;
+        let node = serde_json::json!({ "translation": [tx, ty, tz] });
+        let mat = json_node_local_matrix(&node).unwrap();
+        let tr = mat.w_axis.truncate();
+        assert!((tr.x - tx).abs() < 1e-6);
+        assert!((tr.y - ty).abs() < 1e-6);
+        assert!((tr.z - tz).abs() < 1e-6);
     }
 }
