@@ -726,6 +726,8 @@ impl WebViewer {
             }
             _ => cesium_renderer::GlobeRenderConfig::default(),
         };
+        r.scene
+            .set_allow_underground(config.translucency_enabled || !config.back_face_culling);
         r.renderer.globe_render = config;
         r.renderer.render_dirty = true;
         Ok(())

@@ -78,14 +78,14 @@ pub struct Pose {
     pub rotation: DQuat,
 }
 impl ViewOptions {
-    pub fn validate(self) -> Result<(), RenderError> {
+    fn validate_with_min_height(self, min_height: f64) -> Result<(), RenderError> {
         let [lon, lat, height] = self.destination_degrees;
         if !lon.is_finite()
             || !lat.is_finite()
             || !(-180.0..=180.).contains(&lon)
             || !(-90.0..=90.).contains(&lat)
             || !height.is_finite()
-            || !(0.5..=100000000.).contains(&height)
+            || !(min_height..=100000000.).contains(&height)
             || [self.heading, self.pitch, self.roll]
                 .iter()
                 .any(|x| !x.is_finite() || x.abs() > 10000.)
@@ -97,8 +97,11 @@ impl ViewOptions {
         }
         Ok(())
     }
-    pub fn pose(self) -> Result<Pose, RenderError> {
-        self.validate()?;
+    pub fn validate(self) -> Result<(), RenderError> {
+        self.validate_with_min_height(0.5)
+    }
+    pub fn pose_with_min_height(self, min_height: f64) -> Result<Pose, RenderError> {
+        self.validate_with_min_height(min_height)?;
         let c = Cartographic::degrees(
             self.destination_degrees[0],
             self.destination_degrees[1],
@@ -125,6 +128,9 @@ impl ViewOptions {
             rotation: DQuat::from_mat3(&(basis * DMat3::from_cols(right, up, -forward)))
                 .normalize(),
         })
+    }
+    pub fn pose(self) -> Result<Pose, RenderError> {
+        self.pose_with_min_height(0.5)
     }
 }
 impl Pose {
@@ -282,6 +288,7 @@ pub(crate) struct Control {
     pub status: &'static str,
     pub progress: f64,
     pub mode: &'static str,
+    pub allow_underground: bool,
 }
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(tag = "type", rename_all = "camelCase", deny_unknown_fields)]
@@ -312,8 +319,15 @@ pub enum Command {
     StopTracking,
 }
 impl Scene {
+    pub fn set_allow_underground(&mut self, allow: bool) {
+        self.camera_control.allow_underground = allow;
+    }
     pub fn set_view(&mut self, view: ViewOptions) -> Result<(), RenderError> {
-        let pose = view.pose()?;
+        let pose = if self.camera_control.allow_underground {
+            view.pose_with_min_height(-100000.)?
+        } else {
+            view.pose()?
+        };
         self.release_camera();
         self.orbit.view = Some(pose);
         self.camera_control.mode = "view";
@@ -546,6 +560,8 @@ mod tests {
         let mut v = view(110., 25.);
         v.destination_degrees[2] = 0.;
         assert!(v.pose().is_err());
+        v.destination_degrees[2] = -78.59;
+        assert!(v.pose_with_min_height(-100000.).is_ok());
         v = view(110., 25.);
         v.pitch = 2.;
         assert!(v.pose().is_err());

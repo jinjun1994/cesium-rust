@@ -3500,21 +3500,30 @@
   },
   "shadows": {
     "terrain": true,
+    "clock": {
+      "currentTime": 1463154174.0
+    },
     "globe": {
-      "shadows": true
+      "shadows": true,
+      "exposure": 1.4,
+      "lightDirection": [
+        0.5212,
+        -0.7916,
+        0.3189
+      ]
     },
     "uiHtml": "<div style=\"width:185px;font-size:12px;line-height:1.8\"><div><select style=\"width:88px\"><option>Exton</option></select> <select style=\"width:88px\"><option>Cesium Air</option></select></div><div><span style=\"display:inline-block;width:24px;height:13px;border-radius:7px;background:#198754;vertical-align:middle;margin-right:6px;position:relative\"><span style=\"position:absolute;right:2px;top:2px;width:9px;height:9px;border-radius:50%;background:#fff\"></span></span>Shadows</div><div><span style=\"display:inline-block;width:24px;height:13px;border-radius:7px;background:#198754;vertical-align:middle;margin-right:6px;position:relative\"><span style=\"position:absolute;right:2px;top:2px;width:9px;height:9px;border-radius:50%;background:#fff\"></span></span>Entity Shadows</div><div><span style=\"display:inline-block;width:24px;height:13px;border-radius:7px;background:#198754;vertical-align:middle;margin-right:6px;position:relative\"><span style=\"position:absolute;right:2px;top:2px;width:9px;height:9px;border-radius:50%;background:#fff\"></span></span>Terrain Shadows</div><div><span style=\"display:inline-block;width:24px;height:13px;border-radius:7px;background:#6c757d;vertical-align:middle;margin-right:6px;position:relative\"><span style=\"position:absolute;left:2px;top:2px;width:9px;height:9px;border-radius:50%;background:#fff\"></span></span>Soft Shadows</div><div><select><option>Size : 2048</option></select></div></div>",
     "camera": {
       "lookAt": {
         "targetDegrees": [
-          -75.61209525464896,
-          40.0425297942707,
-          94.14210186070714
+          -75.612111,
+          40.04253,
+          94.8
         ],
         "offset": {
-          "heading": 0.0,
-          "pitch": -1.48,
-          "range": 52.0
+          "heading": 0.08,
+          "pitch": -1.0,
+          "range": 57.5
         }
       }
     },
@@ -8903,147 +8912,104 @@
   "shadows-dev": {
     "terrain": true,
     "globe": {
-      "shadows": true
+      "shadows": true,
+      "exposure": 1.2,
+      "lightDirection": [
+        0.535,
+        0.2137,
+        0.8174
+      ]
     },
     "uiHtml": "<table style=\"font-size:11px;border-collapse:collapse;color:#fff;background:rgba(42,42,42,0.8);padding:4px;border-radius:4px;font-family:sans-serif\"><tbody><tr><td style=\"color:#fff\">Light Horizon</td><td><input type=\"range\" value=\"70\" min=\"0\" max=\"90\" style=\"width:70px;vertical-align:middle\"><input type=\"text\" size=\"2\" value=\"70\" style=\"vertical-align:middle\"></td></tr><tr><td style=\"color:#fff\">Light Angle</td><td><input type=\"range\" value=\"40\" min=\"0\" max=\"360\" style=\"width:70px;vertical-align:middle\"><input type=\"text\" size=\"2\" value=\"40\" style=\"vertical-align:middle\"></td></tr><tr><td style=\"color:#fff\">Distance Limit</td><td><input type=\"range\" value=\"10000\" min=\"100\" max=\"10000\" style=\"width:70px;vertical-align:middle\"><input type=\"text\" size=\"2\" value=\"10000\" style=\"vertical-align:middle\"></td></tr><tr><td style=\"color:gray\">Radius</td><td><input type=\"range\" value=\"200\" min=\"10\" max=\"1000\" disabled style=\"width:70px;vertical-align:middle\"><input type=\"text\" size=\"2\" value=\"200\" disabled style=\"vertical-align:middle\"></td></tr><tr><td>Darkness</td><td><input type=\"range\" value=\"30\" min=\"0\" max=\"100\" style=\"width:70px;vertical-align:middle\"><input type=\"text\" size=\"2\" value=\"0.3\" style=\"vertical-align:middle\"></td></tr><tr><td style=\"color:#fff\">Cascades</td><td><select><option>4</option></select></td></tr><tr><td>Light Source</td><td><select><option>Freeform</option></select></td></tr><tr><td>Texture Size</td><td><select><option>1024</option></select></td></tr><tr><td>Shadows Enabled</td><td><input type=\"checkbox\" checked style=\"vertical-align:middle\"></td></tr><tr><td>Terrain Enabled</td><td><input type=\"checkbox\" checked style=\"vertical-align:middle\"></td></tr><tr><td>Show Globe</td><td><input type=\"checkbox\" checked style=\"vertical-align:middle\"></td></tr><tr><td>Terrain Cast</td><td><input type=\"checkbox\" checked style=\"vertical-align:middle\"></td></tr><tr><td>Terrain Receive</td><td><input type=\"checkbox\" checked style=\"vertical-align:middle\"></td></tr><tr><td>Show debug</td><td><input type=\"checkbox\" checked style=\"vertical-align:middle\"></td></tr><tr><td>Freeze frame</td><td><input type=\"checkbox\" style=\"vertical-align:middle\"></td></tr><tr><td style=\"color:#fff\">Cascade colors</td><td><input type=\"checkbox\" style=\"vertical-align:middle\"></td></tr><tr><td style=\"color:#fff\">Fit near/far</td><td><input type=\"checkbox\" style=\"vertical-align:middle\"></td></tr><tr><td style=\"color:#fff\">Soft shadows</td><td><input type=\"checkbox\" style=\"vertical-align:middle\"></td></tr><tr><td>Location</td><td><select><option>Pinnacle PA</option></select></td></tr><tr><td>Model</td><td><select><option>Shadow Tester</option></select></td></tr><tr><td>Model Position</td><td><select><option>Center</option></select><input type=\"checkbox\" style=\"vertical-align:middle\"><span>Grid</span></td></tr><tr><td>Bias Mode</td><td><select><option>terrain</option></select></td></tr><tr><td>Polygon Offset</td><td><input type=\"checkbox\" checked style=\"vertical-align:middle\"><input type=\"text\" size=\"2\" value=\"1.1\" style=\"vertical-align:middle\"><input type=\"text\" size=\"2\" value=\"4\" style=\"vertical-align:middle\"></td></tr><tr><td>Normal Offset</td><td><input type=\"checkbox\" checked style=\"vertical-align:middle\"><input type=\"text\" size=\"2\" value=\"0.5\" style=\"vertical-align:middle\"></td></tr><tr><td>Normal Shading</td><td><input type=\"checkbox\" checked style=\"vertical-align:middle\"><input type=\"text\" size=\"2\" value=\"0.3\" style=\"vertical-align:middle\"></td></tr><tr><td>Depth Bias</td><td><input type=\"text\" size=\"2\" value=\"0.0001\" style=\"vertical-align:middle\"></td></tr></tbody></table><div style=\"position:fixed;z-index:20;right:0;bottom:0;width:162px;height:162px;background:#fff\"></div>",
     "entities": [
       {
-        "id": "shadow-floor",
+        "id": "shadow-tester-model",
         "positionDegrees": [
-          -76.34327,
-          39.84477,
-          229.14
+          -76.34327503334355,
+          39.84477036257547,
+          229.14276256241743
+        ],
+        "shape": {
+          "type": "model",
+          "uri": "/tests/SampleData/models/ShadowTester/Shadow_Tester.glb",
+          "scale": 1.0
+        },
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "shadow-dev-sphere",
+        "positionDegrees": [
+          -76.34327503334355,
+          39.84477036257547,
+          234.14276256241743
+        ],
+        "shape": {
+          "type": "ellipsoid",
+          "radii": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        "color": [
+          1.0,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "fill": true,
+        "outline": false
+      },
+      {
+        "id": "shadow-dev-box-rtc",
+        "positionDegrees": [
+          -76.34327503334355,
+          39.84477036257547,
+          239.14276256241743
         ],
         "shape": {
           "type": "box",
           "dimensions": [
-            60.0,
-            60.0,
+            1.0,
+            1.0,
             1.0
           ]
         },
         "color": [
-          0.72,
-          0.76,
-          0.82,
+          0.0,
+          0.0,
+          1.0,
           1.0
         ],
         "fill": true,
         "outline": false
       },
       {
-        "id": "shadow-sphere",
+        "id": "shadow-dev-box-small",
         "positionDegrees": [
-          -76.34332,
-          39.84479,
-          237.14
-        ],
-        "shape": {
-          "type": "ellipsoid",
-          "radii": [
-            7.5,
-            7.5,
-            7.5
-          ]
-        },
-        "color": [
-          0.9,
-          0.9,
-          0.92,
-          1.0
-        ],
-        "fill": true,
-        "outline": false
-      },
-      {
-        "id": "shadow-red-sphere",
-        "positionDegrees": [
-          -76.34323,
-          39.84486,
-          236.14
-        ],
-        "shape": {
-          "type": "ellipsoid",
-          "radii": [
-            6.5,
-            6.5,
-            6.5
-          ]
-        },
-        "color": [
-          0.7,
-          0.1,
-          0.1,
-          1.0
-        ],
-        "fill": true,
-        "outline": false
-      },
-      {
-        "id": "shadow-box",
-        "positionDegrees": [
-          -76.34308,
-          39.84486,
-          239.14
+          -76.34327503334355,
+          39.84477036257547,
+          244.14276256241743
         ],
         "shape": {
           "type": "box",
           "dimensions": [
-            8.0,
-            8.0,
-            18.0
+            0.5,
+            0.5,
+            0.5
           ]
         },
         "color": [
-          0.85,
-          0.85,
-          0.88,
-          1.0
-        ],
-        "fill": true,
-        "outline": false
-      },
-      {
-        "id": "shadow-cone",
-        "positionDegrees": [
-          -76.34339,
-          39.84469,
-          235.14
-        ],
-        "shape": {
-          "type": "cylinder",
-          "length": 12.0,
-          "topRadius": 0.0,
-          "bottomRadius": 4.5
-        },
-        "color": [
-          0.9,
-          0.9,
-          0.92,
-          1.0
-        ],
-        "fill": true,
-        "outline": false
-      },
-      {
-        "id": "shadow-blue-cube",
-        "positionDegrees": [
-          -76.34329,
-          39.84482,
-          236.14
-        ],
-        "shape": {
-          "type": "box",
-          "dimensions": [
-            4.0,
-            4.0,
-            4.0
-          ]
-        },
-        "color": [
-          0.1,
-          0.2,
-          0.95,
+          0.0,
+          0.0,
+          1.0,
           1.0
         ],
         "fill": true,
@@ -9053,14 +9019,14 @@
     "camera": {
       "lookAt": {
         "targetDegrees": [
-          -76.34327,
-          39.84477,
-          233.14
+          -76.34327503334355,
+          39.84477036257547,
+          229.14276256241743
         ],
         "offset": {
-          "heading": -0.78,
-          "pitch": -0.68,
-          "range": 118.0
+          "heading": -2.3561945,
+          "pitch": -0.7036,
+          "range": 46.368
         }
       }
     }
@@ -9379,9 +9345,9 @@
     "camera": {
       "setView": {
         "destinationDegrees": [
-          -3.835515936690741,
-          53.12347145969866,
-          1.0
+          -3.8355159366907414,
+          53.12347145969865,
+          -78.59060491900891
         ],
         "heading": 1.9765540737339418,
         "pitch": -0.17352018581162754,

@@ -531,7 +531,12 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
    let far_d = global.globe_translucency.w;
    let far_a = global.globe_translucency2.x;
    let t = clamp((dist - near_d) / max(far_d - near_d, 1.0), 0.0, 1.0);
-   out_alpha = mix(near_a, far_a, t) * global.globe_translucency2.y;
+   if front {
+    out_alpha = mix(near_a, far_a, t) * global.globe_translucency2.y;
+   } else {
+    color = mix(color, global.globe_base_color.rgb, mix(near_a, far_a, t));
+    out_alpha = 1.0;
+   }
   }
  } else {
   let sh=shadow_factor(v.eye_position);
