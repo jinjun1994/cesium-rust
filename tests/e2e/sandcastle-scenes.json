@@ -3276,6 +3276,9 @@
   },
   "drawing-on-terrain": {
     "terrain": true,
+    "globe": {
+      "exposure": 1.35
+    },
     "camera": {
       "lookAt": {
         "targetDegrees": [
