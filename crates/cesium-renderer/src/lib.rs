@@ -3832,7 +3832,11 @@ impl Renderer {
                 blend,
                 line: m.line,
                 point: m.point,
-                variant: if m.earth && !self.globe_render.back_face_culling { 0 } else { m.variant },
+                variant: if m.earth {
+                    if self.globe_render.back_face_culling { 1 } else { 0 }
+                } else {
+                    m.variant
+                },
                 overlay: overlays[i],
                 no_depth_write: (m.z_index != 0
                     || (m.earth && !self.globe_render.depth_test_against_terrain))
