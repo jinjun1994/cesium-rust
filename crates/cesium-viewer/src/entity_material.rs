@@ -285,21 +285,43 @@ pub fn apply(entity: &crate::entities::Entity, p: &mut Primitive) -> Result<(), 
         if matches!(entity.shape, crate::entities::Shape::PolygonSurface { .. }) {
             return Ok(());
         }
-        let inverse = if entity.shape.geographic() {
-            let origin = if entity.shape.standalone() {
-                crate::geographic::anchor(&entity.shape)?
+        let geo_origin = if entity.shape.geographic() {
+            if entity.shape.standalone() {
+                Some(crate::geographic::anchor(&entity.shape)?)
             } else {
                 let c = entity.position_degrees.ok_or("material center")?;
-                cesium_math::Cartographic::degrees(c[0], c[1], c[2])
-                    .map_err(|e| e.to_string())?
-                    .to_ecef()
-            };
+                Some(
+                    cesium_math::Cartographic::degrees(c[0], c[1], c[2])
+                        .map_err(|e| e.to_string())?
+                        .to_ecef(),
+                )
+            }
+        } else {
+            None
+        };
+        let inverse = if let Some(origin) = geo_origin {
             cesium_math::Cartographic::from_ecef(origin)
                 .map_err(|e| e.to_string())?
                 .enu_to_ecef()
                 .inverse()
         } else {
             glam::DMat4::IDENTITY
+        };
+        let rect_uv_bounds = match &entity.shape {
+            crate::entities::Shape::Rectangle {
+                coordinates: [w, s, e_lon, n_lat],
+                rotation,
+                st_rotation,
+                ..
+            } if rotation.abs() <= 1e-6 && st_rotation.is_none_or(|st| st.abs() <= 1e-6) => {
+                let width = if (*w == -180.0 && *e_lon == 180.0) || (*e_lon - *w).abs() >= 359.999 {
+                    360.0
+                } else {
+                    (*e_lon - *w).rem_euclid(360.0)
+                };
+                geo_origin.map(|origin| (origin, *w, *s, width.max(1e-9), (*n_lat - *s).max(1e-9)))
+            }
+            _ => None,
         };
         let local = |v: [f32; 3]| inverse.transform_vector3(DVec3::from_array(v.map(f64::from)));
         let mut min = DVec3::splat(f64::INFINITY);
@@ -322,6 +344,20 @@ pub fn apply(entity: &crate::entities::Entity, p: &mut Primitive) -> Result<(), 
             let n = local(v.normal).abs();
             if keep_rotated_cap_uv && n.z >= n.x.max(n.y) {
                 continue;
+            }
+            if n.z >= n.x.max(n.y) {
+                if let Some((origin, w, s, width, height)) = rect_uv_bounds {
+                    let world = origin + DVec3::from_array(v.position.map(f64::from));
+                    if let Ok(c) = cesium_math::Cartographic::from_ecef(world) {
+                        let lon = crate::geographic::unwrap(c.longitude.to_degrees(), w + width * 0.5);
+                        let lat = c.latitude.to_degrees();
+                        v.uv = [
+                            ((lon - w) / width).clamp(0.0, 1.0) as f32,
+                            (1.0 - (lat - s) / height).clamp(0.0, 1.0) as f32,
+                        ];
+                        continue;
+                    }
+                }
             }
             let mut uv = if n.z >= n.x.max(n.y) {
                 [point.x, point.y]
