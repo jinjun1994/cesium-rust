@@ -3069,12 +3069,12 @@
               1689.2
             ]
           ],
-          "widthMetres": 35.0
+          "widthMetres": 40.0
         },
         "color": [
-          0.9,
-          0.1,
-          0.1,
+          0.95,
+          0.08,
+          0.08,
           1.0
         ],
         "fill": true,
@@ -3090,14 +3090,14 @@
     "camera": {
       "lookAt": {
         "targetDegrees": [
-          0.5595,
-          42.5857,
-          1800.0
+          0.5585,
+          42.5835,
+          1895.0
         ],
         "offset": {
           "heading": 0.0,
-          "pitch": -0.75,
-          "range": 22000.0
+          "pitch": -0.72,
+          "range": 20000.0
         }
       }
     }
@@ -9211,21 +9211,21 @@
     "terrain": true,
     "globe": {
       "verticalExaggeration": 2.0,
-      "verticalExaggerationRelativeHeight": 2400.0
+      "verticalExaggerationRelativeHeight": 2400.0,
+      "elevationRampMode": 4
     },
     "camera": {
       "setView": {
         "destinationDegrees": [
           86.5997726814695,
-          27.411153198771206,
-          15500.0
+          27.41115319876709,
+          9710.328233395703
         ],
         "heading": 1.2273281382639265,
         "pitch": -0.32239612370237514,
         "roll": 0.0027207329018610338
       }
     },
-    "terrainExaggeration": 2.0,
     "entities": [
       {
         "id": "terrain-exaggeration-sphere",
@@ -9233,7 +9233,7 @@
         "positionDegrees": [
           86.81887549980829,
           27.4396504545746,
-          7200.0
+          4590.0
         ],
         "shape": {
           "type": "ellipsoid",

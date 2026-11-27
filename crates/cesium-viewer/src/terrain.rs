@@ -851,6 +851,8 @@ pub struct Terrain {
     pub revision: u64,
     pub tile_revision: u64,
     pub exaggeration: f64,
+    pub gpu_vertical_exaggeration: f64,
+    pub gpu_relative_height: f64,
     pub max_sse: f64,
     pub errors: usize,
 }
@@ -872,6 +874,8 @@ impl Terrain {
             revision: 0,
             tile_revision: 0,
             exaggeration: 1.0,
+            gpu_vertical_exaggeration: 1.0,
+            gpu_relative_height: 0.0,
             max_sse: 2.5,
             errors: 0,
         };
@@ -941,7 +945,11 @@ impl Terrain {
         let (w, s) = coord(t, self.provider.projection, 0.0, 1.0);
         let (e, n) = coord(t, self.provider.projection, 1.0, 0.0);
         let angle = ((e - w).abs() + (n - s).abs()) * 0.5;
-        let exag = self.exaggeration.max(1.0);
+        let apply_exag = |h: f64| {
+            let h1 = h * self.exaggeration;
+            (h1 - self.gpu_relative_height) * self.gpu_vertical_exaggeration
+                + self.gpu_relative_height
+        };
         let mut ancestor = Some(t);
         let mut height_range = None;
         while let Some(a) = ancestor {
@@ -952,11 +960,15 @@ impl Terrain {
             ancestor = a.parent();
         }
         let (mid_h, half_h) = match height_range {
-            Some((min_h, max_h)) => (
-                (min_h + max_h) * 0.5 * exag,
-                ((max_h - min_h) * 0.5 * exag).max(50.0) + 100.0,
-            ),
-            None => (0.0, 12_000.0 * exag + 1000.0),
+            Some((min_h, max_h)) => {
+                let h0 = apply_exag(min_h);
+                let h1 = apply_exag(max_h);
+                ((h0 + h1) * 0.5, ((h1 - h0).abs() * 0.5).max(50.0) + 100.0)
+            }
+            None => {
+                let exag = self.exaggeration.max(self.gpu_vertical_exaggeration).max(1.0);
+                (0.0, 12_000.0 * exag + 1000.0)
+            }
         };
         let horiz = WGS84_A * angle.min(2.0);
         let radius = (horiz * 0.85).hypot(half_h);
@@ -1051,6 +1063,9 @@ impl Terrain {
         c: Camera,
         imagery: Option<&imagery::Imagery>,
     ) -> Result<(), RenderError> {
+        self.gpu_vertical_exaggeration = renderer.globe_render.vertical_exaggeration as f64;
+        self.gpu_relative_height =
+            renderer.globe_render.vertical_exaggeration_relative_height as f64;
         self.frame = self.frame.wrapping_add(1);
         self.wanted.clear();
         self.draws.clear();
@@ -1061,14 +1076,42 @@ impl Terrain {
                 r.last = self.frame;
             }
         }
-        let unrefreshed: Vec<Tile> = self
+        let draws_copy = self.draws.clone();
+        for tile in draws_copy {
+            if let Some(r) = self.resident.get_mut(&tile) {
+                if r.revision != revision && r.revision.0 == self.revision {
+                    let unchanged = imagery.is_some_and(|i| {
+                        let (w, s) = coord(tile, self.provider.projection, 0.0, 1.0);
+                        let (e, n) = coord(tile, self.provider.projection, 1.0, 0.0);
+                        !i.changed_since(r.revision.1, w, s, e, n)
+                    });
+                    if unchanged {
+                        r.revision = revision;
+                    }
+                }
+            }
+        }
+        let mut unrefreshed: Vec<(u64, u64, u32, f64, Tile)> = self
             .draws
             .iter()
             .copied()
-            .filter(|t| self.resident.get(t).is_some_and(|r| r.revision != revision))
-            .take(24)
+            .filter_map(|t| {
+                self.resident.get(&t).and_then(|r| {
+                    (r.revision != revision).then(|| {
+                        let sse = self.wanted.get(&t).copied().unwrap_or(0.0);
+                        (r.revision.1, r.revision.0, t.z, sse, t)
+                    })
+                })
+            })
             .collect();
-        for tile in unrefreshed {
+        unrefreshed.sort_unstable_by(|a, b| {
+            a.0.cmp(&b.0)
+                .then_with(|| a.1.cmp(&b.1))
+                .then_with(|| b.2.cmp(&a.2))
+                .then_with(|| b.3.total_cmp(&a.3))
+        });
+        unrefreshed.truncate(8);
+        for (_, _, _, _, tile) in unrefreshed {
             let p = self.resident[&tile].data.primitive(
                 tile,
                 self.provider.projection,
@@ -1090,6 +1133,12 @@ impl Terrain {
         self.requests
             .retain(|t, r| r.inflight || self.wanted.contains_key(t) || self.resident.contains_key(t));
         Ok(())
+    }
+    pub fn has_unrefreshed(&self, imagery: Option<&imagery::Imagery>) -> bool {
+        let revision = (self.revision, imagery.map_or(0, |i| i.revision()));
+        self.draws
+            .iter()
+            .any(|t| self.resident.get(t).is_some_and(|r| r.revision != revision))
     }
     pub fn take_requests(&mut self, max: usize) -> Vec<(Tile, Url)> {
         let mut order: Vec<(Tile, f64)> = self.wanted.iter().map(|(&t, &sse)| (t, sse)).collect();

@@ -1019,26 +1019,34 @@ impl Scene {
                 .as_ref()
                 .and_then(|t| {
                     let eye_c = cesium_math::Cartographic::from_ecef(cam.eye).ok()?;
-                    let max_h = (eye_c.height - 150.0).max(0.0);
-                    if max_h <= 0.0 {
-                        return Some(0.0);
-                    }
-                    let h_eye = t
-                        .height_at(eye_c.longitude, eye_c.latitude)
-                        .map(|h| h * t.exaggeration);
-                    let h_tgt = cesium_math::Cartographic::from_ecef(self.orbit.target)
-                        .ok()
-                        .and_then(|tc| {
-                            t.height_at(tc.longitude, tc.latitude)
-                                .map(|h| h * t.exaggeration)
-                        });
-                    let h = match (h_eye, h_tgt) {
-                        (Some(a), Some(b)) => a.min(b),
-                        (Some(a), None) => a,
-                        (None, Some(b)) => b,
-                        (None, None) => return Some(0.0),
+                    let exag_h = |h: f64| {
+                        (h * t.exaggeration - t.gpu_relative_height)
+                            * t.gpu_vertical_exaggeration
+                            + t.gpu_relative_height
                     };
-                    Some(h.clamp(0.0, max_h.min(9000.0)))
+                    let mut samples = Vec::with_capacity(5);
+                    samples.push(t.height_at(eye_c.longitude, eye_c.latitude).map(&exag_h));
+                    if self.orbit.view.is_none() {
+                        samples.push(
+                            cesium_math::Cartographic::from_ecef(self.orbit.target)
+                                .ok()
+                                .and_then(|tc| t.height_at(tc.longitude, tc.latitude))
+                                .map(&exag_h),
+                        );
+                    }
+                    let forward = -cam.camera_to_ecef.z_axis;
+                    for d in [500.0, 1500.0, 3500.0] {
+                        samples.push(
+                            cesium_math::Cartographic::from_ecef(cam.eye + forward * d)
+                                .ok()
+                                .and_then(|c| t.height_at(c.longitude, c.latitude))
+                                .map(&exag_h),
+                        );
+                    }
+                    let h = samples.into_iter().flatten().fold(0.0_f64, f64::max);
+                    let h = (h / 100.0).round() * 100.0;
+                    let cap = (eye_c.height.max(0.0) + 1500.0).min(9000.0);
+                    Some(h.clamp(0.0, cap))
                 })
                 .unwrap_or(0.0);
             let flat_2d = self.scene_mode != cesium_math::SceneMode::Scene3D;
@@ -2100,6 +2108,7 @@ impl Scene {
             self.orbit.camera(renderer.width, renderer.height),
             self.imagery.as_ref(),
         )?;
+        let needs_terrain_refresh = terrain.has_unrefreshed(self.imagery.as_ref());
         let mut reclamped = false;
         for resident in self.entities.values_mut() {
             let Some((lon, lat)) = resident.spec.polygon_ground_point() else {
@@ -2125,6 +2134,9 @@ impl Scene {
         }
         if reclamped {
             renderer.invalidate_pick();
+        }
+        if needs_terrain_refresh {
+            self.request_render();
         }
         Ok(())
     }

@@ -5,7 +5,7 @@ use cesium_renderer::{BaseColorTexture, GpuMesh, RenderError, Renderer};
 use glam::{DMat4, DVec3};
 use serde_json::Value;
 use std::{
-    collections::{HashMap, HashSet},
+    collections::{HashMap, HashSet, VecDeque},
     f64::consts::{PI, TAU},
     io::Cursor,
 };
@@ -544,6 +544,7 @@ pub struct Imagery {
     frame: u64,
     pub errors: usize,
     revision: u64,
+    recent_changes: VecDeque<(u64, Tile)>,
     last_camera: Option<Camera>,
 }
 impl Imagery {
@@ -564,6 +565,7 @@ impl Imagery {
             frame: 0,
             errors: 0,
             revision: 0,
+            recent_changes: VecDeque::new(),
             last_camera: None,
         }
     }
@@ -589,8 +591,16 @@ impl Imagery {
             self.draws.clear();
             self.requests.clear();
             self.leaves.clear();
+            self.recent_changes.clear();
             self.revision = self.revision.wrapping_add(1);
         }
+    }
+    fn bump_revision(&mut self, t: Tile) {
+        self.revision = self.revision.wrapping_add(1);
+        if self.recent_changes.len() >= 1024 {
+            self.recent_changes.pop_front();
+        }
+        self.recent_changes.push_back((self.revision, t));
     }
     pub fn update(
         &mut self,
@@ -672,7 +682,7 @@ impl Imagery {
                 });
             if let Some(t) = oldest {
                 self.resident.remove(&t);
-                self.revision = self.revision.wrapping_add(1);
+                self.bump_revision(t);
             } else {
                 break;
             }
@@ -795,7 +805,7 @@ impl Imagery {
                 });
             if let Some(t) = oldest {
                 self.resident.remove(&t);
-                self.revision = self.revision.wrapping_add(1);
+                self.bump_revision(t);
             } else {
                 return Err(RenderError(
                     "imagery cache full; retaining ancestor coverage".into(),
@@ -822,7 +832,7 @@ impl Imagery {
             },
         );
         self.requests.remove(&t);
-        self.revision = self.revision.wrapping_add(1);
+        self.bump_revision(t);
         Ok(())
     }
     pub fn cancel_requests(&mut self) {
@@ -849,6 +859,38 @@ impl Imagery {
     }
     pub fn revision(&self) -> u64 {
         self.revision
+    }
+    pub fn changed_since(
+        &self,
+        since_rev: u64,
+        west: f64,
+        south: f64,
+        east: f64,
+        north: f64,
+    ) -> bool {
+        if since_rev == self.revision {
+            return false;
+        }
+        if since_rev == 0 {
+            return !self.resident.is_empty();
+        }
+        let Some(&(oldest_rev, _)) = self.recent_changes.front() else {
+            return true;
+        };
+        if since_rev.saturating_add(1) < oldest_rev {
+            return true;
+        }
+        for &(rev, tile) in &self.recent_changes {
+            if rev <= since_rev {
+                continue;
+            }
+            let (tw, ts) = coord(tile, self.provider.projection, 0.0, 1.0);
+            let (te, tn) = coord(tile, self.provider.projection, 1.0, 0.0);
+            if te > west && tw < east && tn > south && ts < north {
+                return true;
+            }
+        }
+        false
     }
     /// Sample the finest resident image; terrain owns reprojected tile textures.
     pub fn sample_color(&self, lon: f64, lat: f64) -> Option<image::Rgba<u8>> {
