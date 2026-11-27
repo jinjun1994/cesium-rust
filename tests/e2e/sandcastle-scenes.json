@@ -10042,7 +10042,7 @@
     "globe": {
       "depthTestAgainstTerrain": false
     },
-    "customShader": "float is_side = 1.0 - smoothstep(0.65, 0.75, normalEC.y);\nfloat d = abs(abs(st.y - 0.5) - 0.088);\nfloat s = clamp(1.0 - d / 0.078, 0.0, 1.0);\nfloat in_band = step(0.001, s) * is_side;\nfloat shade = clamp(0.16 + 0.55 * max(-normalEC.x, 0.0) + 0.84 * max(normalEC.y, 0.0), 0.16, 1.0);\nvec3 purple = vec3(0.064, 0.009, 0.56) * shade;\nvec3 silver = vec3(0.44) * clamp(0.42 + 0.58 * max(-normalEC.x, 0.0), 0.18, 1.0);\noutColor = vec4(mix(purple, silver, in_band), mix(1.0, s, in_band));",
+    "customShader": "float is_side = 1.0 - smoothstep(0.65, 0.75, normalEC.y);\nfloat d = abs(abs(st.y - 0.5) - 0.092);\nfloat s = clamp(1.0 - d / 0.090, 0.0, 1.0);\nfloat in_band = step(0.001, s) * is_side;\nfloat shade = clamp(0.16 + 0.55 * max(-normalEC.x, 0.0) + 0.84 * max(normalEC.y, 0.0), 0.16, 1.0);\nvec3 purple = vec3(0.064, 0.009, 0.56) * shade;\nvec3 silver = vec3(0.44) * clamp(0.42 + 0.58 * max(-normalEC.x, 0.0), 0.18, 1.0);\noutColor = vec4(mix(purple, silver, in_band), mix(1.0, s, in_band));",
     "entities": [
       {
         "id": "custom-glsl-box",
