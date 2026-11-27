@@ -1576,6 +1576,8 @@ pub struct Renderer {
     class_group: Option<wgpu::BindGroup>,
     pub egui: egui_overlay::EguiOverlay,
     depth: wgpu::TextureView,
+    edl_depth: wgpu::TextureView,
+    edl_depth_pipeline: wgpu::RenderPipeline,
     shadow_view: wgpu::TextureView,
     shadow_dummy_view: wgpu::TextureView,
     shadow_sampler: wgpu::Sampler,
@@ -1908,6 +1910,35 @@ impl Renderer {
             multiview_mask: None,
             cache: None,
         });
+        let edl_depth_pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
+            label: Some("edl point depth pipeline"),
+            layout: Some(&layout),
+            vertex: wgpu::VertexState {
+                module: &shader,
+                entry_point: Some("vs_point"),
+                compilation_options: Default::default(),
+                buffers: &[Some(wgpu::VertexBufferLayout {
+                    array_stride: std::mem::size_of::<cesium_formats::Vertex>() as u64,
+                    step_mode: wgpu::VertexStepMode::Instance,
+                    attributes: &shadow_attributes,
+                })],
+            },
+            fragment: None,
+            primitive: wgpu::PrimitiveState {
+                cull_mode: None,
+                ..Default::default()
+            },
+            depth_stencil: Some(wgpu::DepthStencilState {
+                format: wgpu::TextureFormat::Depth32Float,
+                depth_write_enabled: Some(true),
+                depth_compare: Some(wgpu::CompareFunction::GreaterEqual),
+                stencil: Default::default(),
+                bias: Default::default(),
+            }),
+            multisample: Default::default(),
+            multiview_mask: None,
+            cache: None,
+        });
         let sky_shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
             label: Some("sky shader"),
             source: wgpu::ShaderSource::Wgsl(include_str!("shaders/sky.wgsl").into()),
@@ -1985,6 +2016,16 @@ impl Renderer {
                         ty: wgpu::BufferBindingType::Uniform,
                         has_dynamic_offset: false,
                         min_binding_size: NonZeroU64::new(std::mem::size_of::<PostUniform>() as u64),
+                    },
+                    count: None,
+                },
+                wgpu::BindGroupLayoutEntry {
+                    binding: 4,
+                    visibility: wgpu::ShaderStages::FRAGMENT,
+                    ty: wgpu::BindingType::Texture {
+                        sample_type: wgpu::TextureSampleType::Depth,
+                        view_dimension: wgpu::TextureViewDimension::D2,
+                        multisampled: false,
                     },
                     count: None,
                 },
@@ -2124,6 +2165,7 @@ impl Renderer {
         });
 
         let dep = depth(&device, width, height);
+        let edl_dep = depth(&device, width, height);
         let pd = depth(&device, width, height);
         let pt = attachment(
             &device,
@@ -2180,6 +2222,8 @@ impl Renderer {
             class_group: None,
             egui,
             depth: dep,
+            edl_depth: edl_dep,
+            edl_depth_pipeline,
             shadow_view,
             shadow_dummy_view,
             shadow_sampler,
@@ -2405,6 +2449,7 @@ impl Renderer {
             return Ok(());
         }
         self.depth = depth(&self.device, w, h);
+        self.edl_depth = depth(&self.device, w, h);
         self.post_color = None;
         self.post_group = None;
         self.class_tex = None;
@@ -3327,6 +3372,10 @@ impl Renderer {
                             binding: 3,
                             resource: self.post_uniform.as_entire_binding(),
                         },
+                        wgpu::BindGroupEntry {
+                            binding: 4,
+                            resource: wgpu::BindingResource::TextureView(&self.edl_depth),
+                        },
                     ],
                 });
                 self.post_color = Some((view, self.width, self.height));
@@ -3354,7 +3403,7 @@ impl Renderer {
             if self.post_process.ao_only {
                 flag |= 64;
             }
-            if self.post_process.edl {
+            if self.post_process.edl && draws.iter().any(|m| m.point) {
                 flag |= 128;
             }
             if self.post_process.mosaic {
@@ -3407,6 +3456,34 @@ impl Renderer {
             );
             if draws.iter().any(|m| m.classification) {
                 self.classification_pass(&mut encoder, &post_view, draws);
+            }
+            if (flag & 128) != 0 {
+                let mut ep = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+                    label: Some("edl point depth pass"),
+                    color_attachments: &[],
+                    depth_stencil_attachment: Some(wgpu::RenderPassDepthStencilAttachment {
+                        view: &self.edl_depth,
+                        depth_ops: Some(wgpu::Operations {
+                            load: wgpu::LoadOp::Clear(0.0),
+                            store: wgpu::StoreOp::Store,
+                        }),
+                        stencil_ops: None,
+                    }),
+                    ..Default::default()
+                });
+                ep.set_pipeline(&self.edl_depth_pipeline);
+                ep.set_bind_group(0, &self.global_group, &[]);
+                for (i, mesh) in draws.iter().enumerate() {
+                    if !mesh.point {
+                        continue;
+                    }
+                    let (page_idx, offset) = self.paged_uniforms.slot_location(i);
+                    let page_bg = &self.paged_uniforms.pages[page_idx].bind_group;
+                    ep.set_bind_group(1, page_bg, &[offset]);
+                    ep.set_bind_group(2, &mesh.material, &[]);
+                    ep.set_vertex_buffer(0, mesh.vertex.slice(..));
+                    ep.draw(0..6, 0..mesh.count);
+                }
             }
             let mut pp = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
                 label: Some("post process pass"),
@@ -3598,6 +3675,10 @@ impl Renderer {
                     wgpu::BindGroupEntry {
                         binding: 3,
                         resource: self.post_uniform.as_entire_binding(),
+                    },
+                    wgpu::BindGroupEntry {
+                        binding: 4,
+                        resource: wgpu::BindingResource::TextureView(&self.edl_depth),
                     },
                 ],
             });

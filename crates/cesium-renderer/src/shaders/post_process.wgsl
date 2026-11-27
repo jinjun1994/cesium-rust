@@ -11,6 +11,7 @@ struct PostUniform {
 @group(0) @binding(1) var depth_tex: texture_depth_2d;
 @group(0) @binding(2) var post_sampler: sampler;
 @group(0) @binding(3) var<uniform> params: PostUniform;
+@group(0) @binding(4) var edl_depth_tex: texture_depth_2d;
 
 struct PostOut {
     @builtin(position) clip: vec4<f32>,
@@ -69,18 +70,25 @@ fn eye_distance(px: vec2<i32>) -> f32 {
         if center_d > 0.000001 {
             let max_px = vec2<i32>(dims) - vec2<i32>(1);
             var offsets = array<vec2<i32>, 8>(
-                vec2<i32>( 3,  0), vec2<i32>(-3,  0), vec2<i32>( 0,  3), vec2<i32>( 0, -3),
-                vec2<i32>( 5,  5), vec2<i32>(-5,  5), vec2<i32>( 5, -5), vec2<i32>(-5, -5)
+                vec2<i32>( 2,  0), vec2<i32>(-2,  0), vec2<i32>( 0,  2), vec2<i32>( 0, -2),
+                vec2<i32>( 4,  4), vec2<i32>(-4,  4), vec2<i32>( 4, -4), vec2<i32>(-4, -4)
             );
+            let z_c = params.dof_ao.w / center_d;
             for (var i = 0u; i < 8u; i = i + 1u) {
                 let sp = clamp(px + offsets[i], vec2<i32>(0), max_px);
                 let sd = textureLoad(depth_tex, sp, 0);
-                let diff = (sd - center_d) / max(center_d, 1e-5);
-                if diff > 0.002 && diff < 0.25 {
-                    occ += clamp(diff * 12.0, 0.0, 1.0);
+                if sd > 0.000001 {
+                    let z_s = params.dof_ao.w / sd;
+                    let dz = z_c - z_s;
+                    // Cap occlusion reach in physical eye-space meters (matching CesiumJS lengthCap)
+                    // so foreground pipes do not cast dark outline halos onto distant walls.
+                    if dz > 0.025 && dz < 0.40 {
+                        let range_fade = 1.0 - smoothstep(0.12, 0.40, dz);
+                        occ += clamp(dz / 0.26, 0.0, 1.0) * range_fade;
+                    }
                 }
             }
-            occ = clamp((occ / 8.0) * params.dof_ao.z, 0.0, 0.85);
+            occ = clamp((occ / 8.0) * params.dof_ao.z, 0.0, 0.60);
         }
         let ao = 1.0 - occ;
         if (flag & 64u) != 0u {
@@ -90,8 +98,8 @@ fn eye_distance(px: vec2<i32>) -> f32 {
     }
 
     if (flag & 128u) != 0u {
-        let center_d = textureLoad(depth_tex, px, 0);
-        if center_d > 0.000001 {
+        let pt_d = textureLoad(edl_depth_tex, px, 0);
+        if pt_d > 0.000001 {
             let max_px = vec2<i32>(dims) - vec2<i32>(1);
             let rad = max(params.edl.y, 1.0);
             let r1 = i32(round(rad));
@@ -100,11 +108,11 @@ fn eye_distance(px: vec2<i32>) -> f32 {
                 vec2<i32>( r1,   0), vec2<i32>(-r1,   0), vec2<i32>(  0,  r1), vec2<i32>(  0, -r1),
                 vec2<i32>( r2,  r2), vec2<i32>(-r2,  r2), vec2<i32>( r2, -r2), vec2<i32>(-r2, -r2)
             );
-            let log_c = log2(params.dof_ao.w / center_d);
+            let log_c = log2(params.dof_ao.w / pt_d);
             var resp = 0.0;
             for (var i = 0u; i < 8u; i = i + 1u) {
                 let sp = clamp(px + edl_offsets[i], vec2<i32>(0), max_px);
-                let sd = textureLoad(depth_tex, sp, 0);
+                let sd = textureLoad(edl_depth_tex, sp, 0);
                 if sd > 0.000001 {
                     let log_n = log2(params.dof_ao.w / sd);
                     resp += max(0.0, log_c - log_n);
