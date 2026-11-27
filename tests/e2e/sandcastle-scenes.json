@@ -6215,7 +6215,7 @@
     "globe": {
       "skyAtmosphereShow": false
     },
-    "customShader": "vec2 k = vec2(0.0004, 0.0001);\nvec2 k2 = vec2(0.0001, 0.0004);\nfloat z = 0.5 + 0.25 * (sin(6.2831853 * dot(positionEC.xy, k) + 0.48) + sin(6.2831853 * dot(positionEC.xy, k2) + 0.48));\nfloat idx = floor(clamp(z, 0.0, 0.9999) * 256.0);\nfloat h = 32.0 * floor(idx / 32.0) / 256.0;\nfloat l = (255.0 - 4.0 * floor(idx / 4.0)) / 256.0;\nfloat c = (1.0 - abs(2.0 * l - 1.0)) * h;\nvec3 hp = vec3(h * 6.0) + vec3(0.0, 4.0, 2.0);\nvec3 m = hp - 6.0 * floor(hp / 6.0);\nvec3 rgb1 = clamp(abs(m - 3.0) - 1.0, vec3(0.0), vec3(1.0));\nvec3 rgb = (rgb1 - 0.5) * c + l;\noutColor = vec4(pow(clamp(rgb, vec3(0.0), vec3(1.0)), vec3(2.2)), 1.0);",
+    "customShader": "vec2 k = vec2(0.0004, 0.0001);\nvec2 k2 = vec2(0.0001, 0.0004);\nfloat z = 0.5 + 0.25 * (sin(6.2831853 * dot(positionEC.xy, k) + 1.07) + sin(6.2831853 * dot(positionEC.xy, k2) + 1.07));\nfloat idx = floor(clamp(z, 0.0, 0.9999) * 256.0);\nfloat h = 32.0 * floor(idx / 32.0) / 256.0;\nfloat l = (255.0 - 4.0 * floor(idx / 4.0)) / 256.0;\nfloat c = (1.0 - abs(2.0 * l - 1.0)) * h;\nvec3 hp = vec3(h * 6.0) + vec3(0.0, 4.0, 2.0);\nvec3 m = hp - 6.0 * floor(hp / 6.0);\nvec3 rgb1 = clamp(abs(m - 3.0) - 1.0, vec3(0.0), vec3(1.0));\nvec3 rgb = (rgb1 - 0.5) * c + l;\noutColor = vec4(pow(clamp(rgb, vec3(0.0), vec3(1.0)), vec3(2.2)), 1.0);",
     "entities": [
       {
         "id": "custom-primitive-quad",
@@ -7639,8 +7639,8 @@
         "shape": {
           "type": "model",
           "uri": "/tests/SampleData/models/CesiumAir/Cesium_Air.glb",
-          "scale": 1.0,
-          "minimumPixelSize": 128.0
+          "scale": 20.0,
+          "minimumPixelSize": 100.0
         },
         "color": [
           1.0,
@@ -7657,7 +7657,7 @@
           1.0
         ],
         "headingPitchRoll": [
-          1.5707963,
+          0.0,
           0.0,
           0.0
         ]
@@ -7665,58 +7665,58 @@
     ],
     "clippingPlanes": {
       "targetDegrees": [
-        -123.07442,
-        44.05039,
+        -123.0744619,
+        44.0503706,
         300.0
       ],
       "polygonDegrees": [
         [
-          -123.0744,
-          44.05039
+          -123.0742119,
+          44.0503706
         ],
         [
-          -123.074403,
-          44.0504
+          -123.0742454,
+          44.0504606
         ],
         [
-          -123.07441,
-          44.050407
+          -123.0743369,
+          44.0505265
         ],
         [
-          -123.07442,
-          44.05041
+          -123.0744619,
+          44.0505506
         ],
         [
-          -123.07443,
-          44.050407
+          -123.0745869,
+          44.0505265
         ],
         [
-          -123.074437,
-          44.0504
+          -123.0746784,
+          44.0504606
         ],
         [
-          -123.07444,
-          44.05039
+          -123.0747119,
+          44.0503706
         ],
         [
-          -123.074437,
-          44.05038
+          -123.0746784,
+          44.0502806
         ],
         [
-          -123.07443,
-          44.050373
+          -123.0745869,
+          44.0502147
         ],
         [
-          -123.07442,
-          44.05037
+          -123.0744619,
+          44.0501906
         ],
         [
-          -123.07441,
-          44.050373
+          -123.0743369,
+          44.0502147
         ],
         [
-          -123.074403,
-          44.05038
+          -123.0742454,
+          44.0502806
         ]
       ],
       "unionClippingRegions": false,
@@ -7732,14 +7732,14 @@
     "camera": {
       "lookAt": {
         "targetDegrees": [
-          -123.0744619,
-          44.0503706,
+          -123.07445,
+          44.0505,
           300.0
         ],
         "offset": {
-          "heading": 1.57,
-          "pitch": -1.25,
-          "range": 68.0
+          "heading": 0.0,
+          "pitch": -0.8,
+          "range": 1140.0
         }
       }
     },
