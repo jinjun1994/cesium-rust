@@ -4468,8 +4468,17 @@
   },
   "3d-tiles-feature-styling": {
     "terrain": true,
+    "globe": {
+      "lightDirection": [
+        -0.909,
+        -0.408,
+        0.094
+      ],
+      "exposure": 1.25
+    },
     "tileset": {
       "ionAssetId": 96188,
+      "edgeDisplayMode": "SURFACES_AND_EDGES",
       "style": {
         "color": {
           "conditions": [
@@ -7748,7 +7757,7 @@
     "camera": {
       "lookAt": {
         "targetDegrees": [
-          -123.07445,
+          -123.07511,
           44.0505,
           300.0
         ],
