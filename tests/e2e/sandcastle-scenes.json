@@ -10010,7 +10010,33 @@
       }
     }
   },
-  "polyline-volume": {},
+  "corridor": {
+    "camera": {
+      "lookOffset": {
+        "heading": 0.0,
+        "pitch": -0.785398,
+        "range": 4260000
+      }
+    }
+  },
+  "czml-zindex": {
+    "camera": {
+      "lookOffset": {
+        "heading": 0.0,
+        "pitch": -0.782,
+        "range": 4160000
+      }
+    }
+  },
+  "polyline-volume": {
+    "camera": {
+      "lookOffset": {
+        "heading": 0.0,
+        "pitch": -0.755,
+        "range": 2620000
+      }
+    }
+  },
   "show-or-hide-entities": {
     "uiHtml": "<div style=\"display:flex;gap:4px\"><button type=\"button\">Toggle Boxes</button><button type=\"button\">Toggle Ellipsoids</button><button type=\"button\">Toggle Spheres</button></div>"
   },
