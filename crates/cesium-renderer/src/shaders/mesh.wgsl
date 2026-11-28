@@ -64,7 +64,7 @@ fn vertex_main(v:VertexInput)->VertexOutput {
  }
  // WebGPU disallows fixed depth bias for lines. A small relative Reverse-Z offset
  // stabilizes coplanar outlines while preserving normal scene occlusion.
- if object.feature_params.w==1u {out.position.z=min(out.position.z*1.000001,out.position.w);}
+ if object.feature_params.w==1u {out.position.z=min(out.position.z*1.001,out.position.w);}
  out.line=vec4<f32>(0.0);
  if object.feature_params.w==3u {
   let a=global.projection*object.model_view_relative*vec4<f32>(v.normal,1.0);
