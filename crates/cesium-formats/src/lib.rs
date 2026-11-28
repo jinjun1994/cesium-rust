@@ -1328,14 +1328,14 @@ fn decode_geom(data: &[u8], limits: &DecodeLimits) -> Result<Content, DecodeErro
     ];
     for (i, chunk) in boxes.chunks_exact(19).enumerate() {
         let mut arr = [0.0f64; 16];
-        for (j, &v) in chunk[..16].iter().enumerate() {
+        for (j, &v) in chunk[3..19].iter().enumerate() {
             arr[j] = v as f64;
         }
         let m = glam::DMat4::from_cols_array(&arr)
             * glam::DMat4::from_scale(DVec3::new(
-                chunk[16] as f64,
-                chunk[17] as f64,
-                chunk[18] as f64,
+                chunk[0] as f64,
+                chunk[1] as f64,
+                chunk[2] as f64,
             ));
         let bid = box_ids.get(i).copied().unwrap_or(0);
         for (p0, p1, p2, p3) in cube_faces {
@@ -1355,12 +1355,12 @@ fn decode_geom(data: &[u8], limits: &DecodeLimits) -> Result<Content, DecodeErro
     let segs = 16usize;
     for (i, chunk) in cyls.chunks_exact(18).enumerate() {
         let mut arr = [0.0f64; 16];
-        for (j, &v) in chunk[..16].iter().enumerate() {
+        for (j, &v) in chunk[2..18].iter().enumerate() {
             arr[j] = v as f64;
         }
         let m = glam::DMat4::from_cols_array(&arr);
-        let r = (chunk[16] as f64).max(0.01);
-        let hz = (chunk[17] as f64).max(0.01) * 0.5;
+        let r = (chunk[0] as f64).max(0.01);
+        let hz = (chunk[1] as f64).max(0.01) * 0.5;
         let bid = cyl_ids.get(i).copied().unwrap_or(0);
         for s in 0..segs {
             let a0 = (s as f64 / segs as f64) * std::f64::consts::TAU;
