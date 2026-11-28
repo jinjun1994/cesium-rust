@@ -51,12 +51,20 @@ fn eye_distance(px: vec2<i32>) -> f32 {
         if coc > 0.02 {
             var blur = vec3<f32>(0.0);
             var wsum = 0.0;
-            let step = min(coc, 1.0) * 6.5 * texel;
+            let ign = fract(52.9829189 * fract(dot(vec2<f32>(px), vec2<f32>(0.06711056, 0.00583715))));
+            let ang = ign * 6.2831853;
+            let ca = cos(ang);
+            let sa = sin(ang);
+            let step = min(coc, 1.0) * 7.5 * texel;
             for (var x = -3; x <= 3; x = x + 1) {
                 for (var y = -3; y <= 3; y = y + 1) {
-                    let d2 = f32(x * x + y * y);
+                    let fx = f32(x);
+                    let fy = f32(y);
+                    let d2 = fx * fx + fy * fy;
                     let w = exp(-d2 * 0.14);
-                    blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>(f32(x), f32(y)) * step, 0.0).rgb * w;
+                    let rx = fx * ca - fy * sa;
+                    let ry = fx * sa + fy * ca;
+                    blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>(rx, ry) * step, 0.0).rgb * w;
                     wsum += w;
                 }
             }
