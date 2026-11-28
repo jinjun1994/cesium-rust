@@ -579,6 +579,7 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
  } else {
   let sh=shadow_factor(v.eye_position);
   let ibl=select(global.sun_direction_eye.w,1.0,global.sun_direction_eye.w<=0.0);
+  let ibl_soft=mix(ibl,sqrt(ibl),0.5);
   let zenith=normalize(global.sky_zenith_eye.xyz);
   let refl=reflect(-view,n);
   let refl_up=dot(refl,zenith);
@@ -590,11 +591,11 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
   let band=0.04+rough*0.28;
   let env_spec_col=mix(ground_col,sky_col,smoothstep(-band,band,refl_up));
   let f_env=f0+(max(vec3<f32>(1.0-rough),f0)-f0)*pow(1.0-nv,5.0);
-  let env_spec=env_spec_col*f_env*(1.0-rough*0.65)*0.85*ao*ibl;
-  let base_amb=mix(vec3<f32>(0.075,0.08,0.085),vec3<f32>(0.12,0.15,0.19),n_up*0.5+0.5);
-  let warm_amb=mix(vec3<f32>(0.28,0.21,0.14),vec3<f32>(0.36,0.30,0.25),n_up*0.5+0.5);
-  let hemi_amb=select(base_amb,warm_amb,ibl>1.2)*ibl;
-  let sun_scale=1.1*mix(1.0,ibl,0.65)*select(1.0,0.35,ibl>1.2);
+  let env_spec=env_spec_col*f_env*(1.0-rough*0.65)*0.80*ao*ibl_soft;
+  let base_amb=mix(vec3<f32>(0.13,0.13,0.14),vec3<f32>(0.22,0.25,0.29),n_up*0.5+0.5);
+  let warm_amb=mix(vec3<f32>(0.24,0.18,0.12),vec3<f32>(0.32,0.26,0.21),n_up*0.5+0.5);
+  let hemi_amb=select(base_amb,warm_amb,ibl>1.2)*ibl_soft;
+  let sun_scale=1.75*mix(1.0,ibl_soft,0.45);
   color=(diffuse+specular)*nl*sun_scale*sh+base.rgb*(1.0-metal*0.85)*hemi_amb*ao+env_spec+emissive;
   if material.extras.w==0u && material.secondary.x>0.001 {
    let cc_factor=material.secondary.x;
@@ -607,7 +608,7 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
    let cc_v=(nl/(nl*(1.0-cc_k)+cc_k))*(nv/(nv*(1.0-cc_k)+cc_k));
    let cc_spec=cc_d*cc_v*cc_fresnel/max(4.0*nl*nv,0.0001);
    let cc_env_f=0.04+(max(1.0-cc_rough,0.04)-0.04)*pow(1.0-nv,5.0);
-   let cc_env=mix(ground_col,sky_col,smoothstep(-(0.04+cc_rough*0.28),0.04+cc_rough*0.28,refl_up))*cc_env_f*(1.0-cc_rough*0.65)*ibl;
+   let cc_env=mix(ground_col,sky_col,smoothstep(-(0.04+cc_rough*0.28),0.04+cc_rough*0.28,refl_up))*cc_env_f*(1.0-cc_rough*0.65)*ibl_soft;
    color=color*(1.0-cc_factor*cc_env_f)+(cc_spec*nl*sun_scale*sh+cc_env)*cc_factor;
   }
  }
