@@ -584,10 +584,10 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
   let refl=reflect(-view,n);
   let refl_up=dot(refl,zenith);
   let n_up=dot(n,zenith);
-  let sky_zen=vec3<f32>(0.24,0.46,0.78);
-  let sky_hor=vec3<f32>(0.55,0.74,0.92);
+  let sky_zen=vec3<f32>(0.12,0.28,0.58);
+  let sky_hor=vec3<f32>(0.32,0.52,0.78);
   let sky_col=mix(sky_hor,sky_zen,pow(clamp(refl_up,0.0,1.0),0.65));
-  let ground_col=select(vec3<f32>(0.22,0.19,0.14),vec3<f32>(0.30,0.23,0.15),ibl>1.2);
+  let ground_col=select(vec3<f32>(0.14,0.11,0.07),vec3<f32>(0.20,0.14,0.08),ibl>1.2);
   let band=0.04+rough*0.28;
   let env_spec_col=mix(ground_col,sky_col,smoothstep(-band,band,refl_up));
   let f_env=f0+(max(vec3<f32>(1.0-rough),f0)-f0)*pow(1.0-nv,5.0);
