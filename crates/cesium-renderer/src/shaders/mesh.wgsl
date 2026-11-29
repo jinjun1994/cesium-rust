@@ -528,7 +528,7 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
   let show_ground_atmo = (globe_flags & 2u) != 0u;
   if enable_lighting {
    let sun_dot = max(dot(normalize(n), normalize(global.sun_direction_eye.xyz)), 0.0);
-   let diffuse_intensity = clamp(sun_dot * 0.95 + 0.14, 0.0, 1.0);
+   let diffuse_intensity = clamp(sun_dot * 1.02 + 0.015, 0.0, 1.0);
    let light = diffuse_intensity;
    globe_rgb = globe_rgb * light;
    let is_water = (v.uv1.x < -27.0) && (base.b >= base.r * 0.95 || base.g >= base.r);
@@ -537,7 +537,7 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
     let l_dir = normalize(global.sun_direction_eye.xyz);
     let to_refl = reflect(-l_dir, normalize(n));
     let spec = pow(max(dot(to_refl, view_dir), 0.0), 10.0) * 0.14;
-    let wave_highlight = vec3<f32>(0.065, 0.13, 0.19) * (diffuse_intensity * 0.7 + 0.3);
+    let wave_highlight = vec3<f32>(0.065, 0.13, 0.19) * (diffuse_intensity * 0.7 + 0.3) * smoothstep(0.0, 0.25, sun_dot);
     globe_rgb = mix(globe_rgb, vec3<f32>(0.01, 0.02, 0.03), 0.6 * (1.0 - smoothstep(6000000.0, 16000000.0, length(v.eye_position)))) + wave_highlight + vec3<f32>(spec);
    }
   }
@@ -554,7 +554,7 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
   }
   let space_t=smoothstep(6000000.0,16000000.0,dist);
   if show_ground_atmo && front {
-   let atmo_day=select(1.0,clamp(dot(normalize(n),normalize(global.sun_direction_eye.xyz))*1.4+0.12,0.04,1.0),enable_lighting);
+   let atmo_day=select(1.0,clamp(dot(normalize(n),normalize(global.sun_direction_eye.xyz))*1.4+0.04,0.005,1.0),enable_lighting);
    let atmo_col=select(vec3<f32>(0.008,0.028,0.075),vec3<f32>(0.024,0.078,0.185),enable_lighting);
    let base_atmo=atmo_col*space_t*atmo_day;
    let limb_haze=vec3<f32>(0.24,0.52,0.88)*pow(fresnel,3.2)*0.40*space_t*atmo_day;
