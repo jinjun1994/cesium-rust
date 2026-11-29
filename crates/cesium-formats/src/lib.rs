@@ -3437,9 +3437,10 @@ fn decode_gaussian_spz(container: &Glb<'_>, limits: &DecodeLimits) -> Result<Vec
                     roughness: 1.0,
                     double_sided: true,
                     unlit: true,
+                    alpha_blend: true,
                     alpha_mask: None,
                     topology: PrimitiveTopology::Points,
-                    point_size: 4.0,
+                    point_size: 7.5,
                     ..Default::default()
                 },
             });

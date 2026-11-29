@@ -114,6 +114,7 @@ fn vertex_main(v:VertexInput)->VertexOutput {
   size=clamp(object.screen_params.y*multiplier/depth,1.0,object.screen_params.z);
  }
  out.position=vec4<f32>(out.position.xy+corners[index]*size/global.viewport_exposure.xy*out.position.w,out.position.zw);
+ if material.factors.z== -2.0 {out.uv=corners[index];}
  return out;
 }
 @vertex fn shadow_vs(v:VertexInput)->@builtin(position) vec4<f32> {
@@ -350,6 +351,12 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
   }
   if object.feature_params.y==v.feature_id {color=mix(color,vec3<f32>(1.0,0.7,0.05),0.7);}
   if clip_res.edge_tint {color=global.clipping_edge_style.rgb;}
+  if (material.extras.y & 16u)!=0u && material.factors.z== -2.0 {
+   let r2=dot(v.uv,v.uv);
+   if r2>1.0 {discard;}
+   let g_a=exp(-r2*2.5);
+   return vec4<f32>(color*global.viewport_exposure.z,base.a*g_a);
+  }
   if object.feature_params.w==1u && material.factors.z== -2.0 {
    let fade=(1.0-smoothstep(550.0,1650.0,length(v.eye_position)))*0.85;
    if fade<0.02 {discard;}
