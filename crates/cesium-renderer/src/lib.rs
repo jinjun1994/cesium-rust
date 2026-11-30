@@ -2782,7 +2782,8 @@ impl Renderer {
                     | (u32::from(p.material.face_forward) << 1)
                     | (u32::from(p.material.lambert) << 2)
                     | (u32::from(point && p.material.lambert) << 3)
-                    | (u32::from(point) << 4),
+                    | (u32::from(point) << 4)
+                    | (u32::from(line) << 5),
                 u32::from(p.material.unlit)
                     | (p.material.color_blend.map_or(0, |(_, m, _)| m & 3) << 1),
                 p.material.pattern.as_ref().map_or(0, |p| p.kind),

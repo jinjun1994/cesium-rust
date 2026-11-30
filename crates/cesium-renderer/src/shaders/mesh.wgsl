@@ -357,7 +357,7 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
    let g_a=exp(-r2*2.5);
    return vec4<f32>(color*global.viewport_exposure.z,base.a*g_a);
   }
-  if object.feature_params.w==1u && material.factors.z== -2.0 {
+  if object.feature_params.w==1u && (material.extras.y & 32u)!=0u && material.factors.z== -2.0 {
    let fade=(1.0-smoothstep(550.0,1650.0,length(v.eye_position)))*0.85;
    if fade<0.02 {discard;}
    return vec4<f32>(color*global.viewport_exposure.z,base.a*fade);
