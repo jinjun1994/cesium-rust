@@ -1573,8 +1573,10 @@ pub struct Renderer {
     class_back_pipeline: wgpu::RenderPipeline,
     class_front_pipeline: wgpu::RenderPipeline,
     class_composite_pipeline: wgpu::RenderPipeline,
+    class_composite_layout: wgpu::BindGroupLayout,
     earth_depth_pipeline: wgpu::RenderPipeline,
     class_tex: Option<(wgpu::TextureView, u32, u32)>,
+    class_count_tex: Option<wgpu::TextureView>,
     class_group: Option<wgpu::BindGroup>,
     pub egui: egui_overlay::EguiOverlay,
     depth: wgpu::TextureView,
@@ -2119,24 +2121,42 @@ impl Renderer {
                 },
                 fragment: Some(wgpu::FragmentState {
                     module: &shader,
-                    entry_point: Some("fs_color"),
+                    entry_point: Some("fs_class"),
                     compilation_options: Default::default(),
-                    targets: &[Some(wgpu::ColorTargetState {
-                        format: wgpu::TextureFormat::Rgba16Float,
-                        blend: Some(wgpu::BlendState {
-                            color: wgpu::BlendComponent {
-                                src_factor: wgpu::BlendFactor::SrcAlpha,
-                                dst_factor: wgpu::BlendFactor::One,
-                                operation: op,
-                            },
-                            alpha: wgpu::BlendComponent {
-                                src_factor: wgpu::BlendFactor::One,
-                                dst_factor: wgpu::BlendFactor::One,
-                                operation: op,
-                            },
+                    targets: &[
+                        Some(wgpu::ColorTargetState {
+                            format: wgpu::TextureFormat::Rgba16Float,
+                            blend: Some(wgpu::BlendState {
+                                color: wgpu::BlendComponent {
+                                    src_factor: wgpu::BlendFactor::SrcAlpha,
+                                    dst_factor: wgpu::BlendFactor::One,
+                                    operation: op,
+                                },
+                                alpha: wgpu::BlendComponent {
+                                    src_factor: wgpu::BlendFactor::One,
+                                    dst_factor: wgpu::BlendFactor::One,
+                                    operation: op,
+                                },
+                            }),
+                            write_mask: wgpu::ColorWrites::ALL,
                         }),
-                        write_mask: wgpu::ColorWrites::ALL,
-                    })],
+                        Some(wgpu::ColorTargetState {
+                            format: wgpu::TextureFormat::Rgba16Float,
+                            blend: Some(wgpu::BlendState {
+                                color: wgpu::BlendComponent {
+                                    src_factor: wgpu::BlendFactor::One,
+                                    dst_factor: wgpu::BlendFactor::One,
+                                    operation: op,
+                                },
+                                alpha: wgpu::BlendComponent {
+                                    src_factor: wgpu::BlendFactor::One,
+                                    dst_factor: wgpu::BlendFactor::One,
+                                    operation: op,
+                                },
+                            }),
+                            write_mask: wgpu::ColorWrites::ALL,
+                        }),
+                    ],
                 }),
                 primitive: wgpu::PrimitiveState {
                     cull_mode: Some(cull),
@@ -2196,9 +2216,51 @@ impl Renderer {
             multiview_mask: None,
             cache: None,
         });
+        let class_composite_layout =
+            device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
+                label: Some("classification composite layout"),
+                entries: &[
+                    wgpu::BindGroupLayoutEntry {
+                        binding: 0,
+                        visibility: wgpu::ShaderStages::FRAGMENT,
+                        ty: wgpu::BindingType::Texture {
+                            sample_type: wgpu::TextureSampleType::Float { filterable: true },
+                            view_dimension: wgpu::TextureViewDimension::D2,
+                            multisampled: false,
+                        },
+                        count: None,
+                    },
+                    wgpu::BindGroupLayoutEntry {
+                        binding: 1,
+                        visibility: wgpu::ShaderStages::FRAGMENT,
+                        ty: wgpu::BindingType::Texture {
+                            sample_type: wgpu::TextureSampleType::Depth,
+                            view_dimension: wgpu::TextureViewDimension::D2,
+                            multisampled: false,
+                        },
+                        count: None,
+                    },
+                    wgpu::BindGroupLayoutEntry {
+                        binding: 5,
+                        visibility: wgpu::ShaderStages::FRAGMENT,
+                        ty: wgpu::BindingType::Texture {
+                            sample_type: wgpu::TextureSampleType::Float { filterable: true },
+                            view_dimension: wgpu::TextureViewDimension::D2,
+                            multisampled: false,
+                        },
+                        count: None,
+                    },
+                ],
+            });
+        let class_composite_pipeline_layout =
+            device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
+                label: Some("classification composite pipeline layout"),
+                bind_group_layouts: &[Some(&class_composite_layout)],
+                immediate_size: 0,
+            });
         let class_composite_pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
             label: Some("classification composite pipeline"),
-            layout: Some(&post_pipeline_layout),
+            layout: Some(&class_composite_pipeline_layout),
             vertex: wgpu::VertexState {
                 module: &post_shader,
                 entry_point: Some("vs_post"),
@@ -2277,8 +2339,10 @@ impl Renderer {
             class_back_pipeline,
             class_front_pipeline,
             class_composite_pipeline,
+            class_composite_layout,
             earth_depth_pipeline,
             class_tex: None,
+            class_count_tex: None,
             class_group: None,
             egui,
             depth: dep,
@@ -2513,6 +2577,7 @@ impl Renderer {
         self.post_color = None;
         self.post_group = None;
         self.class_tex = None;
+        self.class_count_tex = None;
         self.class_group = None;
         self.pick_depth = depth(&self.device, w, h);
         self.pick_texture = attachment(
@@ -3710,6 +3775,7 @@ impl Renderer {
             .class_tex
             .as_ref()
             .is_none_or(|(_, w, h)| *w != self.width || *h != self.height)
+            || self.class_count_tex.is_none()
             || self.class_group.is_none();
         if needs_alloc {
             let tex = attachment(
@@ -3720,9 +3786,17 @@ impl Renderer {
                 wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::TEXTURE_BINDING,
             );
             let view = tex.create_view(&Default::default());
+            let count_tex = attachment(
+                &self.device,
+                self.width,
+                self.height,
+                wgpu::TextureFormat::Rgba16Float,
+                wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::TEXTURE_BINDING,
+            );
+            let count_view = count_tex.create_view(&Default::default());
             let group = self.device.create_bind_group(&wgpu::BindGroupDescriptor {
                 label: Some("classification composite group"),
-                layout: &self.post_layout,
+                layout: &self.class_composite_layout,
                 entries: &[
                     wgpu::BindGroupEntry {
                         binding: 0,
@@ -3733,20 +3807,13 @@ impl Renderer {
                         resource: wgpu::BindingResource::TextureView(&self.depth),
                     },
                     wgpu::BindGroupEntry {
-                        binding: 2,
-                        resource: wgpu::BindingResource::Sampler(&self.color_sampler),
-                    },
-                    wgpu::BindGroupEntry {
-                        binding: 3,
-                        resource: self.post_uniform.as_entire_binding(),
-                    },
-                    wgpu::BindGroupEntry {
-                        binding: 4,
-                        resource: wgpu::BindingResource::TextureView(&self.edl_depth),
+                        binding: 5,
+                        resource: wgpu::BindingResource::TextureView(&count_view),
                     },
                 ],
             });
             self.class_tex = Some((view, self.width, self.height));
+            self.class_count_tex = Some(count_view);
             self.class_group = Some(group);
         }
         if (!self.globe_render.depth_test_against_terrain || self.globe_render.translucency_enabled)
@@ -3782,18 +3849,30 @@ impl Renderer {
             }
         }
         let class_view = self.class_tex.as_ref().unwrap().0.clone();
+        let count_view = self.class_count_tex.as_ref().unwrap().clone();
         {
             let mut cp = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
                 label: Some("classification volume pass"),
-                color_attachments: &[Some(wgpu::RenderPassColorAttachment {
-                    view: &class_view,
-                    depth_slice: None,
-                    resolve_target: None,
-                    ops: wgpu::Operations {
-                        load: wgpu::LoadOp::Clear(wgpu::Color::TRANSPARENT),
-                        store: wgpu::StoreOp::Store,
-                    },
-                })],
+                color_attachments: &[
+                    Some(wgpu::RenderPassColorAttachment {
+                        view: &class_view,
+                        depth_slice: None,
+                        resolve_target: None,
+                        ops: wgpu::Operations {
+                            load: wgpu::LoadOp::Clear(wgpu::Color::TRANSPARENT),
+                            store: wgpu::StoreOp::Store,
+                        },
+                    }),
+                    Some(wgpu::RenderPassColorAttachment {
+                        view: &count_view,
+                        depth_slice: None,
+                        resolve_target: None,
+                        ops: wgpu::Operations {
+                            load: wgpu::LoadOp::Clear(wgpu::Color::TRANSPARENT),
+                            store: wgpu::StoreOp::Store,
+                        },
+                    }),
+                ],
                 depth_stencil_attachment: Some(wgpu::RenderPassDepthStencilAttachment {
                     view: &self.depth,
                     depth_ops: Some(wgpu::Operations {

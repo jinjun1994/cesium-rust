@@ -12,6 +12,7 @@ struct PostUniform {
 @group(0) @binding(2) var post_sampler: sampler;
 @group(0) @binding(3) var<uniform> params: PostUniform;
 @group(0) @binding(4) var edl_depth_tex: texture_depth_2d;
+@group(0) @binding(5) var class_count_tex: texture_2d<f32>;
 
 struct PostOut {
     @builtin(position) clip: vec4<f32>,
@@ -241,6 +242,7 @@ fn eye_distance(px: vec2<i32>) -> f32 {
     if c.a <= 0.001 {
         discard;
     }
-    let a = clamp(c.a, 0.0, 1.0);
+    let cnt = max(round(textureLoad(class_count_tex, p, 0).r), 1.0);
+    let a = clamp(c.a / cnt, 0.0, 1.0);
     return vec4<f32>(c.rgb / max(c.a, 0.001), a);
 }

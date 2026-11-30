@@ -327,7 +327,7 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
  }
  return res;
 }
-@fragment fn fs_color(v:VertexOutput,@builtin(front_facing) front:bool)->@location(0) vec4<f32> {
+fn shade_color(v:VertexOutput,front:bool)->vec4<f32> {
  let flat_raw = -cross(dpdx(v.eye_position), dpdy(v.eye_position));
  let clip_res = evaluate_clipping(v.eye_position, material.factors.w);
  if clip_res.clipped { discard; }
@@ -634,6 +634,20 @@ fn evaluate_clipping(eye_pos: vec3<f32>, factors_w: f32) -> ClipResult {
  }
  if clip_res.edge_tint {color=global.clipping_edge_style.rgb;}
  return vec4<f32>(color*global.viewport_exposure.z,out_alpha);
+}
+
+struct ClassOut {
+ @location(0) color: vec4<f32>,
+ @location(1) count: vec4<f32>,
+};
+
+@fragment fn fs_color(v:VertexOutput,@builtin(front_facing) front:bool)->@location(0) vec4<f32> {
+ return shade_color(v, front);
+}
+
+@fragment fn fs_class(v:VertexOutput,@builtin(front_facing) front:bool)->ClassOut {
+ let c = shade_color(v, front);
+ return ClassOut(c, vec4<f32>(1.0, 0.0, 0.0, 1.0));
 }
 @fragment fn fs_pick(v:VertexOutput)->@location(0) u32 {
  let clip_res = evaluate_clipping(v.eye_position, material.factors.w);
