@@ -89,7 +89,7 @@ struct SkyOut {
                     + limb_ecef.z * limb_ecef.z * 1.0067395,
                 0.5,
             ));
-            let high_alt = smoothstep(2500000.0, 6000000.0, global.sky_zenith_eye.w);
+            let high_alt = smoothstep(4500000.0, 6500000.0, global.sky_zenith_eye.w);
             let max_limb = mix(132000.0, 94000.0, high_alt);
             let scale_h = mix(31000.0, 22500.0, high_alt);
             let limb_gain = mix(1.95, 1.25, high_alt);
