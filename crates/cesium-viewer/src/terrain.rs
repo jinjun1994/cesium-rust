@@ -16,6 +16,8 @@ const MAX_VERTICES: usize = 262_144;
 const MAX_INDICES: usize = 1_500_000;
 const CACHE_BUDGET: usize = 512 * 1024 * 1024;
 const MAX_DRAWS: usize = 512;
+const MAX_ATTEMPTS: u8 = 3;
+const MAX_FAILED_REQUESTS: usize = 2048;
 const ACCEPT: &str = "application/vnd.quantized-mesh,application/octet-stream;q=0.9";
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Format {
@@ -837,6 +839,73 @@ struct Request {
     inflight: bool,
     attempts: u8,
     retry: u64,
+    last_failed: u64,
+}
+fn retain_requests_with<F>(
+    requests: &mut HashMap<Tile, Request>,
+    wanted: &HashMap<Tile, f64>,
+    mut is_resident: F,
+    max_failed: usize,
+) where
+    F: FnMut(&Tile) -> bool,
+{
+    requests.retain(|t, r| {
+        r.inflight || r.attempts >= MAX_ATTEMPTS || wanted.contains_key(t) || is_resident(t)
+    });
+    let mut exhausted: Vec<(Tile, u64)> = requests
+        .iter()
+        .filter(|(t, r)| {
+            !r.inflight
+                && r.attempts >= MAX_ATTEMPTS
+                && !wanted.contains_key(t)
+                && !is_resident(t)
+        })
+        .map(|(&t, r)| (t, r.last_failed))
+        .collect();
+    if exhausted.len() > max_failed {
+        let excess = exhausted.len() - max_failed;
+        exhausted.sort_unstable_by(|a, b| {
+            a.1.cmp(&b.1)
+                .then_with(|| a.0.z.cmp(&b.0.z))
+                .then_with(|| a.0.x.cmp(&b.0.x))
+                .then_with(|| a.0.y.cmp(&b.0.y))
+        });
+        for (t, _) in exhausted.into_iter().take(excess) {
+            requests.remove(&t);
+        }
+    }
+}
+fn mark_request_failed(
+    requests: &mut HashMap<Tile, Request>,
+    t: Tile,
+    frame: u64,
+    permanent: bool,
+) -> bool {
+    let Some(r) = requests.get_mut(&t) else {
+        return false;
+    };
+    if !r.inflight {
+        return false;
+    }
+    r.inflight = false;
+    r.last_failed = frame;
+    if permanent || r.attempts >= MAX_ATTEMPTS {
+        r.attempts = MAX_ATTEMPTS;
+        r.retry = u64::MAX;
+    } else {
+        r.retry = frame + if r.attempts <= 1 { 12 } else { 60 * r.attempts as u64 };
+    }
+    true
+}
+fn request_can_issue(requests: &HashMap<Tile, Request>, t: Tile, frame: u64) -> bool {
+    requests
+        .get(&t)
+        .is_none_or(|r| !r.inflight && r.attempts < MAX_ATTEMPTS && frame >= r.retry)
+}
+fn begin_request(requests: &mut HashMap<Tile, Request>, t: Tile) {
+    let r = requests.entry(t).or_default();
+    r.inflight = true;
+    r.attempts += 1;
 }
 pub struct Terrain {
     pub provider: Provider,
@@ -1132,8 +1201,13 @@ impl Terrain {
             r.mesh = mesh;
             r.revision = revision;
         }
-        self.requests
-            .retain(|t, r| r.inflight || self.wanted.contains_key(t) || self.resident.contains_key(t));
+        let resident = &self.resident;
+        retain_requests_with(
+            &mut self.requests,
+            &self.wanted,
+            |t| resident.contains_key(t),
+            MAX_FAILED_REQUESTS,
+        );
         Ok(())
     }
     pub fn has_unrefreshed(&self, imagery: Option<&imagery::Imagery>) -> bool {
@@ -1153,13 +1227,11 @@ impl Terrain {
             if self.resident.contains_key(&t) || !self.provider.available(t) {
                 continue;
             }
-            let r = self.requests.entry(t).or_default();
-            if r.inflight || r.attempts >= 3 || self.frame < r.retry {
+            if !request_can_issue(&self.requests, t, self.frame) {
                 continue;
             }
             if let Ok(u) = self.provider.url(t) {
-                r.inflight = true;
-                r.attempts += 1;
+                begin_request(&mut self.requests, t);
                 out.push((t, u));
             }
         }
@@ -1222,9 +1294,13 @@ impl Terrain {
         Ok(())
     }
     pub fn fail(&mut self, t: Tile) {
-        if let Some(r) = self.requests.get_mut(&t) {
-            r.inflight = false;
-            r.retry = self.frame + if r.attempts <= 1 { 12 } else { 60 * r.attempts as u64 };
+        self.mark_failed(t, false);
+    }
+    pub fn fail_permanent(&mut self, t: Tile) {
+        self.mark_failed(t, true);
+    }
+    fn mark_failed(&mut self, t: Tile, permanent: bool) {
+        if mark_request_failed(&mut self.requests, t, self.frame, permanent) {
             self.errors += 1;
         }
     }
@@ -1587,5 +1663,88 @@ mod tests {
             scene.update_imagery(&mut renderer).unwrap();
             assert!(scene.terrain.is_none());
         });
+    }
+    #[test]
+    fn request_retry_permanent_fail_and_retain_across_wanted_drop() {
+        let mut requests = HashMap::new();
+        let mut wanted = HashMap::new();
+        let resident: HashSet<Tile> = HashSet::new();
+        let t_transient = Tile { z: 8, x: 379, y: 90 };
+        let t_perm = Tile { z: 9, x: 762, y: 176 };
+        let mut errors = 0usize;
+
+        wanted.insert(t_transient, 4.0);
+        wanted.insert(t_perm, 4.0);
+
+        // Attempt 1 for both tiles at frame 10.
+        assert!(request_can_issue(&requests, t_transient, 10));
+        begin_request(&mut requests, t_transient);
+        assert!(request_can_issue(&requests, t_perm, 10));
+        begin_request(&mut requests, t_perm);
+
+        // Permanent failure on t_perm immediately exhausts attempts and blocks further requests.
+        assert!(mark_request_failed(&mut requests, t_perm, 10, true));
+        errors += 1;
+        assert_eq!(requests[&t_perm].attempts, MAX_ATTEMPTS);
+        assert_eq!(requests[&t_perm].retry, u64::MAX);
+        assert!(!request_can_issue(&requests, t_perm, 10_000));
+
+        // Duplicate / non-inflight fail must be ignored and must not increment errors.
+        assert!(!mark_request_failed(&mut requests, t_perm, 11, false));
+        assert_eq!(errors, 1);
+
+        // Transient failure 1 -> +12 frames backoff.
+        assert!(mark_request_failed(&mut requests, t_transient, 10, false));
+        errors += 1;
+        assert_eq!(requests[&t_transient].attempts, 1);
+        assert_eq!(requests[&t_transient].retry, 22);
+        assert!(!request_can_issue(&requests, t_transient, 21));
+        assert!(request_can_issue(&requests, t_transient, 22));
+
+        // Attempt 2 -> +120 frames backoff.
+        begin_request(&mut requests, t_transient);
+        assert!(mark_request_failed(&mut requests, t_transient, 22, false));
+        errors += 1;
+        assert_eq!(requests[&t_transient].attempts, 2);
+        assert_eq!(requests[&t_transient].retry, 142);
+        assert!(!request_can_issue(&requests, t_transient, 141));
+        assert!(request_can_issue(&requests, t_transient, 142));
+
+        // Attempt 3 -> exhausted permanently (retry == u64::MAX).
+        begin_request(&mut requests, t_transient);
+        assert!(mark_request_failed(&mut requests, t_transient, 142, false));
+        errors += 1;
+        assert_eq!(errors, 4);
+        assert_eq!(requests[&t_transient].attempts, MAX_ATTEMPTS);
+        assert_eq!(requests[&t_transient].retry, u64::MAX);
+        assert!(!request_can_issue(&requests, t_transient, 1_000_000));
+
+        // Dropping tiles from `wanted` and running retain must preserve exhausted records.
+        wanted.clear();
+        retain_requests_with(&mut requests, &wanted, |t| resident.contains(t), MAX_FAILED_REQUESTS);
+        assert!(requests.contains_key(&t_perm));
+        assert!(requests.contains_key(&t_transient));
+
+        // Re-adding to `wanted` must NOT reset attempts or reissue requests.
+        wanted.insert(t_perm, 4.0);
+        wanted.insert(t_transient, 4.0);
+        assert!(!request_can_issue(&requests, t_perm, 1_000_000));
+        assert!(!request_can_issue(&requests, t_transient, 1_000_000));
+
+        // Bounded eviction removes oldest exhausted records first when exceeding max_failed.
+        wanted.clear();
+        let mut bounded = HashMap::new();
+        for i in 0..5u32 {
+            let t = Tile { z: 10, x: i, y: 0 };
+            begin_request(&mut bounded, t);
+            assert!(mark_request_failed(&mut bounded, t, 100 + i as u64, true));
+        }
+        retain_requests_with(&mut bounded, &wanted, |_| false, 3);
+        assert_eq!(bounded.len(), 3);
+        assert!(!bounded.contains_key(&Tile { z: 10, x: 0, y: 0 }));
+        assert!(!bounded.contains_key(&Tile { z: 10, x: 1, y: 0 }));
+        assert!(bounded.contains_key(&Tile { z: 10, x: 2, y: 0 }));
+        assert!(bounded.contains_key(&Tile { z: 10, x: 3, y: 0 }));
+        assert!(bounded.contains_key(&Tile { z: 10, x: 4, y: 0 }));
     }
 }

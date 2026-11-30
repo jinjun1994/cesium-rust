@@ -1562,6 +1562,7 @@ pub struct Renderer {
     sky_pipeline: wgpu::RenderPipeline,
     pub post_process: PostProcessConfig,
     pub globe_render: GlobeRenderConfig,
+    pub clock_time: f64,
     pub clipping_planes: Option<ClippingPlanesConfig>,
     pub split_position: f32,
     post_layout: wgpu::BindGroupLayout,
@@ -1658,6 +1659,32 @@ fn depth(device: &wgpu::Device, w: u32, h: u32) -> wgpu::TextureView {
         wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::TEXTURE_BINDING,
     )
     .create_view(&Default::default())
+}
+
+/// Computes Earth-to-Sun unit direction in ECEF for UTC Unix seconds `clock_time`.
+/// Falls back to `2023-12-25T14:00:00Z` (`1_703_512_800.0`) when unset or near epoch (`abs() < 1e8`).
+pub fn compute_sun_direction_ecef(clock_time: f64) -> DVec3 {
+    const DEFAULT_REFERENCE_UNIX: f64 = 1_703_512_800.0;
+    let unix_seconds = if clock_time.is_finite() && clock_time.abs() >= 1e8 {
+        clock_time
+    } else {
+        DEFAULT_REFERENCE_UNIX
+    };
+    let date = cesium_math::JulianDate::new(
+        2_440_587.5,
+        unix_seconds,
+        cesium_math::TimeStandard::UTC,
+    );
+    let icrf_to_fixed =
+        cesium_math::CelestialFrameTransforms::compute_icrf_to_central_body_fixed_matrix(&date);
+    let sun_icrf =
+        cesium_math::Simon1994PlanetaryPositions::compute_sun_position_in_earth_inertial_frame(
+            Some(&date),
+        );
+    let sun_ecef = icrf_to_fixed.multiply_by_vector(sun_icrf);
+    DVec3::new(sun_ecef.x, sun_ecef.y, sun_ecef.z)
+        .try_normalize()
+        .unwrap_or_else(|| DVec3::new(0.79, -0.46, -0.40).normalize())
 }
 
 impl Renderer {
@@ -2239,6 +2266,7 @@ impl Renderer {
             sky_pipeline,
             post_process: PostProcessConfig::default(),
             globe_render: GlobeRenderConfig::default(),
+            clock_time: 0.0,
             clipping_planes: None,
             split_position: 0.5,
             post_layout,
@@ -3029,9 +3057,11 @@ impl Renderer {
         self.paged_uniforms.begin_frame();
 
         let light_ecef = if let Some(dir) = self.globe_render.light_direction {
-            DVec3::new(dir[0], dir[1], dir[2]).normalize()
+            DVec3::new(dir[0], dir[1], dir[2])
+                .try_normalize()
+                .unwrap_or_else(|| compute_sun_direction_ecef(self.clock_time))
         } else {
-            DVec3::new(-0.25, -0.75, 0.61).normalize()
+            compute_sun_direction_ecef(self.clock_time)
         };
         let sun = (camera.camera_to_ecef.transpose() * light_ecef)
             .as_vec3()
@@ -3992,6 +4022,36 @@ mod tests {
         .unwrap();
         assert_eq!(std::mem::offset_of!(ObjectUniform, feature_params), 112);
         assert_eq!(std::mem::offset_of!(Vertex, feature_id), 32);
+    }
+
+    #[test]
+    fn sky_shader_validates() {
+        let sky = naga::front::wgsl::parse_str(include_str!("shaders/sky.wgsl")).unwrap();
+        naga::valid::Validator::new(
+            naga::valid::ValidationFlags::all(),
+            naga::valid::Capabilities::empty(),
+        )
+        .validate(&sky)
+        .unwrap();
+    }
+
+    #[test]
+    fn sun_direction_ecef_fallback_and_ephemeris() {
+        let ref_unix = 1_703_512_800.0;
+        let expected = compute_sun_direction_ecef(ref_unix);
+        assert!((expected.length() - 1.0).abs() < 1e-12);
+        assert!(expected.x > 0.7, "expected.x = {}", expected.x);
+        assert!(expected.y < -0.3, "expected.y = {}", expected.y);
+        assert!(expected.z < -0.35, "expected.z = {}", expected.z);
+
+        assert_eq!(compute_sun_direction_ecef(0.0), expected);
+        assert_eq!(compute_sun_direction_ecef(12345.0), expected);
+        assert_eq!(compute_sun_direction_ecef(f64::NAN), expected);
+        assert_eq!(compute_sun_direction_ecef(f64::INFINITY), expected);
+
+        let equinox = compute_sun_direction_ecef(1_648_035_102.342);
+        assert!((equinox.length() - 1.0).abs() < 1e-12);
+        assert!(equinox.z.abs() < 0.05, "equinox.z = {}", equinox.z);
     }
 
     fn wait(r: &Renderer) {

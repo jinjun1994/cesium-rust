@@ -1681,6 +1681,7 @@ impl Scene {
         }
         self.dirty
             .store(false, std::sync::atomic::Ordering::Relaxed);
+        renderer.clock_time = self.clock.current_time;
         renderer.render(
             target,
             self.orbit.camera(renderer.width, renderer.height),
@@ -1776,6 +1777,7 @@ impl Scene {
             }
             self.dirty
                 .store(false, std::sync::atomic::Ordering::Relaxed);
+            renderer.clock_time = self.clock.current_time;
             renderer.render_with_ui(
                 target,
                 self.orbit.camera(renderer.width, renderer.height),

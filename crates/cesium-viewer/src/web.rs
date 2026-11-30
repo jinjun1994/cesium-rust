@@ -982,10 +982,14 @@ impl WebViewer {
             .map_err(js)
     }
     #[wasm_bindgen(js_name=failTerrain)]
-    pub fn fail_terrain(&mut self, id: &str) {
+    pub fn fail_terrain(&mut self, id: &str, permanent: Option<bool>) {
         if let Some(layer) = self.running.as_mut().and_then(|r| r.scene.terrain.as_mut()) {
             if let Some(tile) = crate::imagery::Tile::parse(id) {
-                layer.fail(tile);
+                if permanent.unwrap_or(false) {
+                    layer.fail_permanent(tile);
+                } else {
+                    layer.fail(tile);
+                }
             }
         }
     }

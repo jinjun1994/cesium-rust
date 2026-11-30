@@ -90,16 +90,19 @@ struct SkyOut {
                 0.5,
             ));
             let high_alt = smoothstep(4500000.0, 6500000.0, global.sky_zenith_eye.w);
-            let max_limb = mix(132000.0, 94000.0, high_alt);
-            let scale_h = mix(31000.0, 22500.0, high_alt);
-            let limb_gain = mix(1.95, 1.25, high_alt);
+            let max_limb = mix(72000.0, 56000.0, high_alt);
+            let scale_h = mix(14500.0, 10000.0, high_alt);
+            let limb_gain = mix(12.5, 7.5, high_alt);
             let limb_alt = b - earth_r;
             if limb_alt > -24000.0 && limb_alt < max_limb {
-                let h_pos = max(limb_alt + mix(10000.0, 9000.0, high_alt), 0.0);
-                let limb_t = exp(-h_pos / scale_h) * smoothstep(max_limb, 0.0, limb_alt);
-                let sun_lit = clamp(dot(limb_n, sun_dir) * 0.45 + 0.75, 0.55, 1.0);
-                let limb_col = mix(vec3<f32>(0.28, 0.62, 0.98), vec3<f32>(0.86, 0.94, 1.0), limb_t);
-                sky += limb_col * (limb_t * sun_lit * space_fade * limb_gain);
+                let h_pos = max(limb_alt, 0.0);
+                let limb_t = exp(-h_pos / scale_h) * (1.0 - smoothstep(max_limb * 0.45, max_limb, limb_alt));
+                let enable_lighting = (u32(global.globe_imagery_adj2.y + 0.5) & 1u) != 0u;
+                let sun_lit = select(1.0, smoothstep(-0.30, 0.30, dot(limb_n, sun_dir)), enable_lighting);
+                let tau = limb_t * limb_gain * sun_lit;
+                let rayleigh = vec3<f32>(0.16, 0.42, 1.00);
+                let limb_col = (vec3<f32>(1.0) - exp(-tau * rayleigh)) * vec3<f32>(0.92, 0.93, 0.95);
+                sky += limb_col * space_fade;
             }
         }
     }

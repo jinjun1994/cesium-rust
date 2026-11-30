@@ -54,7 +54,7 @@ const viewer = await attachCanvas(canvas, {
   terrain: false,
   onError: error => {
     const msg = String(error);
-    if (/^(Imagery|Terrain) .+:/.test(msg)) console.warn(msg);
+    if (/^(Imagery|Terrain) .+:/.test(msg) && !/:\s*undefined\b/.test(msg)) console.warn(msg);
     else window.testErrors.push(msg);
   },
   onRenderError: error => window.testErrors.push(String(error)),

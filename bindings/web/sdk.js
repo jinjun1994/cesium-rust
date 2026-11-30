@@ -601,14 +601,41 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     else viewer.setTerrainLayer(terrainConfig.bytes,terrainConfig.source,terrainConfig.authorization||'');
     viewer.setTerrainOptions(terrainOptions.exaggeration,terrainOptions.sse);credits();
   }
+  function formatError(error, fallback = 'request/decode failed') {
+    if (error && typeof error === 'object' && error.message) return String(error.message);
+    if (typeof error === 'string') return error || fallback;
+    if (error != null) {
+      const s = String(error);
+      if (s && s !== 'undefined') return s;
+    }
+    return fallback;
+  }
   function streamTerrain(){
     for(const request of JSON.parse(viewer.takeTerrainRequests(12-terrainActive))){
       const generation=terrainEpoch,sourceGeneration=epoch,signal=terrainController.signal;terrainActive++;
       const headers={Accept:request.accept};if(request.authorization)headers.Authorization=request.authorization;
       boundedFetch(request.url,signal,8*1024*1024,headers).then(bytes=>{
-        if(!destroyed&&generation===terrainEpoch&&sourceGeneration===epoch){viewer.submitTerrain(request.id,bytes);terrainCompleted++;}
+        if(!destroyed&&generation===terrainEpoch&&sourceGeneration===epoch){
+          try{
+            viewer.submitTerrain(request.id,bytes);
+            terrainCompleted++;
+          }catch(submitErr){
+            const msg=formatError(submitErr,'terrain decode/submit failed');
+            if(msg.includes('stale terrain response'))return;
+            terrainFailed++;
+            const permanent=!msg.includes('terrain cache budget');
+            viewer.failTerrain(request.id,permanent);
+            onError(`Terrain ${request.id}: ${msg}`);
+          }
+        }
       }).catch(error=>{
-        if(!destroyed&&generation===terrainEpoch&&sourceGeneration===epoch&&error.name!=='AbortError'){terrainFailed++;viewer.failTerrain(request.id);onError(`Terrain ${request.id}: ${error.message}`);}
+        if(!destroyed&&generation===terrainEpoch&&sourceGeneration===epoch&&error?.name!=='AbortError'){
+          const msg=formatError(error);
+          const permanent=/^HTTP 4\d\d$/.test(msg)||msg==='Input byte limit';
+          terrainFailed++;
+          viewer.failTerrain(request.id,permanent);
+          onError(`Terrain ${request.id}: ${msg}`);
+        }
       }).finally(()=>{if(generation===terrainEpoch)terrainActive--;});
     }
   }
@@ -618,7 +645,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     try{const bytes=await boundedFetch(absolute,terrainController.signal,1024*1024,{Accept:'application/json'});
       if(destroyed||generation!==terrainEpoch)return false;
       invalidateTerrain();viewer.setTerrainLayer(bytes,absolute,'');viewer.setTerrainOptions(terrainOptions.exaggeration,terrainOptions.sse);terrainConfig={kind:'layer',bytes,source:absolute};credits();return true;
-    }catch(error){if(destroyed||generation!==terrainEpoch||error.name==='AbortError')return false;throw error;}
+    }catch(error){if(destroyed||generation!==terrainEpoch||error?.name==='AbortError')return false;throw error;}
   }
   async function loadWorldTerrain(token, assetId = 1){
     if(!token?.trim())throw Error('需要 Cesium ion access token');if(destroyed)throw Error('viewer destroyed');
@@ -632,7 +659,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
       const bytes=await boundedFetch(source,signal,1024*1024,{Accept:'application/json',Authorization:authorization});
       if(destroyed||generation!==terrainEpoch)return false;
       invalidateTerrain();viewer.setTerrainLayer(bytes,source,authorization);viewer.setTerrainOptions(terrainOptions.exaggeration,terrainOptions.sse);terrainConfig={kind:'layer',bytes,source,authorization};credits();return true;
-    }catch(error){if(destroyed||generation!==terrainEpoch||error.name==='AbortError')return false;throw Error('全球地形初始化失败，请检查 ion token、地形权限和网络');}
+    }catch(error){if(destroyed||generation!==terrainEpoch||error?.name==='AbortError')return false;throw Error('全球地形初始化失败，请检查 ion token、地形权限和网络');}
   }
   function setNaturalEarth() {
     viewer.setImageryTemplate('https://cesium.com/downloads/cesiumjs/releases/1.146/Build/Cesium/Assets/Textures/NaturalEarthII/{z}/{x}/{reverseY}.jpg',true,2,'Natural Earth II · Cesium sample imagery');
@@ -649,7 +676,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
       if(destroyed || generation!==epoch)return;
       viewer.setWorldImagery(endpoint,metadata);credits();
     } catch(error) {
-      if(error.name==='AbortError' || generation!==epoch || destroyed)return;
+      if(error?.name==='AbortError' || generation!==epoch || destroyed)return;
       throw new Error('默认全球影像初始化失败，请检查 ion token、访问权限和网络');
     }
   }
@@ -736,7 +763,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     credits();
   }
   setNaturalEarth();applyTerrain();
-  if(ionToken)loadWorldImagery(ionToken).catch(error=>onError(error.message));
+  if(ionToken)loadWorldImagery(ionToken).catch(error=>onError(formatError(error)));
   let previousFrame;
   function frame(timestamp) {
     raf=0;
