@@ -124,7 +124,9 @@ fn eye_distance(px: vec2<i32>) -> f32 {
                 let sd = textureLoad(edl_depth_tex, sp, 0);
                 if sd > 0.000001 {
                     let log_n = log2(params.dof_ao.w / sd);
-                    resp += max(0.0, log_c - log_n);
+                    resp += max(0.0, log_n - log_c);
+                } else {
+                    resp += 0.08;
                 }
             }
             resp = resp / 8.0;
