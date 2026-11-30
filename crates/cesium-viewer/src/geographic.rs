@@ -358,8 +358,6 @@ fn surface(
             &Default::default(),
         )
     };
-    let top = decode(&rings)?;
-    merge(out, top.primitives, origin)?;
     if let Some(height) = extruded {
         if !height.is_finite() || height.abs() > 1e6 {
             return Err("extruded height limit".into());
@@ -369,13 +367,21 @@ fn surface(
         }
         let initial = rings[0][0][2];
         if (height - initial).abs() < 1e-6 {
+            let top = decode(&rings)?;
+            merge(out, top.primitives, origin)?;
             return Ok(());
         }
         let lower = height.min(initial);
         let upper = height.max(initial);
+        let mut top_rings = rings.clone();
+        for v in top_rings.iter_mut().flatten() {
+            v[2] = upper;
+        }
+        let top = decode(&top_rings)?;
+        merge(out, top.primitives, origin)?;
         let mut bottom = rings.clone();
         for v in bottom.iter_mut().flatten() {
-            v[2] = height;
+            v[2] = lower;
         }
         let mut cap = decode(&bottom)?;
         for p in &mut cap.primitives {
@@ -394,6 +400,9 @@ fn surface(
                 false,
             )?;
         }
+    } else {
+        let top = decode(&rings)?;
+        merge(out, top.primitives, origin)?;
     }
     Ok(())
 }
