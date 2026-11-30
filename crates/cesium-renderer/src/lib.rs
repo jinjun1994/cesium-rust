@@ -3801,6 +3801,11 @@ impl Renderer {
             v.extend((0..draws.len()).filter(|&i| draws[i].earth));
             v.extend((0..draws.len()).filter(|&i| !draws[i].earth && draws[i].alpha_blend));
             v
+        } else if !pick && !self.globe_render.depth_test_against_terrain {
+            let mut v = Vec::with_capacity(draws.len());
+            v.extend((0..draws.len()).filter(|&i| draws[i].earth));
+            v.extend((0..draws.len()).filter(|&i| !draws[i].earth));
+            v
         } else {
             (0..draws.len()).collect()
         };
