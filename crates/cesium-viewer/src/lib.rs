@@ -435,11 +435,13 @@ fn commit_content_to_slot(
     }
     let mut meshes = Vec::new();
     for p in &content.primitives {
-        if clip_enabled {
-            meshes.push(renderer.upload_tileset(p, model * p.transform, true)?);
+        let mut m = if clip_enabled {
+            renderer.upload_tileset(p, model * p.transform, true)?
         } else {
-            meshes.push(renderer.upload_unclipped_tileset(p, model * p.transform, true)?);
-        }
+            renderer.upload_unclipped_tileset(p, model * p.transform, true)?
+        };
+        m.classification = p.material.classification;
+        meshes.push(m);
     }
     let mut edge_meshes = Vec::with_capacity(content.edge_primitives.len());
     for p in &content.edge_primitives {
@@ -1359,7 +1361,7 @@ impl Scene {
             let mesh_cls = extra.classification;
             for m in &mut c.meshes {
                 m.split_direction = extra.split_direction;
-                m.classification = mesh_cls;
+                m.classification = m.classification || mesh_cls;
             }
             for m in &mut c.edge_meshes {
                 m.split_direction = extra.split_direction;

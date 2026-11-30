@@ -1572,6 +1572,7 @@ pub struct Renderer {
     class_back_pipeline: wgpu::RenderPipeline,
     class_front_pipeline: wgpu::RenderPipeline,
     class_composite_pipeline: wgpu::RenderPipeline,
+    earth_depth_pipeline: wgpu::RenderPipeline,
     class_tex: Option<(wgpu::TextureView, u32, u32)>,
     class_group: Option<wgpu::BindGroup>,
     pub egui: egui_overlay::EguiOverlay,
@@ -2138,6 +2139,36 @@ impl Renderer {
             wgpu::CompareFunction::Less,
             wgpu::BlendOperation::ReverseSubtract,
         );
+        let earth_depth_attrs = wgpu::vertex_attr_array![
+            0 => Float32x3, 1 => Float32x3, 2 => Float32x2, 3 => Uint32,
+            4 => Float32x2, 5 => Float32x4, 6 => Float32x4
+        ];
+        let earth_depth_pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
+            label: Some("earth classification depth pipeline"),
+            layout: Some(&layout),
+            vertex: wgpu::VertexState {
+                module: &shader,
+                entry_point: Some("vs_main"),
+                compilation_options: Default::default(),
+                buffers: &[Some(wgpu::VertexBufferLayout {
+                    array_stride: std::mem::size_of::<cesium_formats::Vertex>() as u64,
+                    step_mode: wgpu::VertexStepMode::Vertex,
+                    attributes: &earth_depth_attrs,
+                })],
+            },
+            fragment: None,
+            primitive: wgpu::PrimitiveState::default(),
+            depth_stencil: Some(wgpu::DepthStencilState {
+                format: wgpu::TextureFormat::Depth32Float,
+                depth_write_enabled: Some(true),
+                depth_compare: Some(wgpu::CompareFunction::GreaterEqual),
+                stencil: Default::default(),
+                bias: Default::default(),
+            }),
+            multisample: Default::default(),
+            multiview_mask: None,
+            cache: None,
+        });
         let class_composite_pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
             label: Some("classification composite pipeline"),
             layout: Some(&post_pipeline_layout),
@@ -2218,6 +2249,7 @@ impl Renderer {
             class_back_pipeline,
             class_front_pipeline,
             class_composite_pipeline,
+            earth_depth_pipeline,
             class_tex: None,
             class_group: None,
             egui,
@@ -3686,6 +3718,38 @@ impl Renderer {
             });
             self.class_tex = Some((view, self.width, self.height));
             self.class_group = Some(group);
+        }
+        if (!self.globe_render.depth_test_against_terrain || self.globe_render.translucency_enabled)
+            && self.globe_render.show
+            && draws.iter().any(|m| m.earth)
+        {
+            let mut ep = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+                label: Some("earth classification depth pass"),
+                color_attachments: &[],
+                depth_stencil_attachment: Some(wgpu::RenderPassDepthStencilAttachment {
+                    view: &self.depth,
+                    depth_ops: Some(wgpu::Operations {
+                        load: wgpu::LoadOp::Load,
+                        store: wgpu::StoreOp::Store,
+                    }),
+                    stencil_ops: None,
+                }),
+                ..Default::default()
+            });
+            ep.set_pipeline(&self.earth_depth_pipeline);
+            ep.set_bind_group(0, &self.global_group, &[]);
+            for (i, m) in draws.iter().enumerate() {
+                if !m.earth {
+                    continue;
+                }
+                let (page_idx, offset) = self.paged_uniforms.slot_location(i);
+                let page = &self.paged_uniforms.pages[page_idx];
+                ep.set_bind_group(1, &page.bind_group, &[offset]);
+                ep.set_bind_group(2, &m.material, &[]);
+                ep.set_vertex_buffer(0, m.vertex.slice(..));
+                ep.set_index_buffer(m.index.slice(..), wgpu::IndexFormat::Uint32);
+                ep.draw_indexed(0..m.count, 0, 0..1);
+            }
         }
         let class_view = self.class_tex.as_ref().unwrap().0.clone();
         {

@@ -731,6 +731,7 @@ pub struct Material {
     pub clearcoat_roughness: f32,
     pub silhouette_size: f32,
     pub depth_fail: bool,
+    pub classification: bool,
     pub color_blend: Option<([f32; 4], u32, f32)>,
     pub textures: [Option<Texture>; 5], // baseColor, metallicRoughness, normal, occlusion, emissive
 }
@@ -757,6 +758,7 @@ impl Default for Material {
             clearcoat_roughness: 0.0,
             silhouette_size: 0.0,
             depth_fail: false,
+            classification: false,
             color_blend: None,
             textures: std::array::from_fn(|_| None),
         }
@@ -1033,8 +1035,10 @@ fn decode_vctr(data: &[u8], limits: &DecodeLimits) -> Result<Content, DecodeErro
     let poly_len = ft.get("POLYGONS_LENGTH").and_then(Value::as_u64).unwrap_or(0) as usize;
     if poly_len > 0 && poly_pos_len >= 4 && indices_len >= 6 {
         let counts = read_ft_u32_array(&ft, ft_bin, "POLYGON_COUNTS", poly_len)
+            .or_else(|| read_ft_u32_array(&ft, ft_bin, "POLYGON_COUNT", poly_len))
             .unwrap_or_else(|| vec![0; poly_len]);
         let idx_counts = read_ft_u32_array(&ft, ft_bin, "POLYGON_INDEX_COUNTS", poly_len)
+            .or_else(|| read_ft_u32_array(&ft, ft_bin, "POLYGON_INDEX_COUNT", poly_len))
             .unwrap_or_else(|| vec![0; poly_len]);
         let total_verts: usize = counts.iter().map(|&c| c as usize).sum();
         let total_indices: usize = idx_counts.iter().map(|&c| c as usize).sum();
@@ -1072,8 +1076,8 @@ fn decode_vctr(data: &[u8], limits: &DecodeLimits) -> Result<Content, DecodeErro
                     .collect()
             };
 
-            let mut vertices = Vec::with_capacity(total_verts);
-            let mut indices = Vec::with_capacity(total_indices);
+            let mut vertices = Vec::with_capacity(total_verts * 2);
+            let mut indices = Vec::with_capacity(total_indices * 3);
             let mut v_off = 0usize;
             let mut i_off = 0usize;
             for p in 0..poly_len {
@@ -1081,22 +1085,26 @@ fn decode_vctr(data: &[u8], limits: &DecodeLimits) -> Result<Content, DecodeErro
                 let ic = idx_counts[p] as usize;
                 let bid = batch_ids.as_ref().and_then(|b| b.get(p).copied()).unwrap_or(p as u32);
                 max_batch_id = max_batch_id.max(bid as usize + 1);
-                let h = max_hs
+                let h_bot_raw = min_hs
                     .as_ref()
                     .and_then(|h| h.get(p).copied())
                     .map(|v| v as f64)
-                    .unwrap_or_else(|| {
-                        min_hs
-                            .as_ref()
-                            .and_then(|h| h.get(p).copied())
-                            .map(|v| v as f64 + 10.0)
-                            .unwrap_or((min_h + max_h) * 0.5)
-                    });
-                let base_v = vertices.len() as u32;
+                    .unwrap_or(min_h);
+                let h_top_raw = max_hs
+                    .as_ref()
+                    .and_then(|h| h.get(p).copied())
+                    .map(|v| v as f64)
+                    .unwrap_or(max_h);
+                let (h_bot, h_top) = if h_top_raw > h_bot_raw + 0.5 {
+                    (h_bot_raw, h_top_raw)
+                } else {
+                    (h_bot_raw - 5.0, h_bot_raw + 15.0)
+                };
+                let top_base = vertices.len() as u32;
                 for k in 0..vc {
                     let lon = west + (east - west) * us[v_off + k];
                     let lat = south + (north - south) * vs[v_off + k];
-                    let ecef = wgs84_ecef(lon, lat, h);
+                    let ecef = wgs84_ecef(lon, lat, h_top);
                     let n_ecef = ecef.normalize();
                     vertices.push(Vertex {
                         position: to_local_y_up(ecef),
@@ -1108,10 +1116,70 @@ fn decode_vctr(data: &[u8], limits: &DecodeLimits) -> Result<Content, DecodeErro
                         tangent: [1.0, 0.0, 0.0, 1.0],
                     });
                 }
-                for &idx in &raw_indices[i_off..i_off + ic] {
-                    if (idx as usize) < vc {
-                        indices.push(base_v + idx);
+                let bot_base = vertices.len() as u32;
+                for k in 0..vc {
+                    let lon = west + (east - west) * us[v_off + k];
+                    let lat = south + (north - south) * vs[v_off + k];
+                    let ecef = wgs84_ecef(lon, lat, h_bot);
+                    let n_ecef = ecef.normalize();
+                    vertices.push(Vertex {
+                        position: to_local_y_up(ecef),
+                        normal: [-n_ecef.x as f32, -n_ecef.z as f32, n_ecef.y as f32],
+                        uv: [0.0, 0.0],
+                        feature_id: bid,
+                        uv1: [0.0, 0.0],
+                        color: [1.0, 1.0, 1.0, 1.0],
+                        tangent: [1.0, 0.0, 0.0, 1.0],
+                    });
+                }
+                let is_global = v_off > 0
+                    && raw_indices[i_off..i_off + ic]
+                        .iter()
+                        .all(|&idx| (idx as usize) >= v_off && (idx as usize) < v_off + vc);
+                let mut boundary_edges = std::collections::HashSet::<(u32, u32)>::new();
+                for tri in raw_indices[i_off..i_off + ic].chunks_exact(3) {
+                    let map_idx = |raw: u32| -> Option<usize> {
+                        let u = raw as usize;
+                        if is_global {
+                            u.checked_sub(v_off).filter(|&x| x < vc)
+                        } else if u < vc {
+                            Some(u)
+                        } else {
+                            None
+                        }
+                    };
+                    let (Some(a), Some(b), Some(c)) = (map_idx(tri[0]), map_idx(tri[1]), map_idx(tri[2])) else {
+                        continue;
+                    };
+                    let ua = us[v_off + a];
+                    let va = vs[v_off + a];
+                    let ub = us[v_off + b];
+                    let vb = vs[v_off + b];
+                    let uc = us[v_off + c];
+                    let vc_y = vs[v_off + c];
+                    let area2 = (ub - ua) * (vc_y - va) - (vb - va) * (uc - ua);
+                    if area2.abs() < 1e-16 {
+                        continue;
                     }
+                    let (i0, i1, i2) = if area2 > 0.0 {
+                        (a as u32, b as u32, c as u32)
+                    } else {
+                        (a as u32, c as u32, b as u32)
+                    };
+                    indices.extend_from_slice(&[top_base + i0, top_base + i1, top_base + i2]);
+                    indices.extend_from_slice(&[bot_base + i0, bot_base + i2, bot_base + i1]);
+                    for &(e0, e1) in &[(i0, i1), (i1, i2), (i2, i0)] {
+                        if !boundary_edges.remove(&(e1, e0)) {
+                            boundary_edges.insert((e0, e1));
+                        }
+                    }
+                }
+                for (e0, e1) in boundary_edges {
+                    let t0 = top_base + e0;
+                    let t1 = top_base + e1;
+                    let b0 = bot_base + e0;
+                    let b1 = bot_base + e1;
+                    indices.extend_from_slice(&[t0, b0, b1, t0, b1, t1]);
                 }
                 v_off += vc;
                 i_off += ic;
@@ -1122,8 +1190,8 @@ fn decode_vctr(data: &[u8], limits: &DecodeLimits) -> Result<Content, DecodeErro
                     indices,
                     transform: DMat4::IDENTITY,
                     material: Material {
-                        double_sided: true,
                         unlit: true,
+                        classification: true,
                         ..Material::default()
                     },
                 });
@@ -1134,6 +1202,7 @@ fn decode_vctr(data: &[u8], limits: &DecodeLimits) -> Result<Content, DecodeErro
     let line_len = ft.get("POLYLINES_LENGTH").and_then(Value::as_u64).unwrap_or(0) as usize;
     if line_len > 0 && line_pos_len >= 6 {
         let counts = read_ft_u32_array(&ft, ft_bin, "POLYLINE_COUNTS", line_len)
+            .or_else(|| read_ft_u32_array(&ft, ft_bin, "POLYLINE_COUNT", line_len))
             .unwrap_or_else(|| vec![0; line_len]);
         let total_verts: usize = counts.iter().map(|&c| c as usize).sum();
         let batch_ids = read_ft_batch_ids(
@@ -2514,6 +2583,7 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                     clearcoat_roughness,
                     silhouette_size: 0.0,
                     depth_fail: false,
+                    classification: false,
                     color_blend: None,
                     alpha_mask: (mat.alpha_mode() == gltf::material::AlphaMode::Mask)
                         .then(|| mat.alpha_cutoff().unwrap_or(0.5)),
