@@ -539,7 +539,12 @@ pub fn primitive(e: &Entity) -> Result<Primitive, String> {
                 .map(|h| h.min(*height));
             surface(&mut out, vec![ring], bottom, origin, e.color, STEP)?;
             if bottom.is_some() {
+                out.material.unlit = false;
+                out.material.lambert = true;
                 out.material.double_sided = false;
+                if e.color[3] < 1.0 {
+                    out.material.two_pass = false;
+                }
             }
         }
         Shape::PolygonSurface { data } => return crate::polygon_surface::primitive(e, data),
