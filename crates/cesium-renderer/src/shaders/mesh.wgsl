@@ -82,7 +82,9 @@ fn vertex_main(v:VertexInput)->VertexOutput {
   let m=normalize(n0+n1+vec2<f32>(0.000001,0.0));
   let scale=min(4.0,1.0/max(abs(dot(m,n1)),0.25));
   out.position=vec4<f32>(out.position.xy+m*scale*v.uv1.x*v.uv1.y/global.viewport_exposure.xy*out.position.w,out.position.zw);
-  out.line=vec4<f32>(d1.x,d1.y,v.uv1.x,0.0);
+  let origin_eye=(object.model_view_relative*vec4<f32>(0.0,0.0,0.0,1.0)).xyz;
+  let mpp_origin=2.0*max(-origin_eye.z,1.0)/(max(global.projection[1][1],0.001)*max(global.viewport_exposure.y,1.0));
+  out.line=vec4<f32>(d1.x,d1.y,v.uv1.x,v.tangent.w/max(mpp_origin,0.001));
  }
  out.eye_position=eye.xyz;
  out.normal=mat3x3<f32>(object.normal_col0.xyz,object.normal_col1.xyz,object.normal_col2.xyz)*v.normal;
@@ -214,7 +216,7 @@ fn base_color(v:VertexOutput)->vec4<f32> {
  } else if material.extras.w==10u {
   let frag_coord=vec2<f32>(v.position.x,global.viewport_exposure.y-v.position.y);
   let dir=normalize(v.line.xy+vec2<f32>(0.000001,0.0));
-  let along=dot(frag_coord,dir);
+  let along=select(dot(frag_coord,dir),v.uv.x*v.line.w,v.line.w>0.0);
   let bit=u32(floor(fract(along/material.pattern.x)*16.0));
   color=select(material.secondary,color,(u32(material.pattern.y)&(1u<<bit))!=0u);
  } else if material.extras.w==11u {

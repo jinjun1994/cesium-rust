@@ -361,7 +361,7 @@ pub fn primitive_on_terrain(
                 p.vertices.push(Vertex {
                     position: (*w - origin).as_vec3().to_array(),
                     normal: (prev - origin).as_vec3().to_array(),
-                    tangent: (next - origin).as_vec3().extend(0.).to_array(),
+                    tangent: (next - origin).as_vec3().extend(total as f32).to_array(),
                     uv: [(*distance / total) as f32, side],
                     uv1: [d.width as f32, side * 2. - 1.],
                     color: crate::entity_material::linear(c),
