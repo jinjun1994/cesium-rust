@@ -377,6 +377,7 @@ pub fn primitive(
         material: Material {
             base_color: e.color,
             alpha_blend: e.color[3] < 1.0,
+            two_pass: e.color[3] < 1.0,
             metallic: 0.0,
             double_sided: false,
             lambert: true,
