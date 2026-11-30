@@ -1256,6 +1256,12 @@ impl Terrain {
                 .iter()
                 .filter(|(t, _)| !self.wanted.contains_key(t))
                 .min_by_key(|(_, r)| r.last)
+                .or_else(|| {
+                    self.resident
+                        .iter()
+                        .filter(|(t, _)| !self.draws.contains(t))
+                        .min_by_key(|(_, r)| r.last)
+                })
                 .map(|(t, _)| *t);
             if let Some(t) = oldest {
                 self.resident.remove(&t);
