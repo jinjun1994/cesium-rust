@@ -372,8 +372,8 @@ fn shade_color(v:VertexOutput,front:bool)->vec4<f32> {
  let emissive=textureSample(emissive_texture,emissive_sampler,tex_uv(v,material.extras.x)).rgb*material.emissive_normal.rgb;
  let n=surface_normal(v,norm,flat_raw)*select(1.0,select(-1.0,1.0,front),(material.extras.y & 2u)!=0u);
  if (material.extras.y & 4u)!=0u {
-  let diffuse=max(dot(n,normalize(global.sun_direction_eye.xyz)),0.0)*shadow_factor(v.eye_position);
-  var color=base.rgb*(0.65+0.35*diffuse);
+  let diffuse=max(dot(n,normalize(global.sun_direction_eye.xyz)),0.0);
+  var color=base.rgb*(0.65+0.35*diffuse)*shadow_factor(v.eye_position);
   if object.feature_params.y==v.feature_id {color=mix(color,vec3<f32>(1.0,0.7,0.05),0.7);}
   if clip_res.edge_tint {color=global.clipping_edge_style.rgb;}
   return vec4<f32>(color*global.viewport_exposure.z,select(1.0,base.a,material.factors.z== -2.0));

@@ -136,7 +136,7 @@ fn eye_distance(px: vec2<i32>) -> f32 {
     if (flag & 1u) != 0u {
         var glow_srgb = vec3<f32>(0.0);
         var wsum = 0.0;
-        let step = 5.5 * texel;
+        let step = 7.5 * texel;
         let lo = vec3<f32>(params.bloom_bw.y - 0.04);
         let hi = vec3<f32>(params.bloom_bw.y + 0.24);
         for (var x = -2; x <= 2; x = x + 1) {
@@ -144,7 +144,7 @@ fn eye_distance(px: vec2<i32>) -> f32 {
                 let d2 = f32(x * x + y * y);
                 let w = exp(-d2 * 0.24);
                 let s = textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>(f32(x), f32(y)) * step, 0.0).rgb;
-                let s_srgb = pow(clamp(s, vec3<f32>(0.0), vec3<f32>(1.0)), vec3<f32>(1.0 / 2.2));
+                let s_srgb = pow(max(s, vec3<f32>(0.0)), vec3<f32>(1.0 / 2.2));
                 let hp = s_srgb * smoothstep(lo, hi, s_srgb);
                 glow_srgb += hp * w;
                 wsum += w;
