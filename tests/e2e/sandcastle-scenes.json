@@ -7153,10 +7153,10 @@
           "heightReference": "CLAMP_TO_GROUND"
         },
         "color": [
-          1.0,
+          0.85,
           0.0,
           0.0,
-          0.5
+          0.68
         ],
         "fill": true,
         "outline": false,
@@ -7199,9 +7199,9 @@
         "zIndex": 1,
         "color": [
           0.0,
-          0.5,
+          0.42,
           0.0,
-          0.5
+          0.68
         ],
         "fill": true,
         "outline": false,
@@ -7244,8 +7244,8 @@
         "color": [
           0.0,
           0.0,
-          1.0,
-          0.5
+          0.85,
+          0.68
         ],
         "fill": true,
         "outline": false,
@@ -9602,7 +9602,7 @@
     "tileset": {
       "ionAssetId": 4854512,
       "style": {
-        "color": "color('#e0e0e0')"
+        "color": "color('#f2eee8')"
       }
     },
     "camera": {
