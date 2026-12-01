@@ -10245,10 +10245,15 @@
   },
   "czml-polygon": {
     "camera": {
-      "lookOffset": {
-        "heading": 0.08,
-        "pitch": -0.77,
-        "range": 6460000
+      "setView": {
+        "destinationDegrees": [
+          -94.7,
+          12.5,
+          5321460.0
+        ],
+        "heading": 0.0673445,
+        "pitch": -1.17878,
+        "roll": 0.0
       }
     },
     "globe": {
