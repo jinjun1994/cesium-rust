@@ -9589,42 +9589,7 @@
     "tileset": {
       "ionAssetId": 4854512,
       "style": {
-        "color": {
-          "conditions": [
-            [
-              "Number(${cnstrct_yr}) === 0 || ${cnstrct_yr} === null",
-              "color('grey', 0.6)"
-            ],
-            [
-              "Number(${cnstrct_yr}) < 1900",
-              "color('#4b0082', 0.8)"
-            ],
-            [
-              "Number(${cnstrct_yr}) < 1940",
-              "color('#0000cd', 0.8)"
-            ],
-            [
-              "Number(${cnstrct_yr}) < 1970",
-              "color('#008080', 0.8)"
-            ],
-            [
-              "Number(${cnstrct_yr}) < 1990",
-              "color('#228b22', 0.8)"
-            ],
-            [
-              "Number(${cnstrct_yr}) < 2000",
-              "color('#ffd700', 0.8)"
-            ],
-            [
-              "Number(${cnstrct_yr}) < 2010",
-              "color('#ff8c00', 0.8)"
-            ],
-            [
-              "true",
-              "color('#ff3300', 0.8)"
-            ]
-          ]
-        }
+        "color": "color('#e0e0e0')"
       }
     },
     "camera": {
