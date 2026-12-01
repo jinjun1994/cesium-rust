@@ -245,6 +245,6 @@ fn eye_distance(px: vec2<i32>) -> f32 {
         discard;
     }
     let cnt = max(round(textureLoad(class_count_tex, p, 0).r), 1.0);
-    let a = clamp(c.a / cnt, 0.0, 1.0);
+    let a = pow(clamp(c.a / cnt, 0.0, 1.0), 1.65);
     return vec4<f32>(c.rgb / max(c.a, 0.001), a);
 }
