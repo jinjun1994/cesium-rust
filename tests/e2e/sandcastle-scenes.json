@@ -4754,7 +4754,8 @@
   "3d-tiles-point-cloud": {
     "terrain": true,
     "tileset": {
-      "ionAssetId": 16421
+      "ionAssetId": 16421,
+      "maximumScreenSpaceError": 32
     },
     "camera": {
       "setView": {
@@ -4772,7 +4773,8 @@
   "3d-tiles-point-cloud-classification": {
     "terrain": true,
     "tileset": {
-      "ionAssetId": 16421
+      "ionAssetId": 16421,
+      "maximumScreenSpaceError": 32
     },
     "extraTilesets": [
       {
