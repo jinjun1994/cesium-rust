@@ -110,7 +110,11 @@ fn vertex_main(v:VertexInput)->VertexOutput {
  }
  let corners=array<vec2<f32>,6>(vec2<f32>(-1.0,-1.0),vec2<f32>(1.0,-1.0),vec2<f32>(1.0,1.0),vec2<f32>(-1.0,-1.0),vec2<f32>(1.0,1.0),vec2<f32>(-1.0,1.0));
  var size=object.screen_params.x;
- if object.screen_params.y>=0.0 {
+ if material.factors.z== -2.0 && v.uv1.x>0.0 {
+  let depth=max(-out.eye_position.z,0.000001);
+  let multiplier=global.viewport_exposure.y*global.projection[1][1]*0.5;
+  size=clamp(v.uv1.x*multiplier/depth,1.5,48.0);
+ } else if object.screen_params.y>=0.0 {
   let depth=max(-out.eye_position.z,0.000001);
   let multiplier=global.viewport_exposure.y*global.projection[1][1]*0.5;
   size=clamp(object.screen_params.y*multiplier/depth,1.0,object.screen_params.z);

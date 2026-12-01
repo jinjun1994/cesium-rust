@@ -3464,7 +3464,8 @@ fn decode_gaussian_spz(container: &Glb<'_>, limits: &DecodeLimits) -> Result<Vec
             let pos_bytes = num_points * 9;
             let alpha_off = 16 + pos_bytes;
             let color_off = alpha_off + num_points;
-            let needed = color_off + num_points * 3;
+            let scale_off = color_off + num_points * 3;
+            let needed = scale_off + num_points * 3;
             if raw.len() < needed {
                 return Err(invalid("SPZ truncated payload"));
             }
@@ -3486,12 +3487,15 @@ fn decode_gaussian_spz(container: &Glb<'_>, limits: &DecodeLimits) -> Result<Vec
                 let dec_col = |b: u8| -> f32 {
                     (0.5 + SH_C0 * ((b as f32 / 255.0 - 0.5) / 0.15)).clamp(0.0, 1.0).powf(2.2)
                 };
+                let sc = &raw[scale_off + i * 3..scale_off + i * 3 + 3];
+                let dec_scale = |b: u8| -> f32 { (b as f32 / 16.0 - 10.0).exp() };
+                let s_diam = (dec_scale(sc[0]) * dec_scale(sc[1]) * dec_scale(sc[2])).cbrt() * 4.0;
                 vertices.push(Vertex {
                     position,
                     normal: [0.0, 0.0, 1.0],
                     uv: [0.0, 0.0],
                     feature_id: 0,
-                    uv1: [0.0, 0.0],
+                    uv1: [s_diam, 0.0],
                     color: [dec_col(c[0]), dec_col(c[1]), dec_col(c[2]), a],
                     tangent: [1.0, 0.0, 0.0, 1.0],
                 });
