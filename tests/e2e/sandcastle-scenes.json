@@ -4253,6 +4253,11 @@
         "color": "color(${color})"
       }
     },
+    "extraTilesets": [
+      {
+        "ionAssetId": 1415196
+      }
+    ],
     "camera": {
       "setView": {
         "destinationDegrees": [
