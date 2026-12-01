@@ -7078,21 +7078,7 @@
     }
   },
   "google-photorealistic-3d-tiles-with-building-insert": {
-    "camera": "default",
-    "globe": {
-      "colorToAlpha": [
-        0.5,
-        0.5,
-        0.5,
-        1.0
-      ],
-      "globeBaseColor": [
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ]
-    }
+    "camera": "default"
   },
   "google-streetview-panorama": {
     "terrain": true,
