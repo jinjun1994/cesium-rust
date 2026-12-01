@@ -126,7 +126,7 @@ fn eye_distance(px: vec2<i32>) -> f32 {
                     let log_n = log2(params.dof_ao.w / sd);
                     resp += max(0.0, log_n - log_c);
                 } else {
-                    resp += 0.08;
+                    resp += 0.015;
                 }
             }
             resp = resp / 8.0;
