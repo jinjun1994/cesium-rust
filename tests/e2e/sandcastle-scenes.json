@@ -7167,10 +7167,10 @@
           "heightReference": "CLAMP_TO_GROUND"
         },
         "color": [
-          0.85,
+          0.78,
           0.0,
           0.0,
-          0.68
+          0.78
         ],
         "fill": true,
         "outline": false,
@@ -7213,9 +7213,9 @@
         "zIndex": 1,
         "color": [
           0.0,
-          0.42,
+          0.38,
           0.0,
-          0.68
+          0.78
         ],
         "fill": true,
         "outline": false,
@@ -7258,8 +7258,8 @@
         "color": [
           0.0,
           0.0,
-          0.85,
-          0.68
+          0.8,
+          0.78
         ],
         "fill": true,
         "outline": false,
