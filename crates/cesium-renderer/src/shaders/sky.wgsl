@@ -18,6 +18,8 @@ struct GlobalUniform {
     clipping_params: vec4<f32>,
     clipping_edge_style: vec4<f32>,
     clipping_planes: array<vec4<f32>, 32>,
+    drape_rect: vec4<f32>,
+    sky_shift: vec4<f32>,
 };
 @group(0) @binding(0) var<uniform> global: GlobalUniform;
 
@@ -105,6 +107,23 @@ struct SkyOut {
                 sky += limb_col * space_fade;
             }
         }
+    }
+
+    let sh = global.sky_shift.xyz;
+    if abs(sh.x) + abs(sh.y) + abs(sh.z) > 0.0001 {
+        let srgb = pow(max(sky, vec3<f32>(0.0)), vec3<f32>(1.0 / 2.2));
+        let k = vec4<f32>(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);
+        let p = mix(vec4<f32>(srgb.bg, k.wz), vec4<f32>(srgb.gb, k.xy), step(srgb.b, srgb.g));
+        let q = mix(vec4<f32>(p.xyw, srgb.r), vec4<f32>(srgb.r, p.yzx), step(p.x, srgb.r));
+        let d = q.x - min(q.w, q.y);
+        let e = 1.0e-10;
+        let hue = fract(abs(q.z + (q.w - q.y) / (6.0 * d + e)) + sh.x);
+        let sat = clamp(d / (q.x + e) + sh.y, 0.0, 1.0);
+        let bri = clamp(q.x + sh.z, 0.0, 1.0);
+        let k2 = vec4<f32>(1.0, 2.0 / 3.0, 1.0 / 3.0, 3.0);
+        let p2 = abs(fract(vec3<f32>(hue) + k2.xyz) * 6.0 - vec3<f32>(k2.w));
+        let srgb2 = bri * mix(vec3<f32>(k2.x), clamp(p2 - vec3<f32>(k2.x), vec3<f32>(0.0), vec3<f32>(1.0)), sat);
+        sky = pow(max(srgb2, vec3<f32>(0.0)), vec3<f32>(2.2));
     }
 
     return vec4<f32>(sky * global.viewport_exposure.z, 1.0);

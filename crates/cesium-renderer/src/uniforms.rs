@@ -28,6 +28,7 @@ pub struct GlobalUniform {
     pub clipping_edge_style: [f32; 4],
     pub clipping_planes: [[f32; 4]; 32],
     pub drape_rect: [f32; 4],
+    pub sky_shift: [f32; 4],
 }
 
 #[repr(C, align(16))]
@@ -54,7 +55,7 @@ pub struct MaterialUniform {
     pub pattern: [f32; 4],
 }
 
-const _: () = assert!(std::mem::size_of::<GlobalUniform>() == 912);
+const _: () = assert!(std::mem::size_of::<GlobalUniform>() == 928);
 const _: () = assert!(std::mem::size_of::<ObjectUniform>() == 144);
 const _: () = assert!(std::mem::size_of::<MaterialUniform>() == 128);
 

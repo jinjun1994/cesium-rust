@@ -1491,6 +1491,8 @@ pub struct GlobeRenderConfig {
     pub ibl_intensity: f32,
     #[serde(default = "default_vertical_exaggeration_bool")]
     pub depth_test_against_terrain: bool,
+    #[serde(default)]
+    pub sky_atmosphere_shift: [f32; 4],
 }
 
 fn default_vertical_exaggeration() -> f32 {
@@ -1527,6 +1529,7 @@ impl Default for GlobeRenderConfig {
             vertical_exaggeration_relative_height: 0.0,
             ibl_intensity: 1.0,
             depth_test_against_terrain: true,
+            sky_atmosphere_shift: [0.0; 4],
         }
     }
 }
@@ -3336,6 +3339,7 @@ impl Renderer {
             clipping_edge_style: clip_edge_style,
             clipping_planes: clip_planes,
             drape_rect: self.drape_rect,
+            sky_shift: self.globe_render.sky_atmosphere_shift,
         };
         self.queue
             .write_buffer(&self.global_buffer, 0, bytemuck::bytes_of(&global));

@@ -8452,6 +8452,14 @@
   },
   "particle-system-weather": {
     "terrain": true,
+    "globe": {
+      "skyAtmosphereShift": [
+        -0.8,
+        -0.7,
+        -0.33,
+        0.0
+      ]
+    },
     "particles": [
       {
         "positionCartesian": [
