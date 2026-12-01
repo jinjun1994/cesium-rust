@@ -5402,9 +5402,9 @@
     ],
     "camera": {
       "lookOffset": {
-        "heading": -0.02,
-        "pitch": -0.43,
-        "range": 1050.0
+        "heading": 0.0,
+        "pitch": -0.5,
+        "range": 950.0
       }
     },
     "uiHtml": "<div style=\"max-width:305px;font-size:12px;line-height:1.4;color:#eee\">Move to preview in cyan, then click for an immediate lime client snap refined by the server (red=edge, orange=surface).</div><div style=\"position:fixed;top:48px;right:16px;background:rgba(24,26,28,0.85);padding:10px 14px;border-radius:6px;font-size:12px;line-height:1.8;color:#eee\"><b>Legend</b><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:cyan;border:1.5px solid #fff;margin-right:6px\"></span>Hover snap (edge, client)</div><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:yellow;border:1.5px solid #fff;margin-right:6px\"></span>Hover snap (surface, client)</div><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:gray;border:1.5px solid #fff;margin-right:6px\"></span>Hover (terrain, not snappable)</div><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:lime;border:1.5px solid #fff;margin-right:6px\"></span>Committed client snap</div><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:red;border:1.5px solid #fff;margin-right:6px\"></span>Server snap (edge)</div><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:orange;border:1.5px solid #fff;margin-right:6px\"></span>Server snap (surface)</div></div>"
@@ -10462,8 +10462,8 @@
         ],
         "offset": {
           "heading": 0.0,
-          "pitch": -1.45,
-          "range": 24500000.0
+          "pitch": -1.5707963,
+          "range": 26500000.0
         }
       }
     },
