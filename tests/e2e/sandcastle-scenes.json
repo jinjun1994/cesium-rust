@@ -3095,9 +3095,9 @@
           1895.0
         ],
         "offset": {
-          "heading": 0.0,
-          "pitch": -0.72,
-          "range": 20000.0
+          "heading": -0.05,
+          "pitch": -0.8,
+          "range": 18000.0
         }
       }
     }
