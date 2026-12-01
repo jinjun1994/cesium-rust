@@ -195,7 +195,7 @@ window.runSandcastleCase = async (id) => {
           console.warn('Ion overlay fallback:', ov.ionAssetId, err?.message || err);
         }
       } else {
-        viewer.addImageryOverlay(ov.template, ov.geographic !== false, ov.maxLevel ?? 10, ov.credit || 'Overlay imagery', ov.nearest ?? false, ov.splitDirection ?? 0);
+        viewer.addImageryOverlay(ov.template, ov.geographic !== false, ov.maxLevel ?? 10, ov.credit || 'Overlay imagery', ov.nearest ?? false, ov.splitDirection ?? 0, ov.alpha ?? 1, ov.brightness ?? 1);
       }
     }
   }

@@ -4189,6 +4189,14 @@
     "camera": "default"
   },
   "imagery-layers": {
+    "entities": [],
+    "imageryOverlays": [
+      {
+        "ionAssetId": 3812,
+        "alpha": 0.5,
+        "brightness": 2.0
+      }
+    ],
     "camera": "default"
   },
   "imagery-layers-manipulation": {
@@ -10465,8 +10473,8 @@
         ],
         "offset": {
           "heading": 0.0,
-          "pitch": -1.5707963,
-          "range": 26500000.0
+          "pitch": -1.45,
+          "range": 24500000.0
         }
       }
     },
@@ -10515,5 +10523,25 @@
       ]
     },
     "uiHtml": "<div style=\"position:fixed;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#d3d3d3;pointer-events:none\"></div><div style=\"position:fixed;left:0;top:50%;transform:translateY(-50%);background:rgba(38,38,38,0.85);color:#fff;padding:8px 14px;border-radius:4px;font-family:sans-serif;font-size:14px;font-weight:bold;text-align:center\">Magnification<br>Linear</div><div style=\"position:fixed;right:0;top:50%;transform:translateY(-50%);background:rgba(38,38,38,0.85);color:#fff;padding:8px 14px;border-radius:4px;font-family:sans-serif;font-size:14px;font-weight:bold;text-align:center\">Magnification<br>Nearest</div>"
+  },
+  "czml-path": {
+    "terrain": true,
+    "clock": {
+      "currentTime": 1344074750
+    },
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          -122.93587,
+          39.49877,
+          1682.0
+        ],
+        "offset": {
+          "heading": 0.6,
+          "pitch": -0.58,
+          "range": 130.0
+        }
+      }
+    }
   }
 }

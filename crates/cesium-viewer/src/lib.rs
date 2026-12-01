@@ -494,8 +494,11 @@ fn upload_entity(
     } else {
         ground_height.map_or_else(|| spec.clone(), |g| spec.with_ground_height(g))
     };
+    let mut path_visible = true;
     let mut prims = if let entities::Shape::WidePolyline { data } = &resolved.shape {
-        vec![crate::wide_polyline::primitive_on_terrain(&resolved, data, terrain).map_err(RenderError)?]
+        let (sliced, vis) = crate::wide_polyline::slice_for_time(data, current_time);
+        path_visible = vis;
+        vec![crate::wide_polyline::primitive_on_terrain(&resolved, &sliced, terrain).map_err(RenderError)?]
     } else {
         resolved.primitives().map_err(RenderError)?
     };
@@ -583,7 +586,7 @@ fn upload_entity(
         extra_meshes,
         model_radius,
         outline,
-        visible: model.is_some(),
+        visible: model.is_some() && path_visible,
     })
 }
 pub struct ExtraTileset {
@@ -830,6 +833,34 @@ impl Scene {
         self.entities.clear();
         self.entity_groups.clear();
     }
+    pub fn refresh_timed_paths(&mut self, renderer: &mut Renderer) -> Result<(), RenderError> {
+        let ids: Vec<String> = self
+            .entities
+            .iter()
+            .filter_map(|(id, e)| match &e.spec.shape {
+                entities::Shape::WidePolyline { data }
+                    if !data.times.is_empty()
+                        && (data.lead_time.is_some() || data.trail_time.is_some()) =>
+                {
+                    Some(id.clone())
+                }
+                _ => None,
+            })
+            .collect();
+        for id in ids {
+            if let Some(old) = self.entities.remove(&id) {
+                let resident = upload_entity(
+                    renderer,
+                    old.spec,
+                    self.clock.current_time,
+                    old.ground_height,
+                    self.terrain.as_ref(),
+                )?;
+                self.entities.insert(id, resident);
+            }
+        }
+        Ok(())
+    }
     pub fn tick(&mut self, elapsed: f64) {
         self.clock.tick(elapsed);
         self.advance_camera(elapsed);
@@ -1000,6 +1031,33 @@ impl Scene {
             .ok_or_else(|| RenderError("imagery requires a globe scene".into()))?;
         let mut layer = imagery::Imagery::overlay_with_options(provider, nearest, split_direction);
         layer.z_index = (self.overlay_imagery.len() as i32) + 1;
+        if renderer.width > 0 && renderer.height > 0 {
+            layer.update(
+                renderer,
+                base,
+                self.orbit.camera(renderer.width, renderer.height),
+            )?;
+        }
+        self.overlay_imagery.push(layer);
+        Ok(())
+    }
+    pub fn add_overlay_imagery_styled(
+        &mut self,
+        renderer: &mut Renderer,
+        provider: imagery::Provider,
+        nearest: bool,
+        split_direction: i8,
+        alpha: f32,
+        brightness: f32,
+    ) -> Result<(), RenderError> {
+        let base = self
+            .globe
+            .as_ref()
+            .ok_or_else(|| RenderError("imagery requires a globe scene".into()))?;
+        let mut layer = imagery::Imagery::overlay_with_options(provider, nearest, split_direction);
+        layer.z_index = (self.overlay_imagery.len() as i32) + 1;
+        layer.alpha = alpha;
+        layer.brightness = brightness;
         if renderer.width > 0 && renderer.height > 0 {
             layer.update(
                 renderer,

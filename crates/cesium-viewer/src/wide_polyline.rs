@@ -29,6 +29,12 @@ pub struct Polyline {
     pub depth_fail: bool,
     #[serde(default)]
     pub material: LineMaterial,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub times: Vec<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub lead_time: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub trail_time: Option<f64>,
 }
 #[derive(Clone, Debug, Default, Deserialize, Serialize)]
 #[serde(tag = "type", rename_all = "camelCase", deny_unknown_fields)]
@@ -178,6 +184,65 @@ fn rhumb(a: [f64; 3], b: [f64; 3], t: f64) -> [f64; 3] {
 pub fn primitive(e: &Entity, d: &Polyline) -> Result<Primitive, String> {
     primitive_on_terrain(e, d, None)
 }
+pub fn slice_for_time(d: &Polyline, current_time: f64) -> (Polyline, bool) {
+    if d.times.len() != d.positions.len()
+        || d.times.len() < 2
+        || (d.lead_time.is_none() && d.trail_time.is_none())
+    {
+        return (d.clone(), true);
+    }
+    let t_min = d
+        .trail_time
+        .map_or(f64::NEG_INFINITY, |t| current_time - t.max(0.0));
+    let t_max = d
+        .lead_time
+        .map_or(f64::INFINITY, |t| current_time + t.max(0.0));
+    let mut out = Vec::new();
+    let lerp_pos = |i: usize, target_t: f64| -> [f64; 3] {
+        let t0 = d.times[i];
+        let t1 = d.times[i + 1];
+        let f = if (t1 - t0).abs() > 1e-9 {
+            ((target_t - t0) / (t1 - t0)).clamp(0.0, 1.0)
+        } else {
+            0.0
+        };
+        let a = d.positions[i];
+        let b = d.positions[i + 1];
+        [
+            a[0] + (b[0] - a[0]) * f,
+            a[1] + (b[1] - a[1]) * f,
+            a[2] + (b[2] - a[2]) * f,
+        ]
+    };
+    for i in 0..d.times.len() {
+        let t = d.times[i];
+        if t < t_min {
+            if i + 1 < d.times.len() && d.times[i + 1] > t_min {
+                out.push(lerp_pos(i, t_min));
+            }
+            continue;
+        }
+        if t > t_max {
+            if i > 0 && d.times[i - 1] < t_max {
+                out.push(lerp_pos(i - 1, t_max));
+            }
+            break;
+        }
+        out.push(d.positions[i]);
+    }
+    out.dedup();
+    if out.len() < 2 {
+        let mut fallback = d.clone();
+        fallback.positions = d.positions[..2].to_vec();
+        fallback.times.clear();
+        return (fallback, false);
+    }
+    let mut sliced = d.clone();
+    sliced.positions = out;
+    sliced.times.clear();
+    (sliced, true)
+}
+
 pub fn primitive_on_terrain(
     e: &Entity,
     d: &Polyline,
@@ -679,8 +744,26 @@ pub fn path_czml(packet: &serde_json::Value) -> Result<Entity, String> {
     if raw_coords.len() < 8 || !raw_coords.len().is_multiple_of(4) {
         return Err("path position time,x,y,z tuples required".into());
     }
+    let epoch = pos_val
+        .get("epoch")
+        .map(|v| crate::entities::utc(v.as_str().ok_or("epoch ISO date")?))
+        .transpose()?;
+    let lead_time = g.get("leadTime").and_then(|v| {
+        v.as_f64()
+            .or_else(|| v.as_array().and_then(|a| a.first()?.get("number")?.as_f64()))
+    });
+    let trail_time = g.get("trailTime").and_then(|v| {
+        v.as_f64()
+            .or_else(|| v.as_array().and_then(|a| a.first()?.get("number")?.as_f64()))
+    });
     let mut positions = Vec::with_capacity(raw_coords.len() / 4);
+    let mut times = Vec::with_capacity(raw_coords.len() / 4);
     for chunk in raw_coords.as_chunks::<4>().0 {
+        let time = if let Some(ep) = epoch {
+            ep + crate::entities::number(&chunk[0])?
+        } else {
+            crate::entities::utc(chunk[0].as_str().ok_or("sample ISO time or epoch required")?)?
+        };
         let p = if geographic.is_some() {
             [
                 crate::entities::number(&chunk[1])?,
@@ -701,6 +784,7 @@ pub fn path_czml(packet: &serde_json::Value) -> Result<Entity, String> {
         };
         if positions.last().is_none_or(|last| *last != p) {
             positions.push(p);
+            times.push(time);
         }
     }
     let width = if let Some(w) = g.get("width") {
@@ -716,13 +800,22 @@ pub fn path_czml(packet: &serde_json::Value) -> Result<Entity, String> {
     } else {
         1.
     };
-    let d = json!({
+    let mut d = json!({
         "positions": positions,
         "width": width,
         "arcType": "GEODESIC",
         "clampToGround": false,
         "material": m,
     });
+    if !times.is_empty() && (lead_time.is_some() || trail_time.is_some()) {
+        d["times"] = json!(times);
+        if let Some(lt) = lead_time {
+            d["leadTime"] = json!(lt);
+        }
+        if let Some(tt) = trail_time {
+            d["trailTime"] = json!(tt);
+        }
+    }
     let id_str = packet["id"].as_str().ok_or("path id required")?;
     let show = if let Some(s) = g.get("show") {
         if let Some(arr) = s.as_array() {

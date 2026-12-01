@@ -175,6 +175,7 @@ impl WebViewer {
             .ok_or_else(|| js("viewer destroyed"))?;
         r.scene.clock = c;
         r.scene.tick(0.);
+        r.scene.refresh_timed_paths(&mut r.renderer).map_err(js)?;
         r.renderer.invalidate_pick();
         self.last_pick = "null".into();
         Ok(())
@@ -1034,6 +1035,8 @@ impl WebViewer {
         credits: &str,
         nearest: Option<bool>,
         split_direction: Option<i8>,
+        alpha: Option<f32>,
+        brightness: Option<f32>,
     ) -> Result<(), JsValue> {
         let p = crate::imagery::Provider::template(
             template,
@@ -1051,11 +1054,13 @@ impl WebViewer {
             .as_mut()
             .ok_or_else(|| js("viewer destroyed"))?;
         r.scene
-            .add_overlay_imagery_with_options(
+            .add_overlay_imagery_styled(
                 &mut r.renderer,
                 p,
                 nearest.unwrap_or(false),
                 split_direction.unwrap_or(0),
+                alpha.unwrap_or(1.0),
+                brightness.unwrap_or(1.0),
             )
             .map_err(js)
     }

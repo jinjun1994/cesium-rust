@@ -534,6 +534,8 @@ pub struct Imagery {
     pub nearest: bool,
     pub split_direction: i8,
     pub z_index: i32,
+    pub alpha: f32,
+    pub brightness: f32,
     pub surface_height: f64,
     pub flat_2d: bool,
     resident: HashMap<Tile, Resident>,
@@ -555,6 +557,8 @@ impl Imagery {
             nearest: false,
             split_direction: 0,
             z_index: 0,
+            alpha: 1.0,
+            brightness: 1.0,
             surface_height: 0.0,
             flat_2d: false,
             resident: HashMap::new(),
@@ -748,7 +752,7 @@ impl Imagery {
         &mut self,
         renderer: &mut Renderer,
         t: Tile,
-        image: image::RgbaImage,
+        mut image: image::RgbaImage,
     ) -> Result<(), RenderError> {
         if !self.requests.get(&t).is_some_and(|s| s.inflight) {
             return Err(RenderError("stale imagery response".into()));
@@ -810,6 +814,16 @@ impl Imagery {
                 return Err(RenderError(
                     "imagery cache full; retaining ancestor coverage".into(),
                 ));
+            }
+        }
+        if (self.alpha - 1.0).abs() > 1e-4 || (self.brightness - 1.0).abs() > 1e-4 {
+            let b = self.brightness.max(0.0);
+            let a = self.alpha.clamp(0.0, 1.0);
+            for px in image.pixels_mut() {
+                px[0] = (px[0] as f32 * b).clamp(0.0, 255.0).round() as u8;
+                px[1] = (px[1] as f32 * b).clamp(0.0, 255.0).round() as u8;
+                px[2] = (px[2] as f32 * b).clamp(0.0, 255.0).round() as u8;
+                px[3] = (px[3] as f32 * a).clamp(0.0, 255.0).round() as u8;
             }
         }
         let mut mesh = renderer.upload_imagery_filtered(

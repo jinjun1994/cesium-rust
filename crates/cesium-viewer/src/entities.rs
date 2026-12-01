@@ -1544,7 +1544,7 @@ fn validate_collection(entities: &[Entity]) -> Result<(), String> {
     }
     Ok(())
 }
-fn utc(v: &str) -> Result<f64, String> {
+pub(crate) fn utc(v: &str) -> Result<f64, String> {
     let v_norm = if v.len() == 4 && v.chars().all(|c| c.is_ascii_digit()) {
         format!("{v}-01-01T00:00:00Z")
     } else if v.len() == 10 && v.chars().filter(|c| *c == '-').count() == 2 {

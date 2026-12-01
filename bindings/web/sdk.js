@@ -790,18 +790,18 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
       invalidate();imageryHeaders={};if(typeof geographic!=='boolean'||!Number.isInteger(maxLevel)||maxLevel<0||maxLevel>20)throw Error('imagery options');
       const resolved=absolute.href.replace(/%7B(z|x|y|reverseY|quadkey|subdomain|culture)%7D/g,'{$1}');viewer.setImageryTemplate(resolved,geographic,maxLevel,credit);credits();
     },
-    addImageryOverlay(template,geographic=true,maxLevel=10,credit='Overlay imagery',nearest=false,splitDirection=0) {
+    addImageryOverlay(template,geographic=true,maxLevel=10,credit='Overlay imagery',nearest=false,splitDirection=0,alpha=1,brightness=1) {
       if(destroyed)throw Error('viewer destroyed');const absolute=new URL(template,location.href);
       if(!['http:','https:'].includes(absolute.protocol)||absolute.username||absolute.password||absolute.href.length>4096)throw Error('imagery URL');
       if(typeof geographic!=='boolean'||!Number.isInteger(maxLevel)||maxLevel<0||maxLevel>20)throw Error('imagery options');
-      const resolved=absolute.href.replace(/%7B(z|x|y|reverseY|quadkey|subdomain|culture)%7D/g,'{$1}');viewer.addImageryOverlay(resolved,geographic,maxLevel,credit,Boolean(nearest),Number(splitDirection)||0);credits();
+      const resolved=absolute.href.replace(/%7B(z|x|y|reverseY|quadkey|subdomain|culture)%7D/g,'{$1}');viewer.addImageryOverlay(resolved,geographic,maxLevel,credit,Boolean(nearest),Number(splitDirection)||0,Number(alpha??1),Number(brightness??1));credits();
     },
-    async addIonImageryOverlay(assetId,token=ionToken,{nearest=false,splitDirection=0}={}) {
+    async addIonImageryOverlay(assetId,token=ionToken,{nearest=false,splitDirection=0,alpha=1,brightness=1}={}) {
       if(destroyed)throw Error('viewer destroyed');const generation=epoch,signal=controller.signal;
       const src=await resolveIonImagerySource(assetId,token,signal);
       if(destroyed||generation!==epoch)return;
       if(src.prefix&&Object.keys(src.headers||{}).length>0){imageryHeaderRules.push({prefix:src.prefix,headers:src.headers});}
-      viewer.addImageryOverlay(src.template,src.geographic,src.maxLevel,src.credit,Boolean(nearest),Number(splitDirection)||0);
+      viewer.addImageryOverlay(src.template,src.geographic,src.maxLevel,src.credit,Boolean(nearest),Number(splitDirection)||0,Number(alpha??1),Number(brightness??1));
       credits();
     },
     clearImageryOverlays(){if(!destroyed){imageryHeaderRules=[];viewer.clearImageryOverlays();}},
