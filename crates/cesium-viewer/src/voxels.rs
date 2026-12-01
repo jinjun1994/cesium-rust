@@ -243,7 +243,7 @@ impl VoxelManager {
             indices,
             material: Material {
                 unlit: spec.unlit,
-                lambert: !spec.unlit,
+                lambert: false,
                 metallic: 0.0,
                 roughness: 0.85,
                 base_color: [1.0, 1.0, 1.0, 1.0],
