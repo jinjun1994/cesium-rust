@@ -910,6 +910,80 @@ fn resolve_texture(
         },
     })
 }
+fn select_mesh_feature_entry(prim_json: Option<&Value>) -> Option<&Value> {
+    let ids = prim_json?
+        .get("extensions")?
+        .get("EXT_mesh_features")?
+        .get("featureIds")?
+        .as_array()?;
+    ids.iter()
+        .find(|e| e.get("propertyTable").is_some())
+        .or_else(|| ids.first())
+}
+fn wrap_tex_coord(v: f32, wrap: u32) -> f32 {
+    if !v.is_finite() {
+        return 0.0;
+    }
+    match wrap {
+        33071 => v.clamp(0.0, 1.0), // CLAMP_TO_EDGE
+        33648 => {
+            let m = v.rem_euclid(2.0);
+            if m <= 1.0 { m } else { 2.0 - m }
+        }
+        _ => v.rem_euclid(1.0), // REPEAT
+    }
+}
+fn sample_feature_id_texture(
+    entry: &Value,
+    g: &gltf::Gltf,
+    images: &[Arc<TextureImage>],
+    uvs: &[[f32; 2]],
+    uv1: &[[f32; 2]],
+) -> Option<Vec<u32>> {
+    let tex_info = entry.get("texture")?;
+    let tex_idx = tex_info.get("index").and_then(Value::as_u64)? as usize;
+    let tex_coord = tex_info.get("texCoord").and_then(Value::as_u64).unwrap_or(0) as usize;
+    let coords = match tex_coord {
+        0 => uvs,
+        1 => uv1,
+        _ => return None,
+    };
+    let channels: Vec<usize> = tex_info
+        .get("channels")
+        .and_then(Value::as_array)
+        .map(|arr| {
+            arr.iter()
+                .filter_map(|v| v.as_u64().map(|c| c as usize))
+                .collect()
+        })
+        .filter(|v: &Vec<usize>| !v.is_empty())
+        .unwrap_or_else(|| vec![0]);
+    let tex = g.textures().nth(tex_idx)?;
+    let resolved = resolve_texture(tex, tex_coord.min(1) as u32, images).ok()?;
+    let w = resolved.image.width as usize;
+    let h = resolved.image.height as usize;
+    if w == 0 || h == 0 || resolved.image.rgba.len() < w * h * 4 {
+        return None;
+    }
+    let wrap_s = resolved.sampler.wrap_s;
+    let wrap_t = resolved.sampler.wrap_t;
+    let mut out = Vec::with_capacity(coords.len());
+    for &[u, v] in coords {
+        let su = wrap_tex_coord(u, wrap_s);
+        let sv = wrap_tex_coord(v, wrap_t);
+        let px = ((su * w as f32).floor() as isize).clamp(0, w as isize - 1) as usize;
+        let py = ((sv * h as f32).floor() as isize).clamp(0, h as isize - 1) as usize;
+        let base = (py * w + px) * 4;
+        let mut id = 0u32;
+        for (shift_idx, &ch) in channels.iter().enumerate() {
+            if ch < 4 && shift_idx < 4 {
+                id |= (resolved.image.rgba[base + ch] as u32) << (shift_idx * 8);
+            }
+        }
+        out.push(id);
+    }
+    Some(out)
+}
 fn wgs84_ecef(lon: f64, lat: f64, h: f64) -> DVec3 {
     const A: f64 = 6378137.0;
     const E2: f64 = 0.0066943799901413165;
@@ -2162,16 +2236,21 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                 if decoded_bytes > limits.max_decoded_bytes {
                     return Err(DecodeError::Limit("decoded bytes"));
                 }
-                let draco_ext = container
+                let prim_json = container
                     .json
                     .get("meshes")
                     .and_then(|m| m.get(mesh.index()))
                     .and_then(|m| m.get("primitives"))
-                    .and_then(|p| p.get(primitive.index()))
+                    .and_then(|p| p.get(primitive.index()));
+                let mesh_feature_entry = select_mesh_feature_entry(prim_json);
+                let feature_attr_idx = mesh_feature_entry
+                    .and_then(|e| e.get("attribute"))
+                    .and_then(Value::as_u64);
+                let draco_ext = prim_json
                     .and_then(|p| p.get("extensions"))
                     .and_then(|e| e.get("KHR_draco_mesh_compression"))
                     .cloned();
-                let (positions, indices, normals, uvs, ids, uv1, colors, tangents, skin_inputs) = if let Some(ext) = draco_ext {
+                let (positions, indices, normals, uvs, mut ids, uv1, colors, tangents, skin_inputs) = if let Some(ext) = draco_ext {
                     let bv_idx = ext
                         .get("bufferView")
                         .and_then(Value::as_u64)
@@ -2245,7 +2324,12 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                                 .collect()
                         })
                         .unwrap_or_else(|| vec![[0.0; 2]; positions.len()]);
-                    let ids: Vec<u32> = find_attr("_BATCHID")
+                    let ids: Vec<u32> = feature_attr_idx
+                        .and_then(|n| {
+                            find_attr(&format!("_FEATURE_ID_{n}"))
+                                .or_else(|| find_attr(&format!("FEATURE_ID_{n}")))
+                        })
+                        .or_else(|| find_attr("_BATCHID"))
                         .or_else(|| find_attr("BATCHID"))
                         .or_else(|| find_attr("_FEATURE_ID_0"))
                         .or_else(|| find_attr("FEATURE_ID_0"))
@@ -2395,8 +2479,13 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                             ];
                         }
                     }
-                    let ids = if let Some(a) = primitive
-                        .get(&gltf::Semantic::Extras("_BATCHID".into()))
+                    let ids = if let Some(a) = feature_attr_idx
+                        .and_then(|n| {
+                            primitive
+                                .get(&gltf::Semantic::Extras(format!("_FEATURE_ID_{n}")))
+                                .or_else(|| primitive.get(&gltf::Semantic::Extras(format!("FEATURE_ID_{n}"))))
+                        })
+                        .or_else(|| primitive.get(&gltf::Semantic::Extras("_BATCHID".into())))
                         .or_else(|| primitive.get(&gltf::Semantic::Extras("BATCHID".into())))
                         .or_else(|| primitive.get(&gltf::Semantic::Extras("_FEATURE_ID_0".into())))
                         .or_else(|| primitive.get(&gltf::Semantic::Extras("FEATURE_ID_0".into())))
@@ -2435,6 +2524,13 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                     };
                     (positions, indices, normals, uvs, ids, uv1, colors, tangents, skin_inputs)
                 };
+                if let Some(entry) = mesh_feature_entry {
+                    if let Some(sampled_ids) =
+                        sample_feature_id_texture(entry, &g, &images, &uvs, &uv1)
+                    {
+                        ids = sampled_ids;
+                    }
+                }
                 let topology = match prim_mode {
                     gltf::mesh::Mode::Points => PrimitiveTopology::Points,
                     gltf::mesh::Mode::Lines
