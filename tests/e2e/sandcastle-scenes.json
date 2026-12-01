@@ -4062,6 +4062,9 @@
     "camera": "default"
   },
   "earth-at-night": {
+    "imagery": {
+      "ionAssetId": 3812
+    },
     "camera": "default"
   },
   "natural-earth-ii": {
