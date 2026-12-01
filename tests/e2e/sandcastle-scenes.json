@@ -7843,9 +7843,10 @@
     },
     "tileset": {
       "ionAssetId": 28945,
+      "maximumScreenSpaceError": 32,
       "pointCloudShading": {
-        "attenuation": true,
-        "maximumAttenuation": 2
+        "attenuation": false,
+        "pointSize": 1.0
       },
       "style": {
         "color": {
@@ -10490,7 +10491,7 @@
         "offset": {
           "heading": 0.0,
           "pitch": -1.5707963,
-          "range": 26500000.0
+          "range": 29500000.0
         }
       }
     },
