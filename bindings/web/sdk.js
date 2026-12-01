@@ -558,15 +558,26 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     }
     return imageryHeaders;
   }
+  async function fetchTileWithRetry(url, signal, maxBytes, headers) {
+    for (let attempt = 0; attempt < 5; attempt++) {
+      try {
+        return await boundedFetch(url, signal, maxBytes, headers);
+      } catch (err) {
+        if (signal.aborted || !String(err?.message || err).includes('429') || attempt === 4) throw err;
+        await new Promise((r) => setTimeout(r, 350 * (attempt + 1)));
+      }
+    }
+  }
   function streamImagery() {
-    for (const request of JSON.parse(viewer.takeImageryRequests(12-imageryActive))) {
+    const limit = imageryOverlayFetcher ? Math.max(0, 2 - imageryActive) : (12 - imageryActive);
+    for (const request of JSON.parse(viewer.takeImageryRequests(limit))) {
       const generation=epoch; const signal=controller.signal; imageryActive++;
       const reqHeaders = headersForImageryUrl(request.url);
       const ovUrl = imageryOverlayFetcher ? imageryOverlayFetcher(request.url) : null;
       if (ovUrl) {
         Promise.all([
-          boundedFetch(request.url, signal, 4*1024*1024, reqHeaders),
-          boundedFetch(ovUrl, signal, 4*1024*1024, reqHeaders).catch(() => null)
+          fetchTileWithRetry(request.url, signal, 4*1024*1024, reqHeaders),
+          fetchTileWithRetry(ovUrl, signal, 4*1024*1024, reqHeaders).catch(() => null)
         ]).then(async ([baseBytes, ovBytes]) => {
           if (!destroyed && generation===epoch) {
             if (ovBytes && ovBytes.length > 0) {
@@ -582,7 +593,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
           }
         }).finally(() => {if(generation===epoch)imageryActive--;});
       } else {
-        boundedFetch(request.url,signal,4*1024*1024,reqHeaders).then(bytes => {
+        fetchTileWithRetry(request.url,signal,4*1024*1024,reqHeaders).then(bytes => {
           if (!destroyed && generation===epoch) viewer.submitImagery(request.id,bytes);
         }).catch(error => {
           if (!destroyed && generation===epoch && error?.name!=='AbortError') {
