@@ -733,7 +733,7 @@ impl Imagery {
                 continue;
             }
             let s = self.requests.entry(t).or_default();
-            if s.inflight || s.attempts >= 6 || self.frame < s.retry_at {
+            if s.inflight || s.attempts >= 2 || self.frame < s.retry_at {
                 continue;
             }
             if let Ok(url) = self.provider.url(t) {
@@ -847,12 +847,10 @@ impl Imagery {
     pub fn fail(&mut self, t: Tile) {
         if let Some(s) = self.requests.get_mut(&t) {
             s.inflight = false;
-            s.retry_at = if s.attempts >= 6 {
+            s.retry_at = if s.attempts >= 2 {
                 u64::MAX
-            } else if s.attempts <= 1 {
-                self.frame + 12
             } else {
-                self.frame + 60 * (s.attempts as u64)
+                self.frame + 12
             };
             self.errors += 1;
         }
