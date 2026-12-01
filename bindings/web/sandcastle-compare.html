@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cesium Rust · Sandcastle 309 案例视觉差异对比</title>
+  <link rel="stylesheet" href="sandcastle-compare.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong>CESIUM RUST</strong>
+      <span>Sandcastle 视觉差异对比看板（CesiumJS 1.146 基准）</span>
+    </div>
+    <nav class="nav-links">
+      <a href="sandcastle.html">Sandcastle 验收台</a>
+      <a href="index.html">3D Tiles / 全球地形工作台</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="summary-section" aria-label="总体差异率与分布">
+      <div class="section-head">
+        <h1>总体差异率情况与分布</h1>
+        <p id="metaInfo" class="muted">正在加载对比数据…</p>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid">
+        <div class="kpi-card"><span class="kpi-label">案例总数</span><strong id="kpiTotal">-</strong></div>
+        <div class="kpi-card"><span class="kpi-label">平均像素差异率</span><strong id="kpiAvgDiff">-</strong></div>
+        <div class="kpi-card"><span class="kpi-label">中位像素差异率</span><strong id="kpiMedianDiff">-</strong></div>
+        <div class="kpi-card"><span class="kpi-label">差异率 &le; 10%</span><strong id="kpiWithin10">-</strong></div>
+        <div class="kpi-card"><span class="kpi-label">差异率 &le; 2%</span><strong id="kpiWithin2">-</strong></div>
+        <div class="kpi-card"><span class="kpi-label">平均 RMSE</span><strong id="kpiAvgRmse">-</strong></div>
+      </div>
+
+      <div class="dist-panel">
+        <div class="dist-header">
+          <h2>差异率区间分布（点击区间可快速筛选）</h2>
+          <span class="muted">比对规则：960&times;540，单通道容差 threshold = 0.25；三联图从左至右为：原版 CesiumJS | Rust WebGPU | 差异热力图</span>
+        </div>
+        <div id="distBar" class="dist-bar" role="group" aria-label="差异率分布柱状图"></div>
+        <div id="distLegend" class="dist-legend"></div>
+      </div>
+    </section>
+
+    <section class="controls-section" aria-label="筛选与排序">
+      <div class="controls-row">
+        <input id="searchInput" type="search" placeholder="搜索案例 ID、名称或分类…" aria-label="搜索案例">
+        <select id="categorySelect" aria-label="官方分类筛选">
+          <option value="">全部分类 (309)</option>
+        </select>
+        <select id="bucketSelect" aria-label="差异率区间筛选">
+          <option value="">全部差异率区间</option>
+          <option value="le2">&le; 2%（极低差异）</option>
+          <option value="bt2_5">2% – 5%（低差异）</option>
+          <option value="bt5_10">5% – 10%（达标）</option>
+          <option value="bt10_25">10% – 25%（中等差异）</option>
+          <option value="gt25">&gt; 25%（高差异）</option>
+          <option value="noRef">无基准 / 待对比</option>
+        </select>
+        <select id="sortSelect" aria-label="排序方式">
+          <option value="default">默认顺序</option>
+          <option value="diffAsc">差异率：从低到高</option>
+          <option value="diffDesc">差异率：从高到低</option>
+          <option value="titleAsc">名称：A – Z</option>
+        </select>
+        <button id="resetBtn" type="button">重置筛选</button>
+      </div>
+      <div class="filter-status">
+        <span id="resultCount">显示 0 / 309 个案例</span>
+      </div>
+    </section>
+
+    <section id="cardsGrid" class="cards-grid" aria-label="案例对比列表"></section>
+  </main>
+
+  <dialog id="lightbox" class="lightbox">
+    <div class="lightbox-head">
+      <div id="lightboxTitle" class="lightbox-title"></div>
+      <div class="lightbox-actions">
+        <a id="lightboxOfficial" target="_blank" rel="noopener noreferrer">官方沙盒</a>
+        <a id="lightboxLocal" target="_blank" rel="noopener noreferrer">本项目沙盒</a>
+        <button id="lightboxClose" type="button" aria-label="关闭预览">关闭</button>
+      </div>
+    </div>
+    <img id="lightboxImg" alt="三联差异对比大图">
+  </dialog>
+
+  <script type="module" src="sandcastle-compare.js"></script>
+</body>
+</html>

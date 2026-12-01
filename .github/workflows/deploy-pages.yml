@@ -49,6 +49,16 @@ jobs:
           mkdir -p _site
           cp -r bindings _site/
           cp -r tests _site/
+          mkdir -p _site/bindings/web/diff-images
+          if curl -fsSL -L "https://github.com/${{ github.repository }}/releases/download/sandcastle-diff-assets/sandcastle-diff-webp.tar.gz" -o /tmp/sandcastle-diff-webp.tar.gz; then
+            tar -xzf /tmp/sandcastle-diff-webp.tar.gz -C _site/bindings/web/diff-images
+            rm -f /tmp/sandcastle-diff-webp.tar.gz
+          else
+            echo "Warning: sandcastle-diff-webp.tar.gz not found in release sandcastle-diff-assets"
+          fi
+          node scripts/build-compare-data.mjs \
+            --img-dir _site/bindings/web/diff-images \
+            --out _site/bindings/web/sandcastle-compare-data.json
           cat << 'EOF' > _site/index.html
           <!DOCTYPE html>
           <html lang="zh-CN">
@@ -58,7 +68,7 @@ jobs:
             <title>Cesium Rust Sandcastle 309 案例</title>
           </head>
           <body>
-            <p>正在跳转至 <a href="bindings/web/sandcastle.html">Cesium Rust Sandcastle 309 完整案例测试台</a>...</p>
+            <p>正在跳转至 <a href="bindings/web/sandcastle.html">Cesium Rust Sandcastle 309 完整案例测试台</a>，或查看 <a href="bindings/web/sandcastle-compare.html">视觉差异对比看板</a>...</p>
           </body>
           </html>
           EOF
