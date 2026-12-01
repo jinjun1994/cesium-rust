@@ -7255,7 +7255,7 @@
     "terrain": true,
     "globe": {
       "enableLighting": true,
-      "lightDirection": [-0.97646, -0.142359, 0.162049]
+      "lightDirection": [0.7, -0.2, 0.3]
     },
     "entities": [
       {
