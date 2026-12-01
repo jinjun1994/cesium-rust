@@ -41,10 +41,20 @@
       <div class="dist-panel">
         <div class="dist-header">
           <h2 data-i18n="distTitle">Diff Rate Distribution (click a bucket to filter)</h2>
-          <span class="muted" data-i18n="distRule">960&times;540, per-channel threshold = 0.25; panels left-to-right: CesiumJS | Rust WebGPU | Diff Heatmap</span>
         </div>
         <div id="distBar" class="dist-bar" role="group" aria-label="Diff Rate Distribution"></div>
         <div id="distLegend" class="dist-legend"></div>
+      </div>
+
+      <div class="info-banner" role="note" aria-label="Comparison Panel & Metric Guide">
+        <div class="info-panels">
+          <span class="panel-chip"><strong>1</strong> <span data-i18n="panel1">WebGL Version (Official CesiumJS 1.146)</span></span>
+          <span class="panel-chip"><strong>2</strong> <span data-i18n="panel2">Rust Version (WebGPU)</span></span>
+          <span class="panel-chip"><strong>3</strong> <span data-i18n="panel3">Diff Pixels (Yellow–Red = differing pixels, dimmed gray = matched)</span></span>
+        </div>
+        <p class="info-formula" data-i18n="diffFormula">
+          Diff Calculation (960×540): A pixel is marked as differing when max(|ΔR|, |ΔG|, |ΔB|) / 255 &gt; 0.25 (channel delta &gt; 64). Diff Rate = differing pixels / total pixels (518,400); RMSE = root-mean-square error across normalized RGB channels.
+        </p>
       </div>
     </section>
 
@@ -89,6 +99,7 @@
       </div>
     </div>
     <img id="lightboxImg" alt="Full triple-panel diff preview">
+    <p class="lightbox-note" data-i18n="lightboxNote">Left: WebGL (CesiumJS 1.146) | Middle: Rust (WebGPU) | Right: Diff Pixels (max |ΔRGB|/255 &gt; 0.25 highlighted in yellow–red)</p>
   </dialog>
 
   <script type="module" src="sandcastle-compare.js"></script>

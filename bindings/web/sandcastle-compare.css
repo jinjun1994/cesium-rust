@@ -113,7 +113,50 @@ body {
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.info-banner {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px 16px;
   margin-bottom: 18px;
+}
+.info-panels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+}
+.panel-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.panel-chip strong {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  font-size: 11px;
+}
+.info-formula {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.lightbox-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
 }
 .dist-header {
   display: flex;
