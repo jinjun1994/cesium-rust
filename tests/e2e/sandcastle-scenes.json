@@ -9428,8 +9428,8 @@
         ],
         "offset": {
           "heading": 0.0,
-          "pitch": -0.8,
-          "range": 5950.0
+          "pitch": -0.78,
+          "range": 5700.0
         }
       }
     },
@@ -10527,19 +10527,19 @@
   "czml-path": {
     "terrain": true,
     "clock": {
-      "currentTime": 1344074750
+      "currentTime": 1344074752
     },
     "camera": {
       "lookAt": {
         "targetDegrees": [
-          -122.93587,
-          39.49877,
+          -122.93585,
+          39.49875,
           1682.0
         ],
         "offset": {
-          "heading": 0.6,
+          "heading": 0.25,
           "pitch": -0.58,
-          "range": 130.0
+          "range": 135.0
         }
       }
     }
