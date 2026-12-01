@@ -369,7 +369,8 @@ fn shade_color(v:VertexOutput,front:bool)->vec4<f32> {
    if fade<0.02 {discard;}
    return vec4<f32>(color*global.viewport_exposure.z,base.a*fade);
   }
-  return vec4<f32>(color*global.viewport_exposure.z,select(1.0,base.a,material.factors.z>=0.0 || material.factors.z== -2.0));
+  let blend_a = select(base.a, pow(clamp(base.a, 0.0, 1.0), 1.65), object.feature_params.w==0u && material.factors.z== -2.0 && material.factors.w>=1.5);
+  return vec4<f32>(color*global.viewport_exposure.z,select(1.0,blend_a,material.factors.z>=0.0 || material.factors.z== -2.0));
  }
  let mr=textureSample(mr_texture,mr_sampler,tex_uv(v,material.uv_sets.y));
  let norm=textureSample(normal_texture,normal_sampler,tex_uv(v,material.uv_sets.z)).xyz*2.0-1.0;
@@ -381,7 +382,8 @@ fn shade_color(v:VertexOutput,front:bool)->vec4<f32> {
   var color=base.rgb*(0.65+0.35*diffuse)*shadow_factor(v.eye_position);
   if object.feature_params.y==v.feature_id {color=mix(color,vec3<f32>(1.0,0.7,0.05),0.7);}
   if clip_res.edge_tint {color=global.clipping_edge_style.rgb;}
-  return vec4<f32>(color*global.viewport_exposure.z,select(1.0,base.a,material.factors.z== -2.0));
+  let blend_a = select(base.a, pow(clamp(base.a, 0.0, 1.0), 1.65), object.feature_params.w==0u && material.factors.z== -2.0 && material.factors.w>=1.5);
+  return vec4<f32>(color*global.viewport_exposure.z,select(1.0,blend_a,material.factors.z== -2.0));
  }
  if material.factors.z>=0.0 && base.a<material.factors.z {discard;}
  let l=normalize(global.sun_direction_eye.xyz);let view=normalize(-v.eye_position);let h=normalize(l+view);
@@ -395,7 +397,8 @@ fn shade_color(v:VertexOutput,front:bool)->vec4<f32> {
  let diffuse=(vec3<f32>(1.0)-fresnel)*(1.0-metal)*base.rgb/3.14159265;
  let ao=mix(1.0,occ,material.params.x);
  var color: vec3<f32>;
- var out_alpha = select(1.0,base.a,material.factors.z>=0.0 || material.factors.z== -2.0);
+ var blend_a = select(base.a, pow(clamp(base.a, 0.0, 1.0), 1.65), object.feature_params.w==0u && material.factors.z== -2.0 && material.factors.w>=1.5);
+ var out_alpha = select(1.0,blend_a,material.factors.z>=0.0 || material.factors.z== -2.0);
  if material.factors.w > 0.5 && material.factors.w < 1.5 {
   if global.globe_limit_rect.z > global.globe_limit_rect.x {
    let cam_ecef = vec3<f32>(global.eye_to_ecef_x.w, global.eye_to_ecef_y.w, global.eye_to_ecef_z.w);
