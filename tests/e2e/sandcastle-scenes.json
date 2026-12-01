@@ -7917,6 +7917,12 @@
   },
   "multifrustum-snapping-dev": {
     "terrain": false,
+    "imagery": {
+      "template": "/assets/NaturalEarthII/{z}/{x}/{reverseY}.jpg",
+      "geographic": true,
+      "maxLevel": 2,
+      "credit": "Natural Earth II"
+    },
     "tileset": {
       "ionAssetId": 4665927,
       "edgeDisplayMode": "SURFACES_AND_EDGES"
