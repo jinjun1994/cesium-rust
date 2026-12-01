@@ -4189,6 +4189,14 @@
     "camera": "default"
   },
   "imagery-layers": {
+    "globe": {
+      "imageryAdjustment": [
+        1.65,
+        0.9,
+        0.0,
+        1.15
+      ]
+    },
     "entities": [],
     "imageryOverlays": [
       {
@@ -4832,7 +4840,13 @@
   "3d-tiles-point-cloud-shading": {
     "terrain": true,
     "globe": {
-      "depthTestAgainstTerrain": false
+      "depthTestAgainstTerrain": false,
+      "imageryAdjustment": [
+        1.3,
+        1.0,
+        0.0,
+        1.15
+      ]
     },
     "postProcess": {
       "edl": true,
