@@ -4842,10 +4842,10 @@
     "globe": {
       "depthTestAgainstTerrain": false,
       "imageryAdjustment": [
-        1.3,
-        1.0,
+        1.22,
+        1.08,
         0.0,
-        1.15
+        1.18
       ]
     },
     "postProcess": {
@@ -4856,7 +4856,7 @@
     "tileset": {
       "ionAssetId": 5713,
       "style": {
-        "color": "rgb(155, 155, 155)"
+        "color": "rgb(170, 170, 170)"
       },
       "pointCloudShading": {
         "attenuation": true,
@@ -9617,7 +9617,7 @@
     "tileset": {
       "ionAssetId": 4854512,
       "style": {
-        "color": "color('#f2eee8')"
+        "color": "color('#ebe4d8')"
       }
     },
     "camera": {
