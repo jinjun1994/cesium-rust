@@ -65,6 +65,7 @@ fn vertex_main(v:VertexInput)->VertexOutput {
  // WebGPU disallows fixed depth bias for lines. A small relative Reverse-Z offset
  // stabilizes coplanar outlines while preserving normal scene occlusion.
  if object.feature_params.w==1u {out.position.z=min(out.position.z*1.002,out.position.w);}
+ if object.feature_params.w==2u {out.position.z=min(out.position.z*1.02,out.position.w);}
  out.line=vec4<f32>(0.0);
  if object.feature_params.w==3u {
   let a=global.projection*object.model_view_relative*vec4<f32>(v.normal,1.0);
@@ -568,9 +569,9 @@ fn shade_color(v:VertexOutput,front:bool)->vec4<f32> {
   let space_t=smoothstep(6000000.0,16000000.0,dist);
   if show_ground_atmo && front {
    let atmo_day=select(1.0,clamp(dot(normalize(n),normalize(global.sun_direction_eye.xyz))*1.4+0.04,0.005,1.0),enable_lighting);
-   let atmo_col=select(vec3<f32>(0.001,0.003,0.008),vec3<f32>(0.004,0.012,0.028),enable_lighting);
+   let atmo_col=select(vec3<f32>(0.0035,0.010,0.024),vec3<f32>(0.004,0.012,0.028),enable_lighting);
    let base_atmo=atmo_col*space_t*atmo_day;
-   let haze_gain=select(0.09,0.26,enable_lighting);
+   let haze_gain=select(0.22,0.26,enable_lighting);
    let rim_gain=select(1.45,0.65,enable_lighting);
    let limb_haze=vec3<f32>(0.16,0.42,0.80)*pow(fresnel,4.8)*haze_gain*space_t*atmo_day;
    let horizon_rim=vec3<f32>(0.36,0.68,1.00)*pow(fresnel,12.0)*rim_gain*space_t*atmo_day;
