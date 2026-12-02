@@ -1341,7 +1341,10 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
                     if(makiRes.ok){
                       const bmp=await createImageBitmap(await makiRes.blob());
                       const iconPad=3;
+                      ctx.save();
+                      ctx.filter='brightness(0) invert(1)';
                       ctx.drawImage(bmp,pad+iconPad,pad+iconPad,bw-iconPad*2,bh-iconPad*2);
+                      ctx.restore();
                       bmp.close();
                       drewMaki=true;
                     }
