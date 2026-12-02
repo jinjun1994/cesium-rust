@@ -979,8 +979,10 @@ impl Terrain {
     }
     fn atlas(&self, t: Tile, imagery: Option<&imagery::Imagery>) -> image::RgbaImage {
         let dim = if imagery.is_some() && t.z >= 14 {
-            1024u32
+            2048u32
         } else if imagery.is_some() && t.z >= 12 {
+            1024u32
+        } else if imagery.is_some() && t.z >= 10 {
             512u32
         } else {
             256u32
@@ -992,22 +994,19 @@ impl Terrain {
         let lats: Vec<f64> = (0..dim)
             .map(|y| coord(t, self.provider.projection, 0.5, y as f64 / denom).1)
             .collect();
+        if let Some(i) = imagery {
+            return i.sample_atlas(&lons, &lats, &self.base);
+        }
         let mut out = image::RgbaImage::new(dim, dim);
         for (x, y, pixel) in out.enumerate_pixels_mut() {
             let (lon, lat) = (lons[x as usize], lats[y as usize]);
-            *pixel = imagery
-                .and_then(|i| i.sample_color(lon, lat))
-                .unwrap_or_else(|| {
-                    let x = ((lon + PI) / TAU * (self.base.width() - 1) as f64)
-                        .round()
-                        .clamp(0.0, (self.base.width() - 1) as f64)
-                        as u32;
-                    let y = ((PI * 0.5 - lat) / PI * (self.base.height() - 1) as f64)
-                        .round()
-                        .clamp(0.0, (self.base.height() - 1) as f64)
-                        as u32;
-                    *self.base.get_pixel(x, y)
-                });
+            let x = ((lon + PI) / TAU * (self.base.width() - 1) as f64)
+                .round()
+                .clamp(0.0, (self.base.width() - 1) as f64) as u32;
+            let y = ((PI * 0.5 - lat) / PI * (self.base.height() - 1) as f64)
+                .round()
+                .clamp(0.0, (self.base.height() - 1) as f64) as u32;
+            *pixel = *self.base.get_pixel(x, y);
         }
         out
     }

@@ -966,6 +966,127 @@ impl Imagery {
         }
         None
     }
+    /// Fast batch-sampled terrain atlas using precomputed axis coordinates and row-level tile caching.
+    pub fn sample_atlas(
+        &self,
+        lons: &[f64],
+        lats: &[f64],
+        base: &image::RgbaImage,
+    ) -> image::RgbaImage {
+        let dim = lons.len() as u32;
+        let is_geo = self.provider.projection == Projection::Geographic;
+        let x_scale = if is_geo { 2.0 } else { 1.0 };
+        let max_lat_rad = 85.0511287798066f64.to_radians();
+        let fxs: Vec<Option<f64>> = lons
+            .iter()
+            .map(|&lon| {
+                if lon.is_finite() {
+                    Some(((lon + PI) / TAU).clamp(0.0, 1.0 - f64::EPSILON))
+                } else {
+                    None
+                }
+            })
+            .collect();
+        let fys: Vec<Option<f64>> = lats
+            .iter()
+            .map(|&lat| {
+                if !lat.is_finite() || lat.abs() > std::f64::consts::FRAC_PI_2 {
+                    return None;
+                }
+                let fy = if is_geo {
+                    (PI * 0.5 - lat) / PI
+                } else {
+                    if lat.abs() > max_lat_rad {
+                        return None;
+                    }
+                    (1.0 - (lat.tan() + 1.0 / lat.cos()).ln() / PI) * 0.5
+                };
+                Some(fy.clamp(0.0, 1.0 - f64::EPSILON))
+            })
+            .collect();
+        let mut levels: Vec<u32> = self.resident.keys().map(|t| t.z).collect();
+        levels.sort_unstable_by(|a, b| b.cmp(a));
+        levels.dedup();
+        let mut out = image::RgbaImage::new(dim, dim);
+        let raw = out.as_mut();
+        let bw = (base.width() - 1) as f64;
+        let bh = (base.height() - 1) as f64;
+        let mut cached: Option<(Tile, &image::RgbaImage)> = None;
+        for (y_idx, &fy_opt) in fys.iter().enumerate() {
+            let lat = lats[y_idx];
+            for (x_idx, &fx_opt) in fxs.iter().enumerate() {
+                let mut sampled = None;
+                if let (Some(fx), Some(fy)) = (fx_opt, fy_opt) {
+                    for &z in &levels {
+                        let n = (1u32 << z) as f64;
+                        let gx = fx * n * x_scale;
+                        let gy = fy * n;
+                        let t = Tile {
+                            z,
+                            x: gx.floor() as u32,
+                            y: gy.floor() as u32,
+                        };
+                        let img_opt = if let Some((ct, cimg)) = cached {
+                            if ct == t {
+                                Some(cimg)
+                            } else {
+                                self.resident.get(&t).map(|r| {
+                                    cached = Some((t, &r.image));
+                                    &r.image
+                                })
+                            }
+                        } else {
+                            self.resident.get(&t).map(|r| {
+                                cached = Some((t, &r.image));
+                                &r.image
+                            })
+                        };
+                        if let Some(img) = img_opt {
+                            let w_max = img.width().saturating_sub(1);
+                            let h_max = img.height().saturating_sub(1);
+                            let u = (gx - gx.floor()) * w_max as f64;
+                            let v = (gy - gy.floor()) * h_max as f64;
+                            if self.nearest {
+                                let px = (u.round() as u32).min(w_max);
+                                let py = (v.round() as u32).min(h_max);
+                                sampled = Some(img.get_pixel(px, py).0);
+                            } else {
+                                let x0 = (u.floor() as u32).min(w_max);
+                                let y0 = (v.floor() as u32).min(h_max);
+                                let x1 = (x0 + 1).min(w_max);
+                                let y1 = (y0 + 1).min(h_max);
+                                let ufx = (u - x0 as f64) as f32;
+                                let vfy = (v - y0 as f64) as f32;
+                                let p00 = img.get_pixel(x0, y0).0;
+                                let p10 = img.get_pixel(x1, y0).0;
+                                let p01 = img.get_pixel(x0, y1).0;
+                                let p11 = img.get_pixel(x1, y1).0;
+                                let inv_x = 1.0 - ufx;
+                                let inv_y = 1.0 - vfy;
+                                let mut rgba = [0u8; 4];
+                                for c in 0..4 {
+                                    let top = p00[c] as f32 * inv_x + p10[c] as f32 * ufx;
+                                    let bot = p01[c] as f32 * inv_x + p11[c] as f32 * ufx;
+                                    rgba[c] = (top * inv_y + bot * vfy).round().clamp(0.0, 255.0) as u8;
+                                }
+                                sampled = Some(rgba);
+                            }
+                            break;
+                        }
+                    }
+                }
+                let rgba = sampled.unwrap_or_else(|| {
+                    let lon = lons[x_idx];
+                    let bx = ((lon + PI) / TAU * bw).round().clamp(0.0, bw) as u32;
+                    let by = ((PI * 0.5 - lat) / PI * bh).round().clamp(0.0, bh) as u32;
+                    base.get_pixel(bx, by).0
+                });
+                let off = (y_idx * dim as usize + x_idx) * 4;
+                raw[off..off + 4].copy_from_slice(&rgba);
+            }
+        }
+        out
+    }
     pub fn meshes(&self) -> Vec<&GpuMesh> {
         self.draws
             .iter()
