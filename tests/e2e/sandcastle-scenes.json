@@ -5411,7 +5411,7 @@
   "aec-snapping": {
     "globe": {
       "show": false,
-      "exposure": 0.65
+      "exposure": 0.9
     },
     "entities": [],
     "tileset": {
@@ -5424,9 +5424,9 @@
     ],
     "camera": {
       "lookOffset": {
-        "heading": -0.02,
-        "pitch": -0.45,
-        "range": 1020.0
+        "heading": 0.0,
+        "pitch": -0.47,
+        "range": 850.0
       }
     },
     "uiHtml": "<div style=\"max-width:305px;font-size:12px;line-height:1.4;color:#eee\">Move to preview in cyan, then click for an immediate lime client snap refined by the server (red=edge, orange=surface).</div><div style=\"position:fixed;top:48px;right:16px;background:rgba(24,26,28,0.85);padding:10px 14px;border-radius:6px;font-size:12px;line-height:1.8;color:#eee\"><b>Legend</b><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:cyan;border:1.5px solid #fff;margin-right:6px\"></span>Hover snap (edge, client)</div><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:yellow;border:1.5px solid #fff;margin-right:6px\"></span>Hover snap (surface, client)</div><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:gray;border:1.5px solid #fff;margin-right:6px\"></span>Hover (terrain, not snappable)</div><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:lime;border:1.5px solid #fff;margin-right:6px\"></span>Committed client snap</div><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:red;border:1.5px solid #fff;margin-right:6px\"></span>Server snap (edge)</div><div><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;background:orange;border:1.5px solid #fff;margin-right:6px\"></span>Server snap (surface)</div></div>"
@@ -10578,6 +10578,22 @@
           "heading": 0.25,
           "pitch": -0.58,
           "range": 135.0
+        }
+      }
+    }
+  },
+  "czml-point": {
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          -111.0,
+          40.0,
+          0.0
+        ],
+        "offset": {
+          "heading": 0.08,
+          "pitch": -0.785,
+          "range": 130.0
         }
       }
     }
