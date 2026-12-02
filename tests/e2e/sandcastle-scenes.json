@@ -9657,6 +9657,7 @@
   "vector-3d-tiles": {
     "tileset": {
       "ionAssetId": 4854512,
+      "maximumScreenSpaceError": 12,
       "style": {
         "color": "color('#f4ebd8')"
       }
