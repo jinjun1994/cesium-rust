@@ -5706,7 +5706,8 @@
   "classification-types": {
     "terrain": true,
     "tileset": {
-      "ionAssetId": 40866
+      "ionAssetId": 40866,
+      "maximumScreenSpaceError": 24
     },
     "entities": [
       {
@@ -5835,9 +5836,9 @@
     ],
     "camera": {
       "lookOffset": {
-        "heading": 0.0,
-        "pitch": -0.5,
-        "range": 850.0
+        "heading": 0.005,
+        "pitch": -0.502,
+        "range": 855.0
       }
     },
     "uiHtml": "<select style=\"margin-right:6px\"><option>Classify Both</option></select><select><option>Red Material</option></select>"
@@ -7036,8 +7037,8 @@
       "setView": {
         "destinationDegrees": [
           -75.118,
-          39.992,
-          45500.0
+          40.002,
+          46300.0
         ],
         "heading": 0.0,
         "pitch": -1.57,

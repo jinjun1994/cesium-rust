@@ -967,6 +967,15 @@ fn sample_feature_id_texture(
     }
     let wrap_s = resolved.sampler.wrap_s;
     let wrap_t = resolved.sampler.wrap_t;
+    let null_id = entry
+        .get("nullFeatureId")
+        .and_then(Value::as_u64)
+        .map(|v| v as u32);
+    let null_fallback = entry
+        .get("featureCount")
+        .and_then(Value::as_u64)
+        .unwrap_or(65_535)
+        .min(1_000_000) as u32;
     let mut out = Vec::with_capacity(coords.len());
     for &[u, v] in coords {
         let su = wrap_tex_coord(u, wrap_s);
@@ -980,7 +989,7 @@ fn sample_feature_id_texture(
                 id |= (resolved.image.rgba[base + ch] as u32) << (shift_idx * 8);
             }
         }
-        out.push(id);
+        out.push(if null_id == Some(id) { null_fallback } else { id });
     }
     Some(out)
 }
