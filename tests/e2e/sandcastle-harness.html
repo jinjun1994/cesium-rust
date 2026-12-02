@@ -573,7 +573,7 @@ window.runSandcastleCase = async (id) => {
   await window.waitSettled(override?.tileset ? 45000 : (override?.terrain ? 20000 : 8000));
   if (override?.camera) {
     applyOverrideCamera(override.camera);
-    if (override?.terrain) {
+    if (override?.terrain && entry.format === 'czml') {
       await window.waitSettled(20000);
     } else {
       await window.waitFrames(4);
