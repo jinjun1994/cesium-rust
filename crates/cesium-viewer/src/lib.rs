@@ -337,6 +337,7 @@ fn commit_content_to_slot(
         let mut extra_prims = Vec::new();
         for p in &mut content.primitives {
             let mut styled_color = false;
+            let mut has_unstyled = false;
             let mut has_opaque = false;
             let mut has_blend = false;
             let mut feature_cache: HashMap<u32, (bool, Option<[f32; 4]>)> = HashMap::new();
@@ -359,9 +360,16 @@ fn commit_content_to_slot(
                     } else {
                         has_opaque = true;
                     }
+                } else {
+                    has_unstyled = true;
                 }
             }
-            if styled_color {
+            let split_textured_unstyled = styled_color
+                && has_unstyled
+                && !content.metadata.is_null()
+                && p.material.textures[0].is_some()
+                && !p.indices.is_empty();
+            if styled_color && !split_textured_unstyled {
                 p.material.base_color = [1.0, 1.0, 1.0, 1.0];
                 if !content.metadata.is_null() {
                     p.material.textures[0] = None;
@@ -373,7 +381,51 @@ fn commit_content_to_slot(
                     cesium_formats::PrimitiveTopology::Points => 1,
                     _ => 3,
                 };
-                if has_opaque && has_blend {
+                if split_textured_unstyled {
+                    let mut unstyled_idx = Vec::new();
+                    let mut opaque_idx = Vec::new();
+                    let mut blend_idx = Vec::new();
+                    for chunk in p.indices.chunks_exact(step) {
+                        let all_visible = chunk.iter().all(|&idx| {
+                            let f_id = p.vertices[idx as usize].feature_id;
+                            feature_cache.get(&f_id).map(|(v, _)| *v).unwrap_or(true)
+                        });
+                        if !all_visible {
+                            continue;
+                        }
+                        let any_styled = chunk.iter().any(|&idx| {
+                            let f_id = p.vertices[idx as usize].feature_id;
+                            feature_cache
+                                .get(&f_id)
+                                .and_then(|(_, c)| *c)
+                                .is_some()
+                        });
+                        if !any_styled {
+                            unstyled_idx.extend_from_slice(chunk);
+                        } else if chunk.iter().any(|&idx| p.vertices[idx as usize].color[3] < 1.0) {
+                            blend_idx.extend_from_slice(chunk);
+                        } else {
+                            opaque_idx.extend_from_slice(chunk);
+                        }
+                    }
+                    let mut styled_template = p.clone();
+                    styled_template.material.base_color = [1.0, 1.0, 1.0, 1.0];
+                    styled_template.material.textures[0] = None;
+                    p.indices = unstyled_idx;
+                    if !opaque_idx.is_empty() {
+                        let mut op = styled_template.clone();
+                        op.indices = opaque_idx;
+                        op.material.alpha_blend = false;
+                        extra_prims.push(op);
+                    }
+                    if !blend_idx.is_empty() {
+                        styled_template.indices = blend_idx;
+                        styled_template.material.alpha_blend = true;
+                        styled_template.material.double_sided = true;
+                        styled_template.material.unlit = true;
+                        extra_prims.push(styled_template);
+                    }
+                } else if has_opaque && has_blend {
                     let mut opaque_idx = Vec::new();
                     let mut blend_idx = Vec::new();
                     for chunk in p.indices.chunks_exact(step) {

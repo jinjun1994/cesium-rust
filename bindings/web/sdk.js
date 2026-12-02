@@ -1146,7 +1146,17 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
         const ux = cosLat * cosLon, uy = cosLat * sinLon, uz = sinLat;
         return [ex, ey, ez, 0, nx, ny, nz, 0, ux, uy, uz, 0, px, py, pz, 1];
       };
-      const makeGlb = (rawBuf) => {
+      const isDegVertex = !layer.nodePages && /4326/.test(layer.store?.vertexCRS || '');
+      const degToMeters = (latDeg) => {
+        const lat = (latDeg * Math.PI) / 180;
+        const a = 6378137.0, e2 = 0.00669437999014;
+        const sinLat = Math.sin(lat), cosLat = Math.cos(lat);
+        const denom = 1 - e2 * sinLat * sinLat;
+        const N = a / Math.sqrt(denom);
+        const M = (a * (1 - e2)) / Math.pow(denom, 1.5);
+        return [(Math.PI / 180) * N * cosLat, (Math.PI / 180) * M];
+      };
+      const makeGlb = (rawBuf, obbCenter) => {
         const dv = new DataView(rawBuf.buffer, rawBuf.byteOffset, rawBuf.byteLength);
         const vc = dv.getUint32(0, true);
         if (!vc || vc > 200000) return null;
@@ -1155,10 +1165,11 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
         if (off + posLen > rawBuf.byteLength) return null;
         const pf = new Float32Array(rawBuf.buffer, rawBuf.byteOffset + off, vc * 3);
         const posArr = new Float32Array(vc * 3);
+        const [mPerLon, mPerLat] = (isDegVertex && obbCenter) ? degToMeters(obbCenter[1]) : [1, 1];
         const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
         for (let i = 0; i < vc; i++) {
           // I3S local ENU is Z-up; convert to glTF Y-up (x, z, -y) so gltf_y_up_to_z_up restores Z-up.
-          const x = pf[i * 3], y = pf[i * 3 + 2], z = -pf[i * 3 + 1];
+          const x = pf[i * 3] * mPerLon, y = pf[i * 3 + 2], z = -(pf[i * 3 + 1] * mPerLat);
           posArr[i * 3] = x; posArr[i * 3 + 1] = y; posArr[i * 3 + 2] = z;
           if (x < min[0]) min[0] = x; if (y < min[1]) min[1] = y; if (z < min[2]) min[2] = z;
           if (x > max[0]) max[0] = x; if (y > max[1]) max[1] = y; if (z > max[2]) max[2] = z;
@@ -1232,7 +1243,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
         try {
           const res = n.mesh.geometry.resource;
           const raw = await boundedFetch(`${layerUrl}/nodes/${res}/geometries/0`, controller.signal, 16 * 1024 * 1024);
-          const glbUrl = makeGlb(raw);
+          const glbUrl = makeGlb(raw, n.obb.center);
           if (!glbUrl) return;
           const [lon, lat, h] = n.obb.center;
           const m = enuMatrix(lon, lat, h);
