@@ -1,7 +1,7 @@
 import {attachCanvas} from './sdk.js';
 const $=id=>document.getElementById(id);
 let catalog, recipes, fullRecipes, sceneOverrides, selected, sdk, selectionEpoch=0,recipeEpoch=0,activeBase=window.location.href,worldImageryActive=false;
-const DEFAULT_ION_TOKEN='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJub25jZSI6Im01MDBjRTVZclBWTmwycGsiLCJqdGkiOiI3NGFjZmI5MS01MDAwLTQwZTktOTlkMC01OTJkN2E2MmQ5OTgiLCJpZCI6MjU5LCJzdWIiOiJDZXNpdW1KUyIsImlzcyI6Imh0dHBzOi8vYXBpLmNlc2l1bS5jb20iLCJhdWQiOiIxLjE0NiBSZWxlYXNlIC0gRGVsZXRlIG9uIERlY2VtYmVyIDEsIDIwMjYiLCJpYXQiOjE3OTAzMTMyMTJ9.4CskcFdVNW5VgLW2iBnYt2GIW2Yl9Q5u6T8gSRK4rkU';
+const DEFAULT_ION_TOKEN='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJmZjQwNzM0Mi02Yjg0LTRlNzMtYTA3My05MDdjNDg5NDI4ZDUiLCJpZCI6MzAxOTAsInNjb3BlcyI6WyJhc3IiLCJnYyJdLCJpYXQiOjE1OTMzMzQ3NTN9.WU9XY55sjONwqLFBdbzTpxBXnQSEQvu0n9s72Mqt8IU';
 const NE2_TEMPLATE=new URL('../../assets/NaturalEarthII/{z}/{x}/{reverseY}.jpg',window.location.href).href;
 function resolveAssetUrl(u){if(!u||/^(https?:|data:|blob:)/.test(u))return u;if(u.startsWith('/'))return new URL('../..'+u,window.location.href).href;return new URL(u,window.location.href).href;}
 async function ensureWorldImagery(){if(worldImageryActive||!sdk)return;try{await sdk.loadWorldImagery?.(DEFAULT_ION_TOKEN);worldImageryActive=true;}catch{sdk.setImageryTemplate?.(NE2_TEMPLATE,true,2,'Natural Earth II');worldImageryActive=false;}}
