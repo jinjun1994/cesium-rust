@@ -4842,10 +4842,10 @@
     "globe": {
       "depthTestAgainstTerrain": false,
       "imageryAdjustment": [
-        1.22,
-        1.08,
+        1.1,
+        0.89,
         0.0,
-        1.18
+        1.44
       ]
     },
     "postProcess": {
