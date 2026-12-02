@@ -7137,6 +7137,14 @@
     "uiHtml": "<div style=\"background:rgba(38,38,38,0.9);padding:8px 10px;border-radius:4px;\"><select style=\"background:#303336;color:#edffff;border:1px solid #555;border-radius:4px;padding:6px 10px;font-size:13px;\"><option>Select City</option></select></div><div style=\"position:fixed;top:42px;left:240px;width:480px;background:rgba(20,20,20,0.8);color:#edffff;padding:12px 18px;border-radius:6px;font-family:sans-serif;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,0.4);box-sizing:border-box;\">Highlighted locations indicate available Street View imagery. Click to select.</div>"
   },
   "ground-primitive-dev": {
+    "globe": {
+      "imageryAdjustment": [
+        1.1,
+        0.89,
+        0.0,
+        1.44
+      ]
+    },
     "terrain": true,
     "entities": [
       {
