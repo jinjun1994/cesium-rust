@@ -10303,6 +10303,22 @@
       }
     }
   },
+  "czml-model-data-url": {
+    "camera": {
+      "lookAt": {
+        "targetDegrees": [
+          -77.0,
+          37.0,
+          10000.0
+        ],
+        "offset": {
+          "heading": 0.0,
+          "pitch": -0.7854,
+          "range": 10.6
+        }
+      }
+    }
+  },
   "czml-polyline-volume": {
     "globe": {
       "exposure": 1.18
