@@ -4619,7 +4619,7 @@
     "terrain": true,
     "tileset": {
       "ionAssetId": 4547222,
-      "maximumScreenSpaceError": 4
+      "maximumScreenSpaceError": 16
     },
     "camera": {
       "lookAt": {

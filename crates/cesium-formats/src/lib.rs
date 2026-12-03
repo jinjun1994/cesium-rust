@@ -3570,10 +3570,13 @@ fn decode_gaussian_spz(container: &Glb<'_>, limits: &DecodeLimits) -> Result<Vec
             let alpha_off = 16 + pos_bytes;
             let color_off = alpha_off + num_points;
             let scale_off = color_off + num_points * 3;
-            let needed = scale_off + num_points * 3;
+            let rot_off = scale_off + num_points * 3;
+            let rot_stride = if version >= 3 { 4 } else { 3 };
+            let needed = rot_off;
             if raw.len() < needed {
                 return Err(invalid("SPZ truncated payload"));
             }
+            let has_rot = raw.len() >= rot_off + num_points * rot_stride;
             let scale = 1.0f32 / (1u32 << fractional_bits.min(24)) as f32;
             const SH_C0: f32 = 0.28209479;
             let mut vertices = Vec::with_capacity(num_points);
@@ -3594,15 +3597,47 @@ fn decode_gaussian_spz(container: &Glb<'_>, limits: &DecodeLimits) -> Result<Vec
                 };
                 let sc = &raw[scale_off + i * 3..scale_off + i * 3 + 3];
                 let dec_scale = |b: u8| -> f32 { (b as f32 / 16.0 - 10.0).exp() };
-                let s_diam = (dec_scale(sc[0]) * dec_scale(sc[1]) * dec_scale(sc[2])).cbrt() * 4.0;
+                let sx = dec_scale(sc[0]);
+                let sy = dec_scale(sc[1]);
+                let sz = dec_scale(sc[2]);
+                let s_diam = (sx * sy * sz).cbrt() * 4.0;
+                let quat = if has_rot {
+                    let r = &raw[rot_off + i * rot_stride..rot_off + i * rot_stride + rot_stride];
+                    if version >= 3 {
+                        let mut comp = u32::from_le_bytes([r[0], r[1], r[2], r[3]]);
+                        let i_largest = (comp >> 30) as usize;
+                        let mut q = [0.0f32; 4];
+                        let mut sum_sq = 0.0f32;
+                        for idx in (0..4).rev() {
+                            if idx != i_largest {
+                                let mag = (comp & 0x1ff) as f32 / 511.0 * std::f32::consts::FRAC_1_SQRT_2;
+                                let neg = (comp >> 9) & 1 != 0;
+                                comp >>= 10;
+                                let val = if neg { -mag } else { mag };
+                                q[idx] = val;
+                                sum_sq += val * val;
+                            }
+                        }
+                        q[i_largest] = (1.0 - sum_sq).max(0.0).sqrt();
+                        q
+                    } else {
+                        let rx = r[0] as f32 / 127.5 - 1.0;
+                        let ry = r[1] as f32 / 127.5 - 1.0;
+                        let rz = r[2] as f32 / 127.5 - 1.0;
+                        let rw = (1.0 - rx * rx - ry * ry - rz * rz).max(0.0).sqrt();
+                        [rx, ry, rz, rw]
+                    }
+                } else {
+                    [0.0, 0.0, 0.0, 1.0]
+                };
                 vertices.push(Vertex {
                     position,
-                    normal: [0.0, 0.0, 1.0],
+                    normal: [sx, sy, sz],
                     uv: [0.0, 0.0],
                     feature_id: 0,
-                    uv1: [s_diam, 0.0],
+                    uv1: [s_diam, -1.0],
                     color: [dec_col(c[0]), dec_col(c[1]), dec_col(c[2]), a],
-                    tangent: [1.0, 0.0, 0.0, 1.0],
+                    tangent: quat,
                 });
             }
             let indices: Vec<u32> = (0..num_points as u32).collect();

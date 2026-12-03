@@ -110,6 +110,39 @@ fn vertex_main(v:VertexInput)->VertexOutput {
   return out;
  }
  let corners=array<vec2<f32>,6>(vec2<f32>(-1.0,-1.0),vec2<f32>(1.0,-1.0),vec2<f32>(1.0,1.0),vec2<f32>(-1.0,-1.0),vec2<f32>(1.0,1.0),vec2<f32>(-1.0,1.0));
+ if material.factors.z== -2.0 && v.uv1.y< -0.5 {
+  let q=v.tangent;
+  let x=q.x;let y=q.y;let z=q.z;let w=q.w;
+  let r_local=mat3x3<f32>(
+   vec3<f32>(1.0-2.0*(y*y+z*z),2.0*(x*y+w*z),2.0*(x*z-w*y)),
+   vec3<f32>(2.0*(x*y-w*z),1.0-2.0*(x*x+z*z),2.0*(y*z+w*x)),
+   vec3<f32>(2.0*(x*z+w*y),2.0*(y*z-w*x),1.0-2.0*(x*x+y*y))
+  );
+  let m3=mat3x3<f32>(object.model_view_relative[0].xyz,object.model_view_relative[1].xyz,object.model_view_relative[2].xyz);
+  let rs=m3*mat3x3<f32>(r_local[0]*v.normal.x,r_local[1]*v.normal.y,r_local[2]*v.normal.z);
+  let cov3=rs*transpose(rs);
+  let t=out.eye_position;
+  let z_pos=max(-t.z,0.001);
+  let fx=0.5*global.projection[0][0]*global.viewport_exposure.x;
+  let fy=0.5*global.projection[1][1]*global.viewport_exposure.y;
+  let j0=vec3<f32>(fx/z_pos,0.0,fx*t.x/(z_pos*z_pos));
+  let j1=vec3<f32>(0.0,fy/z_pos,fy*t.y/(z_pos*z_pos));
+  let c0=cov3*j0;let c1=cov3*j1;
+  let a=dot(j0,c0)+0.3;let b=dot(j0,c1);let c=dot(j1,c1)+0.3;
+  let det=a*c-b*b;
+  let mid=0.5*(a+c);
+  let disc=sqrt(max(0.0,mid*mid-det));
+  let l1=mid+disc;
+  let l2=max(0.0,mid-disc);
+  let v1=select(vec2<f32>(1.0,0.0),normalize(vec2<f32>(b,l1-a)),abs(b)>1e-6 || abs(l1-a)>1e-6);
+  let v2=vec2<f32>(-v1.y,v1.x);
+  let r1=clamp(3.0*sqrt(l1),1.5,256.0);
+  let r2=clamp(3.0*sqrt(l2),1.5,256.0);
+  let px_off=v1*(corners[index].x*r1)+v2*(corners[index].y*r2);
+  out.position=vec4<f32>(out.position.xy+px_off*2.0/global.viewport_exposure.xy*out.position.w,out.position.zw);
+  out.uv=corners[index];
+  return out;
+ }
  var size=object.screen_params.x;
  if material.factors.z== -2.0 && v.uv1.x>0.0 {
   let depth=max(-out.eye_position.z,0.000001);
@@ -361,7 +394,8 @@ fn shade_color(v:VertexOutput,front:bool)->vec4<f32> {
   if (material.extras.y & 16u)!=0u && material.factors.z== -2.0 {
    let r2=dot(v.uv,v.uv);
    if r2>1.0 {discard;}
-   let g_a=exp(-r2*2.5);
+   let k=select(2.5,4.5,v.uv1.y< -0.5);
+   let g_a=exp(-r2*k);
    return vec4<f32>(color*global.viewport_exposure.z,base.a*g_a);
   }
   if object.feature_params.w==1u && (material.extras.y & 32u)!=0u && material.factors.z== -2.0 {
