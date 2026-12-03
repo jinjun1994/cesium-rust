@@ -10299,9 +10299,9 @@
   "polyline-volume": {
     "camera": {
       "lookOffset": {
-        "heading": 0.0,
-        "pitch": -0.755,
-        "range": 2620000
+        "heading": -0.025,
+        "pitch": -0.775,
+        "range": 2720000
       }
     }
   },
@@ -10353,8 +10353,8 @@
     },
     "camera": {
       "lookOffset": {
-        "heading": -0.045,
-        "pitch": -0.745,
+        "heading": -0.065,
+        "pitch": -0.755,
         "range": 0.0
       }
     }
