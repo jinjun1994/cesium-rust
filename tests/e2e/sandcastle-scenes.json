@@ -6398,9 +6398,9 @@
     },
     "camera": {
       "lookOffset": {
-        "heading": -0.015,
-        "pitch": -0.77,
-        "range": 415.0
+        "heading": -0.012,
+        "pitch": -0.775,
+        "range": 420.0
       }
     }
   },
@@ -10255,7 +10255,21 @@
       "lookOffset": {
         "heading": 0.0,
         "pitch": -0.785398,
-        "range": 4260000
+        "range": 4230000
+      }
+    }
+  },
+  "czml-corridor": {
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -92.794,
+          20.424,
+          3462373.0
+        ],
+        "heading": 0.0,
+        "pitch": -1.0951,
+        "roll": 0.0
       }
     }
   },
