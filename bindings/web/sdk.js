@@ -1321,7 +1321,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
             const makePin=async(color,symbol,size)=>{
               const key=`${color}|${symbol}|${size}`;
               if(pinCache.has(key))return pinCache.get(key);
-              const s=size==='small'?28:size==='large'?42:34, h=Math.round(s*1.35);
+              const s=size==='small'?28:size==='large'?42:34, h=Math.round(s*1.42);
               const oc=new OffscreenCanvas(s,h), ctx=oc.getContext('2d');
               const pad=2, bw=s-pad*2, bh=bw, r=6;
               ctx.beginPath();
