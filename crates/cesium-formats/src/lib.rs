@@ -1948,6 +1948,15 @@ pub fn decode_content_with_options(
     limits: &DecodeLimits,
     apply_animations: bool,
 ) -> Result<Content, DecodeError> {
+    decode_content_with_articulations(data, limits, apply_animations, None)
+}
+
+pub fn decode_content_with_articulations(
+    data: &[u8],
+    limits: &DecodeLimits,
+    apply_animations: bool,
+    articulations: Option<&std::collections::HashMap<String, f64>>,
+) -> Result<Content, DecodeError> {
     if data.starts_with(b"pnts") {
         return Err(DecodeError::Unsupported("pnts tile content".into()));
     }
@@ -2249,10 +2258,12 @@ pub fn decode_content_with_options(
     let (world_mats, _) = compute_gltf_world_transforms(
         &g,
         &scene,
+        Some(&container.json),
         json_nodes,
         container.binary,
         limits,
         apply_animations,
+        articulations,
     )?;
     let mut stack: Vec<_> = scene
         .nodes()
@@ -2938,13 +2949,121 @@ fn json_node_local_matrix(node_json: &Value) -> Option<DMat4> {
     Some(DMat4::from_scale_rotation_translation(s, r, t))
 }
 
+fn apply_gltf_articulations(
+    json_root: Option<&Value>,
+    json_nodes: Option<&[Value]>,
+    local_mats: &mut [DMat4],
+    articulation_values: Option<&std::collections::HashMap<String, f64>>,
+) {
+    let (Some(root), Some(nodes)) = (json_root, json_nodes) else {
+        return;
+    };
+    let Some(art_list) = root
+        .get("extensions")
+        .and_then(|e| e.get("AGI_articulations"))
+        .and_then(|a| a.get("articulations"))
+        .and_then(Value::as_array)
+    else {
+        return;
+    };
+
+    #[derive(Clone)]
+    struct StageSpec {
+        name: String,
+        stage_type: String,
+        min_val: f64,
+        max_val: f64,
+        initial_val: f64,
+    }
+
+    let mut art_map: std::collections::HashMap<String, Vec<StageSpec>> =
+        std::collections::HashMap::new();
+    for art in art_list {
+        let Some(name) = art.get("name").and_then(Value::as_str) else {
+            continue;
+        };
+        let Some(stages) = art.get("stages").and_then(Value::as_array) else {
+            continue;
+        };
+        let mut parsed = Vec::with_capacity(stages.len());
+        for s in stages {
+            let Some(sname) = s.get("name").and_then(Value::as_str) else {
+                continue;
+            };
+            let Some(stype) = s.get("type").and_then(Value::as_str) else {
+                continue;
+            };
+            let min_val = s.get("minimumValue").and_then(Value::as_f64).unwrap_or(f64::NEG_INFINITY);
+            let max_val = s.get("maximumValue").and_then(Value::as_f64).unwrap_or(f64::INFINITY);
+            let initial_val = s.get("initialValue").and_then(Value::as_f64).unwrap_or(0.0);
+            parsed.push(StageSpec {
+                name: sname.to_string(),
+                stage_type: stype.to_string(),
+                min_val,
+                max_val,
+                initial_val,
+            });
+        }
+        art_map.insert(name.to_string(), parsed);
+    }
+
+    if art_map.is_empty() {
+        return;
+    }
+
+    for (idx, node) in nodes.iter().enumerate() {
+        if idx >= local_mats.len() {
+            break;
+        }
+        let Some(art_name) = node
+            .get("extensions")
+            .and_then(|e| e.get("AGI_articulations"))
+            .and_then(|a| a.get("articulationName"))
+            .and_then(Value::as_str)
+        else {
+            continue;
+        };
+        let Some(stages) = art_map.get(art_name) else {
+            continue;
+        };
+        let mut art_mat = DMat4::IDENTITY;
+        for stage in stages {
+            let key = format!("{art_name} {}", stage.name);
+            let raw = articulation_values
+                .and_then(|m| m.get(&key))
+                .copied()
+                .unwrap_or(stage.initial_val);
+            if !raw.is_finite() {
+                continue;
+            }
+            let val = raw.clamp(stage.min_val.min(stage.max_val), stage.max_val.max(stage.min_val));
+            match stage.stage_type.as_str() {
+                "xRotate" => art_mat *= DMat4::from_rotation_x(val.to_radians()),
+                "yRotate" => art_mat *= DMat4::from_rotation_y(val.to_radians()),
+                "zRotate" => art_mat *= DMat4::from_rotation_z(val.to_radians()),
+                "xTranslate" => art_mat *= DMat4::from_translation(DVec3::new(val, 0.0, 0.0)),
+                "yTranslate" => art_mat *= DMat4::from_translation(DVec3::new(0.0, val, 0.0)),
+                "zTranslate" => art_mat *= DMat4::from_translation(DVec3::new(0.0, 0.0, val)),
+                "xScale" => art_mat *= DMat4::from_scale(DVec3::new(val, 1.0, 1.0)),
+                "yScale" => art_mat *= DMat4::from_scale(DVec3::new(1.0, val, 1.0)),
+                "zScale" => art_mat *= DMat4::from_scale(DVec3::new(1.0, 1.0, val)),
+                "uniformScale" => art_mat *= DMat4::from_scale(DVec3::splat(val)),
+                _ => {}
+            }
+        }
+        local_mats[idx] *= art_mat;
+    }
+}
+
 fn compute_gltf_world_transforms(
     g: &gltf::Gltf,
     scene: &gltf::Scene,
+    json_root: Option<&Value>,
     json_nodes: Option<&[Value]>,
     binary: Option<&[u8]>,
     limits: &DecodeLimits,
     apply_animations: bool,
+    articulations: Option<&std::collections::HashMap<String, f64>>,
 ) -> Result<(Vec<DMat4>, Vec<DMat4>), DecodeError> {
     let n_nodes = g.nodes().len();
     let mut local_mats: Vec<DMat4> = g
@@ -3013,6 +3132,7 @@ fn compute_gltf_world_transforms(
         }
     }
     }
+    apply_gltf_articulations(json_root, json_nodes, &mut local_mats, articulations);
     let mut world_mats = local_mats.clone();
     let mut stack: Vec<(gltf::Node, DMat4, usize, Vec<usize>)> = scene
         .nodes()
@@ -4257,5 +4377,50 @@ mod tests {
         assert!((tr.x - tx).abs() < 1e-6);
         assert!((tr.y - ty).abs() < 1e-6);
         assert!((tr.z - tz).abs() < 1e-6);
+    }
+    #[test]
+    fn agi_articulations_applies_stage_transforms() {
+        let root = serde_json::json!({
+            "extensions": {
+                "AGI_articulations": {
+                    "articulations": [
+                        {
+                            "name": "Fairing",
+                            "stages": [
+                                {
+                                    "name": "Open",
+                                    "type": "zRotate",
+                                    "minimumValue": -180.0,
+                                    "maximumValue": 180.0,
+                                    "initialValue": 0.0
+                                },
+                                {
+                                    "name": "Separate",
+                                    "type": "xTranslate",
+                                    "minimumValue": -100.0,
+                                    "maximumValue": 100.0,
+                                    "initialValue": 5.0
+                                }
+                            ]
+                        }
+                    ]
+                }
+            }
+        });
+        let nodes = vec![serde_json::json!({
+            "extensions": {
+                "AGI_articulations": {
+                    "articulationName": "Fairing"
+                }
+            }
+        })];
+        let mut mats = vec![DMat4::IDENTITY];
+        let mut overrides = std::collections::HashMap::new();
+        overrides.insert("Fairing Open".to_string(), 90.0);
+        overrides.insert("Fairing Separate".to_string(), -20.0);
+        apply_gltf_articulations(Some(&root), Some(&nodes), &mut mats, Some(&overrides));
+        let p = mats[0].transform_point3(DVec3::new(1.0, 0.0, 0.0));
+        // xTranslate(-20) then zRotate(90deg) => x' = -(-19)? No: zRotate(90) * xTranslate(-20) * (1,0,0) = zRotate(90) * (-19, 0, 0) = (0, -19, 0)
+        assert!(p.distance(DVec3::new(0.0, -19.0, 0.0)) < 1e-10);
     }
 }

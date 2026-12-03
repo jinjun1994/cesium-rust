@@ -484,6 +484,66 @@ pub struct Entity {
     #[serde(default)]
     pub properties: Value,
 }
+fn evaluate_articulations(
+    articulations: Option<&serde_json::Value>,
+    time_sec: f64,
+) -> Option<std::collections::HashMap<String, f64>> {
+    let obj = articulations?.as_object()?;
+    let mut out = std::collections::HashMap::new();
+    for (name, val) in obj {
+        if let Some(num) = val.as_f64().filter(|x| x.is_finite()) {
+            out.insert(name.clone(), num);
+            continue;
+        }
+        let Some(map) = val.as_object() else {
+            continue;
+        };
+        let Some(nums) = map.get("number").and_then(|v| v.as_array()) else {
+            continue;
+        };
+        let epoch = map
+            .get("epoch")
+            .and_then(|v| v.as_str())
+            .and_then(|s| utc(s).ok())
+            .unwrap_or(0.0);
+        let mut samples: Vec<(f64, f64)> = Vec::with_capacity(nums.len() / 2);
+        for pair in nums.chunks_exact(2) {
+            if let (Some(t), Some(v)) = (pair[0].as_f64(), pair[1].as_f64()) {
+                if t.is_finite() && v.is_finite() {
+                    samples.push((epoch + t, v));
+                }
+            }
+        }
+        if samples.is_empty() {
+            continue;
+        }
+        let value = if samples.len() == 1 || time_sec <= samples[0].0 {
+            samples[0].1
+        } else if time_sec >= samples[samples.len() - 1].0 {
+            samples[samples.len() - 1].1
+        } else {
+            let mut v = samples[samples.len() - 1].1;
+            for w in samples.windows(2) {
+                let (t0, v0) = w[0];
+                let (t1, v1) = w[1];
+                if time_sec >= t0 && time_sec <= t1 {
+                    let dt = t1 - t0;
+                    let alpha = if dt > 0.0 { (time_sec - t0) / dt } else { 0.0 };
+                    v = v0 + (v1 - v0) * alpha;
+                    break;
+                }
+            }
+            v
+        };
+        out.insert(name.clone(), value);
+    }
+    if out.is_empty() {
+        None
+    } else {
+        Some(out)
+    }
+}
+
 impl Entity {
     /// Returns the centroid `(lon_rad, lat_rad)` if this polygon uses a terrain height reference.
     pub fn polygon_ground_point(&self) -> Option<(f64, f64)> {
@@ -966,6 +1026,10 @@ impl Entity {
     }
     /// Returns all renderable primitives for this entity (multiple for glTF/GLB models).
     pub fn primitives(&self) -> Result<Vec<Primitive>, String> {
+        self.primitives_at(0.0)
+    }
+
+    pub fn primitives_at(&self, time_sec: f64) -> Result<Vec<Primitive>, String> {
         self.validate()?;
         if let Shape::Model {
             uri,
@@ -975,13 +1039,15 @@ impl Entity {
             silhouette_color,
             silhouette_size,
             run_animations,
+            articulations,
             ..
         } = &self.shape
         {
             if let Some(b64) = uri.strip_prefix("data:").and_then(|s| s.split_once(";base64,")).map(|(_, b)| b) {
                 use base64::Engine;
                 if let Ok(bytes) = base64::engine::general_purpose::STANDARD.decode(b64.trim()) {
-                    if let Ok(mut content) = cesium_formats::decode_content_with_options(&bytes, &cesium_formats::DecodeLimits::default(), *run_animations != Some(false)) {
+                    let art_values = evaluate_articulations(articulations.as_ref(), time_sec);
+                    if let Ok(mut content) = cesium_formats::decode_content_with_articulations(&bytes, &cesium_formats::DecodeLimits::default(), *run_animations != Some(false), art_values.as_ref()) {
                         if !content.primitives.is_empty() {
                             let rot_z = if self.model_matrix.is_some() {
                                 DMat4::IDENTITY

@@ -693,7 +693,7 @@ fn upload_entity(
         path_visible = vis;
         vec![crate::wide_polyline::primitive_on_terrain(&resolved, &sliced, terrain).map_err(RenderError)?]
     } else {
-        resolved.primitives().map_err(RenderError)?
+        resolved.primitives_at(current_time).map_err(RenderError)?
     };
     let model = spec.model(current_time);
     let base_model = model.unwrap_or(DMat4::IDENTITY);
