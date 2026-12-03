@@ -8987,11 +8987,11 @@
         "targetDegrees": [
           -123.0744619,
           44.0503706,
-          1.38
+          1.43
         ],
         "offset": {
-          "heading": -2.35,
-          "pitch": -0.8,
+          "heading": -2.353,
+          "pitch": -0.798,
           "range": 20.0
         }
       }
@@ -9887,9 +9887,9 @@
           0.0
         ],
         "offset": {
-          "heading": 3.90,
-          "pitch": -0.31,
-          "range": 18.5
+          "heading": 3.885,
+          "pitch": -0.305,
+          "range": 17.3
         }
       }
     }
