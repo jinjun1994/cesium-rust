@@ -4618,7 +4618,8 @@
   "3d-tiles-gaussian-splats-with-lod": {
     "terrain": true,
     "tileset": {
-      "ionAssetId": 4547222
+      "ionAssetId": 4547222,
+      "maximumScreenSpaceError": 4
     },
     "camera": {
       "lookAt": {
