@@ -7548,9 +7548,9 @@
         "destinationDegrees": [
           -123.0744124,
           44.0504005,
-          2.43
+          2.38
         ],
-        "heading": 4.045,
+        "heading": 4.055,
         "pitch": -0.3490658503988659,
         "roll": 0.0
       }
@@ -10661,6 +10661,20 @@
           "pitch": -0.785,
           "range": 130.0
         }
+      }
+    }
+  },
+  "frustum-dev": {
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -104.999998,
+          44.999672,
+          106.2
+        ],
+        "heading": 0.0,
+        "pitch": -0.785411,
+        "roll": 0.0
       }
     }
   }
