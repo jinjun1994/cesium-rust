@@ -167,6 +167,7 @@
   "3d-models-node-explorer-dev": {
     "uiHtml": "<div style=\"width:205px;font-size:12px;line-height:2.0\"><div>+ Translation</div><div>+ Rotation</div><div>+ Scale</div><div><select style=\"width:100%\"><option>Cesium_Man</option></select></div><div style=\"margin-top:4px\"><label style=\"display:inline-flex;align-items:center;gap:8px\"><input type=\"checkbox\" class=\"stratakit-mimic-switch\" checked> Show Node</label></div></div>",
     "globe": {
+      "exposure": 2.1,
       "lightDirection": [
         -0.75,
         0.35,
@@ -178,12 +179,12 @@
         "targetDegrees": [
           -123.0744619,
           44.0503706,
-          250000.9
+          250000.85
         ],
         "offset": {
-          "heading": 4.85,
+          "heading": 4.42,
           "pitch": -0.34,
-          "range": 3.35
+          "range": 3.40
         }
       }
     },

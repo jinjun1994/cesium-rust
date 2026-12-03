@@ -974,13 +974,14 @@ impl Entity {
             color_blend_amount,
             silhouette_color,
             silhouette_size,
+            run_animations,
             ..
         } = &self.shape
         {
             if let Some(b64) = uri.strip_prefix("data:").and_then(|s| s.split_once(";base64,")).map(|(_, b)| b) {
                 use base64::Engine;
                 if let Ok(bytes) = base64::engine::general_purpose::STANDARD.decode(b64.trim()) {
-                    if let Ok(mut content) = cesium_formats::decode_content(&bytes, &cesium_formats::DecodeLimits::default()) {
+                    if let Ok(mut content) = cesium_formats::decode_content_with_options(&bytes, &cesium_formats::DecodeLimits::default(), *run_animations != Some(false)) {
                         if !content.primitives.is_empty() {
                             let rot_z = if self.model_matrix.is_some() {
                                 DMat4::IDENTITY

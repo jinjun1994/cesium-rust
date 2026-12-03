@@ -1940,6 +1940,14 @@ fn decode_structural_metadata(json: &Value, binary: Option<&[u8]>) -> Value {
 }
 
 pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, DecodeError> {
+    decode_content_with_options(data, limits, true)
+}
+
+pub fn decode_content_with_options(
+    data: &[u8],
+    limits: &DecodeLimits,
+    apply_animations: bool,
+) -> Result<Content, DecodeError> {
     if data.starts_with(b"pnts") {
         return Err(DecodeError::Unsupported("pnts tile content".into()));
     }
@@ -2238,8 +2246,14 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
         .get("nodes")
         .and_then(Value::as_array)
         .map(Vec::as_slice);
-    let (world_mats, _) =
-        compute_gltf_world_transforms(&g, &scene, json_nodes, container.binary, limits)?;
+    let (world_mats, _) = compute_gltf_world_transforms(
+        &g,
+        &scene,
+        json_nodes,
+        container.binary,
+        limits,
+        apply_animations,
+    )?;
     let mut stack: Vec<_> = scene
         .nodes()
         .map(|n| (n, DMat4::IDENTITY, 0usize, Vec::<usize>::new()))
@@ -2930,6 +2944,7 @@ fn compute_gltf_world_transforms(
     json_nodes: Option<&[Value]>,
     binary: Option<&[u8]>,
     limits: &DecodeLimits,
+    apply_animations: bool,
 ) -> Result<(Vec<DMat4>, Vec<DMat4>), DecodeError> {
     let n_nodes = g.nodes().len();
     let mut local_mats: Vec<DMat4> = g
@@ -2950,8 +2965,9 @@ fn compute_gltf_world_transforms(
             ])
         })
         .collect();
-    if let Some(anim) = g.animations().next() {
-        let mut override_t: Vec<Option<[f32; 3]>> = vec![None; n_nodes];
+    if apply_animations {
+        if let Some(anim) = g.animations().next() {
+            let mut override_t: Vec<Option<[f32; 3]>> = vec![None; n_nodes];
         let mut override_r: Vec<Option<[f32; 4]>> = vec![None; n_nodes];
         let mut override_s: Vec<Option<[f32; 3]>> = vec![None; n_nodes];
         for ch in anim.channels() {
@@ -2995,6 +3011,7 @@ fn compute_gltf_world_transforms(
                 local_mats[idx] = DMat4::from_scale_rotation_translation(s, r, t);
             }
         }
+    }
     }
     let mut world_mats = local_mats.clone();
     let mut stack: Vec<(gltf::Node, DMat4, usize, Vec<usize>)> = scene
