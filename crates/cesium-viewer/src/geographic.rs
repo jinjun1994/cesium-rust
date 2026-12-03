@@ -390,12 +390,26 @@ fn surface(
             }
         }
         merge(out, cap.primitives, origin)?;
-        for ring in &rings {
+        for (ring_idx, ring) in rings.iter().enumerate() {
+            let signed_area: f64 = ring
+                .windows(2)
+                .map(|w| w[0][0] * w[1][1] - w[1][0] * w[0][1])
+                .sum();
+            let flip_for_walls = if ring_idx == 0 {
+                signed_area < 0.0
+            } else {
+                signed_area > 0.0
+            };
+            let wall_ring: Vec<[f64; 3]> = if flip_for_walls {
+                ring.iter().copied().rev().collect()
+            } else {
+                ring.clone()
+            };
             walls(
                 out,
-                ring,
-                &vec![lower; ring.len()],
-                &vec![upper; ring.len()],
+                &wall_ring,
+                &vec![lower; wall_ring.len()],
+                &vec![upper; wall_ring.len()],
                 origin,
                 false,
             )?;
@@ -623,7 +637,7 @@ pub fn primitive(e: &Entity) -> Result<Primitive, String> {
             if extruded_height.is_some() {
                 out.material.unlit = false;
                 out.material.lambert = true;
-                out.material.double_sided = false;
+                out.material.double_sided = e.color[3] < 1.0;
                 if e.color[3] < 1.0 {
                     out.material.two_pass = false;
                 }
