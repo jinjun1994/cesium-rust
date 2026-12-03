@@ -532,6 +532,63 @@ fn commit_content_to_slot(
     Ok(())
 }
 
+fn subdivide_draped_primitive(p: &mut cesium_formats::Primitive, max_edge_m: f64) {
+    if p.indices.len() < 3 {
+        return;
+    }
+    let max_edge_sq = (max_edge_m * max_edge_m) as f32;
+    let lerp_v = |a: &cesium_formats::Vertex, b: &cesium_formats::Vertex| -> cesium_formats::Vertex {
+        let mid = |x: f32, y: f32| 0.5 * (x + y);
+        cesium_formats::Vertex {
+            position: [mid(a.position[0], b.position[0]), mid(a.position[1], b.position[1]), mid(a.position[2], b.position[2])],
+            normal: [mid(a.normal[0], b.normal[0]), mid(a.normal[1], b.normal[1]), mid(a.normal[2], b.normal[2])],
+            uv: [mid(a.uv[0], b.uv[0]), mid(a.uv[1], b.uv[1])],
+            feature_id: a.feature_id,
+            uv1: [mid(a.uv1[0], b.uv1[0]), mid(a.uv1[1], b.uv1[1])],
+            color: [mid(a.color[0], b.color[0]), mid(a.color[1], b.color[1]), mid(a.color[2], b.color[2]), mid(a.color[3], b.color[3])],
+            tangent: [mid(a.tangent[0], b.tangent[0]), mid(a.tangent[1], b.tangent[1]), mid(a.tangent[2], b.tangent[2]), mid(a.tangent[3], b.tangent[3])],
+        }
+    };
+    let dist_sq = |a: [f32; 3], b: [f32; 3]| -> f32 {
+        let dx = a[0] - b[0];
+        let dy = a[1] - b[1];
+        let dz = a[2] - b[2];
+        dx * dx + dy * dy + dz * dz
+    };
+    for _ in 0..5 {
+        let mut next_indices = Vec::with_capacity(p.indices.len() * 2);
+        let mut changed = false;
+        for tri in p.indices.chunks_exact(3) {
+            let (i0, i1, i2) = (tri[0], tri[1], tri[2]);
+            let (v0, v1, v2) = (p.vertices[i0 as usize], p.vertices[i1 as usize], p.vertices[i2 as usize]);
+            let d01 = dist_sq(v0.position, v1.position);
+            let d12 = dist_sq(v1.position, v2.position);
+            let d20 = dist_sq(v2.position, v0.position);
+            if d01.max(d12).max(d20) > max_edge_sq && p.vertices.len() < 100_000 {
+                let m01 = p.vertices.len() as u32;
+                p.vertices.push(lerp_v(&v0, &v1));
+                let m12 = p.vertices.len() as u32;
+                p.vertices.push(lerp_v(&v1, &v2));
+                let m20 = p.vertices.len() as u32;
+                p.vertices.push(lerp_v(&v2, &v0));
+                next_indices.extend_from_slice(&[
+                    i0, m01, m20,
+                    m01, i1, m12,
+                    m20, m12, i2,
+                    m01, m12, m20,
+                ]);
+                changed = true;
+            } else {
+                next_indices.extend_from_slice(&[i0, i1, i2]);
+            }
+        }
+        p.indices = next_indices;
+        if !changed {
+            break;
+        }
+    }
+}
+
 fn upload_entity(
     renderer: &mut Renderer,
     spec: entities::Entity,
@@ -563,6 +620,7 @@ fn upload_entity(
         if let Some(t) = terrain {
             let inv_base = base_model.inverse();
             for p in &mut prims {
+                subdivide_draped_primitive(p, 80.0);
                 let to_world = base_model * p.transform;
                 let inv_full = p.transform.inverse() * inv_base;
                 for v in &mut p.vertices {

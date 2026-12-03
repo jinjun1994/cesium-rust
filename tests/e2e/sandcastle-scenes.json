@@ -2064,7 +2064,7 @@
           2450.0
         ],
         "heading": 5.38,
-        "pitch": 0.03,
+        "pitch": -0.02,
         "roll": 0.0
       }
     }
@@ -7885,7 +7885,7 @@
     },
     "tileset": {
       "ionAssetId": 28945,
-      "maximumScreenSpaceError": 32,
+      "maximumScreenSpaceError": 64,
       "pointCloudShading": {
         "attenuation": false,
         "pointSize": 1.0
