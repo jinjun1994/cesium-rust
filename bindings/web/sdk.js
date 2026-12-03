@@ -1321,7 +1321,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
             const makePin=async(color,symbol,size)=>{
               const key=`${color}|${symbol}|${size}`;
               if(pinCache.has(key))return pinCache.get(key);
-              const s=size==='small'?28:size==='large'?42:34, h=Math.round(s*1.42);
+              const s=size==='small'?28:size==='large'?42:34, h=Math.round(s*1.35);
               const oc=new OffscreenCanvas(s,h), ctx=oc.getContext('2d');
               const pad=2, bw=s-pad*2, bh=bw, r=6;
               ctx.beginPath();
@@ -1331,7 +1331,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
               ctx.lineTo(pad+r,pad+bh);ctx.quadraticCurveTo(pad,pad+bh,pad,pad+bh-r);
               ctx.lineTo(pad,pad+r);ctx.quadraticCurveTo(pad,pad,pad+r,pad);ctx.closePath();
               ctx.fillStyle=color||'#7e7e7e';ctx.fill();
-              ctx.lineWidth=1.5;ctx.strokeStyle='rgba(255,255,255,0.85)';ctx.stroke();
+              ctx.lineWidth=1.0;ctx.strokeStyle='rgba(255,255,255,0.85)';ctx.stroke();
               if(symbol){
                 let drewMaki=false;
                 const symStr=String(symbol);
