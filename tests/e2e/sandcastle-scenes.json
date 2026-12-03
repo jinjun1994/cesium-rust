@@ -7880,7 +7880,7 @@
     "terrain": true,
     "postProcess": {
       "edl": true,
-      "edlStrength": 1.0,
+      "edlStrength": 0.25,
       "edlRadius": 1.0
     },
     "tileset": {
@@ -7888,7 +7888,7 @@
       "maximumScreenSpaceError": 64,
       "pointCloudShading": {
         "attenuation": false,
-        "pointSize": 1.0
+        "pointSize": 1.6
       },
       "style": {
         "color": {
