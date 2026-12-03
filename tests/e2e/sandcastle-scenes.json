@@ -10686,5 +10686,19 @@
         "roll": 0.0
       }
     }
+  },
+  "polygon": {
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -105.446379,
+          16.674375,
+          6182000.0
+        ],
+        "heading": 0.0,
+        "pitch": -1.216134,
+        "roll": 0.0
+      }
+    }
   }
 }
