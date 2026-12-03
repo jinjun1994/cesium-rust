@@ -10259,6 +10259,20 @@
       }
     }
   },
+  "czml-wall": {
+    "camera": {
+      "setView": {
+        "destinationDegrees": [
+          -102.15,
+          34.48,
+          4021680.0
+        ],
+        "heading": 0.0,
+        "pitch": -1.06725,
+        "roll": 0.0
+      }
+    }
+  },
   "czml-zindex": {
     "camera": {
       "lookOffset": {
