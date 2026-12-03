@@ -664,6 +664,34 @@ pub struct Texture {
     pub tex_coord: u32,
 }
 impl Texture {
+    pub fn sample_nearest(&self, u: f32, v: f32) -> [u8; 4] {
+        let wrap = |t: f32, mode: u32| match mode {
+            33071 => t.clamp(0.0, 1.0),
+            33648 => {
+                let p = t.rem_euclid(2.0);
+                if p > 1.0 { 2.0 - p } else { p }
+            }
+            _ => t.rem_euclid(1.0),
+        };
+        let w = self.image.width.max(1);
+        let h = self.image.height.max(1);
+        let uu = wrap(u, self.sampler.wrap_s);
+        let vv = wrap(v, self.sampler.wrap_t);
+        let px = ((uu * w as f32).floor() as u32).min(w - 1);
+        let py = ((vv * h as f32).floor() as u32).min(h - 1);
+        let idx = ((py * w + px) * 4) as usize;
+        if idx + 3 < self.image.rgba.len() {
+            [
+                self.image.rgba[idx],
+                self.image.rgba[idx + 1],
+                self.image.rgba[idx + 2],
+                self.image.rgba[idx + 3],
+            ]
+        } else {
+            [0, 0, 0, 0]
+        }
+    }
+
     pub fn gpu_bytes(&self) -> usize {
         let (mut w, mut h) = (self.image.width, self.image.height);
         let mut total = 0;
@@ -710,6 +738,23 @@ pub enum PrimitiveTopology {
     Points,
 }
 #[derive(Clone, Debug)]
+pub struct FeatureIdTexture {
+    pub texture: Texture,
+    pub channels: Vec<u8>,
+    pub null_feature_id: Option<u32>,
+}
+impl FeatureIdTexture {
+    pub fn sample_feature_id(&self, u: f32, v: f32) -> u32 {
+        let rgba = self.texture.sample_nearest(u, v);
+        let mut fid = 0u32;
+        for (shift, &ch) in self.channels.iter().take(4).enumerate() {
+            let byte = rgba.get(ch as usize).copied().unwrap_or(0) as u32;
+            fid |= byte << (shift * 8);
+        }
+        fid
+    }
+}
+#[derive(Clone, Debug)]
 pub struct Material {
     pub alpha_blend: bool,
     pub pattern: Option<Pattern>,
@@ -734,6 +779,7 @@ pub struct Material {
     pub classification: bool,
     pub color_blend: Option<([f32; 4], u32, f32)>,
     pub textures: [Option<Texture>; 5], // baseColor, metallicRoughness, normal, occlusion, emissive
+    pub feature_id_texture: Option<FeatureIdTexture>,
 }
 impl Default for Material {
     fn default() -> Self {
@@ -761,6 +807,7 @@ impl Default for Material {
             classification: false,
             color_blend: None,
             textures: std::array::from_fn(|_| None),
+            feature_id_texture: None,
         }
     }
 }
@@ -919,6 +966,36 @@ fn select_mesh_feature_entry(prim_json: Option<&Value>) -> Option<&Value> {
     ids.iter()
         .find(|e| e.get("propertyTable").is_some())
         .or_else(|| ids.first())
+}
+fn extract_feature_id_texture(
+    entry: &Value,
+    gltf: &gltf::Document,
+    images: &[Arc<TextureImage>],
+) -> Option<FeatureIdTexture> {
+    let tex_info = entry.get("texture")?;
+    let tex_idx = tex_info.get("index")?.as_u64()? as usize;
+    let tex_coord = tex_info.get("texCoord").and_then(Value::as_u64).unwrap_or(0) as u32;
+    let channels: Vec<u8> = tex_info
+        .get("channels")
+        .and_then(Value::as_array)
+        .map(|arr| {
+            arr.iter()
+                .filter_map(|v| v.as_u64().map(|n| n as u8))
+                .collect()
+        })
+        .filter(|c: &Vec<u8>| !c.is_empty())
+        .unwrap_or_else(|| vec![0]);
+    let gltf_tex = gltf.textures().nth(tex_idx)?;
+    let texture = resolve_texture(gltf_tex, tex_coord, images).ok()?;
+    let null_feature_id = entry
+        .get("nullFeatureId")
+        .and_then(Value::as_u64)
+        .map(|v| v as u32);
+    Some(FeatureIdTexture {
+        texture,
+        channels,
+        null_feature_id,
+    })
 }
 fn wrap_tex_coord(v: f32, wrap: u32) -> f32 {
     if !v.is_finite() {
@@ -2692,6 +2769,8 @@ pub fn decode_content(data: &[u8], limits: &DecodeLimits) -> Result<Content, Dec
                     color_blend: None,
                     alpha_mask: (mat.alpha_mode() == gltf::material::AlphaMode::Mask)
                         .then(|| mat.alpha_cutoff().unwrap_or(0.5)),
+                    feature_id_texture: mesh_feature_entry
+                        .and_then(|e| extract_feature_id_texture(e, &g, &images)),
                 };
                 let vertices: Vec<Vertex> = positions
                     .into_iter()

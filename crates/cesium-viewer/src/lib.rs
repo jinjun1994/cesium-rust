@@ -336,11 +336,92 @@ fn commit_content_to_slot(
             });
         let mut extra_prims = Vec::new();
         for p in &mut content.primitives {
+            let mut feature_cache: HashMap<u32, (bool, Option<[f32; 4]>)> = HashMap::new();
+            if let Some(fit) = p.material.feature_id_texture.clone() {
+                let base_tex = p.material.textures[0].as_ref();
+                let (w, h) = match base_tex {
+                    Some(bt) => (
+                        bt.image.width.max(fit.texture.image.width).max(1),
+                        bt.image.height.max(fit.texture.image.height).max(1),
+                    ),
+                    None => (
+                        fit.texture.image.width.max(1),
+                        fit.texture.image.height.max(1),
+                    ),
+                };
+                let mut rgba = Vec::with_capacity((w * h * 4) as usize);
+                let mut any_transparent = false;
+                for y in 0..h {
+                    let v = (y as f32 + 0.5) / h as f32;
+                    for x in 0..w {
+                        let u = (x as f32 + 0.5) / w as f32;
+                        let fid = fit.sample_feature_id(u, v);
+                        let (visible, color) = if fit.null_feature_id == Some(fid) {
+                            (true, None)
+                        } else {
+                            *feature_cache.entry(fid).or_insert_with(|| {
+                                style.evaluate_feature_with_hierarchy(
+                                    fid,
+                                    &content.metadata,
+                                    bth.as_ref(),
+                                )
+                            })
+                        };
+                        let base = base_tex
+                            .map(|bt| bt.sample_nearest(u, v))
+                            .unwrap_or([255, 255, 255, 255]);
+                        if !visible {
+                            rgba.extend_from_slice(&[0, 0, 0, 0]);
+                            any_transparent = true;
+                        } else if let Some(c) = color {
+                            let to_lin = |b: u8| {
+                                let s = b as f32 / 255.0;
+                                if s <= 0.04045 { s / 12.92 } else { ((s + 0.055) / 1.055).powf(2.4) }
+                            };
+                            let to_srgb = |l: f32| {
+                                let l = l.clamp(0.0, 1.0);
+                                let s = if l <= 0.0031308 { l * 12.92 } else { 1.055 * l.powf(1.0 / 2.4) - 0.055 };
+                                (s * 255.0).round().clamp(0.0, 255.0) as u8
+                            };
+                            let r = to_srgb(to_lin(base[0]) * c[0]);
+                            let g = to_srgb(to_lin(base[1]) * c[1]);
+                            let b = to_srgb(to_lin(base[2]) * c[2]);
+                            let a = (base[3] as f32 * c[3]).clamp(0.0, 255.0).round() as u8;
+                            if a < 255 {
+                                any_transparent = true;
+                            }
+                            rgba.extend_from_slice(&[r, g, b, a]);
+                        } else {
+                            rgba.extend_from_slice(&base);
+                        }
+                    }
+                }
+                let sampler = base_tex.map(|bt| bt.sampler).unwrap_or(fit.texture.sampler);
+                let tex_coord = base_tex
+                    .map(|bt| bt.tex_coord)
+                    .unwrap_or(fit.texture.tex_coord);
+                p.material.textures[0] = Some(cesium_formats::Texture {
+                    image: std::sync::Arc::new(cesium_formats::TextureImage {
+                        width: w,
+                        height: h,
+                        rgba,
+                    }),
+                    sampler,
+                    tex_coord,
+                });
+                p.material.base_color = [1.0, 1.0, 1.0, 1.0];
+                if any_transparent {
+                    p.material.alpha_blend = true;
+                }
+                for v in &mut p.vertices {
+                    v.color = [1.0, 1.0, 1.0, 1.0];
+                }
+                continue;
+            }
             let mut styled_color = false;
             let mut has_unstyled = false;
             let mut has_opaque = false;
             let mut has_blend = false;
-            let mut feature_cache: HashMap<u32, (bool, Option<[f32; 4]>)> = HashMap::new();
             for v in &mut p.vertices {
                 let (visible, color) = *feature_cache.entry(v.feature_id).or_insert_with(|| {
                     style.evaluate_feature_with_hierarchy(
