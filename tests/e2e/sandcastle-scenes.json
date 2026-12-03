@@ -5012,9 +5012,9 @@
     },
     "camera": {
       "lookOffset": {
-        "heading": 0.0,
-        "pitch": -1.5707963,
-        "range": 920.0
+        "heading": -0.008,
+        "pitch": -1.563,
+        "range": 895.0
       }
     }
   },
