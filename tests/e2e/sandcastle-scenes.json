@@ -9851,11 +9851,11 @@
     "globe": {
       "show": false,
       "skyAtmosphereShow": false,
-      "exposure": 1.6,
+      "exposure": 1.15,
       "lightDirection": [
-        0.85,
-        0.30,
-        0.40
+        0.95,
+        -0.25,
+        -0.20
       ]
     },
     "entities": [
@@ -9896,9 +9896,9 @@
           0.0
         ],
         "offset": {
-          "heading": 3.885,
-          "pitch": -0.305,
-          "range": 17.3
+          "heading": 3.872,
+          "pitch": -0.312,
+          "range": 17.6
         }
       }
     }
