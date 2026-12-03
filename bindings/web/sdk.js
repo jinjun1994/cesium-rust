@@ -1321,7 +1321,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
             const makePin=async(color,symbol,size)=>{
               const key=`${color}|${symbol}|${size}`;
               if(pinCache.has(key))return pinCache.get(key);
-              const s=size==='small'?28:size==='large'?42:34, h=Math.round(s*1.42);
+              const s=size==='small'?28:size==='large'?42:34, h=Math.round(s*1.44);
               const oc=new OffscreenCanvas(s,h), ctx=oc.getContext('2d');
               const pad=2, bw=s-pad*2, bh=bw, r=6;
               ctx.beginPath();
@@ -1340,7 +1340,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
                     const makiRes=await fetch(`/assets/maki/${encodeURIComponent(symStr)}.png`);
                     if(makiRes.ok){
                       const bmp=await createImageBitmap(await makiRes.blob());
-                      const iconPad=3;
+                      const iconPad=4;
                       ctx.save();
                       ctx.filter='brightness(0) invert(1)';
                       ctx.drawImage(bmp,pad+iconPad,pad+iconPad,bw-iconPad*2,bh-iconPad*2);
