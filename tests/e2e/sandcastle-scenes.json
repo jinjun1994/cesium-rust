@@ -9665,9 +9665,9 @@
     },
     "camera": {
       "lookOffset": {
-        "heading": -0.004,
+        "heading": -0.0042,
         "pitch": -0.76,
-        "range": 7860.0
+        "range": 7845.0
       }
     },
     "uiHtml": "<div style=\"display:flex;flex-direction:column;gap:8px;width:185px;font-size:12px\"><select style=\"width:100%\"><option>Color by Construction Year</option></select><div style=\"display:flex;flex-direction:column;gap:5px;padding-top:4px\"><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:grey;display:inline-block\"></span>Unknown</div><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:#4b0082;display:inline-block\"></span>Before 1900</div><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:#0000cd;display:inline-block\"></span>1900\u20131939</div><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:#008080;display:inline-block\"></span>1940\u20131969</div><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:#228b22;display:inline-block\"></span>1970\u20131989</div><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:#ffd700;display:inline-block\"></span>1990\u20131999</div><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:#ff8c00;display:inline-block\"></span>2000\u20132009</div><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:14px;height:14px;border-radius:3px;background:#ff3300;display:inline-block\"></span>2010\u2013present</div></div></div>"
