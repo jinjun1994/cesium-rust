@@ -4254,9 +4254,9 @@
     },
     "camera": {
       "lookOffset": {
-        "heading": 0.0,
-        "pitch": -0.5,
-        "range": 345.0
+        "heading": 0.015,
+        "pitch": -0.44,
+        "range": 360.0
       }
     },
     "uiHtml": "<div style=\"position:fixed;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:#d3d3d3;pointer-events:none\"></div><div style=\"width:335px;font-size:12px;line-height:1.6\"><div><select><option>AGI HQ</option></select> <button>Compute time to load</button></div><div style=\"margin-top:4px\">Maximum Screen Space Error <input type=\"range\" value=\"50\" style=\"width:85px\"> <input type=\"text\" value=\"16\" style=\"width:26px\"></div></div><div style=\"position:fixed;left:0;top:90px;background:rgba(38,38,38,0.85);color:#fff;padding:8px 12px;border-radius:4px;font-size:13px;line-height:1.5\"><b>3D Tiles 1.0 (JPEG textures)</b><br>Tiles Loaded: 33 / 374<br>GPU Memory: 72.4 MB<br><span style=\"color:#ff0\">Press 'Compute time to load' to measure load time</span><br>Tile Load Time (s): ---</div><div style=\"position:fixed;right:0;top:75px;background:rgba(38,38,38,0.85);color:#fff;padding:8px 12px;border-radius:4px;font-size:13px;line-height:1.5;text-align:right\"><b>3D Tiles 1.1 (KTX2 textures)</b><br>Tiles Loaded: 21 / 86<br>GPU Memory: 8.87 MB<br><span style=\"color:#ff0\">Press 'Compute time to load' to measure load time</span><br>Tile Load Time (s): ---</div>"
