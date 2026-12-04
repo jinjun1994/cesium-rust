@@ -4,7 +4,13 @@
   },
   "gltf-pbr-extensions": {
     "globe": {
-      "iblIntensity": 2.6
+      "iblIntensity": 2.6,
+      "exposure": 1.15,
+      "lightDirection": [
+        0.25,
+        -0.96,
+        0.06
+      ]
     },
     "uiHtml": "<div style=\"width:205px;font-size:11px;line-height:1.8\"><div style=\"margin-bottom:4px\"><select style=\"width:100%\"><option>Environment map lighting</option></select></div><div><select style=\"width:100%\"><option>Clear Coat Wicker</option></select></div></div>",
     "entities": [
