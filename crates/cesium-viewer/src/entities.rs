@@ -698,6 +698,32 @@ fn shown() -> bool {
 fn color() -> [f32; 4] {
     [1., 0.65, 0.1, 1.]
 }
+fn sample_cartesian_at(samples: &[Sample], time: f64, clamp: bool) -> Option<DVec3> {
+    if samples.is_empty() {
+        return None;
+    }
+    if time < samples[0].time {
+        return clamp.then(|| DVec3::from_array(samples[0].cartesian));
+    }
+    let last = samples.last()?;
+    if time > last.time {
+        return clamp.then(|| DVec3::from_array(last.cartesian));
+    }
+    let i = samples.partition_point(|s| s.time < time);
+    if i == 0 {
+        return Some(DVec3::from_array(samples[0].cartesian));
+    }
+    if i == samples.len() {
+        return Some(DVec3::from_array(samples[i - 1].cartesian));
+    }
+    let a = &samples[i - 1];
+    let b = &samples[i];
+    Some(
+        DVec3::from_array(a.cartesian)
+            .lerp(DVec3::from_array(b.cartesian), (time - a.time) / (b.time - a.time)),
+    )
+}
+
 impl Entity {
     pub(crate) fn apply_surface_appearance(&self, p: &mut Primitive) {
         if let Some(a) = self.surface_appearance {
@@ -720,22 +746,7 @@ impl Entity {
             return Some(DMat4::from_cols_array(&matrix).w_axis.truncate());
         }
         if !self.samples.is_empty() {
-            if time < self.samples[0].time || time > self.samples.last()?.time {
-                return None;
-            }
-            let i = self.samples.partition_point(|s| s.time < time);
-            if i == 0 {
-                return Some(DVec3::from_array(self.samples[0].cartesian));
-            }
-            if i == self.samples.len() {
-                return Some(DVec3::from_array(self.samples[i - 1].cartesian));
-            }
-            let a = &self.samples[i - 1];
-            let b = &self.samples[i];
-            return Some(DVec3::from_array(a.cartesian).lerp(
-                DVec3::from_array(b.cartesian),
-                (time - a.time) / (b.time - a.time),
-            ));
+            return sample_cartesian_at(&self.samples, time, false);
         }
         if self.shape.standalone() {
             return crate::geographic::anchor(&self.shape).ok();
@@ -1031,6 +1042,30 @@ impl Entity {
 
     pub fn primitives_at(&self, time_sec: f64) -> Result<Vec<Primitive>, String> {
         self.validate()?;
+        if let Shape::PolygonSurface { data } = &self.shape {
+            if !data.position_samples.is_empty() {
+                let mut updated = self.clone();
+                if let Shape::PolygonSurface { data: ref mut d } = updated.shape {
+                    let mut new_positions = Vec::with_capacity(d.position_samples.len());
+                    for vertex_samples in &d.position_samples {
+                        if let Some(ecef) = sample_cartesian_at(vertex_samples, time_sec, true) {
+                            if let Ok(c) = Cartographic::from_ecef(ecef) {
+                                new_positions.push([
+                                    c.longitude.to_degrees(),
+                                    c.latitude.to_degrees(),
+                                    c.height,
+                                ]);
+                            }
+                        }
+                    }
+                    if new_positions.len() >= 3 {
+                        d.hierarchy.positions = new_positions;
+                    }
+                    d.position_samples.clear();
+                }
+                return updated.primitives_at(time_sec);
+            }
+        }
         if let Shape::Model {
             uri,
             scale,
@@ -1697,7 +1732,7 @@ pub(crate) fn position_list(v: &Value) -> Result<Vec<[f64; 3]>, String> {
     } else {
         v
     };
-    known(v, &["cartographicDegrees", "cartesian", "interval"])?;
+    known(v, &["cartographicDegrees", "cartesian", "interval", "positionSamples"])?;
     let geographic = v.get("cartographicDegrees");
     let cartesian = v.get("cartesian");
     if geographic.is_some() == cartesian.is_some() {
@@ -1884,6 +1919,12 @@ fn geographic_packet(packet: &Value, key: &str) -> Result<Entity, String> {
                         coplanar: false,
                         arc_type: "GEODESIC".into(),
                         st_rotation: 0.,
+                        position_samples: g["positions"]
+                            .get("positionSamples")
+                            .map(|v| serde_json::from_value::<Vec<Vec<Sample>>>(v.clone()))
+                            .transpose()
+                            .map_err(|e| format!("invalid polygon positionSamples: {e}"))?
+                            .unwrap_or_default(),
                     },
                 }
             } else {
@@ -2083,6 +2124,62 @@ fn dereference_czml_packets(packets: &mut [Value]) -> Result<(), String> {
         Err("unsupported position reference format".into())
     }
 
+    fn extract_samples_from_prop(prop: &Value) -> Result<Vec<Sample>, String> {
+        let prop = if let Some(arr) = prop.as_array() {
+            arr.first().ok_or("empty interval array in CZML reference")?
+        } else {
+            prop
+        };
+        let epoch = prop
+            .get("epoch")
+            .and_then(|v| v.as_str())
+            .map(utc)
+            .transpose()?
+            .unwrap_or(0.0);
+        let to_ecef = |p: [f64; 3], is_geo: bool, is_rad: bool| -> Result<[f64; 3], String> {
+            if !is_geo {
+                return Ok(p);
+            }
+            let deg = if is_rad {
+                [p[0].to_degrees(), p[1].to_degrees(), p[2]]
+            } else {
+                p
+            };
+            let v = Cartographic::degrees(deg[0], deg[1], deg[2])
+                .map_err(|e| e.to_string())?
+                .to_ecef();
+            Ok([v.x, v.y, v.z])
+        };
+        for (key, is_geo, is_rad) in [
+            ("cartographicDegrees", true, false),
+            ("cartographicRadians", true, true),
+            ("cartesian", false, false),
+        ] {
+            if let Some(arr) = prop.get(key).and_then(|v| v.as_array()) {
+                if arr.len() == 3 && prop.get("epoch").is_none() {
+                    let pt = [number(&arr[0])?, number(&arr[1])?, number(&arr[2])?];
+                    return Ok(vec![Sample {
+                        time: 0.0,
+                        cartesian: to_ecef(pt, is_geo, is_rad)?,
+                    }]);
+                }
+                if arr.len() >= 4 && arr.len() % 4 == 0 {
+                    let mut out = Vec::with_capacity(arr.len() / 4);
+                    for chunk in arr.chunks_exact(4) {
+                        let t = epoch + number(&chunk[0])?;
+                        let pt = [number(&chunk[1])?, number(&chunk[2])?, number(&chunk[3])?];
+                        out.push(Sample {
+                            time: t,
+                            cartesian: to_ecef(pt, is_geo, is_rad)?,
+                        });
+                    }
+                    return Ok(out);
+                }
+            }
+        }
+        Ok(Vec::new())
+    }
+
     fn resolve_node(
         v: &mut Value,
         lookup: &std::collections::HashMap<String, Value>,
@@ -2112,6 +2209,7 @@ fn dereference_czml_packets(packets: &mut [Value]) -> Result<(), String> {
             } else if let Some(refs) = map.get("references").and_then(|r| r.as_array()) {
                 if !refs.is_empty() && refs.iter().all(|r| r.is_string()) {
                     let mut coords = Vec::new();
+                    let mut all_samples = Vec::new();
                     for r in refs {
                         let ref_str = r.as_str().unwrap();
                         let (target_id, prop_path) = ref_str
@@ -2128,8 +2226,16 @@ fn dereference_czml_packets(packets: &mut [Value]) -> Result<(), String> {
                         }
                         let pt = extract_cartographic_from_prop(current)?;
                         coords.extend_from_slice(&pt);
+                        all_samples.push(extract_samples_from_prop(current)?);
                     }
-                    *v = serde_json::json!({ "cartographicDegrees": coords });
+                    if all_samples.iter().any(|s| s.len() > 1) {
+                        *v = serde_json::json!({
+                            "cartographicDegrees": coords,
+                            "positionSamples": all_samples
+                        });
+                    } else {
+                        *v = serde_json::json!({ "cartographicDegrees": coords });
+                    }
                     return Ok(());
                 } else if !refs.is_empty() && refs.iter().all(|r| r.is_array()) {
                     let mut hole_coords = Vec::new();

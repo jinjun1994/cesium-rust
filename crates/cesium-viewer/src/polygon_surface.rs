@@ -46,6 +46,8 @@ pub struct PolygonSurface {
     pub arc_type: String,
     #[serde(default)]
     pub st_rotation: f64,
+    #[serde(default, skip_serializing_if = "Vec::is_empty", rename = "positionSamples")]
+    pub position_samples: Vec<Vec<crate::entities::Sample>>,
 }
 fn ecef(p: [f64; 3]) -> Result<DVec3, String> {
     if p.iter().any(|n| !n.is_finite()) || p[0].abs() > 180. || p[1].abs() > 85. || p[2].abs() > 1e7

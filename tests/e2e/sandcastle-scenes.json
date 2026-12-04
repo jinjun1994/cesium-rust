@@ -9728,6 +9728,9 @@
     "camera": "default"
   },
   "czml-polygon-interpolating-references": {
+    "clock": {
+      "currentTime": 1344096400.0
+    },
     "camera": "default"
   },
   "google-earth-enterprise": {

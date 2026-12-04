@@ -1192,6 +1192,9 @@ impl Scene {
                 {
                     Some(id.clone())
                 }
+                entities::Shape::PolygonSurface { data } if !data.position_samples.is_empty() => {
+                    Some(id.clone())
+                }
                 entities::Shape::Model {
                     run_animations,
                     articulations,
