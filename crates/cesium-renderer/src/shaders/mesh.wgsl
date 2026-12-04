@@ -606,11 +606,11 @@ fn shade_color(v:VertexOutput,front:bool)->vec4<f32> {
   let space_t=smoothstep(6000000.0,16000000.0,dist);
   if show_ground_atmo && front {
    let atmo_day=select(1.0,clamp(dot(normalize(n),normalize(global.sun_direction_eye.xyz))*1.4+0.04,0.005,1.0),enable_lighting);
-   let atmo_col=select(vec3<f32>(0.0035,0.010,0.024),vec3<f32>(0.004,0.012,0.028),enable_lighting);
+   let atmo_col=select(vec3<f32>(0.010,0.028,0.068),vec3<f32>(0.014,0.042,0.098),enable_lighting);
    let base_atmo=atmo_col*space_t*atmo_day;
-   let haze_gain=select(0.22,0.26,enable_lighting);
-   let rim_gain=select(1.45,0.65,enable_lighting);
-   let limb_haze=vec3<f32>(0.16,0.42,0.80)*pow(fresnel,4.8)*haze_gain*space_t*atmo_day;
+   let haze_gain=select(0.26,0.36,enable_lighting);
+   let rim_gain=select(1.45,0.75,enable_lighting);
+   let limb_haze=vec3<f32>(0.18,0.45,0.84)*pow(fresnel,2.8)*haze_gain*space_t*atmo_day;
    let horizon_rim=vec3<f32>(0.36,0.68,1.00)*pow(fresnel,12.0)*rim_gain*space_t*atmo_day;
    let atmo_raw=base_atmo+limb_haze+horizon_rim;
    let atmo_tc=vec3<f32>(1.0)-exp(-atmo_raw);
