@@ -1047,7 +1047,8 @@ impl Entity {
                 use base64::Engine;
                 if let Ok(bytes) = base64::engine::general_purpose::STANDARD.decode(b64.trim()) {
                     let art_values = evaluate_articulations(articulations.as_ref(), time_sec);
-                    if let Ok(mut content) = cesium_formats::decode_content_with_articulations(&bytes, &cesium_formats::DecodeLimits::default(), *run_animations != Some(false), art_values.as_ref()) {
+                    let anim_time = (time_sec.is_finite() && time_sec != 0.0 && time_sec.abs() < 1e6).then_some(time_sec);
+                    if let Ok(mut content) = cesium_formats::decode_content_with_animation_time(&bytes, &cesium_formats::DecodeLimits::default(), *run_animations != Some(false), art_values.as_ref(), anim_time) {
                         if !content.primitives.is_empty() {
                             let rot_z = if self.model_matrix.is_some() {
                                 DMat4::IDENTITY

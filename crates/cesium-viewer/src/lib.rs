@@ -1192,6 +1192,17 @@ impl Scene {
                 {
                     Some(id.clone())
                 }
+                entities::Shape::Model {
+                    run_animations,
+                    articulations,
+                    ..
+                } if articulations.is_some()
+                    || (*run_animations != Some(false)
+                        && self.clock.current_time != 0.0
+                        && self.clock.current_time.abs() < 1e6) =>
+                {
+                    Some(id.clone())
+                }
                 _ => None,
             })
             .collect();

@@ -1957,6 +1957,16 @@ pub fn decode_content_with_articulations(
     apply_animations: bool,
     articulations: Option<&std::collections::HashMap<String, f64>>,
 ) -> Result<Content, DecodeError> {
+    decode_content_with_animation_time(data, limits, apply_animations, articulations, None)
+}
+
+pub fn decode_content_with_animation_time(
+    data: &[u8],
+    limits: &DecodeLimits,
+    apply_animations: bool,
+    articulations: Option<&std::collections::HashMap<String, f64>>,
+    animation_time: Option<f64>,
+) -> Result<Content, DecodeError> {
     if data.starts_with(b"pnts") {
         return Err(DecodeError::Unsupported("pnts tile content".into()));
     }
@@ -2264,6 +2274,7 @@ pub fn decode_content_with_articulations(
         limits,
         apply_animations,
         articulations,
+        animation_time,
     )?;
     let mut stack: Vec<_> = scene
         .nodes()
@@ -3055,6 +3066,91 @@ fn apply_gltf_articulations(
     }
 }
 
+fn sample_gltf_keyframe_indices(
+    inputs: &[f32],
+    time_sec: Option<f64>,
+    interp: gltf::animation::Interpolation,
+) -> (usize, usize, f32, usize) {
+    let stride = if interp == gltf::animation::Interpolation::CubicSpline {
+        3
+    } else {
+        1
+    };
+    let val_offset = usize::from(stride == 3);
+    let Some(raw_time) = time_sec.filter(|t| t.is_finite()) else {
+        return (0, 0, 0.0, val_offset);
+    };
+    if inputs.len() <= 1 {
+        return (0, 0, 0.0, val_offset);
+    }
+    let min_t = f64::from(inputs[0]);
+    let max_t = f64::from(*inputs.last().unwrap_or(&inputs[0]));
+    let t = if max_t > min_t {
+        if raw_time <= min_t {
+            min_t as f32
+        } else {
+            (min_t + (raw_time - min_t).rem_euclid(max_t - min_t)) as f32
+        }
+    } else {
+        inputs[0]
+    };
+    let pos = inputs.partition_point(|&k| k <= t);
+    if pos == 0 {
+        return (0, 0, 0.0, val_offset);
+    }
+    if pos >= inputs.len() {
+        let last = (inputs.len() - 1) * stride + val_offset;
+        return (last, last, 0.0, 0);
+    }
+    let i0 = pos - 1;
+    let i1 = pos;
+    let k0 = i0 * stride + val_offset;
+    if interp == gltf::animation::Interpolation::Step {
+        return (k0, k0, 0.0, 0);
+    }
+    let k1 = i1 * stride + val_offset;
+    let dt = (inputs[i1] - inputs[i0]).max(1e-9);
+    let alpha = ((t - inputs[i0]) / dt).clamp(0.0, 1.0);
+    (k0, k1, alpha, 0)
+}
+
+fn sample_vec3_channel(
+    inputs: &[f32],
+    values: &[[f32; 3]],
+    time_sec: Option<f64>,
+    interp: gltf::animation::Interpolation,
+) -> Option<[f32; 3]> {
+    let (k0, k1, alpha, off) = sample_gltf_keyframe_indices(inputs, time_sec, interp);
+    let v0 = *values.get(k0 + off)?;
+    if k0 == k1 || alpha <= 0.0 {
+        return Some(v0);
+    }
+    let v1 = *values.get(k1 + off).unwrap_or(&v0);
+    Some([
+        v0[0] + (v1[0] - v0[0]) * alpha,
+        v0[1] + (v1[1] - v0[1]) * alpha,
+        v0[2] + (v1[2] - v0[2]) * alpha,
+    ])
+}
+
+fn sample_quat_channel(
+    inputs: &[f32],
+    values: &[[f32; 4]],
+    time_sec: Option<f64>,
+    interp: gltf::animation::Interpolation,
+) -> Option<[f32; 4]> {
+    let (k0, k1, alpha, off) = sample_gltf_keyframe_indices(inputs, time_sec, interp);
+    let v0 = *values.get(k0 + off)?;
+    if k0 == k1 || alpha <= 0.0 {
+        return Some(v0);
+    }
+    let v1 = *values.get(k1 + off).unwrap_or(&v0);
+    let q0 = glam::DQuat::from_array(v0.map(f64::from)).normalize();
+    let q1 = glam::DQuat::from_array(v1.map(f64::from)).normalize();
+    let q = q0.slerp(q1, f64::from(alpha));
+    Some([q.x as f32, q.y as f32, q.z as f32, q.w as f32])
+}
+
 fn compute_gltf_world_transforms(
     g: &gltf::Gltf,
     scene: &gltf::Scene,
@@ -3064,6 +3160,7 @@ fn compute_gltf_world_transforms(
     limits: &DecodeLimits,
     apply_animations: bool,
     articulations: Option<&std::collections::HashMap<String, f64>>,
+    animation_time: Option<f64>,
 ) -> Result<(Vec<DMat4>, Vec<DMat4>), DecodeError> {
     let n_nodes = g.nodes().len();
     let mut local_mats: Vec<DMat4> = g
@@ -3098,20 +3195,32 @@ fn compute_gltf_world_transforms(
                 gltf::buffer::Source::Bin => binary,
                 _ => None,
             });
+            let interp = ch.sampler().interpolation();
+            let inputs: Vec<f32> = if animation_time.is_some() {
+                reader
+                    .read_inputs()
+                    .map(|it| it.collect())
+                    .unwrap_or_default()
+            } else {
+                Vec::new()
+            };
             if let Some(outputs) = reader.read_outputs() {
                 match outputs {
-                    gltf::animation::util::ReadOutputs::Translations(mut it) => {
-                        if let Some(t) = it.next() {
+                    gltf::animation::util::ReadOutputs::Translations(it) => {
+                        let vals: Vec<[f32; 3]> = it.collect();
+                        if let Some(t) = sample_vec3_channel(&inputs, &vals, animation_time, interp) {
                             override_t[idx] = Some(t);
                         }
                     }
                     gltf::animation::util::ReadOutputs::Rotations(it) => {
-                        if let Some(r) = it.into_f32().next() {
+                        let vals: Vec<[f32; 4]> = it.into_f32().collect();
+                        if let Some(r) = sample_quat_channel(&inputs, &vals, animation_time, interp) {
                             override_r[idx] = Some(r);
                         }
                     }
-                    gltf::animation::util::ReadOutputs::Scales(mut it) => {
-                        if let Some(s) = it.next() {
+                    gltf::animation::util::ReadOutputs::Scales(it) => {
+                        let vals: Vec<[f32; 3]> = it.collect();
+                        if let Some(s) = sample_vec3_channel(&inputs, &vals, animation_time, interp) {
                             override_s[idx] = Some(s);
                         }
                     }
@@ -4422,5 +4531,26 @@ mod tests {
         let p = mats[0].transform_point3(DVec3::new(1.0, 0.0, 0.0));
         // xTranslate(-20) then zRotate(90deg) => x' = -(-19)? No: zRotate(90) * xTranslate(-20) * (1,0,0) = zRotate(90) * (-19, 0, 0) = (0, -19, 0)
         assert!(p.distance(DVec3::new(0.0, -19.0, 0.0)) < 1e-10);
+    }
+
+    #[test]
+    fn gltf_animation_channel_sampling() {
+        let inputs = [0.0_f32, 1.0, 2.0];
+        let vals = [[0.0_f32, 0.0, 0.0], [10.0, 0.0, 0.0], [20.0, 0.0, 0.0]];
+        assert_eq!(
+            sample_vec3_channel(&inputs, &vals, None, gltf::animation::Interpolation::Linear),
+            Some([0.0, 0.0, 0.0])
+        );
+        let mid = sample_vec3_channel(&inputs, &vals, Some(0.5), gltf::animation::Interpolation::Linear)
+            .unwrap();
+        assert!((mid[0] - 5.0).abs() < 1e-5);
+        // Wraps modulo 2.0: t = 2.5 -> t = 0.5
+        let wrap = sample_vec3_channel(&inputs, &vals, Some(2.5), gltf::animation::Interpolation::Linear)
+            .unwrap();
+        assert!((wrap[0] - 5.0).abs() < 1e-5);
+        // Step interpolation holds keyframe 0 at t = 0.75
+        let step = sample_vec3_channel(&inputs, &vals, Some(0.75), gltf::animation::Interpolation::Step)
+            .unwrap();
+        assert_eq!(step, [0.0, 0.0, 0.0]);
     }
 }
