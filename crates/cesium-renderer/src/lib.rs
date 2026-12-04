@@ -1937,7 +1937,11 @@ impl Renderer {
                 depth_write_enabled: Some(true),
                 depth_compare: Some(wgpu::CompareFunction::LessEqual),
                 stencil: Default::default(),
-                bias: wgpu::DepthBiasState::default(),
+                bias: wgpu::DepthBiasState {
+                    constant: 2,
+                    slope_scale: 2.0,
+                    clamp: 0.0,
+                },
             }),
             multisample: Default::default(),
             multiview_mask: None,
@@ -3305,8 +3309,8 @@ impl Renderer {
                         let world_center = m.model.transform_point3(m.center);
                         let p = (camera.camera_to_ecef.transpose() * (world_center - camera.eye))
                             .as_vec3();
-                        if p.is_finite() && p.length() < 10_000.0 {
-                            let r = glam::Vec3::splat(m.radius.min(2000.0));
+                        if p.is_finite() && p.length() < 2_500.0 && m.radius <= 500.0 {
+                            let r = glam::Vec3::splat(m.radius.max(1.0));
                             bmin = bmin.min(p - r);
                             bmax = bmax.max(p + r);
                             count += 1;
@@ -3315,10 +3319,10 @@ impl Renderer {
                 }
                 let (center, max_r) = if count > 0 {
                     let c = (bmin + bmax) * 0.5;
-                    let r = ((bmax - bmin).length() * 0.5).clamp(120.0, 2500.0);
+                    let r = ((bmax - bmin).length() * 0.5).clamp(60.0, 600.0);
                     (c, r)
                 } else {
-                    (glam::Vec3::new(0.0, 0.0, -50.0), 120.0)
+                    (glam::Vec3::new(0.0, 0.0, -50.0), 80.0)
                 };
                 let ldir = glam::Vec3::new(sun[0], sun[1], sun[2]).normalize_or_zero();
                 let light_eye = center + ldir * (max_r * 2.0);

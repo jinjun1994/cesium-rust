@@ -170,7 +170,7 @@ fn shadow_factor(eye_pos:vec3<f32>)->f32 {
  for (var dx=-1;dx<=1;dx=dx+1) {
   for (var dy=-1;dy<=1;dy=dy+1) {
    let sd=textureLoad(shadow_tex,clamp(base_coord+vec2<i32>(dx,dy),vec2<i32>(0),vec2<i32>(1023)),0);
-   vis+=select(0.0,1.0,sc.z-0.0005<=sd);
+   vis+=select(0.0,1.0,sc.z-0.001<=sd);
   }
  }
  return mix(global.shadow_params.y,1.0,vis/9.0);
