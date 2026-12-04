@@ -1178,7 +1178,7 @@ impl Terrain {
                 .then_with(|| b.2.cmp(&a.2))
                 .then_with(|| b.3.total_cmp(&a.3))
         });
-        unrefreshed.truncate(8);
+        unrefreshed.truncate(16);
         for (_, _, _, _, tile) in unrefreshed {
             let p = self.resident[&tile].data.primitive(
                 tile,
