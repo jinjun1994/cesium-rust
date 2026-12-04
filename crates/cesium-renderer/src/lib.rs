@@ -3335,7 +3335,7 @@ impl Renderer {
             },
             shadow_params: [
                 if self.globe_render.shadows { 1.0 } else { 0.0 },
-                0.3,
+                0.3_f32.powf(2.2),
                 1.0 / 1024.0,
                 0.0,
             ],
