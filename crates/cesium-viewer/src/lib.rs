@@ -313,6 +313,230 @@ fn tile_debug_color(id: usize) -> [f32; 4] {
     [r as f32, g as f32, b as f32, 1.0]
 }
 
+fn blend_style_pixel(
+    base: [u8; 4],
+    color: Option<[f32; 4]>,
+    visible: bool,
+    blend_mode: u32,
+    blend_amount: f32,
+    any_transparent: &mut bool,
+) -> [u8; 4] {
+    if !visible {
+        *any_transparent = true;
+        return [0, 0, 0, 0];
+    }
+    if let Some(c) = color {
+        let to_lin = |s: f32| {
+            if s <= 0.04045 {
+                s / 12.92
+            } else {
+                ((s + 0.055) / 1.055).powf(2.4)
+            }
+        };
+        let to_srgb = |l: f32| {
+            let l = l.clamp(0.0, 1.0);
+            let s = if l <= 0.0031308 {
+                l * 12.92
+            } else {
+                1.055 * l.powf(1.0 / 2.4) - 0.055
+            };
+            (s * 255.0).round().clamp(0.0, 255.0) as u8
+        };
+        let (r, g, b) = match blend_mode {
+            1 => (
+                (c[0].clamp(0.0, 1.0) * 255.0).round() as u8,
+                (c[1].clamp(0.0, 1.0) * 255.0).round() as u8,
+                (c[2].clamp(0.0, 1.0) * 255.0).round() as u8,
+            ),
+            2 => {
+                let t = blend_amount.clamp(0.0, 1.0);
+                (
+                    to_srgb(to_lin(base[0] as f32 / 255.0) * (1.0 - t) + to_lin(c[0]) * t),
+                    to_srgb(to_lin(base[1] as f32 / 255.0) * (1.0 - t) + to_lin(c[1]) * t),
+                    to_srgb(to_lin(base[2] as f32 / 255.0) * (1.0 - t) + to_lin(c[2]) * t),
+                )
+            }
+            _ => (
+                to_srgb(to_lin(base[0] as f32 / 255.0) * c[0]),
+                to_srgb(to_lin(base[1] as f32 / 255.0) * c[1]),
+                to_srgb(to_lin(base[2] as f32 / 255.0) * c[2]),
+            ),
+        };
+        let a = (base[3] as f32 * c[3]).clamp(0.0, 255.0).round() as u8;
+        if a < 255 {
+            *any_transparent = true;
+        }
+        [r, g, b, a]
+    } else {
+        base
+    }
+}
+
+fn apply_feature_id_texture_style(
+    p: &mut cesium_formats::Primitive,
+    fit: &cesium_formats::FeatureIdTexture,
+    metadata: &serde_json::Value,
+    bth: Option<&cesium_renderer::batch_table_hierarchy::BatchTableHierarchy>,
+    style: &crate::tile_style::TileStyle,
+    feature_cache: &mut HashMap<u32, (bool, Option<[f32; 4]>)>,
+) {
+    let base_tex = p.material.textures[0].as_ref();
+    let eval_fid = |fid: u32, cache: &mut HashMap<u32, (bool, Option<[f32; 4]>)>| {
+        if fit.null_feature_id == Some(fid) {
+            (true, None)
+        } else {
+            *cache.entry(fid).or_insert_with(|| {
+                style.evaluate_feature_with_hierarchy(fid, metadata, bth)
+            })
+        }
+    };
+    let (w, h, rgba, any_transparent) = if let Some(bt) = base_tex.filter(|bt| {
+        bt.tex_coord != fit.texture.tex_coord
+            && p.material.topology == cesium_formats::PrimitiveTopology::Triangles
+            && p.indices.len() >= 3
+    }) {
+        let w = bt.image.width.max(1);
+        let h = bt.image.height.max(1);
+        let mut rgba = if bt.image.rgba.len() == (w * h * 4) as usize {
+            bt.image.rgba.clone()
+        } else {
+            let mut buf = Vec::with_capacity((w * h * 4) as usize);
+            for y in 0..h {
+                let v = (y as f32 + 0.5) / h as f32;
+                for x in 0..w {
+                    let u = (x as f32 + 0.5) / w as f32;
+                    buf.extend_from_slice(&bt.sample_nearest(u, v));
+                }
+            }
+            buf
+        };
+        let mut any_transparent = false;
+        let vert_uv = |v: &cesium_formats::Vertex, tc: u32| -> [f32; 2] {
+            if tc == 1 { v.uv1 } else { v.uv }
+        };
+        for tri in p.indices.chunks_exact(3) {
+            let (i0, i1, i2) = (tri[0] as usize, tri[1] as usize, tri[2] as usize);
+            if i0 >= p.vertices.len() || i1 >= p.vertices.len() || i2 >= p.vertices.len() {
+                continue;
+            }
+            let a = vert_uv(&p.vertices[i0], bt.tex_coord);
+            let b = vert_uv(&p.vertices[i1], bt.tex_coord);
+            let c = vert_uv(&p.vertices[i2], bt.tex_coord);
+            let fa = vert_uv(&p.vertices[i0], fit.texture.tex_coord);
+            let fb = vert_uv(&p.vertices[i1], fit.texture.tex_coord);
+            let fc = vert_uv(&p.vertices[i2], fit.texture.tex_coord);
+            let area = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+            if area.abs() < 1e-12 {
+                continue;
+            }
+            let inv_area = 1.0 / area;
+            let min_u = a[0].min(b[0]).min(c[0]);
+            let max_u = a[0].max(b[0]).max(c[0]);
+            let min_v = a[1].min(b[1]).min(c[1]);
+            let max_v = a[1].max(b[1]).max(c[1]);
+            let shift_u0 = min_u.floor() as i32;
+            let shift_u1 = max_u.floor() as i32;
+            let shift_v0 = min_v.floor() as i32;
+            let shift_v1 = max_v.floor() as i32;
+            if (shift_u1 - shift_u0).abs() > 4 || (shift_v1 - shift_v0).abs() > 4 {
+                continue;
+            }
+            for su in shift_u0..=shift_u1 {
+                for sv in shift_v0..=shift_v1 {
+                    let x0 = (((min_u - su as f32) * w as f32).floor() as i32).clamp(0, w as i32 - 1);
+                    let x1 = (((max_u - su as f32) * w as f32).ceil() as i32).clamp(0, w as i32 - 1);
+                    let y0 = (((min_v - sv as f32) * h as f32).floor() as i32).clamp(0, h as i32 - 1);
+                    let y1 = (((max_v - sv as f32) * h as f32).ceil() as i32).clamp(0, h as i32 - 1);
+                    for py in y0..=y1 {
+                        let pv = (py as f32 + 0.5) / h as f32 + sv as f32;
+                        for px in x0..=x1 {
+                            let pu = (px as f32 + 0.5) / w as f32 + su as f32;
+                            let w0 = ((b[0] - pu) * (c[1] - pv) - (b[1] - pv) * (c[0] - pu)) * inv_area;
+                            let w1 = ((c[0] - pu) * (a[1] - pv) - (c[1] - pv) * (a[0] - pu)) * inv_area;
+                            let w2 = 1.0 - w0 - w1;
+                            if w0 >= -1e-3 && w1 >= -1e-3 && w2 >= -1e-3 {
+                                let fu = w0 * fa[0] + w1 * fb[0] + w2 * fc[0];
+                                let fv = w0 * fa[1] + w1 * fb[1] + w2 * fc[1];
+                                let fid = fit.sample_feature_id(fu, fv);
+                                let (visible, color) = eval_fid(fid, feature_cache);
+                                let idx = ((py as u32 * w + px as u32) * 4) as usize;
+                                let base = [rgba[idx], rgba[idx + 1], rgba[idx + 2], rgba[idx + 3]];
+                                let out = blend_style_pixel(
+                                    base,
+                                    color,
+                                    visible,
+                                    style.color_blend_mode,
+                                    style.color_blend_amount,
+                                    &mut any_transparent,
+                                );
+                                rgba[idx..idx + 4].copy_from_slice(&out);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        (w, h, rgba, any_transparent)
+    } else {
+        let (w, h) = match base_tex {
+            Some(bt) => (
+                bt.image.width.max(fit.texture.image.width).max(1),
+                bt.image.height.max(fit.texture.image.height).max(1),
+            ),
+            None => (
+                fit.texture.image.width.max(1),
+                fit.texture.image.height.max(1),
+            ),
+        };
+        let mut rgba = Vec::with_capacity((w * h * 4) as usize);
+        let mut any_transparent = false;
+        for y in 0..h {
+            let v = (y as f32 + 0.5) / h as f32;
+            for x in 0..w {
+                let u = (x as f32 + 0.5) / w as f32;
+                let fid = fit.sample_feature_id(u, v);
+                let (visible, color) = eval_fid(fid, feature_cache);
+                let base = base_tex
+                    .map(|bt| bt.sample_nearest(u, v))
+                    .unwrap_or([255, 255, 255, 255]);
+                let out = blend_style_pixel(
+                    base,
+                    color,
+                    visible,
+                    style.color_blend_mode,
+                    style.color_blend_amount,
+                    &mut any_transparent,
+                );
+                rgba.extend_from_slice(&out);
+            }
+        }
+        (w, h, rgba, any_transparent)
+    };
+    let sampler = base_tex.map(|bt| bt.sampler).unwrap_or(fit.texture.sampler);
+    let tex_coord = base_tex
+        .map(|bt| bt.tex_coord)
+        .unwrap_or(fit.texture.tex_coord);
+    p.material.textures[0] = Some(cesium_formats::Texture {
+        image: std::sync::Arc::new(cesium_formats::TextureImage {
+            width: w,
+            height: h,
+            rgba,
+        }),
+        sampler,
+        tex_coord,
+    });
+    p.material.base_color = [1.0, 1.0, 1.0, 1.0];
+    if style.unlit {
+        p.material.unlit = true;
+    }
+    if any_transparent {
+        p.material.alpha_blend = true;
+    }
+    for v in &mut p.vertices {
+        v.color = [1.0, 1.0, 1.0, 1.0];
+    }
+}
+
 fn commit_content_to_slot(
     renderer: &mut Renderer,
     id: usize,
@@ -338,84 +562,14 @@ fn commit_content_to_slot(
         for p in &mut content.primitives {
             let mut feature_cache: HashMap<u32, (bool, Option<[f32; 4]>)> = HashMap::new();
             if let Some(fit) = p.material.feature_id_texture.clone() {
-                let base_tex = p.material.textures[0].as_ref();
-                let (w, h) = match base_tex {
-                    Some(bt) => (
-                        bt.image.width.max(fit.texture.image.width).max(1),
-                        bt.image.height.max(fit.texture.image.height).max(1),
-                    ),
-                    None => (
-                        fit.texture.image.width.max(1),
-                        fit.texture.image.height.max(1),
-                    ),
-                };
-                let mut rgba = Vec::with_capacity((w * h * 4) as usize);
-                let mut any_transparent = false;
-                for y in 0..h {
-                    let v = (y as f32 + 0.5) / h as f32;
-                    for x in 0..w {
-                        let u = (x as f32 + 0.5) / w as f32;
-                        let fid = fit.sample_feature_id(u, v);
-                        let (visible, color) = if fit.null_feature_id == Some(fid) {
-                            (true, None)
-                        } else {
-                            *feature_cache.entry(fid).or_insert_with(|| {
-                                style.evaluate_feature_with_hierarchy(
-                                    fid,
-                                    &content.metadata,
-                                    bth.as_ref(),
-                                )
-                            })
-                        };
-                        let base = base_tex
-                            .map(|bt| bt.sample_nearest(u, v))
-                            .unwrap_or([255, 255, 255, 255]);
-                        if !visible {
-                            rgba.extend_from_slice(&[0, 0, 0, 0]);
-                            any_transparent = true;
-                        } else if let Some(c) = color {
-                            let to_lin = |b: u8| {
-                                let s = b as f32 / 255.0;
-                                if s <= 0.04045 { s / 12.92 } else { ((s + 0.055) / 1.055).powf(2.4) }
-                            };
-                            let to_srgb = |l: f32| {
-                                let l = l.clamp(0.0, 1.0);
-                                let s = if l <= 0.0031308 { l * 12.92 } else { 1.055 * l.powf(1.0 / 2.4) - 0.055 };
-                                (s * 255.0).round().clamp(0.0, 255.0) as u8
-                            };
-                            let r = to_srgb(to_lin(base[0]) * c[0]);
-                            let g = to_srgb(to_lin(base[1]) * c[1]);
-                            let b = to_srgb(to_lin(base[2]) * c[2]);
-                            let a = (base[3] as f32 * c[3]).clamp(0.0, 255.0).round() as u8;
-                            if a < 255 {
-                                any_transparent = true;
-                            }
-                            rgba.extend_from_slice(&[r, g, b, a]);
-                        } else {
-                            rgba.extend_from_slice(&base);
-                        }
-                    }
-                }
-                let sampler = base_tex.map(|bt| bt.sampler).unwrap_or(fit.texture.sampler);
-                let tex_coord = base_tex
-                    .map(|bt| bt.tex_coord)
-                    .unwrap_or(fit.texture.tex_coord);
-                p.material.textures[0] = Some(cesium_formats::Texture {
-                    image: std::sync::Arc::new(cesium_formats::TextureImage {
-                        width: w,
-                        height: h,
-                        rgba,
-                    }),
-                    sampler,
-                    tex_coord,
-                });
-                p.material.base_color = [1.0, 1.0, 1.0, 1.0];
-                if any_transparent {
-                    p.material.alpha_blend = true;
-                }
-                for v in &mut p.vertices {
-                    v.color = [1.0, 1.0, 1.0, 1.0];
-                }
+                apply_feature_id_texture_style(
+                    p,
+                    &fit,
+                    &content.metadata,
+                    bth.as_ref(),
+                    style,
+                    &mut feature_cache,
+                );
                 continue;
             }
             let mut styled_color = false;
@@ -2868,5 +3022,106 @@ mod point_cloud_render_tests {
             println!("2D center pixel: {:?}", center);
             assert!(center[0] > 0 || center[1] > 0 || center[2] > 0, "2D globe center was black: {:?}", center);
         });
+    }
+
+    #[test]
+    fn apply_style_cross_texcoord_samples_uv1() {
+        use cesium_formats::{
+            FeatureIdTexture, Material, Primitive, PrimitiveTopology, Texture,
+            TextureImage, TextureSampler, Vertex,
+        };
+        use std::sync::Arc;
+
+        // 2x1 base texture on TEXCOORD_0 (both pixels white)
+        let base_tex = Texture {
+            image: Arc::new(TextureImage {
+                width: 2,
+                height: 1,
+                rgba: vec![255, 255, 255, 255, 255, 255, 255, 255],
+            }),
+            sampler: TextureSampler::default(),
+            tex_coord: 0,
+        };
+        // 2x1 feature ID texture on TEXCOORD_1: left pixel (u1 < 0.5) => fid 0, right pixel (u1 >= 0.5) => fid 1
+        let fit = FeatureIdTexture {
+            texture: Texture {
+                image: Arc::new(TextureImage {
+                    width: 2,
+                    height: 1,
+                    rgba: vec![0, 0, 0, 255, 1, 0, 0, 255],
+                }),
+                sampler: TextureSampler::default(),
+                tex_coord: 1,
+            },
+            channels: vec![0],
+            null_feature_id: None,
+        };
+        // Triangle covering base UV [0,1]x[0,1], with UV1 flipped horizontally (u1 = 1 - u0)
+        let v = |u0: f32, v0: f32, u1: f32, v1: f32| Vertex {
+            position: [0.0, 0.0, 0.0],
+            normal: [0.0, 0.0, 1.0],
+            uv: [u0, v0],
+            feature_id: 0,
+            uv1: [u1, v1],
+            color: [1.0; 4],
+            tangent: [1.0, 0.0, 0.0, 1.0],
+        };
+        let mut prim = Primitive {
+            vertices: vec![
+                v(0.0, 0.0, 1.0, 0.0),
+                v(1.0, 0.0, 0.0, 0.0),
+                v(1.0, 1.0, 0.0, 1.0),
+                v(0.0, 1.0, 1.0, 1.0),
+            ],
+            indices: vec![0, 1, 2, 0, 2, 3],
+            transform: DMat4::IDENTITY,
+            material: Material {
+                alpha_blend: false,
+                pattern: None,
+                base_color: [1.0; 4],
+                metallic: 0.0,
+                roughness: 1.0,
+                double_sided: true,
+                face_forward: false,
+                two_pass: false,
+                lambert: false,
+                emissive: [0.0; 3],
+                normal_scale: 1.0,
+                occlusion_strength: 1.0,
+                textures: [Some(base_tex), None, None, None, None],
+                unlit: true,
+                topology: PrimitiveTopology::Triangles,
+                point_size: 1.0,
+                clearcoat_factor: 0.0,
+                clearcoat_roughness: 0.0,
+                silhouette_size: 0.0,
+                depth_fail: false,
+                classification: false,
+                color_blend: None,
+                alpha_mask: None,
+                feature_id_texture: Some(fit),
+            },
+        };
+        let metadata = serde_json::json!({
+            "batchLength": 2,
+            "class": ["a", "b"]
+        });
+        let style = crate::tile_style::TileStyle::from_json(&serde_json::json!({
+            "color": {
+                "conditions": [
+                    ["${class} === 'b'", "color('red')"],
+                    ["true", "color('blue')"]
+                ]
+            }
+        }))
+        .unwrap();
+        let fit = prim.material.feature_id_texture.clone().unwrap();
+        let mut cache = HashMap::new();
+        apply_feature_id_texture_style(&mut prim, &fit, &metadata, None, &style, &mut cache);
+        let baked = &prim.material.textures[0].as_ref().unwrap().image.rgba;
+        // Left base pixel (u0=0.25 => u1=0.75 => fid=1 => 'b' => red)
+        assert!(baked[0] > 200 && baked[2] < 30, "expected red at left pixel, got {:?}", &baked[0..4]);
+        // Right base pixel (u0=0.75 => u1=0.25 => fid=0 => 'a' => blue)
+        assert!(baked[6] > 200 && baked[4] < 30, "expected blue at right pixel, got {:?}", &baked[4..8]);
     }
 }

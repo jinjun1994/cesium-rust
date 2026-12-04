@@ -4256,10 +4256,16 @@
   },
   "3d-tiles-1.1-photogrammetry-classification": {
     "terrain": true,
+    "clock": {
+      "currentTime": 1636489657
+    },
     "tileset": {
       "ionAssetId": 2333904,
       "style": {
-        "color": "color(${color})"
+        "color": "color(${color})",
+        "colorBlendMode": "mix",
+        "colorBlendAmount": 0.5,
+        "unlit": true
       }
     },
     "extraTilesets": [

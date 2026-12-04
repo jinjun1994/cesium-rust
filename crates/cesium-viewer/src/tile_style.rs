@@ -11,6 +11,9 @@ use serde_json::Value;
 pub struct TileStyle {
     color: Option<StyleExpr>,
     show: Option<StyleExpr>,
+    pub color_blend_mode: u32,
+    pub color_blend_amount: f32,
+    pub unlit: bool,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -36,7 +39,29 @@ impl TileStyle {
             .ok_or_else(|| "TileStyle must be a JSON object".to_string())?;
         let color = obj.get("color").map(parse_style_expr).transpose()?;
         let show = obj.get("show").map(parse_style_expr).transpose()?;
-        Ok(Self { color, show })
+        let color_blend_mode = match obj
+            .get("colorBlendMode")
+            .and_then(Value::as_str)
+            .map(|s| s.to_ascii_lowercase())
+            .as_deref()
+        {
+            Some("replace") => 1,
+            Some("mix") => 2,
+            _ => 0,
+        };
+        let color_blend_amount = obj
+            .get("colorBlendAmount")
+            .and_then(Value::as_f64)
+            .map(|v| (v as f32).clamp(0.0, 1.0))
+            .unwrap_or(0.5);
+        let unlit = obj.get("unlit").and_then(Value::as_bool).unwrap_or(false);
+        Ok(Self {
+            color,
+            show,
+            color_blend_mode,
+            color_blend_amount,
+            unlit,
+        })
     }
 
     pub fn evaluate_feature(&self, feature_id: u32, metadata: &Value) -> (bool, Option<[f32; 4]>) {
