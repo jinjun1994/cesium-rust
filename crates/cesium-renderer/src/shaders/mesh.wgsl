@@ -612,7 +612,9 @@ fn shade_color(v:VertexOutput,front:bool)->vec4<f32> {
    let rim_gain=select(1.45,0.75,enable_lighting);
    let limb_haze=vec3<f32>(0.18,0.45,0.84)*pow(fresnel,2.8)*haze_gain*space_t*atmo_day;
    let horizon_rim=vec3<f32>(0.36,0.68,1.00)*pow(fresnel,12.0)*rim_gain*space_t*atmo_day;
-   let atmo_raw=base_atmo+limb_haze+horizon_rim;
+   let local_t=smoothstep(4000.0,45000.0,dist)*(1.0-smoothstep(200000.0,1000000.0,dist));
+   let local_haze=vec3<f32>(0.025,0.032,0.038)*local_t*pow(fresnel,2.2)*atmo_day;
+   let atmo_raw=base_atmo+limb_haze+horizon_rim+local_haze;
    let atmo_tc=vec3<f32>(1.0)-exp(-atmo_raw);
    color=globe_rgb+atmo_tc+emissive;
   } else {
