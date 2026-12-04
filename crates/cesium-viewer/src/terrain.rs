@@ -979,10 +979,8 @@ impl Terrain {
     }
     fn atlas(&self, t: Tile, imagery: Option<&imagery::Imagery>) -> image::RgbaImage {
         let dim = if imagery.is_some() && t.z >= 14 {
-            2048u32
-        } else if imagery.is_some() && t.z >= 12 {
             1024u32
-        } else if imagery.is_some() && t.z >= 10 {
+        } else if imagery.is_some() && t.z >= 11 {
             512u32
         } else {
             256u32
