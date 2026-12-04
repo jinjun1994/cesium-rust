@@ -6106,7 +6106,8 @@
   },
   "clipping-regions": {
     "globe": {
-      "show": false
+      "show": false,
+      "iblIntensity": 1.4
     },
     "tileset": {
       "ionAssetId": 2275207
@@ -6182,7 +6183,7 @@
       "lookAt": {
         "targetDegrees": [
           -105.0085,
-          39.75079,
+          39.75094,
           1684.5
         ],
         "offset": {
