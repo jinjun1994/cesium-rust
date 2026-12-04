@@ -4803,7 +4803,7 @@
     "terrain": true,
     "tileset": {
       "ionAssetId": 16421,
-      "maximumScreenSpaceError": 32
+      "maximumScreenSpaceError": 8
     },
     "extraTilesets": [
       {
