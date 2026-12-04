@@ -680,6 +680,7 @@ pub fn primitive(e: &Entity) -> Result<Primitive, String> {
             semi_major,
             semi_minor,
             rotation,
+            st_rotation,
             extruded_height,
             height,
             ..
@@ -730,6 +731,9 @@ pub fn primitive(e: &Entity) -> Result<Primitive, String> {
                 }
                 out.material.unlit = false;
                 out.material.lambert = true;
+            }
+            if let Some(rot) = st_rotation.filter(|r| r.is_finite() && r.abs() > 1e-6) {
+                apply_st_rotation(&mut out, origin, rot);
             }
         }
         Shape::Wall {

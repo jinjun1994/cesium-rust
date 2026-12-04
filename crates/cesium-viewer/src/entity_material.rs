@@ -337,6 +337,9 @@ pub fn apply(entity: &crate::entities::Entity, p: &mut Primitive) -> Result<(), 
             crate::entities::Shape::Rectangle {
                 st_rotation: Some(st),
                 ..
+            } | crate::entities::Shape::Ellipse {
+                st_rotation: Some(st),
+                ..
             } if st.is_finite() && st.abs() > 1e-6
         );
         for v in &mut p.vertices {
