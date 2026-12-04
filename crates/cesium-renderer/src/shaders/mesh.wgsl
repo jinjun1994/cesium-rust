@@ -687,8 +687,11 @@ struct ClassOut {
  return shade_color(v, front);
 }
 
-@fragment fn fs_class(v:VertexOutput,@builtin(front_facing) front:bool)->ClassOut {
- let c = shade_color(v, front);
+@fragment fn fs_class(v:VertexOutput,@builtin(front_facing) _front:bool)->ClassOut {
+ let clip_res = evaluate_clipping(v.eye_position, material.factors.w);
+ if clip_res.clipped { discard; }
+ let c = base_color(v);
+ if c.a <= 0.001 { discard; }
  return ClassOut(c, vec4<f32>(1.0, 0.0, 0.0, 1.0));
 }
 @fragment fn fs_pick(v:VertexOutput)->@location(0) u32 {
