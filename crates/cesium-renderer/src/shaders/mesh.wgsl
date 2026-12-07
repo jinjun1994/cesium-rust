@@ -665,8 +665,8 @@ fn shade_color(v:VertexOutput,front:bool)->vec4<f32> {
    let cc_v=(nl/(nl*(1.0-cc_k)+cc_k))*(nv/(nv*(1.0-cc_k)+cc_k));
    let cc_spec=cc_d*cc_v*cc_fresnel/max(4.0*nl*nv,0.0001);
    let cc_env_f=0.04+(max(1.0-cc_rough,0.04)-0.04)*pow(1.0-nv,5.0);
-   let cc_env=mix(ground_col,sky_col,smoothstep(-(0.04+cc_rough*0.28),0.04+cc_rough*0.28,refl_up))*cc_env_f*(1.0-cc_rough*0.65)*ibl_soft;
-   color=color*(1.0-cc_factor*cc_env_f)+(cc_spec*nl*sun_scale*sh+cc_env)*cc_factor;
+   let cc_env=mix(ground_col,sky_col,smoothstep(-(0.04+cc_rough*0.28),0.04+cc_rough*0.28,refl_up))*cc_env_f*(1.0-cc_rough*0.65)*0.45*ao*ibl_soft;
+   color=color*(1.0-cc_factor*cc_env_f*0.5)+(cc_spec*nl*sun_scale*sh+cc_env)*cc_factor;
   }
  }
  if object.feature_params.y==v.feature_id {color=mix(color,vec3<f32>(1.0,0.7,0.05),0.7);}
