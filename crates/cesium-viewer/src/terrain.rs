@@ -1074,7 +1074,7 @@ impl Terrain {
             .filter(|&t| self.visible(t, c, allow_back_faces))
             .map(|t| {
                 let (b, angle) = self.bounds(t);
-                (c.sse(b, WGS84_A * angle / 128.0), t)
+                (c.sse(b, WGS84_A * angle / 256.0), t)
             })
             .collect();
         for &(sse, t) in &leaves {
@@ -1109,13 +1109,13 @@ impl Terrain {
                 }
                 if self.provider.available(child) {
                     let (b, angle) = self.bounds(child);
-                    self.wanted.insert(child, c.sse(b, WGS84_A * angle / 128.0));
+                    self.wanted.insert(child, c.sse(b, WGS84_A * angle / 256.0));
                 }
             }
             if all {
                 for child in children {
                     let (b, angle) = self.bounds(child);
-                    leaves.push((c.sse(b, WGS84_A * angle / 128.0), child));
+                    leaves.push((c.sse(b, WGS84_A * angle / 256.0), child));
                 }
             } else {
                 self.draws.push(t);
