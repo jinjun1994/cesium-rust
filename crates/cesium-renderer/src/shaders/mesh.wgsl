@@ -652,7 +652,7 @@ fn shade_color(v:VertexOutput,front:bool)->vec4<f32> {
   let base_amb=mix(vec3<f32>(0.095,0.095,0.095),vec3<f32>(0.16,0.17,0.19),n_up*0.5+0.5);
   let warm_amb=mix(vec3<f32>(0.24,0.18,0.12),vec3<f32>(0.32,0.26,0.21),n_up*0.5+0.5);
   let hemi_amb=select(base_amb,warm_amb,ibl>2.0)*ibl_soft;
-  let sun_scale=1.42*mix(1.0,ibl_soft,0.45);
+  let sun_scale=2.15*mix(1.0,ibl_soft,0.45);
   color=((diffuse+specular)*nl*sun_scale+base.rgb*(1.0-metal*0.85)*hemi_amb*ao)*sh+env_spec+emissive;
   if material.extras.w==0u && material.secondary.x>0.001 {
    let cc_factor=material.secondary.x;
