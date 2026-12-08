@@ -240,11 +240,14 @@ fn eye_distance(px: vec2<i32>) -> f32 {
     if d <= 0.0 {
         discard;
     }
+    let cnt = round(textureLoad(class_count_tex, p, 0).r);
+    if cnt < 1.0 {
+        discard;
+    }
     let c = textureLoad(color_tex, p, 0);
     if c.a <= 0.001 {
         discard;
     }
-    let cnt = max(round(textureLoad(class_count_tex, p, 0).r), 1.0);
     let a = clamp(c.a / cnt, 0.0, 1.0);
-    return vec4<f32>(c.rgb / max(c.a, 0.001), a);
+    return vec4<f32>(max(c.rgb, vec3<f32>(0.0)) / max(c.a, 0.001), a);
 }
