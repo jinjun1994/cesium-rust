@@ -1428,6 +1428,14 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     setClippingPlanes(config) { if(!destroyed) viewer.setClippingPlanes(config ? JSON.stringify(config) : null); },
     setVoxels(spec) { if(!destroyed && typeof viewer.setVoxels==='function') viewer.setVoxels(spec ? JSON.stringify(spec) : null); },
     setClouds(specs) { if(!destroyed && typeof viewer.setClouds==='function') viewer.setClouds(specs ? JSON.stringify(specs) : null); },
+    async setPanorama(spec) {
+      if (destroyed || typeof viewer.setPanorama !== 'function') return;
+      if (!spec || !spec.image) { viewer.setPanorama(null, null); return; }
+      const generation = epoch, signal = controller.signal;
+      const bytes = await boundedFetch(new URL(spec.image, location.href).href, signal, 32 * 1024 * 1024);
+      if (destroyed || generation !== epoch) return;
+      viewer.setPanorama(JSON.stringify(spec), bytes);
+    },
     setParticleSystems(specs) { if(!destroyed) viewer.setParticleSystems(specs ? JSON.stringify(specs) : null); },
     setSceneMode(mode) { if(!destroyed) viewer.setSceneMode(mode); },
     setOrthographic(opt) { if(!destroyed) viewer.setOrthographic(typeof opt === 'number' ? opt : (opt ? -1 : 0)); },

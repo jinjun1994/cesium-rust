@@ -31,6 +31,7 @@ pub mod geojson;
 pub mod sandcastle_ui;
 pub mod imagery;
 pub mod clouds;
+pub mod panorama;
 pub mod particles;
 pub mod voxels;
 pub mod label;
@@ -999,6 +1000,7 @@ pub struct Scene {
     terrain_focus: Option<(f64, f64)>,
     camera_control: camera_control::Control,
     clouds: clouds::CloudManager,
+    panorama: panorama::PanoramaManager,
     particles: particles::ParticleManager,
     voxels: voxels::VoxelManager,
     pub sandcastle_ui: sandcastle_ui::SandcastleUi,
@@ -1057,6 +1059,7 @@ impl Scene {
             terrain_focus: None,
             camera_control: Default::default(),
             clouds: clouds::CloudManager::new(),
+            panorama: panorama::PanoramaManager::new(),
             particles: particles::ParticleManager::new(),
             voxels: voxels::VoxelManager::new(),
             sandcastle_ui: sandcastle_ui::SandcastleUi::default(),
@@ -2093,6 +2096,9 @@ impl Scene {
         if let Some(cm) = self.clouds.mesh() {
             meshes.push(cm);
         }
+        if let Some(pnm) = self.panorama.mesh() {
+            meshes.push(pnm);
+        }
         if let Some(vm) = self.voxels.mesh() {
             meshes.push(vm);
         }
@@ -2189,6 +2195,9 @@ impl Scene {
             if let Some(cm) = self.clouds.mesh() {
                 meshes.push(cm);
             }
+            if let Some(pnm) = self.panorama.mesh() {
+                meshes.push(pnm);
+            }
             if let Some(vm) = self.voxels.mesh() {
                 meshes.push(vm);
             }
@@ -2270,6 +2279,20 @@ impl Scene {
     }
     pub fn clear_clouds(&mut self) {
         self.clouds.clear();
+        self.request_render();
+    }
+    pub fn set_panorama(
+        &mut self,
+        spec: panorama::PanoramaSpec,
+        image_bytes: &[u8],
+        renderer: &mut Renderer,
+    ) -> Result<(), RenderError> {
+        self.panorama.load(&spec, image_bytes, renderer)?;
+        self.request_render();
+        Ok(())
+    }
+    pub fn clear_panorama(&mut self) {
+        self.panorama.clear();
         self.request_render();
     }
     pub fn set_voxels(
@@ -2733,6 +2756,7 @@ mod earth_tests {
             terrain_focus: None,
             camera_control: Default::default(),
             clouds: clouds::CloudManager::new(),
+            panorama: panorama::PanoramaManager::new(),
             particles: particles::ParticleManager::new(),
             voxels: voxels::VoxelManager::new(),
             sandcastle_ui: sandcastle_ui::SandcastleUi::default(),

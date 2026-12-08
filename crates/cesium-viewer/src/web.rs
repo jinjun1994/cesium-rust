@@ -790,6 +790,26 @@ impl WebViewer {
             }
         }
     }
+    #[wasm_bindgen(js_name=setPanorama)]
+    pub fn set_panorama(&mut self, spec_json: Option<String>, image_bytes: Option<Vec<u8>>) -> Result<(), JsValue> {
+        let r = self
+            .running
+            .as_mut()
+            .ok_or_else(|| js("viewer destroyed"))?;
+        match (spec_json.as_deref(), image_bytes.as_deref()) {
+            (Some(text), Some(bytes)) if !text.trim().is_empty() && !bytes.is_empty() => {
+                let spec = serde_json::from_str::<crate::panorama::PanoramaSpec>(text)
+                    .map_err(|e| js(&format!("invalid panorama spec: {e}")))?;
+                r.scene
+                    .set_panorama(spec, bytes, &mut r.renderer)
+                    .map_err(js)
+            }
+            _ => {
+                r.scene.clear_panorama();
+                Ok(())
+            }
+        }
+    }
     #[wasm_bindgen(js_name=setParticleSystems)]
     pub fn set_particle_systems(&mut self, specs_json: Option<String>) -> Result<(), JsValue> {
         let r = self

@@ -155,14 +155,14 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-14T22:51:32.171Z",
+      "capturedAt": "2026-11-26T02:38:40.181Z",
       "file": "3d-tiles-1.1-cdb-yemen.png"
     },
     "3d-tiles-1.1-photogrammetry": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-14T22:51:34.379Z",
+      "capturedAt": "2026-11-26T02:38:08.182Z",
       "file": "3d-tiles-1.1-photogrammetry.png"
     },
     "3d-tiles-adjust-height": {
@@ -183,7 +183,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-26T02:07:27.116Z",
+      "capturedAt": "2026-11-26T03:51:04.815Z",
       "file": "3d-tiles-1.1-s2-globe.png"
     },
     "3d-tiles-1.1-photogrammetry-classification": {
@@ -225,7 +225,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-14T22:53:43.722Z",
+      "capturedAt": "2026-11-26T02:34:06.808Z",
       "file": "3d-tiles-feature-styling.png"
     },
     "3d-tiles-formats": {
@@ -442,7 +442,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-14T23:08:29.844Z",
+      "capturedAt": "2026-11-26T02:44:06.579Z",
       "file": "ambient-occlusion.png"
     },
     "arcgis-mapserver": {
@@ -472,7 +472,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-26T02:07:01.697Z",
+      "capturedAt": "2026-11-26T02:22:42.229Z",
       "file": "bathymetry.png"
     },
     "billboardclamptoground-dev": {
@@ -656,7 +656,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-26T02:07:01.961Z",
+      "capturedAt": "2026-11-26T02:23:06.280Z",
       "file": "clamp-entities-to-ground.png"
     },
     "classification": {
@@ -719,7 +719,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-26T02:06:36.008Z",
+      "capturedAt": "2026-11-26T02:23:31.996Z",
       "file": "clipping-regions.png"
     },
     "coplanar-polygon-dev": {
@@ -817,7 +817,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-14T23:16:36.480Z",
+      "capturedAt": "2026-11-26T02:34:31.367Z",
       "file": "custom-shaders-property-textures.png"
     },
     "cylinder-outline-dev": {
@@ -1055,14 +1055,14 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-26T02:07:01.522Z",
+      "capturedAt": "2026-11-26T03:48:19.185Z",
       "file": "earth-at-night.png"
     },
     "drawing-on-terrain": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-14T23:19:05.606Z",
+      "capturedAt": "2026-11-26T02:32:28.605Z",
       "file": "drawing-on-terrain.png"
     },
     "elevation-band-material": {
@@ -1125,7 +1125,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-14T23:20:14.417Z",
+      "capturedAt": "2026-11-26T02:34:54.899Z",
       "file": "entity-tracking.png"
     },
     "fog-post-process": {
@@ -1209,7 +1209,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-14T23:21:04.320Z",
+      "capturedAt": "2026-11-26T02:35:07.503Z",
       "file": "globe-interior.png"
     },
     "globe-materials-water-mask-elevation-map": {
@@ -1405,7 +1405,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-14T23:21:50.127Z",
+      "capturedAt": "2026-11-26T02:35:21.877Z",
       "file": "gltf-planar-fill-dev.png"
     },
     "google-2d-tiles": {
@@ -1430,15 +1430,9 @@
     },
     "gpx": {
       "status": "ok",
-      "consoleErrors": [
-        "RequestErrorEvent",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
-        "RequestErrorEvent",
-        "RequestErrorEvent",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
-      ],
+      "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-14T23:22:10.332Z",
+      "capturedAt": "2026-11-26T02:32:47.166Z",
       "file": "gpx.png"
     },
     "ground-polyline-material-dev": {
@@ -1465,7 +1459,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-26T02:07:02.086Z",
+      "capturedAt": "2026-11-26T03:01:52.019Z",
       "file": "ground-primitive-materials-dev.png"
     },
     "headingpitchroll": {
@@ -1636,26 +1630,28 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-26T02:07:26.703Z",
+      "capturedAt": "2026-11-26T03:51:28.077Z",
       "file": "imagery-layers-split.png"
     },
     "interpolation": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-15T19:46:22.447Z",
+      "capturedAt": "2026-11-26T02:26:04.198Z",
       "file": "interpolation.png"
     },
     "itwin-feature-service": {
       "status": "ok",
       "consoleErrors": [
         "Failed to load resource: the server responded with a status of 400 ()",
-        "Uncaught [object Object]"
+        "Uncaught [object Object]",
+        "Access to XMLHttpRequest at 'http://ak.dynamic.t2.tiles.virtualearth.net/comp/ch/13223223110130020?n=z&mkt=en-US&it=G%2CL&shading=hill&og=2872' from origin 'http://localhost:8081' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED"
       ],
       "pageErrors": [
         "RequestErrorEvent"
       ],
-      "capturedAt": "2026-11-15T18:27:20.989Z",
+      "capturedAt": "2026-11-26T02:35:33.942Z",
       "file": "itwin-feature-service.png"
     },
     "itwin-gaussian-splats": {
@@ -1726,7 +1722,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-16T02:04:22.382Z",
+      "capturedAt": "2026-11-26T02:35:56.756Z",
       "file": "lighting.png"
     },
     "localtofixedframe": {
@@ -1740,7 +1736,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-26T02:06:36.383Z",
+      "capturedAt": "2026-11-26T02:48:18.634Z",
       "file": "many-clipping-planes-dev.png"
     },
     "manually-controlled-animation": {
@@ -1792,31 +1788,33 @@
       "file": "materials.png"
     },
     "moon": {
-      "status": "ok",
-      "consoleErrors": [],
+      "status": "error",
+      "consoleErrors": [
+        "locator.screenshot: Timeout 21250.406999999992ms exceeded.\nCall log:\n  - taking element screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n  - attempting scroll into view action\n    - waiting for element to be stable\n"
+      ],
       "pageErrors": [],
-      "capturedAt": "2026-11-26T02:06:35.828Z",
+      "capturedAt": "2026-11-26T03:52:39.535Z",
       "file": "moon.png"
     },
     "montreal-point-cloud": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-16T02:04:03.067Z",
+      "capturedAt": "2026-11-26T02:36:08.977Z",
       "file": "montreal-point-cloud.png"
     },
     "msaa": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-15T20:10:36.994Z",
+      "capturedAt": "2026-11-26T02:33:04.632Z",
       "file": "msaa.png"
     },
     "multiple-shadows-dev": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-26T02:06:36.202Z",
+      "capturedAt": "2026-11-26T02:23:49.973Z",
       "file": "multiple-shadows-dev.png"
     },
     "multi-part-czml": {
@@ -1848,7 +1846,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-15T20:10:43.985Z",
+      "capturedAt": "2026-11-26T02:36:26.479Z",
       "file": "pamap-terrain.png"
     },
     "panorama": {
@@ -1932,64 +1930,9 @@
     },
     "per-feature-post-processing": {
       "status": "ok",
-      "consoleErrors": [
-        "Failed to load resource: net::ERR_NETWORK_CHANGED",
-        "Failed to load resource: net::ERR_NETWORK_CHANGED",
-        "Failed to load resource: net::ERR_NETWORK_CHANGED",
-        "Failed to load resource: net::ERR_NETWORK_CHANGED",
-        "Failed to load resource: net::ERR_NETWORK_CHANGED",
-        "Failed to load resource: net::ERR_NETWORK_CHANGED",
-        "Failed to load resource: net::ERR_NETWORK_CHANGED",
-        "Failed to load resource: net::ERR_NETWORK_CHANGED",
-        "Failed to load resource: net::ERR_NETWORK_CHANGED",
-        "Failed to load resource: net::ERR_NETWORK_CHANGED",
-        "Failed to load resource: net::ERR_NETWORK_CHANGED",
-        "Failed to load resource: net::ERR_NETWORK_CHANGED",
-        "Failed to load resource: net::ERR_NETWORK_CHANGED",
-        "Failed to load resource: net::ERR_NETWORK_CHANGED",
-        "Failed to load resource: net::ERR_NETWORK_CHANGED",
-        "Failed to load resource: net::ERR_NETWORK_CHANGED",
-        "Failed to load resource: net::ERR_NETWORK_CHANGED",
-        "Failed to load resource: net::ERR_NETWORK_CHANGED",
-        "Failed to load resource: net::ERR_NETWORK_CHANGED",
-        "Failed to load resource: net::ERR_NETWORK_CHANGED",
-        "Failed to load resource: net::ERR_NETWORK_CHANGED",
-        "Failed to load resource: net::ERR_NETWORK_CHANGED",
-        "Failed to load resource: net::ERR_NETWORK_CHANGED",
-        "Failed to load resource: net::ERR_NETWORK_CHANGED",
-        "Failed to load resource: net::ERR_NETWORK_CHANGED",
-        "Failed to load resource: net::ERR_NETWORK_CHANGED",
-        "Failed to load resource: net::ERR_NETWORK_CHANGED",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
-      ],
+      "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-14T23:27:46.217Z",
+      "capturedAt": "2026-11-26T02:26:57.831Z",
       "file": "per-feature-post-processing.png"
     },
     "per-instance-color-dev": {
@@ -2218,7 +2161,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-15T19:46:24.150Z",
+      "capturedAt": "2026-11-26T02:32:00.393Z",
       "file": "polylines-on-terrain-dev.png"
     },
     "projection": {
@@ -2298,24 +2241,16 @@
     },
     "sample-height-from-3d-tiles": {
       "status": "ok",
-      "consoleErrors": [
-        "RequestErrorEvent",
-        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
-        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
-        "RequestErrorEvent",
-        "RequestErrorEvent",
-        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
-        "An error occurred while rendering.  Rendering has stopped.\nDeveloperError: Expected value to be typeof object, actual typeof was undefined\nError\n    at new DeveloperError (http://localhost:8081/packages/core/Build/Unminified/index.js:2665:11)\n    at Check.typeOf.object (http://localhost:8081/packages/core/Build/Unminified/index.js:2857:11)\n    at _Cartesian3.pack (http://localhost:8081/packages/core/Build/Unminified/index.js:3926:26)\n    at PolylineGeometry.pack (http://localhost:8081/packages/core/Build/Unminified/index.js:40329:24)\n    at loadAsynchronous (http://localhost:8081/packages/engine/Build/Unminified/index.js:30299:34)\n    at Primitive.update (http://localhost:8081/packages/engine/Build/Unminified/index.js:31009:7)\n    at PrimitiveCollection.update (http://localhost:8081/packages/engine/Build/Unminified/index.js:34510:19)\n    at PrimitiveCollection.update (http://localhost:8081/packages/engine/Build/Unminified/index.js:34510:19)\n    at PrimitiveCollection.update (http://localhost:8081/packages/engine/Build/Unminified/index.js:34510:19)\n    at updateAndRenderPrimitives (http://localhost:8081/packages/engine/Build/Unminified/index.js:194163:21)"
-      ],
+      "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-14T23:29:35.581Z",
+      "capturedAt": "2026-11-26T02:37:45.350Z",
       "file": "sample-height-from-3d-tiles.png"
     },
     "scene-rendering-performance": {
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-16T02:02:27.331Z",
+      "capturedAt": "2026-11-26T02:36:36.411Z",
       "file": "scene-rendering-performance.png"
     },
     "sentinel-2": {
@@ -2414,7 +2349,7 @@
       "status": "ok",
       "consoleErrors": [],
       "pageErrors": [],
-      "capturedAt": "2026-11-16T02:04:25.528Z",
+      "capturedAt": "2026-11-26T02:36:55.139Z",
       "file": "terrain.png"
     },
     "terrain-clipping-planes": {

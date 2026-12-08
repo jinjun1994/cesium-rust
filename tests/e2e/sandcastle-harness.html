@@ -135,6 +135,7 @@ window.runSandcastleCase = async (id) => {
   viewer.setClippingPlanes(null);
   viewer.setVoxels(null);
   viewer.setClouds(null);
+  viewer.setPanorama(null);
   viewer.setParticleSystems(null);
   viewer.setSceneMode('3D');
   viewer.setOrthographic(false);
@@ -499,6 +500,9 @@ window.runSandcastleCase = async (id) => {
     }
     if (override.clouds) {
       viewer.setClouds(override.clouds);
+    }
+    if (override.panorama) {
+      await viewer.setPanorama(override.panorama);
     }
     if (override.particles) {
       viewer.setParticleSystems(override.particles);
