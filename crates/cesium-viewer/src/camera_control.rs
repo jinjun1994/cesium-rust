@@ -310,7 +310,7 @@ pub enum Command {
     TrackEntity {
         id: String,
         #[serde(default)]
-        offset: LookOffset,
+        offset: Option<LookOffset>,
     },
     LookOffset {
         #[serde(default)]
@@ -467,7 +467,29 @@ impl Scene {
                 Ok(())
             }
             Command::LookAt { target, offset } => self.look_at(target, offset),
-            Command::TrackEntity { id, offset } => self.track_entity(&id, offset),
+            Command::TrackEntity { id, offset } => {
+                let resolved = offset.unwrap_or_else(|| {
+                    self.entities
+                        .get(&id)
+                        .and_then(|e| e.spec.view_from)
+                        .and_then(|[e, n, u]| {
+                            let range = (e * e + n * n + u * u).sqrt();
+                            (e.is_finite()
+                                && n.is_finite()
+                                && u.is_finite()
+                                && range >= 0.1)
+                                .then(|| LookOffset {
+                                    heading: (-e).atan2(-n),
+                                    pitch: (-u)
+                                        .atan2(e.hypot(n))
+                                        .clamp(-std::f64::consts::FRAC_PI_2, 0.),
+                                    range: range.clamp(0.1, 30000000.),
+                                })
+                        })
+                        .unwrap_or_default()
+                });
+                self.track_entity(&id, resolved)
+            }
             Command::LookOffset { mut offset } => {
                 if self.orbit.target.length() < 100. {
                     return Ok(());
@@ -615,5 +637,16 @@ mod tests {
         assert!((pose.options().destination_degrees[2] - 10.).abs() < 1e-5);
         pose.drag(10., 10.);
         assert!(pose.camera(1, 1).camera_to_ecef.is_finite());
+    }
+
+    #[test]
+    fn track_entity_command_parses_omitted_offset() {
+        let cmd: Command = serde_json::from_str(r#"{"type":"trackEntity","id":"Vehicle"}"#).unwrap();
+        assert!(matches!(cmd, Command::TrackEntity { id, offset: None } if id == "Vehicle"));
+        let cmd2: Command = serde_json::from_str(
+            r#"{"type":"trackEntity","id":"Vehicle","offset":{"heading":0.5,"pitch":-0.2,"range":500}}"#,
+        )
+        .unwrap();
+        assert!(matches!(cmd2, Command::TrackEntity { offset: Some(_), .. }));
     }
 }

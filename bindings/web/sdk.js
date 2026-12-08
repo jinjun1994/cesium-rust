@@ -862,7 +862,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     cancelFlight() {if(destroyed)return false;const active=JSON.parse(viewer.cameraState).flightStatus==='flying';viewer.cameraCommand(JSON.stringify({type:'cancelFlight'}));return active;},
     lookAt(targetDegrees,offset={}) {if(destroyed)throw Error('viewer destroyed');viewer.cameraCommand(JSON.stringify({type:'lookAt',targetDegrees,offset}));},
     lookOffset(offset={}) {if(destroyed)throw Error('viewer destroyed');viewer.cameraCommand(JSON.stringify({type:'lookOffset',offset}));},
-    trackEntity(id,offset={}) {if(destroyed)throw Error('viewer destroyed');viewer.cameraCommand(JSON.stringify({type:'trackEntity',id,offset}));},
+    trackEntity(id,offset) {if(destroyed)throw Error('viewer destroyed');const cmd={type:'trackEntity',id};if(offset&&Object.keys(offset).length)cmd.offset=offset;viewer.cameraCommand(JSON.stringify(cmd));},
     stopTracking() {if(destroyed)return false;const active=!!JSON.parse(viewer.cameraState).trackedEntity;viewer.cameraCommand(JSON.stringify({type:'stopTracking'}));return active;},
     setEntities(entities) {if(destroyed)throw Error('viewer destroyed');invalidateEntities();const bytes=new TextEncoder().encode(JSON.stringify(entities));if(bytes.length>8*1024*1024)throw Error('entity input limit');viewer.setEntities(bytes);},
     upsertEntities(entities) {if(destroyed)throw Error('viewer destroyed');invalidateEntities();const bytes=new TextEncoder().encode(JSON.stringify(entities));if(bytes.length>8*1024*1024)throw Error('entity input limit');viewer.upsertEntities(bytes);},
