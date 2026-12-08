@@ -10481,7 +10481,7 @@
         37.655,
         100.0
       ],
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Laon_Cathedral_Interior_360x180%2C_Picardy%2C_France_-_Diliff.jpg/3840px-Laon_Cathedral_Interior_360x180%2C_Picardy%2C_France_-_Diliff.jpg"
+      "image": "/tests/e2e/fixtures/panorama/laon-cathedral.jpg"
     },
     "camera": {
       "lookAt": {

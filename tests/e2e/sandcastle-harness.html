@@ -391,7 +391,7 @@ window.runSandcastleCase = async (id) => {
     };
   }
 
-  const replacesRecipeContent = override && (override.i3s || override.tileset || override.entities || override.geojson || override.czml);
+  const replacesRecipeContent = override && (override.i3s || override.tileset || override.entities || override.geojson || override.czml || override.panorama);
   if (replacesRecipeContent) {
     if (override.i3s?.url) {
       await viewer.loadI3S(override.i3s.url, override.i3s);

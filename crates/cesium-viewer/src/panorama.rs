@@ -66,7 +66,7 @@ impl PanoramaManager {
             .unwrap_or_else(|_| Matrix4::from(DMat4::from_translation(origin)));
         let transform: DMat4 = enu.into();
 
-        let radius = spec.radius.unwrap_or(100_000.0).max(10.0) as f32;
+        let radius = spec.radius.unwrap_or(500.0).max(10.0) as f32;
         let rep_h = spec.repeat_horizontal.unwrap_or(1.0) as f32;
         let rep_v = spec.repeat_vertical.unwrap_or(1.0) as f32;
 
@@ -84,8 +84,8 @@ impl PanoramaManager {
 
             for ix in 0..=lon_segs {
                 let u_frac = ix as f32 / lon_segs as f32;
-                // Map u=0.5 to +Y (North), u=0.75 to +X (East), u=0.0/1.0 to -Y (South)
-                let az = (u_frac - 0.5) * std::f32::consts::TAU;
+                // Map u=0.75 to +Y (North) matching CesiumJS EquirectangularPanorama orientation
+                let az = (u_frac - 0.75) * std::f32::consts::TAU;
                 let dir = [az.sin() * cos_phi, az.cos() * cos_phi, sin_phi];
                 let pos = [dir[0] * radius, dir[1] * radius, dir[2] * radius];
                 let normal = [-dir[0], -dir[1], -dir[2]];
