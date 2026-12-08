@@ -11,7 +11,14 @@ async function boundedFetch(url, signal, maxBytes = MAX_BYTES, headers = {}, ret
           await new Promise(r => setTimeout(r, 150 * (attempt + 1)));
           continue;
         }
-        throw new Error(`HTTP ${response.status}`);
+        const err = new Error(`HTTP ${response.status}`);
+        err.status = response.status;
+        const ra = response.headers.get('retry-after');
+        if (ra) {
+          const sec = Number(ra);
+          if (Number.isFinite(sec) && sec > 0) err.retryAfterMs = sec * 1000;
+        }
+        throw err;
       }
       if (Number(response.headers.get('content-length')) > maxBytes) throw new Error('Input byte limit');
       if (!response.body) throw new Error('Streaming response body unavailable');
@@ -558,18 +565,32 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     }
     return imageryHeaders;
   }
+  let imageryCooldownUntil = 0;
+  let imageryRateLimited = false;
+  let imageryThrottle2d = false;
   async function fetchTileWithRetry(url, signal, maxBytes, headers) {
-    for (let attempt = 0; attempt < 5; attempt++) {
+    for (let attempt = 0; attempt < 6; attempt++) {
+      const waitCool = imageryCooldownUntil - Date.now();
+      if (waitCool > 0 && !signal.aborted) {
+        await new Promise((r) => setTimeout(r, Math.min(waitCool, 5000)));
+      }
+      if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
       try {
         return await boundedFetch(url, signal, maxBytes, headers);
       } catch (err) {
-        if (signal.aborted || !String(err?.message || err).includes('429') || attempt === 4) throw err;
-        await new Promise((r) => setTimeout(r, 350 * (attempt + 1)));
+        const is429 = err?.status === 429 || String(err?.message || err).includes('429');
+        if (signal.aborted || !is429 || attempt === 5) throw err;
+        imageryRateLimited = true;
+        const backoff = err?.retryAfterMs || (800 * Math.pow(2, attempt) + Math.floor(Math.random() * 400));
+        imageryCooldownUntil = Math.max(imageryCooldownUntil, Date.now() + Math.min(backoff, 10000));
+        await new Promise((r) => setTimeout(r, Math.min(backoff, 10000)));
       }
     }
   }
   function streamImagery() {
-    const limit = imageryOverlayFetcher ? Math.max(0, 2 - imageryActive) : (12 - imageryActive);
+    if (Date.now() < imageryCooldownUntil) return;
+    const maxConc = (imageryOverlayFetcher || imageryThrottle2d || imageryRateLimited) ? 2 : 12;
+    const limit = Math.max(0, maxConc - imageryActive);
     for (const request of JSON.parse(viewer.takeImageryRequests(limit))) {
       const generation=epoch; const signal=controller.signal; imageryActive++;
       const reqHeaders = headersForImageryUrl(request.url);
@@ -770,6 +791,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
       return;
     }
     imageryHeaders=src.headers;
+    imageryThrottle2d = src.template.includes('2dtiles');
     viewer.setImageryTemplate(src.template,src.geographic,src.maxLevel,src.credit);
     credits();
   }
@@ -788,7 +810,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     } catch (e) { onError(e?.message || String(e)); onRenderError(e?.message || String(e)); }
   }
   raf=requestAnimationFrame(frame);
-  function invalidate() { viewer.cameraCommand?.(JSON.stringify({type:"cancelFlight"}));viewer.cameraCommand?.(JSON.stringify({type:"stopTracking"}));invalidateEntities();invalidateTerrain();imageryOverlayFetcher=null;epoch++;viewer.cancelRequests(); controller.abort(); controller=new AbortController(); active=0;imageryActive=0;tileRequested=0;tileCompleted=0;tileFailed=0;tileErrors=[];pick=[-1,-1]; }
+  function invalidate() { viewer.cameraCommand?.(JSON.stringify({type:"cancelFlight"}));viewer.cameraCommand?.(JSON.stringify({type:"stopTracking"}));invalidateEntities();invalidateTerrain();imageryOverlayFetcher=null;imageryCooldownUntil=0;imageryRateLimited=false;imageryThrottle2d=false;epoch++;viewer.cancelRequests(); controller.abort(); controller=new AbortController(); active=0;imageryActive=0;tileRequested=0;tileCompleted=0;tileFailed=0;tileErrors=[];pick=[-1,-1]; }
   const scene={
     preRender:{addEventListener(callback){if(destroyed)throw Error('viewer destroyed');if(typeof callback!=='function')throw Error('callback required');preRenderCallbacks.add(callback);return()=>preRenderCallbacks.delete(callback);},removeEventListener(callback){return preRenderCallbacks.delete(callback);},get numberOfListeners(){return preRenderCallbacks.size;}},
     cartesianToCanvasCoordinates(position,result={}){if(destroyed)return undefined;const p=Array.isArray(position)?position:[position.x,position.y,position.z];const xy=JSON.parse(viewer.projectCartesian(JSON.stringify(p)));if(!xy)return undefined;const rect=canvas.getBoundingClientRect();result.x=xy[0]*rect.width/canvas.width;result.y=xy[1]*rect.height/canvas.height;return result;}

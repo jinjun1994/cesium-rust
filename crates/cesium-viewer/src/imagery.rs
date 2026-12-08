@@ -861,10 +861,10 @@ impl Imagery {
     pub fn fail(&mut self, t: Tile) {
         if let Some(s) = self.requests.get_mut(&t) {
             s.inflight = false;
-            s.retry_at = if s.attempts >= 2 {
+            s.retry_at = if s.attempts >= 5 {
                 u64::MAX
             } else {
-                self.frame + 12
+                self.frame + 60 * (s.attempts.max(1) as u64)
             };
             self.errors += 1;
         }
