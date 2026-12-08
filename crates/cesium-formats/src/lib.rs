@@ -2299,8 +2299,12 @@ pub fn decode_content_with_animation_time(
         }
         ancestors.push(node.index());
         let transform = world_mats[node.index()];
-        if !transform.is_finite() || transform.determinant().abs() < 1e-20 {
+        if !transform.is_finite() {
             return Err(invalid("singular/non-finite node transform"));
+        }
+        if transform.determinant().abs() < 1e-20 {
+            // Zero-scale / collapsed nodes (e.g. hidden AGI_articulations stages) are valid in glTF.
+            continue;
         }
         for child in node.children() {
             stack.push((child, transform, depth + 1, ancestors.clone()));
@@ -4552,5 +4556,36 @@ mod tests {
         let step = sample_vec3_channel(&inputs, &vals, Some(0.75), gltf::animation::Interpolation::Step)
             .unwrap();
         assert_eq!(step, [0.0, 0.0, 0.0]);
+    }
+
+    #[test]
+    fn zero_scale_gltf_node_skipped_gracefully() {
+        let mut bin = Vec::new();
+        for f in [0.0_f32, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0] {
+            bin.extend_from_slice(&f.to_le_bytes());
+        }
+        let json = serde_json::json!({
+            "asset": { "version": "2.0" },
+            "scene": 0,
+            "scenes": [{ "nodes": [0, 1] }],
+            "nodes": [
+                { "mesh": 0, "scale": [0.0, 0.0, 0.0] },
+                { "mesh": 0 }
+            ],
+            "meshes": [{ "primitives": [{ "attributes": { "POSITION": 0 } }] }],
+            "buffers": [{ "byteLength": bin.len() }],
+            "bufferViews": [{ "buffer": 0, "byteOffset": 0, "byteLength": bin.len() }],
+            "accessors": [{
+                "bufferView": 0,
+                "componentType": 5126,
+                "count": 3,
+                "type": "VEC3",
+                "min": [0.0, 0.0, 0.0],
+                "max": [1.0, 1.0, 0.0]
+            }]
+        });
+        let glb = encode_glb(&json, &bin);
+        let decoded = decode_content(&glb, &DecodeLimits::default()).unwrap();
+        assert_eq!(decoded.primitives.len(), 1);
     }
 }
