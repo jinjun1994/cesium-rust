@@ -425,6 +425,9 @@ window.runSandcastleCase = async (id) => {
       if (override.tileset.maximumScreenSpaceError != null) {
         viewer.setMaxSse(override.tileset.maximumScreenSpaceError);
       }
+      if (override.tileset.modelMatrix) {
+        viewer.setTilesetModelMatrix(override.tileset.modelMatrix);
+      }
       if (override.tileset.splitDirection != null) {
         viewer.setTilesetSplitDirection(override.tileset.splitDirection);
       }

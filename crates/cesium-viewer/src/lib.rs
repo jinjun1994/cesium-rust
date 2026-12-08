@@ -983,6 +983,7 @@ pub struct Scene {
     pub debug_colorize_tiles: bool,
     pub edge_display_mode: cesium_renderer::EdgeDisplayMode,
     pub tileset_split_direction: i8,
+    pub tileset_model_matrix: DMat4,
     contents: HashMap<usize, ResidentContent>,
     cache: Residency<usize>,
     globe: Option<GpuMesh>,
@@ -1042,6 +1043,7 @@ impl Scene {
             debug_colorize_tiles: false,
             edge_display_mode: cesium_renderer::EdgeDisplayMode::SurfacesOnly,
             tileset_split_direction: 0,
+            tileset_model_matrix: DMat4::IDENTITY,
             contents: HashMap::new(),
             cache: Residency::new(1024 * 1024 * 1024),
             globe,
@@ -1517,6 +1519,7 @@ impl Scene {
         self.tileset = None;
         self.tileset_style = None;
         self.tileset_split_direction = 0;
+        self.tileset_model_matrix = DMat4::IDENTITY;
         self.edge_display_mode = cesium_renderer::EdgeDisplayMode::default();
         self.contents.clear();
         self.draws.clear();
@@ -1527,6 +1530,19 @@ impl Scene {
         self.extra_tilesets.push(ExtraTileset::new(t, clip_enabled));
         self.request_render();
         self.extra_tilesets.len()
+    }
+    pub fn set_tileset_model_matrix(&mut self, matrix: DMat4) {
+        self.tileset_model_matrix = matrix;
+        self.contents.clear();
+        self.draws.clear();
+        if let Some(t) = &mut self.tileset {
+            for tile in &mut t.tiles {
+                if tile.state == ContentState::GpuReady {
+                    tile.state = ContentState::Unrequested;
+                }
+            }
+        }
+        self.request_render();
     }
     pub fn set_tileset_split_direction(&mut self, dir: i8) {
         self.tileset_split_direction = dir;
@@ -1729,7 +1745,10 @@ impl Scene {
             .get(id)
             .ok_or_else(|| RenderError("stale tile key".into()))?
             .world_transform;
-        let model = world * DMat4::from_translation(content.rtc_center) * gltf_y_up_to_z_up();
+        let model = self.tileset_model_matrix
+            * world
+            * DMat4::from_translation(content.rtc_center)
+            * gltf_y_up_to_z_up();
         self.commit(renderer, id, content, model)?;
         if let Some(c) = self.contents.get_mut(&id) {
             for m in &mut c.meshes {
@@ -1761,7 +1780,10 @@ impl Scene {
             .get(id)
             .ok_or_else(|| RenderError("stale extra tile key".into()))?
             .world_transform;
-        let model = world * DMat4::from_translation(content.rtc_center) * gltf_y_up_to_z_up();
+        let model = self.tileset_model_matrix
+            * world
+            * DMat4::from_translation(content.rtc_center)
+            * gltf_y_up_to_z_up();
         let mut content = content;
         if extra.classification {
             for p in &mut content.primitives {
@@ -2739,6 +2761,7 @@ mod earth_tests {
             debug_colorize_tiles: false,
             edge_display_mode: cesium_renderer::EdgeDisplayMode::SurfacesOnly,
             tileset_split_direction: 0,
+            tileset_model_matrix: DMat4::IDENTITY,
             contents: HashMap::new(),
             cache: Residency::new(1024),
             globe: None,

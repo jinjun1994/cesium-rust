@@ -613,6 +613,19 @@ impl WebViewer {
         }
         Ok(())
     }
+    #[wasm_bindgen(js_name=setTilesetModelMatrix)]
+    pub fn set_tileset_model_matrix(&mut self, matrix: &[f64]) -> Result<(), JsValue> {
+        if matrix.len() != 16 || matrix.iter().any(|v| !v.is_finite()) {
+            return Err(js("16 finite matrix elements required"));
+        }
+        let r = self
+            .running
+            .as_mut()
+            .ok_or_else(|| js("viewer destroyed"))?;
+        r.scene
+            .set_tileset_model_matrix(glam::DMat4::from_cols_slice(matrix));
+        Ok(())
+    }
     #[wasm_bindgen(js_name=setSplitPosition)]
     pub fn set_split_position(&mut self, position: f32) -> Result<(), JsValue> {
         let r = self

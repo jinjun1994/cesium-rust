@@ -890,6 +890,16 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     setEdgeDisplayMode(mode) {if(!destroyed && typeof viewer.setEdgeDisplayMode==='function')viewer.setEdgeDisplayMode(mode || 'SURFACES_ONLY');},
     setDebugColorizeTiles(enabled) {if(!destroyed && typeof viewer.setDebugColorizeTiles==='function')viewer.setDebugColorizeTiles(!!enabled);},
     setMaxSse(sse) {if(!destroyed && typeof viewer.setMaxSse==='function')viewer.setMaxSse(Number(sse));},
+    setTilesetModelMatrix(matrix) {
+      if (destroyed || typeof viewer.setTilesetModelMatrix !== 'function' || !matrix) return;
+      let cols = null;
+      if (Array.isArray(matrix) && matrix.length === 16) cols = matrix.map(Number);
+      else if (Array.isArray(matrix.translation) && matrix.translation.length === 3) {
+        const [x, y, z] = matrix.translation.map(Number);
+        cols = [1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1];
+      }
+      if (cols) viewer.setTilesetModelMatrix(new Float64Array(cols));
+    },
     setSplitPosition(pos) {if(!destroyed && typeof viewer.setSplitPosition==='function')viewer.setSplitPosition(Number(pos));},
     clearDrapeImagery() {if(!destroyed && typeof viewer.clearDrapeImagery==='function')viewer.clearDrapeImagery();},
     setDrapeImagery(westDeg, southDeg, eastDeg, northDeg, rgba, width, height) {

@@ -4274,6 +4274,14 @@
     },
     "tileset": {
       "ionAssetId": 2333904,
+      "maximumScreenSpaceError": 8.0,
+      "modelMatrix": {
+        "translation": [
+          -1.398521324920626,
+          0.7823052871729486,
+          0.7015244410592609
+        ]
+      },
       "style": {
         "color": "color(${color})",
         "colorBlendMode": "mix",
