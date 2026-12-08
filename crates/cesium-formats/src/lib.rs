@@ -2775,6 +2775,21 @@ pub fn decode_content_with_animation_time(
                     .and_then(|c| c.get("clearcoatRoughnessFactor"))
                     .and_then(Value::as_f64)
                     .unwrap_or(0.0) as f32;
+                let point_size = mat
+                    .index()
+                    .and_then(|idx| {
+                        container
+                            .json
+                            .get("materials")?
+                            .get(idx)?
+                            .get("extensions")?
+                            .get("BENTLEY_materials_point_style")?
+                            .get("diameter")?
+                            .as_f64()
+                    })
+                    .filter(|d| d.is_finite() && *d > 0.0)
+                    .map(|d| d as f32)
+                    .unwrap_or(3.0);
                 let material = Material {
                     alpha_blend: mat.alpha_mode() == gltf::material::AlphaMode::Blend,
                     pattern: None,
@@ -2800,7 +2815,7 @@ pub fn decode_content_with_animation_time(
                         }).is_some()
                         || topology != PrimitiveTopology::Triangles,
                     topology,
-                    point_size: 3.0,
+                    point_size,
                     clearcoat_factor,
                     clearcoat_roughness,
                     silhouette_size: 0.0,
@@ -4587,5 +4602,40 @@ mod tests {
         let glb = encode_glb(&json, &bin);
         let decoded = decode_content(&glb, &DecodeLimits::default()).unwrap();
         assert_eq!(decoded.primitives.len(), 1);
+    }
+
+    #[test]
+    fn bentley_materials_point_style_sets_point_size() {
+        let mut bin = Vec::new();
+        for f in [0.0_f32, 0.0, 0.0, 1.0, 0.0, 0.0] {
+            bin.extend_from_slice(&f.to_le_bytes());
+        }
+        let json = serde_json::json!({
+            "asset": { "version": "2.0" },
+            "extensionsUsed": ["BENTLEY_materials_point_style"],
+            "scene": 0,
+            "scenes": [{ "nodes": [0] }],
+            "nodes": [{ "mesh": 0 }],
+            "materials": [{
+                "pbrMetallicRoughness": { "baseColorFactor": [0.0, 0.0, 1.0, 1.0] },
+                "extensions": { "BENTLEY_materials_point_style": { "diameter": 14.0 } }
+            }],
+            "meshes": [{ "primitives": [{ "mode": 0, "material": 0, "attributes": { "POSITION": 0 } }] }],
+            "buffers": [{ "byteLength": bin.len() }],
+            "bufferViews": [{ "buffer": 0, "byteOffset": 0, "byteLength": bin.len() }],
+            "accessors": [{
+                "bufferView": 0,
+                "componentType": 5126,
+                "count": 2,
+                "type": "VEC3",
+                "min": [0.0, 0.0, 0.0],
+                "max": [1.0, 0.0, 0.0]
+            }]
+        });
+        let glb = encode_glb(&json, &bin);
+        let decoded = decode_content(&glb, &DecodeLimits::default()).unwrap();
+        assert_eq!(decoded.primitives.len(), 1);
+        assert_eq!(decoded.primitives[0].material.topology, PrimitiveTopology::Points);
+        assert!((decoded.primitives[0].material.point_size - 14.0).abs() < 1e-6);
     }
 }
