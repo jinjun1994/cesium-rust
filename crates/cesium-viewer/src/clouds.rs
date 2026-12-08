@@ -11,6 +11,9 @@ use serde::Deserialize;
 pub struct CloudSpec {
     pub position_degrees: Option<[f64; 3]>,
     pub position_cartesian: Option<[f64; 3]>,
+    pub lon: Option<f64>,
+    pub lat: Option<f64>,
+    pub height: Option<f64>,
     pub scale: Option<[f64; 2]>,
     pub maximum_size: Option<[f64; 3]>,
     pub color: Option<[f32; 4]>,
@@ -24,6 +27,9 @@ impl Default for CloudSpec {
         Self {
             position_degrees: None,
             position_cartesian: None,
+            lon: None,
+            lat: None,
+            height: None,
             scale: None,
             maximum_size: None,
             color: None,
@@ -73,6 +79,10 @@ impl CloudManager {
         }
         if let Some([lon_deg, lat_deg, height]) = spec.position_degrees {
             let c = Cartographic::from_degrees(lon_deg, lat_deg, Some(height));
+            return Ellipsoid::WGS84.cartographic_to_cartesian(c);
+        }
+        if let (Some(lon_deg), Some(lat_deg)) = (spec.lon, spec.lat) {
+            let c = Cartographic::from_degrees(lon_deg, lat_deg, Some(spec.height.unwrap_or(0.0)));
             return Ellipsoid::WGS84.cartographic_to_cartesian(c);
         }
         None
