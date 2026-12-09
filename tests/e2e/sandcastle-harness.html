@@ -428,6 +428,24 @@ window.runSandcastleCase = async (id) => {
       if (override.tileset.modelMatrix) {
         viewer.setTilesetModelMatrix(override.tileset.modelMatrix);
       }
+      if (Array.isArray(override.tileset.hideCategories) && override.tileset.hideCategories.length) {
+        const meta = viewer.getTilesetMetadata?.();
+        const props = meta?.properties || meta;
+        const catIds = props?.categoryIds;
+        const catNames = props?.categoryNames;
+        if (Array.isArray(catIds) && Array.isArray(catNames)) {
+          const hideSet = new Set(override.tileset.hideCategories);
+          const exprs = [];
+          for (let i = 0; i < Math.min(catIds.length, catNames.length); i++) {
+            if (hideSet.has(catNames[i])) {
+              exprs.push(`\${category} !== ${catIds[i]}`);
+            }
+          }
+          if (exprs.length) {
+            viewer.setTilesetStyle({ show: exprs.join(' && ') });
+          }
+        }
+      }
       if (override.tileset.splitDirection != null) {
         viewer.setTilesetSplitDirection(override.tileset.splitDirection);
       }

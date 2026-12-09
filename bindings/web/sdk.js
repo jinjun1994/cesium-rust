@@ -900,6 +900,11 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
       }
       if (cols) viewer.setTilesetModelMatrix(new Float64Array(cols));
     },
+    getTilesetMetadata() {
+      if (destroyed || typeof viewer.tilesetMetadata !== 'function') return null;
+      const raw = viewer.tilesetMetadata();
+      return typeof raw === 'string' ? JSON.parse(raw) : null;
+    },
     setSplitPosition(pos) {if(!destroyed && typeof viewer.setSplitPosition==='function')viewer.setSplitPosition(Number(pos));},
     clearDrapeImagery() {if(!destroyed && typeof viewer.clearDrapeImagery==='function')viewer.clearDrapeImagery();},
     setDrapeImagery(westDeg, southDeg, eastDeg, northDeg, rgba, width, height) {

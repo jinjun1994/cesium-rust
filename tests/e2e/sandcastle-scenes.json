@@ -5464,7 +5464,10 @@
     "terrain": true,
     "entities": [],
     "tileset": {
-      "ionAssetId": 4892649
+      "ionAssetId": 4892649,
+      "hideCategories": [
+        "OST_VolumeOfInterest"
+      ]
     },
     "camera": {
       "lookOffset": {

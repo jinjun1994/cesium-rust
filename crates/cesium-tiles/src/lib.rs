@@ -39,6 +39,7 @@ pub struct Tileset {
     pub root: usize,
     pub source: Url,
     pub default_style: Option<Value>,
+    pub metadata: Option<Value>,
 }
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -51,6 +52,10 @@ struct RawSet {
     extensions_required: Vec<String>,
     #[serde(default)]
     extras: Option<Value>,
+    #[serde(default)]
+    metadata: Option<Value>,
+    #[serde(default)]
+    extensions: Option<Value>,
 }
 #[derive(Deserialize)]
 struct Asset {
@@ -150,11 +155,19 @@ impl Tileset {
                     .and_then(|i| i.get("defaultStyle"))
             })
             .cloned();
+        let metadata = raw.metadata.or_else(|| {
+            raw.extensions
+                .as_ref()
+                .and_then(|e| e.get("3DTILES_metadata"))
+                .and_then(|m| m.get("tileset"))
+                .cloned()
+        });
         let mut set = Self {
             tiles: Vec::new(),
             root: 0,
             source,
             default_style,
+            metadata,
         };
         let mut stack = vec![(raw.root, None, transform, refine, depth)];
         while let Some((r, parent, parent_transform, inherited, depth)) = stack.pop() {
@@ -608,6 +621,7 @@ mod tests {
             root: 0,
             source: Url::parse("https://example.com/tileset.json").unwrap(),
             default_style: None,
+            metadata: None,
         }
     }
     fn camera() -> Camera {

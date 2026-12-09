@@ -626,6 +626,20 @@ impl WebViewer {
             .set_tileset_model_matrix(glam::DMat4::from_cols_slice(matrix));
         Ok(())
     }
+    #[wasm_bindgen(js_name=tilesetMetadata)]
+    pub fn tileset_metadata(&self) -> JsValue {
+        let Some(meta) = self
+            .running
+            .as_ref()
+            .and_then(|r| r.scene.tileset.as_ref())
+            .and_then(|t| t.metadata.as_ref())
+        else {
+            return JsValue::NULL;
+        };
+        serde_json::to_string(meta)
+            .map(|s| JsValue::from_str(&s))
+            .unwrap_or(JsValue::NULL)
+    }
     #[wasm_bindgen(js_name=setSplitPosition)]
     pub fn set_split_position(&mut self, position: f32) -> Result<(), JsValue> {
         let r = self
