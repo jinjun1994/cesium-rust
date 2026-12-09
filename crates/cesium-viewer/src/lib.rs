@@ -1008,6 +1008,39 @@ pub struct Scene {
     request_render_mode: std::sync::atomic::AtomicBool,
     dirty: std::sync::atomic::AtomicBool,
 }
+fn resolve_relative_path(
+    spec: &entities::Entity,
+    lookup: &dyn Fn(&str, f64) -> Option<DVec3>,
+    current_time: f64,
+) -> entities::Entity {
+    let mut out = spec.clone();
+    let entities::Shape::WidePolyline { ref mut data } = out.shape else {
+        return out;
+    };
+    let Some(ref rel_id) = data.relative_to else {
+        return out;
+    };
+    let Some(ref_now) = lookup(rel_id, current_time) else {
+        return out;
+    };
+    if data.times.len() != data.positions.len() {
+        return out;
+    }
+    for (t, pos_deg) in data.times.iter().zip(data.positions.iter_mut()) {
+        let Ok(c) = cesium_math::Cartographic::degrees(pos_deg[0], pos_deg[1], pos_deg[2]) else {
+            continue;
+        };
+        let Some(ref_t) = lookup(rel_id, *t) else {
+            continue;
+        };
+        let rel = ref_now + (c.to_ecef() - ref_t);
+        if let Ok(rc) = cesium_math::Cartographic::from_ecef(rel) {
+            *pos_deg = [rc.longitude.to_degrees(), rc.latitude.to_degrees(), rc.height];
+        }
+    }
+    out
+}
+
 impl Scene {
     pub fn new(renderer: &mut Renderer, tileset: Option<Tileset>) -> Result<Self, RenderError> {
         let (target, radius) = tileset
@@ -1078,19 +1111,27 @@ impl Scene {
         // Validate collection budgets even for callers using the Rust API directly.
         let encoded = serde_json::to_vec(&specs).map_err(|e| RenderError(e.to_string()))?;
         let specs = entities::decode(&encoded).map_err(RenderError)?;
+        let spec_map: BTreeMap<String, entities::Entity> =
+            specs.iter().map(|s| (s.id.clone(), s.clone())).collect();
         let mut residents = BTreeMap::new();
         for spec in specs {
             let ground = self.terrain.as_ref().and_then(|t| {
                 spec.polygon_ground_point()
                     .and_then(|(lon, lat)| t.height_at(lon, lat).map(|h| h * t.exaggeration))
             });
-            let resident = upload_entity(
+            let eval_spec = resolve_relative_path(
+                &spec,
+                &|id, t| spec_map.get(id).and_then(|e| e.position(t)),
+                self.clock.current_time,
+            );
+            let mut resident = upload_entity(
                 renderer,
-                spec,
+                eval_spec,
                 self.clock.current_time,
                 ground,
                 self.terrain.as_ref(),
             )?;
+            resident.spec = spec;
             residents.insert(resident.spec.id.clone(), resident);
         }
         self.stop_tracking();
@@ -1192,8 +1233,9 @@ impl Scene {
             .iter()
             .filter_map(|(id, e)| match &e.spec.shape {
                 entities::Shape::WidePolyline { data }
-                    if !data.times.is_empty()
-                        && (data.lead_time.is_some() || data.trail_time.is_some()) =>
+                    if (!data.times.is_empty()
+                        && (data.lead_time.is_some() || data.trail_time.is_some()))
+                        || data.relative_to.is_some() =>
                 {
                     Some(id.clone())
                 }
@@ -1216,13 +1258,19 @@ impl Scene {
             .collect();
         for id in ids {
             if let Some(old) = self.entities.remove(&id) {
-                let resident = upload_entity(
+                let eval_spec = resolve_relative_path(
+                    &old.spec,
+                    &|ref_id, t| self.entities.get(ref_id).and_then(|e| e.spec.position(t)),
+                    self.clock.current_time,
+                );
+                let mut resident = upload_entity(
                     renderer,
-                    old.spec,
+                    eval_spec,
                     self.clock.current_time,
                     old.ground_height,
                     self.terrain.as_ref(),
                 )?;
+                resident.spec = old.spec;
                 self.entities.insert(id, resident);
             }
         }

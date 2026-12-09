@@ -35,6 +35,8 @@ pub struct Polyline {
     pub lead_time: Option<f64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub trail_time: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub relative_to: Option<String>,
 }
 #[derive(Clone, Debug, Default, Deserialize, Serialize)]
 #[serde(tag = "type", rename_all = "camelCase", deny_unknown_fields)]
@@ -684,6 +686,7 @@ pub fn path_czml(packet: &serde_json::Value) -> Result<Entity, String> {
             "trailTime",
             "resolution",
             "show",
+            "relativeTo",
         ],
     )?;
     keys(
@@ -748,14 +751,17 @@ pub fn path_czml(packet: &serde_json::Value) -> Result<Entity, String> {
         .get("epoch")
         .map(|v| crate::entities::utc(v.as_str().ok_or("epoch ISO date")?))
         .transpose()?;
-    let lead_time = g.get("leadTime").and_then(|v| {
-        v.as_f64()
-            .or_else(|| v.as_array().and_then(|a| a.first()?.get("number")?.as_f64()))
-    });
-    let trail_time = g.get("trailTime").and_then(|v| {
-        v.as_f64()
-            .or_else(|| v.as_array().and_then(|a| a.first()?.get("number")?.as_f64()))
-    });
+    let interval_num = |v: &serde_json::Value| -> Option<f64> {
+        v.as_f64().or_else(|| {
+            let num = v.as_array().and_then(|a| a.first()?.get("number"))?;
+            num.as_f64().or_else(|| {
+                num.as_array()
+                    .and_then(|arr| arr.get(1).or_else(|| arr.first())?.as_f64())
+            })
+        })
+    };
+    let lead_time = g.get("leadTime").and_then(interval_num);
+    let trail_time = g.get("trailTime").and_then(interval_num);
     let mut positions = Vec::with_capacity(raw_coords.len() / 4);
     let mut times = Vec::with_capacity(raw_coords.len() / 4);
     for chunk in raw_coords.as_chunks::<4>().0 {
@@ -815,6 +821,9 @@ pub fn path_czml(packet: &serde_json::Value) -> Result<Entity, String> {
         if let Some(tt) = trail_time {
             d["trailTime"] = json!(tt);
         }
+    }
+    if let Some(rel) = g.get("relativeTo").and_then(Value::as_str) {
+        d["relativeTo"] = json!(rel);
     }
     let id_str = packet["id"].as_str().ok_or("path id required")?;
     let show = if let Some(s) = g.get("show") {
@@ -1015,5 +1024,34 @@ mod material_defaults_test {
             panic!()
         };
         assert_eq!(color, [0., 0., 0., 1.]);
+    }
+
+    #[test]
+    fn path_czml_supports_relative_to_and_interval_arrays() {
+        let czml = serde_json::json!([
+            { "id": "document", "version": "1.0" },
+            {
+                "id": "sat2",
+                "point": { "pixelSize": 8, "color": { "rgba": [255, 165, 0, 255] } },
+                "label": { "text": "Sat2" },
+                "position": {
+                    "epoch": "2023-03-10T17:00:00Z",
+                    "cartographicDegrees": [0, -60.0, 20.0, 500000.0, 60, -59.0, 21.0, 500000.0]
+                },
+                "path": {
+                    "relativeTo": "sat1",
+                    "width": 2,
+                    "leadTime": [{ "epoch": "2023-03-10T17:00:00Z", "number": [0, 600, 600, 0] }],
+                    "material": { "solidColor": { "color": { "rgba": [255, 165, 0, 255] } } }
+                }
+            }
+        ]);
+        let (entities, _) = crate::entities::czml(&serde_json::to_vec(&czml).unwrap()).unwrap();
+        assert_eq!(entities.len(), 3);
+        let crate::entities::Shape::WidePolyline { data } = &entities[2].shape else {
+            panic!("expected WidePolyline path entity");
+        };
+        assert_eq!(data.relative_to.as_deref(), Some("sat1"));
+        assert_eq!(data.lead_time, Some(600.0));
     }
 }

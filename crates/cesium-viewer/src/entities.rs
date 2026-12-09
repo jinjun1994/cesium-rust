@@ -2883,6 +2883,18 @@ pub fn czml(bytes: &[u8]) -> Result<(Vec<Entity>, crate::clock::Clock), String> 
         {
             entities.push(decode_screen_or_model_packet(packet, "model", id_str)?);
             entities.push(crate::wide_polyline::path_czml(packet)?);
+        } else if packet.get("point").is_some()
+            && packet.get("label").is_some()
+            && packet.get("path").is_some()
+            && shapes.len() == 3
+        {
+            entities.push(decode_screen_or_model_packet(packet, "point", id_str)?);
+            entities.push(decode_screen_or_model_packet(
+                packet,
+                "label",
+                &format!("{id_str}-label"),
+            )?);
+            entities.push(crate::wide_polyline::path_czml(packet)?);
         } else if packet.get("billboard").is_some()
             && packet.get("label").is_some()
             && packet.get("path").is_some()
