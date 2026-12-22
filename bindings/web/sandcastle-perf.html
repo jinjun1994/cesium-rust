@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cesium Rust · Sandcastle 309 VRAM &amp; Performance Benchmark</title>
+  <link rel="stylesheet" href="sandcastle-perf.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong>CESIUM RUST</strong>
+      <span data-i18n="brandSub">Sandcastle VRAM &amp; Performance Comparison (WebGL vs Rust WebGPU)</span>
+    </div>
+    <nav class="nav-links">
+      <a href="sandcastle.html" data-i18n="navWorkbench">Sandcastle Workbench</a>
+      <a href="sandcastle-compare.html" data-i18n="navVisual">Visual Diff Dashboard</a>
+      <a href="index.html" data-i18n="navTerrain">3D Tiles / Terrain Workbench</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" id="langEn" class="lang-btn active">EN</button>
+        <button type="button" id="langZh" class="lang-btn">中文</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="summary-section" aria-label="Overall Performance &amp; VRAM Summary">
+      <div class="section-head">
+        <h1 data-i18n="summaryTitle">Overall VRAM, Memory, CPU, FPS &amp; Load Time Comparison</h1>
+        <p id="metaInfo" class="muted">Loading benchmark data…</p>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="dist-panel">
+        <div class="dist-header">
+          <h2 data-i18n="winTitle">Rust vs Official WebGL Advantage Summary (click to filter)</h2>
+        </div>
+        <div id="winBar" class="win-bar"></div>
+      </div>
+
+      <div class="info-banner" role="note" aria-label="Measurement Methodology">
+        <div class="info-panels">
+          <span class="panel-chip"><strong>1</strong> <span data-i18n="sideWebgl">Official WebGL (CesiumJS 1.146)</span></span>
+          <span class="panel-chip"><strong>2</strong> <span data-i18n="sideRust">Rust WebGPU (cesium-rs + wgpu)</span></span>
+        </div>
+        <p class="info-formula" data-i18n="perfFormula">
+          Metrics (960×540 Chromium): Total VRAM = Texture VRAM + Vertex VRAM (+ Uniforms); WebGL VRAM is tracked via WebGL buffer/texture hooks, Rust VRAM via wgpu FrameStats; Memory = JS/WASM heap (MB); CPU = per-frame main-thread CPU time (ms); FPS = steady-state rAF frame rate; Load Time = scene ready duration (ms).
+        </p>
+      </div>
+    </section>
+
+    <section class="controls-section" aria-label="Filters and Sorting">
+      <div class="controls-row">
+        <input id="searchInput" type="search" placeholder="Search case ID, title, or category…" aria-label="Search cases">
+        <select id="categorySelect" aria-label="Category filter">
+          <option value="">All Categories (309)</option>
+        </select>
+        <select id="statusSelect" aria-label="Comparison filter">
+          <option value="">All Cases</option>
+          <option value="lowerVram">Rust Lower Total VRAM</option>
+          <option value="lowerMem">Rust Lower Memory</option>
+          <option value="higherFps">Rust Higher FPS</option>
+          <option value="fasterLoad">Rust Faster Load</option>
+          <option value="incompleteWebgl">WebGL Incomplete (Excluded)</option>
+          <option value="pending">Pending Benchmark</option>
+        </select>
+        <select id="sortSelect" aria-label="Sort order">
+          <option value="default">Default Order</option>
+          <option value="vramRatioAsc">Total VRAM Ratio (Rust/WebGL): Low to High</option>
+          <option value="rustVramDesc">Rust Total VRAM: High to Low</option>
+          <option value="rustFpsDesc">Rust FPS: High to Low</option>
+          <option value="rustLoadAsc">Rust Load Time: Fast to Slow</option>
+          <option value="titleAsc">Title: A – Z</option>
+        </select>
+        <button id="resetBtn" type="button" data-i18n="resetBtn">Reset Filters</button>
+      </div>
+      <div class="filter-status">
+        <span id="resultCount">Showing 0 / 309 cases</span>
+      </div>
+    </section>
+
+    <section id="cardsGrid" class="cards-grid" aria-label="Case Performance Grid"></section>
+  </main>
+
+  <script type="module" src="sandcastle-perf.js"></script>
+</body>
+</html>

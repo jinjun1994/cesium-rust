@@ -1,0 +1,6494 @@
+{
+  "generatedAt": "2026-12-22T04:41:05.862Z",
+  "cases": [
+    {
+      "id": "3d-models",
+      "webgl": {
+        "totalVramMB": 90.012,
+        "textureVramMB": 87.566,
+        "vertexVramMB": 2.445,
+        "memoryMB": 48.81,
+        "cpuMs": 0.96,
+        "fps": 60.9,
+        "loadTimeMs": 4750
+      },
+      "rust": {
+        "totalVramMB": 6.227,
+        "textureVramMB": 4.187,
+        "vertexVramMB": 1.54,
+        "memoryMB": 8.37,
+        "cpuMs": 0.6,
+        "fps": 60.3,
+        "loadTimeMs": 4892
+      }
+    },
+    {
+      "id": "3d-models-articulations-dev",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 34.42,
+        "cpuMs": 0.63,
+        "fps": 60.6,
+        "loadTimeMs": 25057
+      },
+      "rust": {
+        "totalVramMB": 19.941,
+        "textureVramMB": 16.969,
+        "vertexVramMB": 2.473,
+        "memoryMB": 37.09,
+        "cpuMs": 0.5,
+        "fps": 60.7,
+        "loadTimeMs": 5432
+      }
+    },
+    {
+      "id": "3d-models-coloring",
+      "webgl": {
+        "totalVramMB": 90.012,
+        "textureVramMB": 87.566,
+        "vertexVramMB": 2.445,
+        "memoryMB": 49.48,
+        "cpuMs": 0.97,
+        "fps": 60.8,
+        "loadTimeMs": 4547
+      },
+      "rust": {
+        "totalVramMB": 6.4,
+        "textureVramMB": 4.187,
+        "vertexVramMB": 1.712,
+        "memoryMB": 48.67,
+        "cpuMs": 0.7,
+        "fps": 60.2,
+        "loadTimeMs": 577
+      }
+    },
+    {
+      "id": "3d-models-dev",
+      "webgl": {
+        "totalVramMB": 90.012,
+        "textureVramMB": 87.566,
+        "vertexVramMB": 2.445,
+        "memoryMB": 53.19,
+        "cpuMs": 0.88,
+        "fps": 60.7,
+        "loadTimeMs": 3265
+      },
+      "rust": {
+        "totalVramMB": 10.658,
+        "textureVramMB": 7,
+        "vertexVramMB": 3.158,
+        "memoryMB": 4.79,
+        "cpuMs": 0.8,
+        "fps": 60.4,
+        "loadTimeMs": 6429
+      }
+    },
+    {
+      "id": "3d-models-node-explorer-dev",
+      "webgl": {
+        "totalVramMB": 22.056,
+        "textureVramMB": 19.566,
+        "vertexVramMB": 2.49,
+        "memoryMB": 47.42,
+        "cpuMs": 0.86,
+        "fps": 60.5,
+        "loadTimeMs": 3428
+      },
+      "rust": {
+        "totalVramMB": 4.658,
+        "textureVramMB": 2.729,
+        "vertexVramMB": 1.429,
+        "memoryMB": 17.47,
+        "cpuMs": 0.3,
+        "fps": 60.4,
+        "loadTimeMs": 1964
+      }
+    },
+    {
+      "id": "3d-tiles-1.1-cdb-yemen",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 42.09,
+        "cpuMs": 0.67,
+        "fps": 60.3,
+        "loadTimeMs": 3356
+      },
+      "rust": {
+        "totalVramMB": 128.894,
+        "textureVramMB": 48.958,
+        "vertexVramMB": 79.437,
+        "memoryMB": 370.42,
+        "cpuMs": 1.2,
+        "fps": 60.3,
+        "loadTimeMs": 76345
+      }
+    },
+    {
+      "id": "3d-tiles-1.1-photogrammetry",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 34.54,
+        "cpuMs": 0.54,
+        "fps": 60.5,
+        "loadTimeMs": 3225
+      },
+      "rust": {
+        "totalVramMB": 144.824,
+        "textureVramMB": 126.903,
+        "vertexVramMB": 17.421,
+        "memoryMB": 116.51,
+        "cpuMs": 0.6,
+        "fps": 60.3,
+        "loadTimeMs": 55561
+      }
+    },
+    {
+      "id": "3d-tiles-1.1-photogrammetry-classification",
+      "webgl": {
+        "totalVramMB": 6.378,
+        "textureVramMB": 4.11,
+        "vertexVramMB": 2.268,
+        "memoryMB": 34.17,
+        "cpuMs": 0.6,
+        "fps": 60.7,
+        "loadTimeMs": 3224
+      },
+      "rust": {
+        "totalVramMB": 128.293,
+        "textureVramMB": 109.018,
+        "vertexVramMB": 18.775,
+        "memoryMB": 196.43,
+        "cpuMs": 0.5,
+        "fps": 60.4,
+        "loadTimeMs": 61931
+      }
+    },
+    {
+      "id": "3d-tiles-1.1-s2-globe",
+      "webgl": {
+        "totalVramMB": 14.072,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 0,
+        "memoryMB": 36.65,
+        "cpuMs": 0.61,
+        "fps": 60.3,
+        "loadTimeMs": 3256
+      },
+      "rust": {
+        "totalVramMB": 1.934,
+        "textureVramMB": 0.406,
+        "vertexVramMB": 1.028,
+        "memoryMB": 197.39,
+        "cpuMs": 0.3,
+        "fps": 60.3,
+        "loadTimeMs": 3928
+      }
+    },
+    {
+      "id": "3d-tiles-3d-native-vector",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 38.77,
+        "cpuMs": 0.55,
+        "fps": 60.3,
+        "loadTimeMs": 3208
+      },
+      "rust": {
+        "totalVramMB": 36.334,
+        "textureVramMB": 29.417,
+        "vertexVramMB": 6.417,
+        "memoryMB": 172.12,
+        "cpuMs": 0.2,
+        "fps": 14.8,
+        "loadTimeMs": 41230
+      }
+    },
+    {
+      "id": "3d-tiles-adjust-height",
+      "webgl": {
+        "totalVramMB": 81.89,
+        "textureVramMB": 79.566,
+        "vertexVramMB": 2.324,
+        "memoryMB": 49.26,
+        "cpuMs": 0.76,
+        "fps": 60.7,
+        "loadTimeMs": 3254
+      },
+      "rust": {
+        "totalVramMB": 12.02,
+        "textureVramMB": 7.219,
+        "vertexVramMB": 4.301,
+        "memoryMB": 176.11,
+        "cpuMs": 1.3,
+        "fps": 60.2,
+        "loadTimeMs": 3922
+      }
+    },
+    {
+      "id": "3d-tiles-batch-table-hierarchy",
+      "webgl": {
+        "totalVramMB": 19.172,
+        "textureVramMB": 16.812,
+        "vertexVramMB": 2.36,
+        "memoryMB": 44.49,
+        "cpuMs": 0.7,
+        "fps": 60.2,
+        "loadTimeMs": 3471
+      },
+      "rust": {
+        "totalVramMB": 14.573,
+        "textureVramMB": 8.813,
+        "vertexVramMB": 5.261,
+        "memoryMB": 176.2,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 2896
+      }
+    },
+    {
+      "id": "3d-tiles-bim",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 41.17,
+        "cpuMs": 0.66,
+        "fps": 60.1,
+        "loadTimeMs": 3419
+      },
+      "rust": {
+        "totalVramMB": 59.122,
+        "textureVramMB": 6.906,
+        "vertexVramMB": 51.716,
+        "memoryMB": 203.77,
+        "cpuMs": 0.8,
+        "fps": 60.1,
+        "loadTimeMs": 12548
+      }
+    },
+    {
+      "id": "3d-tiles-clipping-planes",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 36.1,
+        "cpuMs": 0.74,
+        "fps": 60.1,
+        "loadTimeMs": 3254
+      },
+      "rust": {
+        "totalVramMB": 59.123,
+        "textureVramMB": 6.906,
+        "vertexVramMB": 51.716,
+        "memoryMB": 716.97,
+        "cpuMs": 0.4,
+        "fps": 60.2,
+        "loadTimeMs": 3048
+      }
+    },
+    {
+      "id": "3d-tiles-compare",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 41.75,
+        "cpuMs": 0.59,
+        "fps": 60.8,
+        "loadTimeMs": 3631
+      },
+      "rust": {
+        "totalVramMB": 99.904,
+        "textureVramMB": 35.031,
+        "vertexVramMB": 64.372,
+        "memoryMB": 104.9,
+        "cpuMs": 1,
+        "fps": 60.3,
+        "loadTimeMs": 74981
+      }
+    },
+    {
+      "id": "3d-tiles-edge-visibility",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 45.48,
+        "cpuMs": 0.58,
+        "fps": 60.9,
+        "loadTimeMs": 3281
+      },
+      "rust": {
+        "totalVramMB": 47.841,
+        "textureVramMB": 7.344,
+        "vertexVramMB": 39.997,
+        "memoryMB": 155.68,
+        "cpuMs": 1.9,
+        "fps": 60.4,
+        "loadTimeMs": 11998
+      }
+    },
+    {
+      "id": "3d-tiles-feature-picking",
+      "webgl": {
+        "totalVramMB": 25.055,
+        "textureVramMB": 22.787,
+        "vertexVramMB": 2.268,
+        "memoryMB": 40.63,
+        "cpuMs": 0.58,
+        "fps": 60.7,
+        "loadTimeMs": 3249
+      },
+      "rust": {
+        "totalVramMB": 371.242,
+        "textureVramMB": 40.313,
+        "vertexVramMB": 330.43,
+        "memoryMB": 231.69,
+        "cpuMs": 1.4,
+        "fps": 60.3,
+        "loadTimeMs": 30442
+      }
+    },
+    {
+      "id": "3d-tiles-feature-styling",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 44.99,
+        "cpuMs": 0.7,
+        "fps": 61.1,
+        "loadTimeMs": 3301
+      },
+      "rust": {
+        "totalVramMB": 237.339,
+        "textureVramMB": 52.156,
+        "vertexVramMB": 184.682,
+        "memoryMB": 195.16,
+        "cpuMs": 1,
+        "fps": 60.6,
+        "loadTimeMs": 37265
+      }
+    },
+    {
+      "id": "3d-tiles-formats",
+      "webgl": {
+        "totalVramMB": 83.136,
+        "textureVramMB": 80.812,
+        "vertexVramMB": 2.324,
+        "memoryMB": 46.83,
+        "cpuMs": 1.21,
+        "fps": 60.4,
+        "loadTimeMs": 3744
+      },
+      "rust": {
+        "totalVramMB": 2.477,
+        "textureVramMB": 1.156,
+        "vertexVramMB": 0.821,
+        "memoryMB": 195.78,
+        "cpuMs": 0.2,
+        "fps": 60.2,
+        "loadTimeMs": 1411
+      }
+    },
+    {
+      "id": "3d-tiles-gaussian-splats-with-lod",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 40.46,
+        "cpuMs": 0.63,
+        "fps": 60.8,
+        "loadTimeMs": 3216
+      },
+      "rust": {
+        "totalVramMB": 23.733,
+        "textureVramMB": 11.938,
+        "vertexVramMB": 11.295,
+        "memoryMB": 237.23,
+        "cpuMs": 0.2,
+        "fps": 25.7,
+        "loadTimeMs": 16282
+      }
+    },
+    {
+      "id": "3d-tiles-gaussian-splatting",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 36.91,
+        "cpuMs": 0.71,
+        "fps": 60.8,
+        "loadTimeMs": 3238
+      },
+      "rust": {
+        "totalVramMB": 56.181,
+        "textureVramMB": 8.719,
+        "vertexVramMB": 46.962,
+        "memoryMB": 109.76,
+        "cpuMs": 0.5,
+        "fps": 60.2,
+        "loadTimeMs": 10206
+      }
+    },
+    {
+      "id": "3d-tiles-gaussian-splatting-comparison",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 40.51,
+        "cpuMs": 0.73,
+        "fps": 60.3,
+        "loadTimeMs": 3273
+      },
+      "rust": {
+        "totalVramMB": 42.649,
+        "textureVramMB": 9.438,
+        "vertexVramMB": 32.712,
+        "memoryMB": 143.17,
+        "cpuMs": 0.3,
+        "fps": 18.1,
+        "loadTimeMs": 17932
+      }
+    },
+    {
+      "id": "3d-tiles-inspector",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 37.08,
+        "cpuMs": 0.89,
+        "fps": 60.7,
+        "loadTimeMs": 3466
+      },
+      "rust": {
+        "totalVramMB": 309.124,
+        "textureVramMB": 13.563,
+        "vertexVramMB": 295.062,
+        "memoryMB": 129.09,
+        "cpuMs": 1.3,
+        "fps": 60.2,
+        "loadTimeMs": 23274
+      }
+    },
+    {
+      "id": "3d-tiles-interactivity",
+      "webgl": {
+        "totalVramMB": 16.34,
+        "textureVramMB": 14.072,
+        "vertexVramMB": 2.268,
+        "memoryMB": 36.45,
+        "cpuMs": 0.64,
+        "fps": 60.7,
+        "loadTimeMs": 3261
+      },
+      "rust": {
+        "totalVramMB": 371.242,
+        "textureVramMB": 40.313,
+        "vertexVramMB": 330.43,
+        "memoryMB": 205.74,
+        "cpuMs": 1.7,
+        "fps": 60.2,
+        "loadTimeMs": 17966
+      }
+    },
+    {
+      "id": "3d-tiles-interior",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 49.9,
+        "cpuMs": 0.86,
+        "fps": 60.1,
+        "loadTimeMs": 3267
+      },
+      "rust": {
+        "totalVramMB": 468.223,
+        "textureVramMB": 193.926,
+        "vertexVramMB": 273.797,
+        "memoryMB": 136.06,
+        "cpuMs": 1.8,
+        "fps": 60.3,
+        "loadTimeMs": 27148
+      }
+    },
+    {
+      "id": "3d-tiles-nga-gpm-visualization",
+      "webgl": {
+        "totalVramMB": 17.607,
+        "textureVramMB": 15.319,
+        "vertexVramMB": 2.289,
+        "memoryMB": 38.53,
+        "cpuMs": 0.8,
+        "fps": 60.6,
+        "loadTimeMs": 3160
+      },
+      "rust": {
+        "totalVramMB": 27.466,
+        "textureVramMB": 19.24,
+        "vertexVramMB": 7.727,
+        "memoryMB": 234.94,
+        "cpuMs": 0.4,
+        "fps": 60.1,
+        "loadTimeMs": 36343
+      }
+    },
+    {
+      "id": "3d-tiles-performance-testing-dev",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 37.57,
+        "cpuMs": 0.62,
+        "fps": 60.2,
+        "loadTimeMs": 3422
+      },
+      "rust": {
+        "totalVramMB": 757.803,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 756.835,
+        "memoryMB": 158.62,
+        "cpuMs": 2.2,
+        "fps": 60.3,
+        "loadTimeMs": 30300
+      }
+    },
+    {
+      "id": "3d-tiles-photogrammetry",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 40.19,
+        "cpuMs": 0.77,
+        "fps": 43.2,
+        "loadTimeMs": 4959
+      },
+      "rust": {
+        "totalVramMB": 141.187,
+        "textureVramMB": 123.854,
+        "vertexVramMB": 16.833,
+        "memoryMB": 201.18,
+        "cpuMs": 0.6,
+        "fps": 60.4,
+        "loadTimeMs": 45831
+      }
+    },
+    {
+      "id": "3d-tiles-photogrammetry-classification",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 36.36,
+        "cpuMs": 0.65,
+        "fps": 60.2,
+        "loadTimeMs": 3240
+      },
+      "rust": {
+        "totalVramMB": 141.19,
+        "textureVramMB": 123.854,
+        "vertexVramMB": 16.836,
+        "memoryMB": 233.52,
+        "cpuMs": 0.4,
+        "fps": 60.2,
+        "loadTimeMs": 35127
+      }
+    },
+    {
+      "id": "3d-tiles-picking-dev",
+      "webgl": {
+        "totalVramMB": 20.799,
+        "textureVramMB": 20.799,
+        "vertexVramMB": 0,
+        "memoryMB": 36.84,
+        "cpuMs": 0.52,
+        "fps": 60.4,
+        "loadTimeMs": 3004
+      },
+      "rust": {
+        "totalVramMB": 1.962,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 0.994,
+        "memoryMB": 233.93,
+        "cpuMs": 0,
+        "fps": 60.1,
+        "loadTimeMs": 398
+      }
+    },
+    {
+      "id": "3d-tiles-point-cloud",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 42.29,
+        "cpuMs": 0.73,
+        "fps": 60.6,
+        "loadTimeMs": 3213
+      },
+      "rust": {
+        "totalVramMB": 24.215,
+        "textureVramMB": 12.375,
+        "vertexVramMB": 11.34,
+        "memoryMB": 114.71,
+        "cpuMs": 0.7,
+        "fps": 60.2,
+        "loadTimeMs": 17000
+      }
+    },
+    {
+      "id": "3d-tiles-point-cloud-classification",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 38.66,
+        "cpuMs": 0.48,
+        "fps": 60.9,
+        "loadTimeMs": 3233
+      },
+      "rust": {
+        "totalVramMB": 157.702,
+        "textureVramMB": 12.375,
+        "vertexVramMB": 144.827,
+        "memoryMB": 149.43,
+        "cpuMs": 0.4,
+        "fps": 60.2,
+        "loadTimeMs": 9497
+      }
+    },
+    {
+      "id": "3d-tiles-point-cloud-shading",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 42.35,
+        "cpuMs": 0.56,
+        "fps": 60.7,
+        "loadTimeMs": 3212
+      },
+      "rust": {
+        "totalVramMB": 25.863,
+        "textureVramMB": 11.969,
+        "vertexVramMB": 13.394,
+        "memoryMB": 182.09,
+        "cpuMs": 1,
+        "fps": 60.3,
+        "loadTimeMs": 17199
+      }
+    },
+    {
+      "id": "3d-tiles-point-cloud-styling",
+      "webgl": {
+        "totalVramMB": 19.132,
+        "textureVramMB": 16.812,
+        "vertexVramMB": 2.32,
+        "memoryMB": 39.7,
+        "cpuMs": 0.68,
+        "fps": 60.5,
+        "loadTimeMs": 3226
+      },
+      "rust": {
+        "totalVramMB": 2.105,
+        "textureVramMB": 0.906,
+        "vertexVramMB": 0.699,
+        "memoryMB": 184.96,
+        "cpuMs": 0.3,
+        "fps": 60.3,
+        "loadTimeMs": 1346
+      }
+    },
+    {
+      "id": "3d-tiles-property-lod-river",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 42.36,
+        "cpuMs": 0.51,
+        "fps": 60.7,
+        "loadTimeMs": 3266
+      },
+      "rust": {
+        "totalVramMB": 7.76,
+        "textureVramMB": 2.844,
+        "vertexVramMB": 4.416,
+        "memoryMB": 216.61,
+        "cpuMs": 0.9,
+        "fps": 60.4,
+        "loadTimeMs": 22897
+      }
+    },
+    {
+      "id": "3d-tiles-split-dev",
+      "webgl": {
+        "totalVramMB": 83.136,
+        "textureVramMB": 80.812,
+        "vertexVramMB": 2.324,
+        "memoryMB": 49.21,
+        "cpuMs": 1.33,
+        "fps": 60.4,
+        "loadTimeMs": 3257
+      },
+      "rust": {
+        "totalVramMB": 2.477,
+        "textureVramMB": 1.156,
+        "vertexVramMB": 0.821,
+        "memoryMB": 217.75,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 544
+      }
+    },
+    {
+      "id": "3d-tiles-terrain-classification",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 42.54,
+        "cpuMs": 0.74,
+        "fps": 60.5,
+        "loadTimeMs": 3211
+      },
+      "rust": {
+        "totalVramMB": 24.474,
+        "textureVramMB": 2.469,
+        "vertexVramMB": 21.505,
+        "memoryMB": 258.13,
+        "cpuMs": 0.7,
+        "fps": 60.3,
+        "loadTimeMs": 8582
+      }
+    },
+    {
+      "id": "3d-tiles-vertical-exaggeration",
+      "webgl": {
+        "totalVramMB": 23.067,
+        "textureVramMB": 20.799,
+        "vertexVramMB": 2.268,
+        "memoryMB": 41.87,
+        "cpuMs": 0.45,
+        "fps": 60.8,
+        "loadTimeMs": 3031
+      },
+      "rust": {
+        "totalVramMB": 17.148,
+        "textureVramMB": 11.75,
+        "vertexVramMB": 4.899,
+        "memoryMB": 208.93,
+        "cpuMs": 0.4,
+        "fps": 60.2,
+        "loadTimeMs": 18841
+      }
+    },
+    {
+      "id": "aec-architectural-design",
+      "webgl": {
+        "totalVramMB": 23.998,
+        "textureVramMB": 21.729,
+        "vertexVramMB": 2.268,
+        "memoryMB": 39.01,
+        "cpuMs": 0.51,
+        "fps": 60.6,
+        "loadTimeMs": 3394
+      },
+      "rust": {
+        "totalVramMB": 204.493,
+        "textureVramMB": 26.914,
+        "vertexVramMB": 177.079,
+        "memoryMB": 272.85,
+        "cpuMs": 2.1,
+        "fps": 60.3,
+        "loadTimeMs": 35849
+      }
+    },
+    {
+      "id": "aec-clipping",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 39.49,
+        "cpuMs": 0.62,
+        "fps": 60.9,
+        "loadTimeMs": 3829
+      },
+      "rust": {
+        "totalVramMB": 42.701,
+        "textureVramMB": 15.028,
+        "vertexVramMB": 27.173,
+        "memoryMB": 298.69,
+        "cpuMs": 0.7,
+        "fps": 60.4,
+        "loadTimeMs": 11282
+      }
+    },
+    {
+      "id": "aec-elements-api-query",
+      "webgl": {
+        "totalVramMB": 108.115,
+        "textureVramMB": 42.617,
+        "vertexVramMB": 65.499,
+        "memoryMB": 95.85,
+        "cpuMs": 1.55,
+        "fps": 60.2,
+        "loadTimeMs": 10722
+      },
+      "rust": {
+        "totalVramMB": 99.903,
+        "textureVramMB": 35.228,
+        "vertexVramMB": 64.175,
+        "memoryMB": 284.66,
+        "cpuMs": 0.2,
+        "fps": 15.1,
+        "loadTimeMs": 25461
+      }
+    },
+    {
+      "id": "aec-isolate-by-category",
+      "webgl": {
+        "totalVramMB": 23.998,
+        "textureVramMB": 21.729,
+        "vertexVramMB": 2.268,
+        "memoryMB": 39.74,
+        "cpuMs": 0.62,
+        "fps": 60.9,
+        "loadTimeMs": 3433
+      },
+      "rust": {
+        "totalVramMB": 211.674,
+        "textureVramMB": 26.997,
+        "vertexVramMB": 184.177,
+        "memoryMB": 200.69,
+        "cpuMs": 2.3,
+        "fps": 60.3,
+        "loadTimeMs": 37020
+      }
+    },
+    {
+      "id": "aec-metadata-styling",
+      "webgl": {
+        "totalVramMB": 23.998,
+        "textureVramMB": 21.729,
+        "vertexVramMB": 2.268,
+        "memoryMB": 41.53,
+        "cpuMs": 0.6,
+        "fps": 60.2,
+        "loadTimeMs": 3218
+      },
+      "rust": {
+        "totalVramMB": 175.539,
+        "textureVramMB": 25.416,
+        "vertexVramMB": 149.624,
+        "memoryMB": 316.03,
+        "cpuMs": 2.4,
+        "fps": 60.3,
+        "loadTimeMs": 33731
+      }
+    },
+    {
+      "id": "aec-snapping",
+      "webgl": {
+        "totalVramMB": 16.34,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 41.65,
+        "cpuMs": 0.58,
+        "fps": 60.3,
+        "loadTimeMs": 3238
+      },
+      "rust": {
+        "totalVramMB": 77.468,
+        "textureVramMB": 22.444,
+        "vertexVramMB": 54.524,
+        "memoryMB": 350.17,
+        "cpuMs": 1.7,
+        "fps": 60.3,
+        "loadTimeMs": 26714
+      }
+    },
+    {
+      "id": "aec-tileset-metadata-filtering",
+      "webgl": {
+        "totalVramMB": 124.461,
+        "textureVramMB": 51.149,
+        "vertexVramMB": 73.313,
+        "memoryMB": 74.48,
+        "cpuMs": 1.97,
+        "fps": 60.9,
+        "loadTimeMs": 9115
+      },
+      "rust": {
+        "totalVramMB": 93.842,
+        "textureVramMB": 35.188,
+        "vertexVramMB": 58.153,
+        "memoryMB": 233.45,
+        "cpuMs": 0.3,
+        "fps": 42.2,
+        "loadTimeMs": 30663
+      }
+    },
+    {
+      "id": "aerometrex-san-francisco",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 38.83,
+        "cpuMs": 0.73,
+        "fps": 60.4,
+        "loadTimeMs": 3225
+      },
+      "rust": {
+        "totalVramMB": 50.503,
+        "textureVramMB": 44.781,
+        "vertexVramMB": 5.221,
+        "memoryMB": 292,
+        "cpuMs": 1.7,
+        "fps": 60.4,
+        "loadTimeMs": 32334
+      }
+    },
+    {
+      "id": "ambient-occlusion",
+      "webgl": {
+        "totalVramMB": 24.018,
+        "textureVramMB": 21.729,
+        "vertexVramMB": 2.289,
+        "memoryMB": 45.5,
+        "cpuMs": 0.73,
+        "fps": 60.3,
+        "loadTimeMs": 3239
+      },
+      "rust": {
+        "totalVramMB": 53.936,
+        "textureVramMB": 8.063,
+        "vertexVramMB": 45.374,
+        "memoryMB": 119.83,
+        "cpuMs": 1.5,
+        "fps": 60.3,
+        "loadTimeMs": 30643
+      }
+    },
+    {
+      "id": "arcgis-mapserver",
+      "webgl": {
+        "totalVramMB": 23.641,
+        "textureVramMB": 21.316,
+        "vertexVramMB": 2.325,
+        "memoryMB": 48.66,
+        "cpuMs": 0.7,
+        "fps": 61,
+        "loadTimeMs": 6550
+      },
+      "rust": {
+        "totalVramMB": 2.201,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.232,
+        "memoryMB": 121.06,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 779
+      }
+    },
+    {
+      "id": "arcgis-tiled-elevation-terrain",
+      "webgl": {
+        "totalVramMB": 19.654,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 5.583,
+        "memoryMB": 51.22,
+        "cpuMs": 0.64,
+        "fps": 60.7,
+        "loadTimeMs": 4232
+      },
+      "rust": {
+        "totalVramMB": 3.28,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 2.311,
+        "memoryMB": 121.63,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 398
+      }
+    },
+    {
+      "id": "arcticdem",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 46.76,
+        "cpuMs": 0.61,
+        "fps": 60.6,
+        "loadTimeMs": 3411
+      },
+      "rust": {
+        "totalVramMB": 49.046,
+        "textureVramMB": 32.75,
+        "vertexVramMB": 15.796,
+        "memoryMB": 177.8,
+        "cpuMs": 0.3,
+        "fps": 60.3,
+        "loadTimeMs": 37012
+      }
+    },
+    {
+      "id": "atmosphere",
+      "webgl": {
+        "totalVramMB": 25.326,
+        "textureVramMB": 23.037,
+        "vertexVramMB": 2.289,
+        "memoryMB": 51.15,
+        "cpuMs": 0.6,
+        "fps": 60.1,
+        "loadTimeMs": 3116
+      },
+      "rust": {
+        "totalVramMB": 2.278,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.309,
+        "memoryMB": 179.24,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 599
+      }
+    },
+    {
+      "id": "azure-2d-tiles",
+      "webgl": {
+        "totalVramMB": 0,
+        "textureVramMB": 0,
+        "vertexVramMB": 0,
+        "memoryMB": 31.95,
+        "cpuMs": 0.23,
+        "fps": 61,
+        "loadTimeMs": 27029
+      },
+      "rust": {
+        "totalVramMB": 2.948,
+        "textureVramMB": 2.344,
+        "vertexVramMB": 0.104,
+        "memoryMB": 160.19,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 6530
+      }
+    },
+    {
+      "id": "bathymetry",
+      "webgl": {
+        "totalVramMB": 0,
+        "textureVramMB": 0,
+        "vertexVramMB": 0,
+        "memoryMB": 32.1,
+        "cpuMs": 0.12,
+        "fps": 61.2,
+        "loadTimeMs": 3034
+      },
+      "rust": {
+        "totalVramMB": 4.571,
+        "textureVramMB": 2.406,
+        "vertexVramMB": 1.665,
+        "memoryMB": 174.59,
+        "cpuMs": 0.8,
+        "fps": 60.3,
+        "loadTimeMs": 8799
+      }
+    },
+    {
+      "id": "billboardclamptoground-dev",
+      "webgl": {
+        "totalVramMB": 17.686,
+        "textureVramMB": 15.32,
+        "vertexVramMB": 2.366,
+        "memoryMB": 44.67,
+        "cpuMs": 1.19,
+        "fps": 60.6,
+        "loadTimeMs": 3272
+      },
+      "rust": {
+        "totalVramMB": 0.937,
+        "textureVramMB": 0.344,
+        "vertexVramMB": 0.093,
+        "memoryMB": 180.08,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 2147
+      }
+    },
+    {
+      "id": "billboards",
+      "webgl": {
+        "totalVramMB": 17.621,
+        "textureVramMB": 15.332,
+        "vertexVramMB": 2.289,
+        "memoryMB": 48.64,
+        "cpuMs": 1.39,
+        "fps": 60.7,
+        "loadTimeMs": 3244
+      },
+      "rust": {
+        "totalVramMB": 0.952,
+        "textureVramMB": 0.362,
+        "vertexVramMB": 0.09,
+        "memoryMB": 184.88,
+        "cpuMs": 0.2,
+        "fps": 60.1,
+        "loadTimeMs": 1576
+      }
+    },
+    {
+      "id": "billboards-dev",
+      "webgl": {
+        "totalVramMB": 17.621,
+        "textureVramMB": 15.332,
+        "vertexVramMB": 2.289,
+        "memoryMB": 48.66,
+        "cpuMs": 1.03,
+        "fps": 60.2,
+        "loadTimeMs": 3254
+      },
+      "rust": {
+        "totalVramMB": 1.963,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 0.994,
+        "memoryMB": 185.36,
+        "cpuMs": 0,
+        "fps": 60.2,
+        "loadTimeMs": 397
+      }
+    },
+    {
+      "id": "billboards-instancing-dev",
+      "webgl": {
+        "totalVramMB": 33.305,
+        "textureVramMB": 15.32,
+        "vertexVramMB": 17.985,
+        "memoryMB": 221.92,
+        "cpuMs": 3.56,
+        "fps": 60.2,
+        "loadTimeMs": 3433
+      },
+      "rust": {
+        "totalVramMB": 1.011,
+        "textureVramMB": 0.344,
+        "vertexVramMB": 0.167,
+        "memoryMB": 198.04,
+        "cpuMs": 1.5,
+        "fps": 60.5,
+        "loadTimeMs": 1855
+      }
+    },
+    {
+      "id": "bing-maps-labels-only",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 45.64,
+        "cpuMs": 0.65,
+        "fps": 60.3,
+        "loadTimeMs": 3221
+      },
+      "rust": {
+        "totalVramMB": 12.237,
+        "textureVramMB": 7.75,
+        "vertexVramMB": 3.987,
+        "memoryMB": 174.17,
+        "cpuMs": 0.4,
+        "fps": 60.4,
+        "loadTimeMs": 12330
+      }
+    },
+    {
+      "id": "bloom",
+      "webgl": {
+        "totalVramMB": 34.919,
+        "textureVramMB": 32.298,
+        "vertexVramMB": 2.621,
+        "memoryMB": 53.84,
+        "cpuMs": 1.4,
+        "fps": 61,
+        "loadTimeMs": 4214
+      },
+      "rust": {
+        "totalVramMB": 20.489,
+        "textureVramMB": 9.898,
+        "vertexVramMB": 10.09,
+        "memoryMB": 137.61,
+        "cpuMs": 1.4,
+        "fps": 60.4,
+        "loadTimeMs": 9501
+      }
+    },
+    {
+      "id": "blue-marble",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 46.44,
+        "cpuMs": 0.62,
+        "fps": 60.8,
+        "loadTimeMs": 3230
+      },
+      "rust": {
+        "totalVramMB": 2.264,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.295,
+        "memoryMB": 138.16,
+        "cpuMs": 0.3,
+        "fps": 60.3,
+        "loadTimeMs": 396
+      }
+    },
+    {
+      "id": "box",
+      "webgl": {
+        "totalVramMB": 17.609,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.292,
+        "memoryMB": 48.16,
+        "cpuMs": 1.56,
+        "fps": 61,
+        "loadTimeMs": 3432
+      },
+      "rust": {
+        "totalVramMB": 4.006,
+        "textureVramMB": 2.156,
+        "vertexVramMB": 1.35,
+        "memoryMB": 142.93,
+        "cpuMs": 0.7,
+        "fps": 60.5,
+        "loadTimeMs": 1437
+      }
+    },
+    {
+      "id": "box-dev",
+      "webgl": {
+        "totalVramMB": 17.606,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.29,
+        "memoryMB": 48.3,
+        "cpuMs": 1.19,
+        "fps": 60.3,
+        "loadTimeMs": 3870
+      },
+      "rust": {
+        "totalVramMB": 1.964,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 0.995,
+        "memoryMB": 143.36,
+        "cpuMs": 0.4,
+        "fps": 60.5,
+        "loadTimeMs": 330
+      }
+    },
+    {
+      "id": "box-outline-dev",
+      "webgl": {
+        "totalVramMB": 17.605,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.289,
+        "memoryMB": 47.27,
+        "cpuMs": 1.29,
+        "fps": 60.8,
+        "loadTimeMs": 3447
+      },
+      "rust": {
+        "totalVramMB": 1.964,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 0.995,
+        "memoryMB": 137.22,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 330
+      }
+    },
+    {
+      "id": "callback-position-property",
+      "webgl": {
+        "totalVramMB": 66.017,
+        "textureVramMB": 63.566,
+        "vertexVramMB": 2.45,
+        "memoryMB": 62.16,
+        "cpuMs": 2.67,
+        "fps": 60.8,
+        "loadTimeMs": 3381
+      },
+      "rust": {
+        "totalVramMB": 25.975,
+        "textureVramMB": 16.437,
+        "vertexVramMB": 9.037,
+        "memoryMB": 134.93,
+        "cpuMs": 0.1,
+        "fps": 27.7,
+        "loadTimeMs": 19646
+      }
+    },
+    {
+      "id": "callback-property",
+      "webgl": {
+        "totalVramMB": 17.856,
+        "textureVramMB": 15.567,
+        "vertexVramMB": 2.29,
+        "memoryMB": 60.76,
+        "cpuMs": 0.9,
+        "fps": 61,
+        "loadTimeMs": 25108
+      },
+      "rust": {
+        "totalVramMB": 2.532,
+        "textureVramMB": 1.227,
+        "vertexVramMB": 0.805,
+        "memoryMB": 137.07,
+        "cpuMs": 0.3,
+        "fps": 60.2,
+        "loadTimeMs": 3781
+      }
+    },
+    {
+      "id": "camera",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 47.73,
+        "cpuMs": 1.04,
+        "fps": 60.4,
+        "loadTimeMs": 3656
+      },
+      "rust": {
+        "totalVramMB": 1.962,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 0.994,
+        "memoryMB": 137.48,
+        "cpuMs": 0.3,
+        "fps": 60.2,
+        "loadTimeMs": 397
+      }
+    },
+    {
+      "id": "camera-controllers",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 47.2,
+        "cpuMs": 1.24,
+        "fps": 60.7,
+        "loadTimeMs": 3228
+      },
+      "rust": {
+        "totalVramMB": 59.122,
+        "textureVramMB": 6.906,
+        "vertexVramMB": 51.716,
+        "memoryMB": 419.9,
+        "cpuMs": 1.4,
+        "fps": 60.4,
+        "loadTimeMs": 17683
+      }
+    },
+    {
+      "id": "camera-tutorial",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 43.32,
+        "cpuMs": 0.65,
+        "fps": 60.6,
+        "loadTimeMs": 3225
+      },
+      "rust": {
+        "totalVramMB": 2.185,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.216,
+        "memoryMB": 417.43,
+        "cpuMs": 0.2,
+        "fps": 60.3,
+        "loadTimeMs": 414
+      }
+    },
+    {
+      "id": "cardboard",
+      "webgl": {
+        "totalVramMB": 26.182,
+        "textureVramMB": 23.582,
+        "vertexVramMB": 2.6,
+        "memoryMB": 58.23,
+        "cpuMs": 1.9,
+        "fps": 60.3,
+        "loadTimeMs": 3469
+      },
+      "rust": {
+        "totalVramMB": 45.278,
+        "textureVramMB": 23.93,
+        "vertexVramMB": 20.848,
+        "memoryMB": 140.19,
+        "cpuMs": 0.4,
+        "fps": 60.6,
+        "loadTimeMs": 16337
+      }
+    },
+    {
+      "id": "cartographic-limit-rectangle",
+      "webgl": {
+        "totalVramMB": 28.74,
+        "textureVramMB": 15.319,
+        "vertexVramMB": 13.421,
+        "memoryMB": 48.36,
+        "cpuMs": 0.75,
+        "fps": 60.7,
+        "loadTimeMs": 3226
+      },
+      "rust": {
+        "totalVramMB": 12.743,
+        "textureVramMB": 0.344,
+        "vertexVramMB": 11.899,
+        "memoryMB": 146.01,
+        "cpuMs": 0.4,
+        "fps": 60.2,
+        "loadTimeMs": 2547
+      }
+    },
+    {
+      "id": "cesium-inspector",
+      "webgl": {
+        "totalVramMB": 17.606,
+        "textureVramMB": 15.332,
+        "vertexVramMB": 2.274,
+        "memoryMB": 49.63,
+        "cpuMs": 1.5,
+        "fps": 60.6,
+        "loadTimeMs": 3256
+      },
+      "rust": {
+        "totalVramMB": 2.523,
+        "textureVramMB": 0.344,
+        "vertexVramMB": 1.679,
+        "memoryMB": 150.64,
+        "cpuMs": 0.1,
+        "fps": 60.3,
+        "loadTimeMs": 1478
+      }
+    },
+    {
+      "id": "cesium-osm-buildings",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 46.93,
+        "cpuMs": 1.23,
+        "fps": 60.1,
+        "loadTimeMs": 3435
+      },
+      "rust": {
+        "totalVramMB": 123.277,
+        "textureVramMB": 40,
+        "vertexVramMB": 82.777,
+        "memoryMB": 308.81,
+        "cpuMs": 0.9,
+        "fps": 60.2,
+        "loadTimeMs": 29564
+      }
+    },
+    {
+      "id": "cesium-widget",
+      "webgl": {
+        "totalVramMB": 26.012,
+        "textureVramMB": 23.566,
+        "vertexVramMB": 2.445,
+        "memoryMB": 50.73,
+        "cpuMs": 0.81,
+        "fps": 60.6,
+        "loadTimeMs": 3424
+      },
+      "rust": {
+        "totalVramMB": 6.818,
+        "textureVramMB": 4.562,
+        "vertexVramMB": 1.755,
+        "memoryMB": 317.32,
+        "cpuMs": 0.1,
+        "fps": 60.2,
+        "loadTimeMs": 4213
+      }
+    },
+    {
+      "id": "cesium-world-terrain",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 46.6,
+        "cpuMs": 0.82,
+        "fps": 61,
+        "loadTimeMs": 3233
+      },
+      "rust": {
+        "totalVramMB": 32.155,
+        "textureVramMB": 23.031,
+        "vertexVramMB": 8.624,
+        "memoryMB": 127.64,
+        "cpuMs": 1.2,
+        "fps": 60.3,
+        "loadTimeMs": 25684
+      }
+    },
+    {
+      "id": "circle-dev",
+      "webgl": {
+        "totalVramMB": 17.697,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.38,
+        "memoryMB": 40.94,
+        "cpuMs": 0.78,
+        "fps": 60.2,
+        "loadTimeMs": 3649
+      },
+      "rust": {
+        "totalVramMB": 2.995,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 2.026,
+        "memoryMB": 128.2,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 911
+      }
+    },
+    {
+      "id": "circle-outline-dev",
+      "webgl": {
+        "totalVramMB": 17.613,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.296,
+        "memoryMB": 48.93,
+        "cpuMs": 1.61,
+        "fps": 60.6,
+        "loadTimeMs": 3658
+      },
+      "rust": {
+        "totalVramMB": 2.05,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.082,
+        "memoryMB": 128.64,
+        "cpuMs": 0.3,
+        "fps": 60.3,
+        "loadTimeMs": 329
+      }
+    },
+    {
+      "id": "circles-and-ellipses",
+      "webgl": {
+        "totalVramMB": 17.735,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.418,
+        "memoryMB": 50.91,
+        "cpuMs": 1.77,
+        "fps": 60.8,
+        "loadTimeMs": 3630
+      },
+      "rust": {
+        "totalVramMB": 5.237,
+        "textureVramMB": 2.156,
+        "vertexVramMB": 2.58,
+        "memoryMB": 129.88,
+        "cpuMs": 0.7,
+        "fps": 60.3,
+        "loadTimeMs": 512
+      }
+    },
+    {
+      "id": "clamp-entities-to-ground",
+      "webgl": {
+        "totalVramMB": 16.617,
+        "textureVramMB": 14.325,
+        "vertexVramMB": 2.291,
+        "memoryMB": 57.98,
+        "cpuMs": 1.08,
+        "fps": 60.5,
+        "loadTimeMs": 4272
+      },
+      "rust": {
+        "totalVramMB": 12.585,
+        "textureVramMB": 7.834,
+        "vertexVramMB": 4.251,
+        "memoryMB": 178.27,
+        "cpuMs": 0.2,
+        "fps": 60.3,
+        "loadTimeMs": 7961
+      }
+    },
+    {
+      "id": "clamp-model-to-ground",
+      "webgl": {
+        "totalVramMB": 97.971,
+        "textureVramMB": 95.567,
+        "vertexVramMB": 2.405,
+        "memoryMB": 50.9,
+        "cpuMs": 1.27,
+        "fps": 60.5,
+        "loadTimeMs": 6163
+      },
+      "rust": {
+        "totalVramMB": 140.5,
+        "textureVramMB": 123.412,
+        "vertexVramMB": 16.587,
+        "memoryMB": 226.3,
+        "cpuMs": 0.9,
+        "fps": 60.5,
+        "loadTimeMs": 58318
+      }
+    },
+    {
+      "id": "clamp-to-3d-model",
+      "webgl": {
+        "totalVramMB": 158.897,
+        "textureVramMB": 155.817,
+        "vertexVramMB": 3.08,
+        "memoryMB": 65.34,
+        "cpuMs": 8.99,
+        "fps": 60.6,
+        "loadTimeMs": 25145
+      },
+      "rust": {
+        "totalVramMB": 15.292,
+        "textureVramMB": 13.292,
+        "vertexVramMB": 1.5,
+        "memoryMB": 164.17,
+        "cpuMs": 0.5,
+        "fps": 60.4,
+        "loadTimeMs": 4066
+      }
+    },
+    {
+      "id": "classification",
+      "webgl": {
+        "totalVramMB": 18.801,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 3.484,
+        "memoryMB": 44.4,
+        "cpuMs": 0.51,
+        "fps": 60.3,
+        "loadTimeMs": 3227
+      },
+      "rust": {
+        "totalVramMB": 220.688,
+        "textureVramMB": 199.533,
+        "vertexVramMB": 20.655,
+        "memoryMB": 182.15,
+        "cpuMs": 0.9,
+        "fps": 60.4,
+        "loadTimeMs": 30682
+      }
+    },
+    {
+      "id": "classification-types",
+      "webgl": {
+        "totalVramMB": 17.601,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.285,
+        "memoryMB": 41.25,
+        "cpuMs": 0.7,
+        "fps": 60.7,
+        "loadTimeMs": 3864
+      },
+      "rust": {
+        "totalVramMB": 58.233,
+        "textureVramMB": 53.448,
+        "vertexVramMB": 4.286,
+        "memoryMB": 203.08,
+        "cpuMs": 0.8,
+        "fps": 60.3,
+        "loadTimeMs": 23412
+      }
+    },
+    {
+      "id": "client-side-snapping-dev",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 51.18,
+        "cpuMs": 0.56,
+        "fps": 61.1,
+        "loadTimeMs": 3477
+      },
+      "rust": {
+        "totalVramMB": 47.841,
+        "textureVramMB": 7.344,
+        "vertexVramMB": 39.997,
+        "memoryMB": 252.91,
+        "cpuMs": 1.5,
+        "fps": 60.5,
+        "loadTimeMs": 11500
+      }
+    },
+    {
+      "id": "clipping-performance-dev",
+      "webgl": {
+        "totalVramMB": 17.609,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.292,
+        "memoryMB": 66.69,
+        "cpuMs": 0.78,
+        "fps": 61,
+        "loadTimeMs": 3857
+      },
+      "rust": {
+        "totalVramMB": 13.746,
+        "textureVramMB": 3.875,
+        "vertexVramMB": 9.371,
+        "memoryMB": 262.22,
+        "cpuMs": 0.7,
+        "fps": 60.5,
+        "loadTimeMs": 13281
+      }
+    },
+    {
+      "id": "clipping-regions",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 38.1,
+        "cpuMs": 0.52,
+        "fps": 60.6,
+        "loadTimeMs": 4032
+      },
+      "rust": {
+        "totalVramMB": 59.486,
+        "textureVramMB": 33.219,
+        "vertexVramMB": 25.767,
+        "memoryMB": 268.63,
+        "cpuMs": 1.2,
+        "fps": 60.3,
+        "loadTimeMs": 49593
+      }
+    },
+    {
+      "id": "clock",
+      "webgl": {
+        "totalVramMB": 23.862,
+        "textureVramMB": 21.573,
+        "vertexVramMB": 2.289,
+        "memoryMB": 40.17,
+        "cpuMs": 1.27,
+        "fps": 61,
+        "loadTimeMs": 5404
+      },
+      "rust": {
+        "totalVramMB": 2.033,
+        "textureVramMB": 0.539,
+        "vertexVramMB": 0.994,
+        "memoryMB": 269.46,
+        "cpuMs": 0.3,
+        "fps": 60.3,
+        "loadTimeMs": 1130
+      }
+    },
+    {
+      "id": "cloud-parameters",
+      "webgl": {
+        "totalVramMB": 26.85,
+        "textureVramMB": 24.562,
+        "vertexVramMB": 2.289,
+        "memoryMB": 45.11,
+        "cpuMs": 0.69,
+        "fps": 60.5,
+        "loadTimeMs": 3182
+      },
+      "rust": {
+        "totalVramMB": 11.404,
+        "textureVramMB": 5.875,
+        "vertexVramMB": 5.029,
+        "memoryMB": 273.87,
+        "cpuMs": 1.7,
+        "fps": 60.4,
+        "loadTimeMs": 12065
+      }
+    },
+    {
+      "id": "clouds",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 43.35,
+        "cpuMs": 0.59,
+        "fps": 61,
+        "loadTimeMs": 3206
+      },
+      "rust": {
+        "totalVramMB": 101.932,
+        "textureVramMB": 45.586,
+        "vertexVramMB": 55.846,
+        "memoryMB": 305.86,
+        "cpuMs": 0.5,
+        "fps": 60.6,
+        "loadTimeMs": 53630
+      }
+    },
+    {
+      "id": "clustering",
+      "webgl": {
+        "totalVramMB": 25.547,
+        "textureVramMB": 16.817,
+        "vertexVramMB": 8.73,
+        "memoryMB": 178.94,
+        "cpuMs": 11.19,
+        "fps": 61,
+        "loadTimeMs": 4788
+      },
+      "rust": {
+        "totalVramMB": 1.979,
+        "textureVramMB": 0.484,
+        "vertexVramMB": 0.995,
+        "memoryMB": 305.01,
+        "cpuMs": 0.3,
+        "fps": 60.4,
+        "loadTimeMs": 446
+      }
+    },
+    {
+      "id": "constant-lod-dev",
+      "webgl": {
+        "totalVramMB": 18.855,
+        "textureVramMB": 16.566,
+        "vertexVramMB": 2.289,
+        "memoryMB": 158.83,
+        "cpuMs": 0.77,
+        "fps": 60.9,
+        "loadTimeMs": 3236
+      },
+      "rust": {
+        "totalVramMB": 5.12,
+        "textureVramMB": 2.031,
+        "vertexVramMB": 2.589,
+        "memoryMB": 307.49,
+        "cpuMs": 0.4,
+        "fps": 60.2,
+        "loadTimeMs": 2611
+      }
+    },
+    {
+      "id": "coplanar-polygon-dev",
+      "webgl": {
+        "totalVramMB": 17.606,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.29,
+        "memoryMB": 45.29,
+        "cpuMs": 0.69,
+        "fps": 60.7,
+        "loadTimeMs": 3651
+      },
+      "rust": {
+        "totalVramMB": 1.963,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 0.994,
+        "memoryMB": 306.45,
+        "cpuMs": 0.5,
+        "fps": 60.3,
+        "loadTimeMs": 329
+      }
+    },
+    {
+      "id": "coplanar-polygon-outline-dev",
+      "webgl": {
+        "totalVramMB": 17.606,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.289,
+        "memoryMB": 45.32,
+        "cpuMs": 0.64,
+        "fps": 60.8,
+        "loadTimeMs": 3436
+      },
+      "rust": {
+        "totalVramMB": 1.965,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 0.996,
+        "memoryMB": 306.89,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 326
+      }
+    },
+    {
+      "id": "corridor",
+      "webgl": {
+        "totalVramMB": 17.656,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.339,
+        "memoryMB": 47.57,
+        "cpuMs": 0.7,
+        "fps": 61,
+        "loadTimeMs": 3440
+      },
+      "rust": {
+        "totalVramMB": 15.394,
+        "textureVramMB": 2.125,
+        "vertexVramMB": 12.769,
+        "memoryMB": 306.81,
+        "cpuMs": 0.7,
+        "fps": 60.1,
+        "loadTimeMs": 1025
+      }
+    },
+    {
+      "id": "corridor-dev",
+      "webgl": {
+        "totalVramMB": 17.619,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.303,
+        "memoryMB": 46.39,
+        "cpuMs": 0.72,
+        "fps": 61,
+        "loadTimeMs": 3439
+      },
+      "rust": {
+        "totalVramMB": 13.282,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 12.313,
+        "memoryMB": 307.26,
+        "cpuMs": 0.4,
+        "fps": 60.2,
+        "loadTimeMs": 361
+      }
+    },
+    {
+      "id": "corridor-outline-dev",
+      "webgl": {
+        "totalVramMB": 17.613,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.296,
+        "memoryMB": 45.62,
+        "cpuMs": 0.75,
+        "fps": 60.8,
+        "loadTimeMs": 3453
+      },
+      "rust": {
+        "totalVramMB": 2.096,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.127,
+        "memoryMB": 306.97,
+        "cpuMs": 0.4,
+        "fps": 60.4,
+        "loadTimeMs": 377
+      }
+    },
+    {
+      "id": "custom-datasource",
+      "webgl": {
+        "totalVramMB": 38.16,
+        "textureVramMB": 19.065,
+        "vertexVramMB": 19.094,
+        "memoryMB": 563.76,
+        "cpuMs": 0.77,
+        "fps": 60.7,
+        "loadTimeMs": 4051
+      },
+      "rust": {
+        "totalVramMB": 3.282,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 2.313,
+        "memoryMB": 307.53,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 394
+      }
+    },
+    {
+      "id": "custom-geocoder",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 37.53,
+        "cpuMs": 0.52,
+        "fps": 60.8,
+        "loadTimeMs": 25250
+      },
+      "rust": {
+        "totalVramMB": 3.282,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 2.313,
+        "memoryMB": 307.38,
+        "cpuMs": 0.4,
+        "fps": 60.4,
+        "loadTimeMs": 395
+      }
+    },
+    {
+      "id": "custom-per-feature-post-process",
+      "webgl": {
+        "totalVramMB": 28.282,
+        "textureVramMB": 25.792,
+        "vertexVramMB": 2.49,
+        "memoryMB": 51.88,
+        "cpuMs": 1.21,
+        "fps": 60.8,
+        "loadTimeMs": 4052
+      },
+      "rust": {
+        "totalVramMB": 15.419,
+        "textureVramMB": 9.229,
+        "vertexVramMB": 5.69,
+        "memoryMB": 123.79,
+        "cpuMs": 0.9,
+        "fps": 60.2,
+        "loadTimeMs": 12209
+      }
+    },
+    {
+      "id": "custom-post-process",
+      "webgl": {
+        "totalVramMB": 28.282,
+        "textureVramMB": 25.792,
+        "vertexVramMB": 2.49,
+        "memoryMB": 65.01,
+        "cpuMs": 1.33,
+        "fps": 60.3,
+        "loadTimeMs": 3378
+      },
+      "rust": {
+        "totalVramMB": 16.571,
+        "textureVramMB": 10.292,
+        "vertexVramMB": 5.78,
+        "memoryMB": 126.88,
+        "cpuMs": 0.8,
+        "fps": 60.4,
+        "loadTimeMs": 2867
+      }
+    },
+    {
+      "id": "custom-primitive-dev",
+      "webgl": {
+        "totalVramMB": 18.526,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 3.209,
+        "memoryMB": 82.54,
+        "cpuMs": 0.6,
+        "fps": 61,
+        "loadTimeMs": 3338
+      },
+      "rust": {
+        "totalVramMB": 1.785,
+        "textureVramMB": 0.75,
+        "vertexVramMB": 0.535,
+        "memoryMB": 129.6,
+        "cpuMs": 0.6,
+        "fps": 60.2,
+        "loadTimeMs": 2079
+      }
+    },
+    {
+      "id": "custom-shaders-3d-tiles",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 45.26,
+        "cpuMs": 0.58,
+        "fps": 61,
+        "loadTimeMs": 3222
+      },
+      "rust": {
+        "totalVramMB": 340.896,
+        "textureVramMB": 6.813,
+        "vertexVramMB": 333.583,
+        "memoryMB": 122.06,
+        "cpuMs": 1.4,
+        "fps": 60.4,
+        "loadTimeMs": 19746
+      }
+    },
+    {
+      "id": "custom-shaders-models",
+      "webgl": {
+        "totalVramMB": 84.935,
+        "textureVramMB": 81.855,
+        "vertexVramMB": 3.079,
+        "memoryMB": 54.5,
+        "cpuMs": 0.71,
+        "fps": 60.6,
+        "loadTimeMs": 3698
+      },
+      "rust": {
+        "totalVramMB": 9.833,
+        "textureVramMB": 7.833,
+        "vertexVramMB": 1.5,
+        "memoryMB": 190.39,
+        "cpuMs": 0.5,
+        "fps": 60.6,
+        "loadTimeMs": 1469
+      }
+    },
+    {
+      "id": "custom-shaders-property-textures",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 44.19,
+        "cpuMs": 0.69,
+        "fps": 60.3,
+        "loadTimeMs": 3227
+      },
+      "rust": {
+        "totalVramMB": 54.254,
+        "textureVramMB": 43.198,
+        "vertexVramMB": 10.556,
+        "memoryMB": 174.45,
+        "cpuMs": 0.5,
+        "fps": 60.5,
+        "loadTimeMs": 38062
+      }
+    },
+    {
+      "id": "cylinder-dev",
+      "webgl": {
+        "totalVramMB": 17.665,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.349,
+        "memoryMB": 36.64,
+        "cpuMs": 0.72,
+        "fps": 61,
+        "loadTimeMs": 3239
+      },
+      "rust": {
+        "totalVramMB": 2.046,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.077,
+        "memoryMB": 174.17,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 346
+      }
+    },
+    {
+      "id": "cylinder-outline-dev",
+      "webgl": {
+        "totalVramMB": 17.619,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.302,
+        "memoryMB": 54.36,
+        "cpuMs": 0.67,
+        "fps": 61,
+        "loadTimeMs": 3240
+      },
+      "rust": {
+        "totalVramMB": 2.003,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.034,
+        "memoryMB": 173.86,
+        "cpuMs": 0.4,
+        "fps": 60.2,
+        "loadTimeMs": 328
+      }
+    },
+    {
+      "id": "cylinders-and-cones",
+      "webgl": {
+        "totalVramMB": 17.68,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.363,
+        "memoryMB": 46.15,
+        "cpuMs": 0.8,
+        "fps": 61,
+        "loadTimeMs": 3222
+      },
+      "rust": {
+        "totalVramMB": 4.419,
+        "textureVramMB": 2.344,
+        "vertexVramMB": 1.576,
+        "memoryMB": 174.82,
+        "cpuMs": 0.2,
+        "fps": 60.4,
+        "loadTimeMs": 1312
+      }
+    },
+    {
+      "id": "czml",
+      "webgl": {
+        "totalVramMB": 18.07,
+        "textureVramMB": 15.575,
+        "vertexVramMB": 2.495,
+        "memoryMB": 49.36,
+        "cpuMs": 3.71,
+        "fps": 29.3,
+        "loadTimeMs": 25128
+      },
+      "rust": {
+        "totalVramMB": 2.269,
+        "textureVramMB": 0.481,
+        "vertexVramMB": 1.289,
+        "memoryMB": 175.44,
+        "cpuMs": 0.5,
+        "fps": 60.3,
+        "loadTimeMs": 402
+      }
+    },
+    {
+      "id": "czml-3d-tiles",
+      "webgl": {
+        "totalVramMB": 19.107,
+        "textureVramMB": 16.812,
+        "vertexVramMB": 2.296,
+        "memoryMB": 50.78,
+        "cpuMs": 0.87,
+        "fps": 60.3,
+        "loadTimeMs": 3586
+      },
+      "rust": {
+        "totalVramMB": 4.428,
+        "textureVramMB": 2.375,
+        "vertexVramMB": 1.553,
+        "memoryMB": 176.69,
+        "cpuMs": 0.7,
+        "fps": 60.3,
+        "loadTimeMs": 2796
+      }
+    },
+    {
+      "id": "czml-billboard-and-label",
+      "webgl": {
+        "totalVramMB": 17.672,
+        "textureVramMB": 15.383,
+        "vertexVramMB": 2.289,
+        "memoryMB": 50.38,
+        "cpuMs": 0.92,
+        "fps": 60.7,
+        "loadTimeMs": 3267
+      },
+      "rust": {
+        "totalVramMB": 1.97,
+        "textureVramMB": 0.476,
+        "vertexVramMB": 0.994,
+        "memoryMB": 176.43,
+        "cpuMs": 0.2,
+        "fps": 60.4,
+        "loadTimeMs": 397
+      }
+    },
+    {
+      "id": "czml-box",
+      "webgl": {
+        "totalVramMB": 17.609,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.292,
+        "memoryMB": 47.53,
+        "cpuMs": 0.8,
+        "fps": 60.9,
+        "loadTimeMs": 3237
+      },
+      "rust": {
+        "totalVramMB": 4.006,
+        "textureVramMB": 2.156,
+        "vertexVramMB": 1.35,
+        "memoryMB": 176.78,
+        "cpuMs": 0.8,
+        "fps": 60.2,
+        "loadTimeMs": 830
+      }
+    },
+    {
+      "id": "czml-circles-and-ellipses",
+      "webgl": {
+        "totalVramMB": 17.705,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.388,
+        "memoryMB": 47.63,
+        "cpuMs": 0.78,
+        "fps": 60.7,
+        "loadTimeMs": 3234
+      },
+      "rust": {
+        "totalVramMB": 5.237,
+        "textureVramMB": 2.156,
+        "vertexVramMB": 2.581,
+        "memoryMB": 177.1,
+        "cpuMs": 0.9,
+        "fps": 60.3,
+        "loadTimeMs": 330
+      }
+    },
+    {
+      "id": "czml-colors",
+      "webgl": {
+        "totalVramMB": 17.627,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.31,
+        "memoryMB": 47.43,
+        "cpuMs": 0.83,
+        "fps": 60.4,
+        "loadTimeMs": 3245
+      },
+      "rust": {
+        "totalVramMB": 5.055,
+        "textureVramMB": 2.156,
+        "vertexVramMB": 2.399,
+        "memoryMB": 177.16,
+        "cpuMs": 1,
+        "fps": 60.3,
+        "loadTimeMs": 710
+      }
+    },
+    {
+      "id": "czml-cones-and-cylinders",
+      "webgl": {
+        "totalVramMB": 17.68,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.363,
+        "memoryMB": 47.48,
+        "cpuMs": 0.8,
+        "fps": 60.2,
+        "loadTimeMs": 3227
+      },
+      "rust": {
+        "totalVramMB": 4.419,
+        "textureVramMB": 2.344,
+        "vertexVramMB": 1.576,
+        "memoryMB": 176.81,
+        "cpuMs": 0.5,
+        "fps": 60.4,
+        "loadTimeMs": 345
+      }
+    },
+    {
+      "id": "czml-corridor",
+      "webgl": {
+        "totalVramMB": 17.656,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.339,
+        "memoryMB": 48.37,
+        "cpuMs": 0.81,
+        "fps": 60.4,
+        "loadTimeMs": 3230
+      },
+      "rust": {
+        "totalVramMB": 15.394,
+        "textureVramMB": 2.125,
+        "vertexVramMB": 12.769,
+        "memoryMB": 177.19,
+        "cpuMs": 0.6,
+        "fps": 60.3,
+        "loadTimeMs": 462
+      }
+    },
+    {
+      "id": "czml-custom-properties",
+      "webgl": {
+        "totalVramMB": 17.616,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.3,
+        "memoryMB": 47.67,
+        "cpuMs": 2.42,
+        "fps": 60.2,
+        "loadTimeMs": 25172
+      },
+      "rust": {
+        "totalVramMB": 5.052,
+        "textureVramMB": 2.5,
+        "vertexVramMB": 2.052,
+        "memoryMB": 177.39,
+        "cpuMs": 0.8,
+        "fps": 60.3,
+        "loadTimeMs": 1013
+      }
+    },
+    {
+      "id": "czml-model",
+      "webgl": {
+        "totalVramMB": 26.012,
+        "textureVramMB": 23.566,
+        "vertexVramMB": 2.445,
+        "memoryMB": 57.76,
+        "cpuMs": 0.82,
+        "fps": 60.9,
+        "loadTimeMs": 3636
+      },
+      "rust": {
+        "totalVramMB": 6.424,
+        "textureVramMB": 4.312,
+        "vertexVramMB": 1.612,
+        "memoryMB": 189.98,
+        "cpuMs": 0.4,
+        "fps": 60.4,
+        "loadTimeMs": 4261
+      }
+    },
+    {
+      "id": "czml-model-articulations",
+      "webgl": {
+        "totalVramMB": 119.437,
+        "textureVramMB": 116.566,
+        "vertexVramMB": 2.871,
+        "memoryMB": 67.55,
+        "cpuMs": 1.66,
+        "fps": 60.9,
+        "loadTimeMs": 8489
+      },
+      "rust": {
+        "totalVramMB": 22.274,
+        "textureVramMB": 18.844,
+        "vertexVramMB": 2.931,
+        "memoryMB": 125.21,
+        "cpuMs": 0.9,
+        "fps": 60.7,
+        "loadTimeMs": 5855
+      }
+    },
+    {
+      "id": "czml-model-data-url",
+      "webgl": {
+        "totalVramMB": 17.856,
+        "textureVramMB": 15.566,
+        "vertexVramMB": 2.289,
+        "memoryMB": 49.45,
+        "cpuMs": 0.89,
+        "fps": 60.4,
+        "loadTimeMs": 3396
+      },
+      "rust": {
+        "totalVramMB": 4.247,
+        "textureVramMB": 2.313,
+        "vertexVramMB": 1.434,
+        "memoryMB": 126.36,
+        "cpuMs": 0.8,
+        "fps": 60.4,
+        "loadTimeMs": 395
+      }
+    },
+    {
+      "id": "czml-model-node-transformations",
+      "webgl": {
+        "totalVramMB": 22.056,
+        "textureVramMB": 19.566,
+        "vertexVramMB": 2.49,
+        "memoryMB": 54.4,
+        "cpuMs": 1.57,
+        "fps": 60.6,
+        "loadTimeMs": 3233
+      },
+      "rust": {
+        "totalVramMB": 5.889,
+        "textureVramMB": 3.51,
+        "vertexVramMB": 1.878,
+        "memoryMB": 133.54,
+        "cpuMs": 0.9,
+        "fps": 60.4,
+        "loadTimeMs": 2912
+      }
+    },
+    {
+      "id": "czml-path",
+      "webgl": {
+        "totalVramMB": 17.62,
+        "textureVramMB": 15.332,
+        "vertexVramMB": 2.288,
+        "memoryMB": 41.88,
+        "cpuMs": 1.17,
+        "fps": 60.7,
+        "loadTimeMs": 25167
+      },
+      "rust": {
+        "totalVramMB": 72.69,
+        "textureVramMB": 63.35,
+        "vertexVramMB": 8.84,
+        "memoryMB": 149.98,
+        "cpuMs": 0.7,
+        "fps": 60.5,
+        "loadTimeMs": 39112
+      }
+    },
+    {
+      "id": "czml-point",
+      "webgl": {
+        "totalVramMB": 17.605,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.289,
+        "memoryMB": 39.08,
+        "cpuMs": 1.03,
+        "fps": 60.3,
+        "loadTimeMs": 3055
+      },
+      "rust": {
+        "totalVramMB": 4.296,
+        "textureVramMB": 2.344,
+        "vertexVramMB": 1.452,
+        "memoryMB": 153.01,
+        "cpuMs": 0.5,
+        "fps": 60.3,
+        "loadTimeMs": 4111
+      }
+    },
+    {
+      "id": "czml-point-time-dynamic",
+      "webgl": {
+        "totalVramMB": 17.605,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.289,
+        "memoryMB": 49.99,
+        "cpuMs": 0.71,
+        "fps": 60.6,
+        "loadTimeMs": 3282
+      },
+      "rust": {
+        "totalVramMB": 1.963,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 0.994,
+        "memoryMB": 153.61,
+        "cpuMs": 0.3,
+        "fps": 60.3,
+        "loadTimeMs": 628
+      }
+    },
+    {
+      "id": "czml-polygon",
+      "webgl": {
+        "totalVramMB": 17.679,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.361,
+        "memoryMB": 51.05,
+        "cpuMs": 0.68,
+        "fps": 60.7,
+        "loadTimeMs": 3235
+      },
+      "rust": {
+        "totalVramMB": 4.86,
+        "textureVramMB": 1.406,
+        "vertexVramMB": 2.954,
+        "memoryMB": 155.15,
+        "cpuMs": 0.3,
+        "fps": 60.3,
+        "loadTimeMs": 877
+      }
+    },
+    {
+      "id": "czml-polygon-interpolating-references",
+      "webgl": {
+        "totalVramMB": 17.714,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.397,
+        "memoryMB": 70.77,
+        "cpuMs": 2.63,
+        "fps": 60.5,
+        "loadTimeMs": 25162
+      },
+      "rust": {
+        "totalVramMB": 6.613,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 5.645,
+        "memoryMB": 155.62,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 397
+      }
+    },
+    {
+      "id": "czml-polygon-intervals-availability",
+      "webgl": {
+        "totalVramMB": 17.734,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.417,
+        "memoryMB": 70.36,
+        "cpuMs": 2.82,
+        "fps": 60.5,
+        "loadTimeMs": 25113
+      },
+      "rust": {
+        "totalVramMB": 6.088,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 5.12,
+        "memoryMB": 152.58,
+        "cpuMs": 0.3,
+        "fps": 60.4,
+        "loadTimeMs": 333
+      }
+    },
+    {
+      "id": "czml-polyline",
+      "webgl": {
+        "totalVramMB": 18.358,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 3.041,
+        "memoryMB": 51.83,
+        "cpuMs": 0.69,
+        "fps": 60.1,
+        "loadTimeMs": 3641
+      },
+      "rust": {
+        "totalVramMB": 3.047,
+        "textureVramMB": 1.344,
+        "vertexVramMB": 1.203,
+        "memoryMB": 152.86,
+        "cpuMs": 0.7,
+        "fps": 60.4,
+        "loadTimeMs": 447
+      }
+    },
+    {
+      "id": "czml-polyline-volume",
+      "webgl": {
+        "totalVramMB": 17.633,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.316,
+        "memoryMB": 49.37,
+        "cpuMs": 0.6,
+        "fps": 60.6,
+        "loadTimeMs": 3417
+      },
+      "rust": {
+        "totalVramMB": 3.833,
+        "textureVramMB": 2.031,
+        "vertexVramMB": 1.302,
+        "memoryMB": 153.07,
+        "cpuMs": 0.6,
+        "fps": 60.4,
+        "loadTimeMs": 695
+      }
+    },
+    {
+      "id": "czml-position-definitions",
+      "webgl": {
+        "totalVramMB": 17.605,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.289,
+        "memoryMB": 48.77,
+        "cpuMs": 0.64,
+        "fps": 60.5,
+        "loadTimeMs": 3216
+      },
+      "rust": {
+        "totalVramMB": 1.963,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 0.994,
+        "memoryMB": 152.79,
+        "cpuMs": 0.4,
+        "fps": 60.5,
+        "loadTimeMs": 330
+      }
+    },
+    {
+      "id": "czml-rectangle",
+      "webgl": {
+        "totalVramMB": 19.02,
+        "textureVramMB": 16.678,
+        "vertexVramMB": 2.342,
+        "memoryMB": 50.86,
+        "cpuMs": 0.68,
+        "fps": 60.6,
+        "loadTimeMs": 3216
+      },
+      "rust": {
+        "totalVramMB": 9.154,
+        "textureVramMB": 3.063,
+        "vertexVramMB": 5.591,
+        "memoryMB": 153.71,
+        "cpuMs": 0.6,
+        "fps": 60.2,
+        "loadTimeMs": 477
+      }
+    },
+    {
+      "id": "czml-reference-properties",
+      "webgl": {
+        "totalVramMB": 17.875,
+        "textureVramMB": 15.571,
+        "vertexVramMB": 2.305,
+        "memoryMB": 52.74,
+        "cpuMs": 0.79,
+        "fps": 60.2,
+        "loadTimeMs": 3276
+      },
+      "rust": {
+        "totalVramMB": 2.956,
+        "textureVramMB": 0.524,
+        "vertexVramMB": 1.932,
+        "memoryMB": 153.56,
+        "cpuMs": 0.3,
+        "fps": 60.4,
+        "loadTimeMs": 410
+      }
+    },
+    {
+      "id": "czml-spheres-and-ellipsoids",
+      "webgl": {
+        "totalVramMB": 18.739,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 3.422,
+        "memoryMB": 48.89,
+        "cpuMs": 0.6,
+        "fps": 60.9,
+        "loadTimeMs": 3204
+      },
+      "rust": {
+        "totalVramMB": 7.424,
+        "textureVramMB": 2.281,
+        "vertexVramMB": 4.643,
+        "memoryMB": 153.46,
+        "cpuMs": 0.8,
+        "fps": 60.2,
+        "loadTimeMs": 628
+      }
+    },
+    {
+      "id": "czml-wall",
+      "webgl": {
+        "totalVramMB": 17.618,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.301,
+        "memoryMB": 49.21,
+        "cpuMs": 0.64,
+        "fps": 60.3,
+        "loadTimeMs": 3645
+      },
+      "rust": {
+        "totalVramMB": 4.086,
+        "textureVramMB": 2.188,
+        "vertexVramMB": 1.399,
+        "memoryMB": 153.68,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 1126
+      }
+    },
+    {
+      "id": "czml-zindex",
+      "webgl": {
+        "totalVramMB": 17.75,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.433,
+        "memoryMB": 50.06,
+        "cpuMs": 0.63,
+        "fps": 60.6,
+        "loadTimeMs": 3199
+      },
+      "rust": {
+        "totalVramMB": 8.079,
+        "textureVramMB": 2.094,
+        "vertexVramMB": 5.485,
+        "memoryMB": 154.04,
+        "cpuMs": 0.3,
+        "fps": 60.3,
+        "loadTimeMs": 400
+      }
+    },
+    {
+      "id": "datasource-ordering",
+      "webgl": {
+        "totalVramMB": 17.703,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.386,
+        "memoryMB": 50.47,
+        "cpuMs": 0.7,
+        "fps": 60.7,
+        "loadTimeMs": 3202
+      },
+      "rust": {
+        "totalVramMB": 3.835,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 2.866,
+        "memoryMB": 153.82,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 397
+      }
+    },
+    {
+      "id": "depth-of-field",
+      "webgl": {
+        "totalVramMB": 33.673,
+        "textureVramMB": 31.053,
+        "vertexVramMB": 2.621,
+        "memoryMB": 53.57,
+        "cpuMs": 0.92,
+        "fps": 60.4,
+        "loadTimeMs": 3747
+      },
+      "rust": {
+        "totalVramMB": 20.489,
+        "textureVramMB": 9.898,
+        "vertexVramMB": 10.09,
+        "memoryMB": 201.52,
+        "cpuMs": 1.3,
+        "fps": 60.2,
+        "loadTimeMs": 9476
+      }
+    },
+    {
+      "id": "display-conditions-dev",
+      "webgl": {
+        "totalVramMB": 17.611,
+        "textureVramMB": 15.32,
+        "vertexVramMB": 2.29,
+        "memoryMB": 42.52,
+        "cpuMs": 0.66,
+        "fps": 60.7,
+        "loadTimeMs": 3267
+      },
+      "rust": {
+        "totalVramMB": 1.962,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 0.994,
+        "memoryMB": 201.92,
+        "cpuMs": 0.1,
+        "fps": 60.2,
+        "loadTimeMs": 396
+      }
+    },
+    {
+      "id": "distance-display-conditions",
+      "webgl": {
+        "totalVramMB": 17.612,
+        "textureVramMB": 15.321,
+        "vertexVramMB": 2.291,
+        "memoryMB": 50.84,
+        "cpuMs": 0.69,
+        "fps": 61,
+        "loadTimeMs": 3207
+      },
+      "rust": {
+        "totalVramMB": 1.962,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 0.994,
+        "memoryMB": 199.2,
+        "cpuMs": 0.4,
+        "fps": 60.2,
+        "loadTimeMs": 398
+      }
+    },
+    {
+      "id": "drape-imagery-on-3d-tiles",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 45.96,
+        "cpuMs": 0.62,
+        "fps": 60.4,
+        "loadTimeMs": 2998
+      },
+      "rust": {
+        "totalVramMB": 2.966,
+        "textureVramMB": 1.5,
+        "vertexVramMB": 0.966,
+        "memoryMB": 202.77,
+        "cpuMs": 0.6,
+        "fps": 60.3,
+        "loadTimeMs": 4447
+      }
+    },
+    {
+      "id": "drawing-on-terrain",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 45.9,
+        "cpuMs": 0.65,
+        "fps": 60.2,
+        "loadTimeMs": 3208
+      },
+      "rust": {
+        "totalVramMB": 18.005,
+        "textureVramMB": 14.156,
+        "vertexVramMB": 3.349,
+        "memoryMB": 216.2,
+        "cpuMs": 0.3,
+        "fps": 60.4,
+        "loadTimeMs": 12248
+      }
+    },
+    {
+      "id": "earth-at-night",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 43.54,
+        "cpuMs": 0.65,
+        "fps": 60.6,
+        "loadTimeMs": 3231
+      },
+      "rust": {
+        "totalVramMB": 3.283,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 2.314,
+        "memoryMB": 217.27,
+        "cpuMs": 0.1,
+        "fps": 60.4,
+        "loadTimeMs": 2351
+      }
+    },
+    {
+      "id": "edge-visibility-dev",
+      "webgl": {
+        "totalVramMB": 17.86,
+        "textureVramMB": 15.566,
+        "vertexVramMB": 2.293,
+        "memoryMB": 47.64,
+        "cpuMs": 0.73,
+        "fps": 61,
+        "loadTimeMs": 3758
+      },
+      "rust": {
+        "totalVramMB": 14.893,
+        "textureVramMB": 9.063,
+        "vertexVramMB": 5.33,
+        "memoryMB": 116.91,
+        "cpuMs": 1.1,
+        "fps": 60.4,
+        "loadTimeMs": 10885
+      }
+    },
+    {
+      "id": "elevation-band-material",
+      "webgl": {
+        "totalVramMB": 16.341,
+        "textureVramMB": 14.073,
+        "vertexVramMB": 2.268,
+        "memoryMB": 46.34,
+        "cpuMs": 0.76,
+        "fps": 61,
+        "loadTimeMs": 3206
+      },
+      "rust": {
+        "totalVramMB": 21.759,
+        "textureVramMB": 9.75,
+        "vertexVramMB": 11.509,
+        "memoryMB": 137.19,
+        "cpuMs": 1,
+        "fps": 60.2,
+        "loadTimeMs": 13843
+      }
+    },
+    {
+      "id": "ellipse-dev",
+      "webgl": {
+        "totalVramMB": 17.697,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.38,
+        "memoryMB": 39.96,
+        "cpuMs": 0.71,
+        "fps": 61,
+        "loadTimeMs": 3207
+      },
+      "rust": {
+        "totalVramMB": 3.232,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 2.263,
+        "memoryMB": 138.35,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 959
+      }
+    },
+    {
+      "id": "ellipse-outline-dev",
+      "webgl": {
+        "totalVramMB": 17.613,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.296,
+        "memoryMB": 48.47,
+        "cpuMs": 0.66,
+        "fps": 60.5,
+        "loadTimeMs": 3216
+      },
+      "rust": {
+        "totalVramMB": 2.056,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.087,
+        "memoryMB": 138.78,
+        "cpuMs": 0.3,
+        "fps": 60.2,
+        "loadTimeMs": 328
+      }
+    },
+    {
+      "id": "ellipsoid-dev",
+      "webgl": {
+        "totalVramMB": 17.892,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.575,
+        "memoryMB": 48.63,
+        "cpuMs": 0.65,
+        "fps": 60.5,
+        "loadTimeMs": 3213
+      },
+      "rust": {
+        "totalVramMB": 2.839,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.87,
+        "memoryMB": 139.2,
+        "cpuMs": 0.3,
+        "fps": 60.4,
+        "loadTimeMs": 331
+      }
+    },
+    {
+      "id": "ellipsoid-outline-dev",
+      "webgl": {
+        "totalVramMB": 17.783,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.466,
+        "memoryMB": 48.4,
+        "cpuMs": 0.62,
+        "fps": 60.9,
+        "loadTimeMs": 3206
+      },
+      "rust": {
+        "totalVramMB": 2.416,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.447,
+        "memoryMB": 136.54,
+        "cpuMs": 0.4,
+        "fps": 60.2,
+        "loadTimeMs": 328
+      }
+    },
+    {
+      "id": "ellipsoid-surface-dev",
+      "webgl": {
+        "totalVramMB": 17.64,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.324,
+        "memoryMB": 50.55,
+        "cpuMs": 0.73,
+        "fps": 60.6,
+        "loadTimeMs": 3203
+      },
+      "rust": {
+        "totalVramMB": 3.835,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 2.866,
+        "memoryMB": 136.36,
+        "cpuMs": 0.4,
+        "fps": 60.4,
+        "loadTimeMs": 346
+      }
+    },
+    {
+      "id": "entity-tracking",
+      "webgl": {
+        "totalVramMB": 67.075,
+        "textureVramMB": 63.602,
+        "vertexVramMB": 3.473,
+        "memoryMB": 100.48,
+        "cpuMs": 2.89,
+        "fps": 61,
+        "loadTimeMs": 25163
+      },
+      "rust": {
+        "totalVramMB": 10.57,
+        "textureVramMB": 9.75,
+        "vertexVramMB": 0.32,
+        "memoryMB": 154.73,
+        "cpuMs": 0.6,
+        "fps": 60.3,
+        "loadTimeMs": 7579
+      }
+    },
+    {
+      "id": "export-kml",
+      "webgl": {
+        "totalVramMB": 18.07,
+        "textureVramMB": 15.575,
+        "vertexVramMB": 2.495,
+        "memoryMB": 64.81,
+        "cpuMs": 2.08,
+        "fps": 61,
+        "loadTimeMs": 25139
+      },
+      "rust": {
+        "totalVramMB": 4.84,
+        "textureVramMB": 3.136,
+        "vertexVramMB": 1.205,
+        "memoryMB": 155.98,
+        "cpuMs": 0.5,
+        "fps": 60.4,
+        "loadTimeMs": 1063
+      }
+    },
+    {
+      "id": "fog",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 46.1,
+        "cpuMs": 0.56,
+        "fps": 60.9,
+        "loadTimeMs": 3006
+      },
+      "rust": {
+        "totalVramMB": 29.925,
+        "textureVramMB": 22.75,
+        "vertexVramMB": 6.675,
+        "memoryMB": 133.13,
+        "cpuMs": 0.5,
+        "fps": 60.5,
+        "loadTimeMs": 27983
+      }
+    },
+    {
+      "id": "fog-post-process",
+      "webgl": {
+        "totalVramMB": 22.585,
+        "textureVramMB": 20.297,
+        "vertexVramMB": 2.289,
+        "memoryMB": 38.91,
+        "cpuMs": 0.7,
+        "fps": 60.6,
+        "loadTimeMs": 3516
+      },
+      "rust": {
+        "totalVramMB": 216.356,
+        "textureVramMB": 191.351,
+        "vertexVramMB": 24.504,
+        "memoryMB": 177.33,
+        "cpuMs": 0.7,
+        "fps": 60.3,
+        "loadTimeMs": 27078
+      }
+    },
+    {
+      "id": "frustum-dev",
+      "webgl": {
+        "totalVramMB": 17.607,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.29,
+        "memoryMB": 58.11,
+        "cpuMs": 0.73,
+        "fps": 60.5,
+        "loadTimeMs": 3229
+      },
+      "rust": {
+        "totalVramMB": 4.495,
+        "textureVramMB": 2.469,
+        "vertexVramMB": 1.527,
+        "memoryMB": 177.95,
+        "cpuMs": 0.8,
+        "fps": 60.4,
+        "loadTimeMs": 3298
+      }
+    },
+    {
+      "id": "fxaa",
+      "webgl": {
+        "totalVramMB": 22.565,
+        "textureVramMB": 20.297,
+        "vertexVramMB": 2.268,
+        "memoryMB": 46.51,
+        "cpuMs": 0.65,
+        "fps": 60.9,
+        "loadTimeMs": 3303
+      },
+      "rust": {
+        "totalVramMB": 86.591,
+        "textureVramMB": 82.563,
+        "vertexVramMB": 3.528,
+        "memoryMB": 216.72,
+        "cpuMs": 0.5,
+        "fps": 60.3,
+        "loadTimeMs": 29443
+      }
+    },
+    {
+      "id": "geojson-and-topojson",
+      "webgl": {
+        "totalVramMB": 18.516,
+        "textureVramMB": 15.366,
+        "vertexVramMB": 3.149,
+        "memoryMB": 54.06,
+        "cpuMs": 0.71,
+        "fps": 60.5,
+        "loadTimeMs": 3678
+      },
+      "rust": {
+        "totalVramMB": 5.499,
+        "textureVramMB": 1.531,
+        "vertexVramMB": 3.468,
+        "memoryMB": 217.52,
+        "cpuMs": 0.6,
+        "fps": 60.3,
+        "loadTimeMs": 2528
+      }
+    },
+    {
+      "id": "geojson-simplestyle",
+      "webgl": {
+        "totalVramMB": 16.986,
+        "textureVramMB": 16.941,
+        "vertexVramMB": 0.045,
+        "memoryMB": 50.89,
+        "cpuMs": 0.69,
+        "fps": 60.9,
+        "loadTimeMs": 3422
+      },
+      "rust": {
+        "totalVramMB": 3.321,
+        "textureVramMB": 2.168,
+        "vertexVramMB": 0.653,
+        "memoryMB": 222.07,
+        "cpuMs": 0.7,
+        "fps": 60.3,
+        "loadTimeMs": 1878
+      }
+    },
+    {
+      "id": "geometry-and-appearances",
+      "webgl": {
+        "totalVramMB": 27.902,
+        "textureVramMB": 15.329,
+        "vertexVramMB": 12.573,
+        "memoryMB": 52.31,
+        "cpuMs": 0.83,
+        "fps": 60.3,
+        "loadTimeMs": 3029
+      },
+      "rust": {
+        "totalVramMB": 51.247,
+        "textureVramMB": 0.906,
+        "vertexVramMB": 49.841,
+        "memoryMB": 221.38,
+        "cpuMs": 0.8,
+        "fps": 60.3,
+        "loadTimeMs": 746
+      }
+    },
+    {
+      "id": "geometry-and-appearances-dev",
+      "webgl": {
+        "totalVramMB": 25.697,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 10.38,
+        "memoryMB": 55.72,
+        "cpuMs": 0.95,
+        "fps": 60.4,
+        "loadTimeMs": 6094
+      },
+      "rust": {
+        "totalVramMB": 3.31,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 2.341,
+        "memoryMB": 221.93,
+        "cpuMs": 0.4,
+        "fps": 60.1,
+        "loadTimeMs": 392
+      }
+    },
+    {
+      "id": "geometry-height-reference",
+      "webgl": {
+        "totalVramMB": 17.609,
+        "textureVramMB": 15.319,
+        "vertexVramMB": 2.29,
+        "memoryMB": 38.98,
+        "cpuMs": 0.67,
+        "fps": 60.7,
+        "loadTimeMs": 3293
+      },
+      "rust": {
+        "totalVramMB": 7.84,
+        "textureVramMB": 4.563,
+        "vertexVramMB": 2.777,
+        "memoryMB": 129.46,
+        "cpuMs": 0.7,
+        "fps": 60.3,
+        "loadTimeMs": 20562
+      }
+    },
+    {
+      "id": "geometry-offset-attribute-box-cylinder-ellipsoid-dev",
+      "webgl": {
+        "totalVramMB": 18.123,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.807,
+        "memoryMB": 39.19,
+        "cpuMs": 0.61,
+        "fps": 60.8,
+        "loadTimeMs": 3428
+      },
+      "rust": {
+        "totalVramMB": 3.392,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 2.423,
+        "memoryMB": 128.47,
+        "cpuMs": 0.4,
+        "fps": 60.1,
+        "loadTimeMs": 343
+      }
+    },
+    {
+      "id": "geometry-offset-attribute-dev",
+      "webgl": {
+        "totalVramMB": 17.615,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.298,
+        "memoryMB": 41.37,
+        "cpuMs": 0.68,
+        "fps": 60.5,
+        "loadTimeMs": 3856
+      },
+      "rust": {
+        "totalVramMB": 2.06,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.091,
+        "memoryMB": 128.26,
+        "cpuMs": 0.3,
+        "fps": 60.3,
+        "loadTimeMs": 327
+      }
+    },
+    {
+      "id": "globe-interior",
+      "webgl": {
+        "totalVramMB": 12.313,
+        "textureVramMB": 9.091,
+        "vertexVramMB": 3.222,
+        "memoryMB": 40.28,
+        "cpuMs": 0.76,
+        "fps": 60.3,
+        "loadTimeMs": 3469
+      },
+      "rust": {
+        "totalVramMB": 2.839,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.87,
+        "memoryMB": 128.7,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 397
+      }
+    },
+    {
+      "id": "globe-materials",
+      "webgl": {
+        "totalVramMB": 16.34,
+        "textureVramMB": 14.072,
+        "vertexVramMB": 2.268,
+        "memoryMB": 38.87,
+        "cpuMs": 0.59,
+        "fps": 60.4,
+        "loadTimeMs": 3239
+      },
+      "rust": {
+        "totalVramMB": 5.34,
+        "textureVramMB": 1.563,
+        "vertexVramMB": 3.277,
+        "memoryMB": 135.08,
+        "cpuMs": 0.6,
+        "fps": 60.4,
+        "loadTimeMs": 6794
+      }
+    },
+    {
+      "id": "globe-materials-3d-tiles-terrain",
+      "webgl": {
+        "totalVramMB": 0,
+        "textureVramMB": 0,
+        "vertexVramMB": 0,
+        "memoryMB": 29.44,
+        "cpuMs": 0.13,
+        "fps": 61,
+        "loadTimeMs": 27157
+      },
+      "rust": {
+        "totalVramMB": 3.279,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 2.31,
+        "memoryMB": 134.9,
+        "cpuMs": 0.3,
+        "fps": 60.4,
+        "loadTimeMs": 411
+      }
+    },
+    {
+      "id": "globe-materials-water-mask-elevation-map",
+      "webgl": {
+        "totalVramMB": 16.34,
+        "textureVramMB": 14.072,
+        "vertexVramMB": 2.268,
+        "memoryMB": 40.85,
+        "cpuMs": 0.61,
+        "fps": 60.8,
+        "loadTimeMs": 3478
+      },
+      "rust": {
+        "totalVramMB": 2.25,
+        "textureVramMB": 0.344,
+        "vertexVramMB": 1.406,
+        "memoryMB": 137.27,
+        "cpuMs": 0.3,
+        "fps": 60.3,
+        "loadTimeMs": 2126
+      }
+    },
+    {
+      "id": "globe-translucency",
+      "webgl": {
+        "totalVramMB": 22.252,
+        "textureVramMB": 19.302,
+        "vertexVramMB": 2.95,
+        "memoryMB": 52.85,
+        "cpuMs": 0.8,
+        "fps": 60.6,
+        "loadTimeMs": 3793
+      },
+      "rust": {
+        "totalVramMB": 18.158,
+        "textureVramMB": 14.094,
+        "vertexVramMB": 3.564,
+        "memoryMB": 159.58,
+        "cpuMs": 0.6,
+        "fps": 60.3,
+        "loadTimeMs": 20611
+      }
+    },
+    {
+      "id": "gltf-pbr-extensions",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 36.2,
+        "cpuMs": 0.54,
+        "fps": 61,
+        "loadTimeMs": 3249
+      },
+      "rust": {
+        "totalVramMB": 16.244,
+        "textureVramMB": 10.062,
+        "vertexVramMB": 5.682,
+        "memoryMB": 124.5,
+        "cpuMs": 1.7,
+        "fps": 60.7,
+        "loadTimeMs": 8353
+      }
+    },
+    {
+      "id": "gltf-planar-fill-dev",
+      "webgl": {
+        "totalVramMB": 33.752,
+        "textureVramMB": 33.67,
+        "vertexVramMB": 0.082,
+        "memoryMB": 63.46,
+        "cpuMs": 1.45,
+        "fps": 60.3,
+        "loadTimeMs": 5137
+      },
+      "rust": {
+        "totalVramMB": 2.845,
+        "textureVramMB": 0.063,
+        "vertexVramMB": 2.283,
+        "memoryMB": 128.73,
+        "cpuMs": 0.2,
+        "fps": 60.4,
+        "loadTimeMs": 2580
+      }
+    },
+    {
+      "id": "google-2d-tiles",
+      "webgl": {
+        "totalVramMB": 0,
+        "textureVramMB": 0,
+        "vertexVramMB": 0,
+        "memoryMB": 30.59,
+        "cpuMs": 0.13,
+        "fps": 61.7,
+        "loadTimeMs": 27143
+      },
+      "rust": {
+        "totalVramMB": 4.331,
+        "textureVramMB": 2.406,
+        "vertexVramMB": 1.425,
+        "memoryMB": 133.3,
+        "cpuMs": 0.7,
+        "fps": 60.4,
+        "loadTimeMs": 11267
+      }
+    },
+    {
+      "id": "google-2d-tiles-with-custom-styles",
+      "webgl": {
+        "totalVramMB": 0,
+        "textureVramMB": 0,
+        "vertexVramMB": 0,
+        "memoryMB": 30.97,
+        "cpuMs": 0.14,
+        "fps": 61,
+        "loadTimeMs": 27197
+      },
+      "rust": {
+        "totalVramMB": 2.948,
+        "textureVramMB": 2.344,
+        "vertexVramMB": 0.104,
+        "memoryMB": 152.97,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 15342
+      }
+    },
+    {
+      "id": "google-earth-enterprise",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 37.76,
+        "cpuMs": 0.61,
+        "fps": 61,
+        "loadTimeMs": 3266
+      },
+      "rust": {
+        "totalVramMB": 2.572,
+        "textureVramMB": 1.25,
+        "vertexVramMB": 0.822,
+        "memoryMB": 154.21,
+        "cpuMs": 0,
+        "fps": 60.3,
+        "loadTimeMs": 5811
+      }
+    },
+    {
+      "id": "google-photorealistic-3d-tiles",
+      "webgl": {
+        "totalVramMB": 23.067,
+        "textureVramMB": 20.799,
+        "vertexVramMB": 2.268,
+        "memoryMB": 40.56,
+        "cpuMs": 0.54,
+        "fps": 60.7,
+        "loadTimeMs": 3061
+      },
+      "rust": {
+        "totalVramMB": 74.379,
+        "textureVramMB": 39.259,
+        "vertexVramMB": 34.62,
+        "memoryMB": 273.62,
+        "cpuMs": 1.3,
+        "fps": 60.4,
+        "loadTimeMs": 42451
+      }
+    },
+    {
+      "id": "google-photorealistic-3d-tiles-with-building-insert",
+      "webgl": {
+        "totalVramMB": 17.589,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.272,
+        "memoryMB": 37,
+        "cpuMs": 0.7,
+        "fps": 60.6,
+        "loadTimeMs": 4274
+      },
+      "rust": {
+        "totalVramMB": 3.279,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 2.31,
+        "memoryMB": 275.51,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 2364
+      }
+    },
+    {
+      "id": "google-streetview-panorama",
+      "webgl": {
+        "totalVramMB": 0,
+        "textureVramMB": 0,
+        "vertexVramMB": 0,
+        "memoryMB": 30.65,
+        "cpuMs": 0.13,
+        "fps": 61,
+        "loadTimeMs": 27130
+      },
+      "rust": {
+        "totalVramMB": 17.159,
+        "textureVramMB": 14.844,
+        "vertexVramMB": 1.816,
+        "memoryMB": 117.41,
+        "cpuMs": 0.6,
+        "fps": 60.4,
+        "loadTimeMs": 30330
+      }
+    },
+    {
+      "id": "gpx",
+      "webgl": {
+        "totalVramMB": 26.721,
+        "textureVramMB": 15.332,
+        "vertexVramMB": 11.388,
+        "memoryMB": 62.18,
+        "cpuMs": 1.3,
+        "fps": 61,
+        "loadTimeMs": 3414
+      },
+      "rust": {
+        "totalVramMB": 9.603,
+        "textureVramMB": 7.094,
+        "vertexVramMB": 2.009,
+        "memoryMB": 128.07,
+        "cpuMs": 0.6,
+        "fps": 60.3,
+        "loadTimeMs": 10079
+      }
+    },
+    {
+      "id": "ground-polyline-material-dev",
+      "webgl": {
+        "totalVramMB": 17.594,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.277,
+        "memoryMB": 44.21,
+        "cpuMs": 0.63,
+        "fps": 60.1,
+        "loadTimeMs": 3215
+      },
+      "rust": {
+        "totalVramMB": 18.043,
+        "textureVramMB": 14.156,
+        "vertexVramMB": 3.387,
+        "memoryMB": 143.44,
+        "cpuMs": 0.7,
+        "fps": 60.5,
+        "loadTimeMs": 9981
+      }
+    },
+    {
+      "id": "ground-primitive-dev",
+      "webgl": {
+        "totalVramMB": 17.589,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.272,
+        "memoryMB": 37.38,
+        "cpuMs": 0.6,
+        "fps": 60.4,
+        "loadTimeMs": 3472
+      },
+      "rust": {
+        "totalVramMB": 22.335,
+        "textureVramMB": 16.375,
+        "vertexVramMB": 5.46,
+        "memoryMB": 158.21,
+        "cpuMs": 1.1,
+        "fps": 60.2,
+        "loadTimeMs": 12794
+      }
+    },
+    {
+      "id": "ground-primitive-materials-dev",
+      "webgl": {
+        "totalVramMB": 28.21,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 12.893,
+        "memoryMB": 68.14,
+        "cpuMs": 0.61,
+        "fps": 61,
+        "loadTimeMs": 3341
+      },
+      "rust": {
+        "totalVramMB": 16.697,
+        "textureVramMB": 11.969,
+        "vertexVramMB": 4.228,
+        "memoryMB": 122.82,
+        "cpuMs": 1,
+        "fps": 60.3,
+        "loadTimeMs": 14663
+      }
+    },
+    {
+      "id": "headingpitchroll",
+      "webgl": {
+        "totalVramMB": 26.536,
+        "textureVramMB": 23.566,
+        "vertexVramMB": 2.97,
+        "memoryMB": 49.48,
+        "cpuMs": 2.69,
+        "fps": 60.3,
+        "loadTimeMs": 25230
+      },
+      "rust": {
+        "totalVramMB": 10.354,
+        "textureVramMB": 6.75,
+        "vertexVramMB": 3.104,
+        "memoryMB": 136.88,
+        "cpuMs": 0.8,
+        "fps": 60.3,
+        "loadTimeMs": 12345
+      }
+    },
+    {
+      "id": "hello-world",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 42.87,
+        "cpuMs": 0.77,
+        "fps": 60.9,
+        "loadTimeMs": 3245
+      },
+      "rust": {
+        "totalVramMB": 1.962,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 0.994,
+        "memoryMB": 137.44,
+        "cpuMs": 0.3,
+        "fps": 60.4,
+        "loadTimeMs": 330
+      }
+    },
+    {
+      "id": "high-dynamic-range",
+      "webgl": {
+        "totalVramMB": 106.855,
+        "textureVramMB": 104.532,
+        "vertexVramMB": 2.323,
+        "memoryMB": 58.68,
+        "cpuMs": 0.88,
+        "fps": 60.9,
+        "loadTimeMs": 4098
+      },
+      "rust": {
+        "totalVramMB": 21.031,
+        "textureVramMB": 14.135,
+        "vertexVramMB": 6.396,
+        "memoryMB": 155.87,
+        "cpuMs": 0.1,
+        "fps": 48.5,
+        "loadTimeMs": 36497
+      }
+    },
+    {
+      "id": "html-overlays",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 39.42,
+        "cpuMs": 0.87,
+        "fps": 60.1,
+        "loadTimeMs": 3294
+      },
+      "rust": {
+        "totalVramMB": 1.962,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 0.994,
+        "memoryMB": 157.29,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 831
+      }
+    },
+    {
+      "id": "hybrid-snapping-dev",
+      "webgl": {
+        "totalVramMB": 16.34,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 42.65,
+        "cpuMs": 0.85,
+        "fps": 60.3,
+        "loadTimeMs": 3238
+      },
+      "rust": {
+        "totalVramMB": 77.468,
+        "textureVramMB": 22.444,
+        "vertexVramMB": 54.524,
+        "memoryMB": 307.98,
+        "cpuMs": 1.9,
+        "fps": 60.3,
+        "loadTimeMs": 47344
+      }
+    },
+    {
+      "id": "i3s-3d-object-layer",
+      "webgl": {
+        "totalVramMB": 180.864,
+        "textureVramMB": 30.367,
+        "vertexVramMB": 150.497,
+        "memoryMB": 299.02,
+        "cpuMs": 1.32,
+        "fps": 61,
+        "loadTimeMs": 19345
+      },
+      "rust": {
+        "totalVramMB": 18.134,
+        "textureVramMB": 17.063,
+        "vertexVramMB": 0.572,
+        "memoryMB": 317.03,
+        "cpuMs": 0.3,
+        "fps": 60.4,
+        "loadTimeMs": 16044
+      }
+    },
+    {
+      "id": "i3s-building-scene-layer",
+      "webgl": {
+        "totalVramMB": 313.753,
+        "textureVramMB": 5.721,
+        "vertexVramMB": 308.033,
+        "memoryMB": 921.96,
+        "cpuMs": 2.01,
+        "fps": 60.3,
+        "loadTimeMs": 18401
+      },
+      "rust": {
+        "totalVramMB": 40.505,
+        "textureVramMB": 1.031,
+        "vertexVramMB": 38.973,
+        "memoryMB": 224.78,
+        "cpuMs": 0.7,
+        "fps": 60.4,
+        "loadTimeMs": 7598
+      }
+    },
+    {
+      "id": "i3s-feature-picking",
+      "webgl": {
+        "totalVramMB": 283.953,
+        "textureVramMB": 15.566,
+        "vertexVramMB": 268.387,
+        "memoryMB": 387.95,
+        "cpuMs": 1.09,
+        "fps": 60.3,
+        "loadTimeMs": 17453
+      },
+      "rust": {
+        "totalVramMB": 16.238,
+        "textureVramMB": 15.313,
+        "vertexVramMB": 0.426,
+        "memoryMB": 236.71,
+        "cpuMs": 0.4,
+        "fps": 60.4,
+        "loadTimeMs": 8444
+      }
+    },
+    {
+      "id": "i3s-integratedmesh-layer",
+      "webgl": {
+        "totalVramMB": 347.57,
+        "textureVramMB": 270.812,
+        "vertexVramMB": 76.758,
+        "memoryMB": 110.89,
+        "cpuMs": 1.06,
+        "fps": 49.5,
+        "loadTimeMs": 13770
+      },
+      "rust": {
+        "totalVramMB": 28.489,
+        "textureVramMB": 4.594,
+        "vertexVramMB": 23.395,
+        "memoryMB": 378.76,
+        "cpuMs": 0.8,
+        "fps": 60.4,
+        "loadTimeMs": 17333
+      }
+    },
+    {
+      "id": "image-based-lighting",
+      "webgl": {
+        "totalVramMB": 22.018,
+        "textureVramMB": 19.566,
+        "vertexVramMB": 2.452,
+        "memoryMB": 66.08,
+        "cpuMs": 0.91,
+        "fps": 61,
+        "loadTimeMs": 5212
+      },
+      "rust": {
+        "totalVramMB": 16.286,
+        "textureVramMB": 9.792,
+        "vertexVramMB": 5.994,
+        "memoryMB": 385.73,
+        "cpuMs": 1.3,
+        "fps": 60.4,
+        "loadTimeMs": 5795
+      }
+    },
+    {
+      "id": "imagery-adjustment",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 45,
+        "cpuMs": 0.89,
+        "fps": 60.3,
+        "loadTimeMs": 3235
+      },
+      "rust": {
+        "totalVramMB": 2.185,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.216,
+        "memoryMB": 386.28,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 398
+      }
+    },
+    {
+      "id": "imagery-assets-available-from-ion",
+      "webgl": {
+        "totalVramMB": 0,
+        "textureVramMB": 0,
+        "vertexVramMB": 0,
+        "memoryMB": 32.66,
+        "cpuMs": 0.13,
+        "fps": 61.2,
+        "loadTimeMs": 27167
+      },
+      "rust": {
+        "totalVramMB": 4.331,
+        "textureVramMB": 2.406,
+        "vertexVramMB": 1.425,
+        "memoryMB": 123.67,
+        "cpuMs": 0.8,
+        "fps": 60.4,
+        "loadTimeMs": 10813
+      }
+    },
+    {
+      "id": "imagery-color-to-alpha",
+      "webgl": {
+        "totalVramMB": 19.546,
+        "textureVramMB": 17.224,
+        "vertexVramMB": 2.323,
+        "memoryMB": 44.33,
+        "cpuMs": 1.07,
+        "fps": 60.7,
+        "loadTimeMs": 3477
+      },
+      "rust": {
+        "totalVramMB": 2.929,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.96,
+        "memoryMB": 123.72,
+        "cpuMs": 0.3,
+        "fps": 60.3,
+        "loadTimeMs": 1837
+      }
+    },
+    {
+      "id": "imagery-cutout",
+      "webgl": {
+        "totalVramMB": 19.153,
+        "textureVramMB": 16.83,
+        "vertexVramMB": 2.323,
+        "memoryMB": 48.02,
+        "cpuMs": 0.71,
+        "fps": 60.7,
+        "loadTimeMs": 3210
+      },
+      "rust": {
+        "totalVramMB": 2.514,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.545,
+        "memoryMB": 123.57,
+        "cpuMs": 0.2,
+        "fps": 60.3,
+        "loadTimeMs": 396
+      }
+    },
+    {
+      "id": "imagery-layers",
+      "webgl": {
+        "totalVramMB": 17.653,
+        "textureVramMB": 15.33,
+        "vertexVramMB": 2.323,
+        "memoryMB": 46.61,
+        "cpuMs": 0.73,
+        "fps": 60.8,
+        "loadTimeMs": 3026
+      },
+      "rust": {
+        "totalVramMB": 3.79,
+        "textureVramMB": 1.406,
+        "vertexVramMB": 1.884,
+        "memoryMB": 124.15,
+        "cpuMs": 0.3,
+        "fps": 60.3,
+        "loadTimeMs": 2148
+      }
+    },
+    {
+      "id": "imagery-layers-manipulation",
+      "webgl": {
+        "totalVramMB": 22.155,
+        "textureVramMB": 19.83,
+        "vertexVramMB": 2.325,
+        "memoryMB": 43.16,
+        "cpuMs": 0.78,
+        "fps": 60.8,
+        "loadTimeMs": 25127
+      },
+      "rust": {
+        "totalVramMB": 2.514,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.545,
+        "memoryMB": 124.71,
+        "cpuMs": 0.3,
+        "fps": 60.2,
+        "loadTimeMs": 396
+      }
+    },
+    {
+      "id": "imagery-layers-split",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 44.35,
+        "cpuMs": 0.5,
+        "fps": 60.7,
+        "loadTimeMs": 25208
+      },
+      "rust": {
+        "totalVramMB": 1.494,
+        "textureVramMB": 0,
+        "vertexVramMB": 0.994,
+        "memoryMB": 124.84,
+        "cpuMs": 0.2,
+        "fps": 60.4,
+        "loadTimeMs": 12487
+      }
+    },
+    {
+      "id": "imagery-layers-texture-filters",
+      "webgl": {
+        "totalVramMB": 25.109,
+        "textureVramMB": 22.316,
+        "vertexVramMB": 2.793,
+        "memoryMB": 45.71,
+        "cpuMs": 0.98,
+        "fps": 61,
+        "loadTimeMs": 4865
+      },
+      "rust": {
+        "totalVramMB": 2.45,
+        "textureVramMB": 0.406,
+        "vertexVramMB": 1.543,
+        "memoryMB": 125.66,
+        "cpuMs": 0,
+        "fps": 60.2,
+        "loadTimeMs": 396
+      }
+    },
+    {
+      "id": "imodel-mesh-export-service",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 43.94,
+        "cpuMs": 0.74,
+        "fps": 60.6,
+        "loadTimeMs": 3042
+      },
+      "rust": {
+        "totalVramMB": 121.86,
+        "textureVramMB": 74.781,
+        "vertexVramMB": 46.579,
+        "memoryMB": 240.44,
+        "cpuMs": 0.7,
+        "fps": 60.3,
+        "loadTimeMs": 31641
+      }
+    },
+    {
+      "id": "interpolation",
+      "webgl": {
+        "totalVramMB": 26.117,
+        "textureVramMB": 23.566,
+        "vertexVramMB": 2.551,
+        "memoryMB": 54.94,
+        "cpuMs": 1.58,
+        "fps": 60.8,
+        "loadTimeMs": 3568
+      },
+      "rust": {
+        "totalVramMB": 9.197,
+        "textureVramMB": 4.094,
+        "vertexVramMB": 4.603,
+        "memoryMB": 248.47,
+        "cpuMs": 0.9,
+        "fps": 60.3,
+        "loadTimeMs": 7731
+      }
+    },
+    {
+      "id": "ion-snapping-dev",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 44.74,
+        "cpuMs": 0.7,
+        "fps": 60.4,
+        "loadTimeMs": 3222
+      },
+      "rust": {
+        "totalVramMB": 77.468,
+        "textureVramMB": 22.444,
+        "vertexVramMB": 54.524,
+        "memoryMB": 172.27,
+        "cpuMs": 0.6,
+        "fps": 60.4,
+        "loadTimeMs": 25447
+      }
+    },
+    {
+      "id": "itwin-feature-service",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 41.97,
+        "cpuMs": 0.69,
+        "fps": 60.6,
+        "loadTimeMs": 3208
+      },
+      "rust": {
+        "totalVramMB": 4.086,
+        "textureVramMB": 1.375,
+        "vertexVramMB": 2.211,
+        "memoryMB": 172.6,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 4116
+      }
+    },
+    {
+      "id": "itwin-gaussian-splats",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 44.87,
+        "cpuMs": 0.45,
+        "fps": 60.4,
+        "loadTimeMs": 3207
+      },
+      "rust": {
+        "totalVramMB": 9.62,
+        "textureVramMB": 8.688,
+        "vertexVramMB": 0.433,
+        "memoryMB": 179.03,
+        "cpuMs": 0.4,
+        "fps": 60.4,
+        "loadTimeMs": 11363
+      }
+    },
+    {
+      "id": "japan-buildings",
+      "webgl": {
+        "totalVramMB": 0,
+        "textureVramMB": 0,
+        "vertexVramMB": 0,
+        "memoryMB": 33.46,
+        "cpuMs": 0.1,
+        "fps": 62,
+        "loadTimeMs": 27114
+      },
+      "rust": {
+        "totalVramMB": 181.065,
+        "textureVramMB": 10.005,
+        "vertexVramMB": 170.56,
+        "memoryMB": 188.21,
+        "cpuMs": 0.6,
+        "fps": 60.5,
+        "loadTimeMs": 33331
+      }
+    },
+    {
+      "id": "khr-mesh-primitive-restart-dev",
+      "webgl": {
+        "totalVramMB": 17.865,
+        "textureVramMB": 15.566,
+        "vertexVramMB": 2.299,
+        "memoryMB": 47.89,
+        "cpuMs": 0.74,
+        "fps": 60.2,
+        "loadTimeMs": 3168
+      },
+      "rust": {
+        "totalVramMB": 3.94,
+        "textureVramMB": 2.094,
+        "vertexVramMB": 1.347,
+        "memoryMB": 198.66,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 3233
+      }
+    },
+    {
+      "id": "kml",
+      "webgl": {
+        "totalVramMB": 25.286,
+        "textureVramMB": 16.566,
+        "vertexVramMB": 8.719,
+        "memoryMB": 187.63,
+        "cpuMs": 10.62,
+        "fps": 60.7,
+        "loadTimeMs": 4034
+      },
+      "rust": {
+        "totalVramMB": 1.963,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 0.994,
+        "memoryMB": 199.38,
+        "cpuMs": 0.5,
+        "fps": 60.4,
+        "loadTimeMs": 713
+      }
+    },
+    {
+      "id": "kml-tours",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 204.05,
+        "cpuMs": 0.56,
+        "fps": 60.9,
+        "loadTimeMs": 3214
+      },
+      "rust": {
+        "totalVramMB": 1.964,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 0.995,
+        "memoryMB": 199.91,
+        "cpuMs": 0.4,
+        "fps": 60.2,
+        "loadTimeMs": 393
+      }
+    },
+    {
+      "id": "labels",
+      "webgl": {
+        "totalVramMB": 17.732,
+        "textureVramMB": 15.441,
+        "vertexVramMB": 2.291,
+        "memoryMB": 48.92,
+        "cpuMs": 0.87,
+        "fps": 60.1,
+        "loadTimeMs": 3300
+      },
+      "rust": {
+        "totalVramMB": 1.998,
+        "textureVramMB": 0.504,
+        "vertexVramMB": 0.994,
+        "memoryMB": 200.37,
+        "cpuMs": 0.3,
+        "fps": 60.3,
+        "loadTimeMs": 397
+      }
+    },
+    {
+      "id": "labels-dev",
+      "webgl": {
+        "totalVramMB": 17.732,
+        "textureVramMB": 15.441,
+        "vertexVramMB": 2.291,
+        "memoryMB": 49.64,
+        "cpuMs": 0.62,
+        "fps": 61,
+        "loadTimeMs": 3617
+      },
+      "rust": {
+        "totalVramMB": 1.998,
+        "textureVramMB": 0.504,
+        "vertexVramMB": 0.994,
+        "memoryMB": 200.82,
+        "cpuMs": 0.3,
+        "fps": 60.4,
+        "loadTimeMs": 396
+      }
+    },
+    {
+      "id": "lensflare",
+      "webgl": {
+        "totalVramMB": 37.603,
+        "textureVramMB": 35.314,
+        "vertexVramMB": 2.289,
+        "memoryMB": 46.85,
+        "cpuMs": 0.68,
+        "fps": 60.6,
+        "loadTimeMs": 3394
+      },
+      "rust": {
+        "totalVramMB": 2.906,
+        "textureVramMB": 0.125,
+        "vertexVramMB": 2.281,
+        "memoryMB": 201.29,
+        "cpuMs": 0.3,
+        "fps": 60.4,
+        "loadTimeMs": 407
+      }
+    },
+    {
+      "id": "lighting",
+      "webgl": {
+        "totalVramMB": 26.5,
+        "textureVramMB": 23.582,
+        "vertexVramMB": 2.917,
+        "memoryMB": 55.15,
+        "cpuMs": 0.66,
+        "fps": 60.1,
+        "loadTimeMs": 3217
+      },
+      "rust": {
+        "totalVramMB": 108.553,
+        "textureVramMB": 101.242,
+        "vertexVramMB": 6.811,
+        "memoryMB": 226.44,
+        "cpuMs": 0.6,
+        "fps": 60.5,
+        "loadTimeMs": 35282
+      }
+    },
+    {
+      "id": "localtofixedframe",
+      "webgl": {
+        "totalVramMB": 26.29,
+        "textureVramMB": 23.817,
+        "vertexVramMB": 2.474,
+        "memoryMB": 59.19,
+        "cpuMs": 1.53,
+        "fps": 60.2,
+        "loadTimeMs": 3270
+      },
+      "rust": {
+        "totalVramMB": 10.365,
+        "textureVramMB": 6.241,
+        "vertexVramMB": 3.624,
+        "memoryMB": 129.5,
+        "cpuMs": 0.7,
+        "fps": 60.6,
+        "loadTimeMs": 12467
+      }
+    },
+    {
+      "id": "manually-controlled-animation",
+      "webgl": {
+        "totalVramMB": 33.479,
+        "textureVramMB": 30.988,
+        "vertexVramMB": 2.491,
+        "memoryMB": 57.15,
+        "cpuMs": 1.17,
+        "fps": 61,
+        "loadTimeMs": 25181
+      },
+      "rust": {
+        "totalVramMB": 14.179,
+        "textureVramMB": 8.78,
+        "vertexVramMB": 4.899,
+        "memoryMB": 138.38,
+        "cpuMs": 1,
+        "fps": 60.5,
+        "loadTimeMs": 9667
+      }
+    },
+    {
+      "id": "many-clipping-planes-dev",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 46.53,
+        "cpuMs": 0.64,
+        "fps": 60.6,
+        "loadTimeMs": 3210
+      },
+      "rust": {
+        "totalVramMB": 21.069,
+        "textureVramMB": 19.625,
+        "vertexVramMB": 0.944,
+        "memoryMB": 158.36,
+        "cpuMs": 0.2,
+        "fps": 16.4,
+        "loadTimeMs": 11678
+      }
+    },
+    {
+      "id": "map-pins",
+      "webgl": {
+        "totalVramMB": 17.668,
+        "textureVramMB": 15.379,
+        "vertexVramMB": 2.289,
+        "memoryMB": 46.42,
+        "cpuMs": 0.66,
+        "fps": 60.5,
+        "loadTimeMs": 3314
+      },
+      "rust": {
+        "totalVramMB": 4.01,
+        "textureVramMB": 2.165,
+        "vertexVramMB": 1.345,
+        "memoryMB": 155.62,
+        "cpuMs": 0.5,
+        "fps": 60.3,
+        "loadTimeMs": 3559
+      }
+    },
+    {
+      "id": "mars",
+      "webgl": {
+        "totalVramMB": 44.247,
+        "textureVramMB": 41.241,
+        "vertexVramMB": 3.006,
+        "memoryMB": 60.95,
+        "cpuMs": 4.48,
+        "fps": 60.8,
+        "loadTimeMs": 25061
+      },
+      "rust": {
+        "totalVramMB": 2.462,
+        "textureVramMB": 0.958,
+        "vertexVramMB": 1.004,
+        "memoryMB": 202,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 3630
+      }
+    },
+    {
+      "id": "material-dev",
+      "webgl": {
+        "totalVramMB": 17.606,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.29,
+        "memoryMB": 128.28,
+        "cpuMs": 0.74,
+        "fps": 60.2,
+        "loadTimeMs": 3221
+      },
+      "rust": {
+        "totalVramMB": 1.977,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.008,
+        "memoryMB": 201.01,
+        "cpuMs": 0.3,
+        "fps": 60.3,
+        "loadTimeMs": 346
+      }
+    },
+    {
+      "id": "material-with-custom-glsl",
+      "webgl": {
+        "totalVramMB": 17.607,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.291,
+        "memoryMB": 50.93,
+        "cpuMs": 0.78,
+        "fps": 60.5,
+        "loadTimeMs": 3258
+      },
+      "rust": {
+        "totalVramMB": 11.383,
+        "textureVramMB": 6.5,
+        "vertexVramMB": 4.383,
+        "memoryMB": 209.44,
+        "cpuMs": 0.3,
+        "fps": 60.3,
+        "loadTimeMs": 8264
+      }
+    },
+    {
+      "id": "materials",
+      "webgl": {
+        "totalVramMB": 21.971,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 6.655,
+        "memoryMB": 63.54,
+        "cpuMs": 0.8,
+        "fps": 60.5,
+        "loadTimeMs": 3475
+      },
+      "rust": {
+        "totalVramMB": 7.143,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 6.174,
+        "memoryMB": 210.33,
+        "cpuMs": 0.3,
+        "fps": 60.2,
+        "loadTimeMs": 415
+      }
+    },
+    {
+      "id": "montreal-point-cloud",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 47.39,
+        "cpuMs": 0.53,
+        "fps": 60.1,
+        "loadTimeMs": 3001
+      },
+      "rust": {
+        "totalVramMB": 5.103,
+        "textureVramMB": 2.781,
+        "vertexVramMB": 1.821,
+        "memoryMB": 223.03,
+        "cpuMs": 0.8,
+        "fps": 60.4,
+        "loadTimeMs": 9679
+      }
+    },
+    {
+      "id": "moon",
+      "webgl": {
+        "totalVramMB": 77.946,
+        "textureVramMB": 77.946,
+        "vertexVramMB": 0,
+        "memoryMB": 44.09,
+        "cpuMs": 0.43,
+        "fps": 60.9,
+        "loadTimeMs": 4030
+      },
+      "rust": {
+        "totalVramMB": 5.13,
+        "textureVramMB": 3.302,
+        "vertexVramMB": 1.328,
+        "memoryMB": 171.94,
+        "cpuMs": 0.5,
+        "fps": 60.4,
+        "loadTimeMs": 11231
+      }
+    },
+    {
+      "id": "msaa",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 42.81,
+        "cpuMs": 0.64,
+        "fps": 60.5,
+        "loadTimeMs": 3209
+      },
+      "rust": {
+        "totalVramMB": 86.591,
+        "textureVramMB": 82.563,
+        "vertexVramMB": 3.528,
+        "memoryMB": 208.68,
+        "cpuMs": 0.8,
+        "fps": 60.4,
+        "loadTimeMs": 33360
+      }
+    },
+    {
+      "id": "multi-part-czml",
+      "webgl": {
+        "totalVramMB": 34.166,
+        "textureVramMB": 31.692,
+        "vertexVramMB": 2.475,
+        "memoryMB": 70.82,
+        "cpuMs": 1.58,
+        "fps": 60.4,
+        "loadTimeMs": 3293
+      },
+      "rust": {
+        "totalVramMB": 13.306,
+        "textureVramMB": 8.893,
+        "vertexVramMB": 3.913,
+        "memoryMB": 215.63,
+        "cpuMs": 1.3,
+        "fps": 60.3,
+        "loadTimeMs": 3829
+      }
+    },
+    {
+      "id": "multifrustum-snapping-dev",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 48.08,
+        "cpuMs": 0.53,
+        "fps": 60.5,
+        "loadTimeMs": 3408
+      },
+      "rust": {
+        "totalVramMB": 4.812,
+        "textureVramMB": 0.125,
+        "vertexVramMB": 4.187,
+        "memoryMB": 259.07,
+        "cpuMs": 0.2,
+        "fps": 60.3,
+        "loadTimeMs": 5562
+      }
+    },
+    {
+      "id": "multiple-shadows-dev",
+      "webgl": {
+        "totalVramMB": 17.974,
+        "textureVramMB": 15.566,
+        "vertexVramMB": 2.407,
+        "memoryMB": 64.39,
+        "cpuMs": 0.69,
+        "fps": 60.3,
+        "loadTimeMs": 3303
+      },
+      "rust": {
+        "totalVramMB": 56.444,
+        "textureVramMB": 50.625,
+        "vertexVramMB": 5.319,
+        "memoryMB": 254.77,
+        "cpuMs": 0.3,
+        "fps": 17.6,
+        "loadTimeMs": 37134
+      }
+    },
+    {
+      "id": "multiple-synced-views",
+      "webgl": {
+        "totalVramMB": 16.815,
+        "textureVramMB": 14.506,
+        "vertexVramMB": 2.309,
+        "memoryMB": 43.78,
+        "cpuMs": 0.76,
+        "fps": 60.5,
+        "loadTimeMs": 3350
+      },
+      "rust": {
+        "totalVramMB": 2.084,
+        "textureVramMB": 0.625,
+        "vertexVramMB": 0.959,
+        "memoryMB": 256.49,
+        "cpuMs": 0.3,
+        "fps": 60.1,
+        "loadTimeMs": 1352
+      }
+    },
+    {
+      "id": "natural-earth-ii",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 47.36,
+        "cpuMs": 0.73,
+        "fps": 60.8,
+        "loadTimeMs": 3213
+      },
+      "rust": {
+        "totalVramMB": 3.352,
+        "textureVramMB": 0.438,
+        "vertexVramMB": 2.414,
+        "memoryMB": 257.8,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 480
+      }
+    },
+    {
+      "id": "offline",
+      "webgl": {
+        "totalVramMB": 26.478,
+        "textureVramMB": 24.155,
+        "vertexVramMB": 2.323,
+        "memoryMB": 50.07,
+        "cpuMs": 0.88,
+        "fps": 60.8,
+        "loadTimeMs": 2998
+      },
+      "rust": {
+        "totalVramMB": 2.687,
+        "textureVramMB": 0.438,
+        "vertexVramMB": 1.75,
+        "memoryMB": 257.18,
+        "cpuMs": 0.7,
+        "fps": 60.4,
+        "loadTimeMs": 346
+      }
+    },
+    {
+      "id": "pamap-terrain",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 47.67,
+        "cpuMs": 0.65,
+        "fps": 60.9,
+        "loadTimeMs": 3198
+      },
+      "rust": {
+        "totalVramMB": 87.066,
+        "textureVramMB": 79.563,
+        "vertexVramMB": 7.003,
+        "memoryMB": 130.83,
+        "cpuMs": 0.6,
+        "fps": 60.4,
+        "loadTimeMs": 32612
+      }
+    },
+    {
+      "id": "panorama",
+      "webgl": {
+        "totalVramMB": 25.244,
+        "textureVramMB": 22.655,
+        "vertexVramMB": 2.589,
+        "memoryMB": 44.82,
+        "cpuMs": 0.72,
+        "fps": 60.4,
+        "loadTimeMs": 3000
+      },
+      "rust": {
+        "totalVramMB": 14.586,
+        "textureVramMB": 9.391,
+        "vertexVramMB": 4.695,
+        "memoryMB": 141.65,
+        "cpuMs": 0.7,
+        "fps": 60.4,
+        "loadTimeMs": 12329
+      }
+    },
+    {
+      "id": "parallels-and-meridians",
+      "webgl": {
+        "totalVramMB": 41.098,
+        "textureVramMB": 15.336,
+        "vertexVramMB": 25.761,
+        "memoryMB": 100.23,
+        "cpuMs": 0.71,
+        "fps": 60.9,
+        "loadTimeMs": 3213
+      },
+      "rust": {
+        "totalVramMB": 2.733,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.764,
+        "memoryMB": 141.39,
+        "cpuMs": 0.4,
+        "fps": 60.4,
+        "loadTimeMs": 1127
+      }
+    },
+    {
+      "id": "partial-ellipsoids",
+      "webgl": {
+        "totalVramMB": 20.825,
+        "textureVramMB": 15.319,
+        "vertexVramMB": 5.505,
+        "memoryMB": 49.54,
+        "cpuMs": 0.51,
+        "fps": 60.6,
+        "loadTimeMs": 3642
+      },
+      "rust": {
+        "totalVramMB": 25.651,
+        "textureVramMB": 1.75,
+        "vertexVramMB": 23.401,
+        "memoryMB": 142.21,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 1245
+      }
+    },
+    {
+      "id": "particle-system",
+      "webgl": {
+        "totalVramMB": 34.316,
+        "textureVramMB": 31.816,
+        "vertexVramMB": 2.5,
+        "memoryMB": 72.95,
+        "cpuMs": 0.91,
+        "fps": 60.2,
+        "loadTimeMs": 4504
+      },
+      "rust": {
+        "totalVramMB": 7.204,
+        "textureVramMB": 5.047,
+        "vertexVramMB": 1.657,
+        "memoryMB": 150.38,
+        "cpuMs": 0.8,
+        "fps": 60.3,
+        "loadTimeMs": 5615
+      }
+    },
+    {
+      "id": "particle-system-fireworks",
+      "webgl": {
+        "totalVramMB": 101.359,
+        "textureVramMB": 95.316,
+        "vertexVramMB": 6.042,
+        "memoryMB": 239.4,
+        "cpuMs": 2.23,
+        "fps": 60.7,
+        "loadTimeMs": 25176
+      },
+      "rust": {
+        "totalVramMB": 14.432,
+        "textureVramMB": 8.724,
+        "vertexVramMB": 5.208,
+        "memoryMB": 156.83,
+        "cpuMs": 0.5,
+        "fps": 60.2,
+        "loadTimeMs": 10741
+      }
+    },
+    {
+      "id": "particle-system-tails",
+      "webgl": {
+        "totalVramMB": 52.685,
+        "textureVramMB": 48.566,
+        "vertexVramMB": 4.119,
+        "memoryMB": 346.98,
+        "cpuMs": 9.01,
+        "fps": 60.7,
+        "loadTimeMs": 3625
+      },
+      "rust": {
+        "totalVramMB": 12.589,
+        "textureVramMB": 8.224,
+        "vertexVramMB": 3.865,
+        "memoryMB": 162.96,
+        "cpuMs": 1.2,
+        "fps": 60.3,
+        "loadTimeMs": 1282
+      }
+    },
+    {
+      "id": "particle-system-weather",
+      "webgl": {
+        "totalVramMB": 23.284,
+        "textureVramMB": 15.379,
+        "vertexVramMB": 7.905,
+        "memoryMB": 142.92,
+        "cpuMs": 14.27,
+        "fps": 60,
+        "loadTimeMs": 4363
+      },
+      "rust": {
+        "totalVramMB": 15.559,
+        "textureVramMB": 5.661,
+        "vertexVramMB": 9.398,
+        "memoryMB": 135.02,
+        "cpuMs": 0.2,
+        "fps": 60.4,
+        "loadTimeMs": 11947
+      }
+    },
+    {
+      "id": "pbr-lighting-dev",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 169.19,
+        "cpuMs": 0.54,
+        "fps": 60.3,
+        "loadTimeMs": 3419
+      },
+      "rust": {
+        "totalVramMB": 13.764,
+        "textureVramMB": 8.083,
+        "vertexVramMB": 5.18,
+        "memoryMB": 143.42,
+        "cpuMs": 1.4,
+        "fps": 60.5,
+        "loadTimeMs": 9966
+      }
+    },
+    {
+      "id": "per-feature-post-processing",
+      "webgl": {
+        "totalVramMB": 28.282,
+        "textureVramMB": 25.792,
+        "vertexVramMB": 2.49,
+        "memoryMB": 44.49,
+        "cpuMs": 1.21,
+        "fps": 60.8,
+        "loadTimeMs": 5334
+      },
+      "rust": {
+        "totalVramMB": 2.393,
+        "textureVramMB": 1.292,
+        "vertexVramMB": 0.602,
+        "memoryMB": 147.09,
+        "cpuMs": 0.1,
+        "fps": 60.3,
+        "loadTimeMs": 2013
+      }
+    },
+    {
+      "id": "per-instance-color-dev",
+      "webgl": {
+        "totalVramMB": 17.64,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.324,
+        "memoryMB": 32.87,
+        "cpuMs": 0.79,
+        "fps": 60.4,
+        "loadTimeMs": 3377
+      },
+      "rust": {
+        "totalVramMB": 3.835,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 2.866,
+        "memoryMB": 147.56,
+        "cpuMs": 0.3,
+        "fps": 60.3,
+        "loadTimeMs": 334
+      }
+    },
+    {
+      "id": "physically-based-materials",
+      "webgl": {
+        "totalVramMB": 94.625,
+        "textureVramMB": 91.566,
+        "vertexVramMB": 3.059,
+        "memoryMB": 54.32,
+        "cpuMs": 1.39,
+        "fps": 60.5,
+        "loadTimeMs": 6628
+      },
+      "rust": {
+        "totalVramMB": 26.915,
+        "textureVramMB": 22.792,
+        "vertexVramMB": 3.623,
+        "memoryMB": 181.6,
+        "cpuMs": 1,
+        "fps": 61.1,
+        "loadTimeMs": 19188
+      }
+    },
+    {
+      "id": "pick-from-ray-dev",
+      "webgl": {
+        "totalVramMB": 18.752,
+        "textureVramMB": 15.567,
+        "vertexVramMB": 3.184,
+        "memoryMB": 52.98,
+        "cpuMs": 0.89,
+        "fps": 60.6,
+        "loadTimeMs": 4979
+      },
+      "rust": {
+        "totalVramMB": 13.922,
+        "textureVramMB": 7.844,
+        "vertexVramMB": 5.578,
+        "memoryMB": 146.8,
+        "cpuMs": 1.3,
+        "fps": 60.3,
+        "loadTimeMs": 8411
+      }
+    },
+    {
+      "id": "picking",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 40.47,
+        "cpuMs": 0.53,
+        "fps": 60.9,
+        "loadTimeMs": 3450
+      },
+      "rust": {
+        "totalVramMB": 1.962,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 0.994,
+        "memoryMB": 147.22,
+        "cpuMs": 0.1,
+        "fps": 60.4,
+        "loadTimeMs": 397
+      }
+    },
+    {
+      "id": "picking-dev",
+      "webgl": {
+        "totalVramMB": 17.621,
+        "textureVramMB": 15.332,
+        "vertexVramMB": 2.289,
+        "memoryMB": 41.94,
+        "cpuMs": 0.73,
+        "fps": 60.7,
+        "loadTimeMs": 3265
+      },
+      "rust": {
+        "totalVramMB": 1.98,
+        "textureVramMB": 0.487,
+        "vertexVramMB": 0.994,
+        "memoryMB": 147.91,
+        "cpuMs": 0.4,
+        "fps": 60.2,
+        "loadTimeMs": 399
+      }
+    },
+    {
+      "id": "plane",
+      "webgl": {
+        "totalVramMB": 17.606,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.289,
+        "memoryMB": 42.15,
+        "cpuMs": 0.67,
+        "fps": 60.3,
+        "loadTimeMs": 3425
+      },
+      "rust": {
+        "totalVramMB": 3.952,
+        "textureVramMB": 2.125,
+        "vertexVramMB": 1.327,
+        "memoryMB": 150.41,
+        "cpuMs": 0.8,
+        "fps": 60.3,
+        "loadTimeMs": 894
+      }
+    },
+    {
+      "id": "pointprimitives-dev",
+      "webgl": {
+        "totalVramMB": 17.605,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.289,
+        "memoryMB": 41.79,
+        "cpuMs": 0.67,
+        "fps": 60.2,
+        "loadTimeMs": 3290
+      },
+      "rust": {
+        "totalVramMB": 1.963,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 0.994,
+        "memoryMB": 150.87,
+        "cpuMs": 0.3,
+        "fps": 60.3,
+        "loadTimeMs": 396
+      }
+    },
+    {
+      "id": "points",
+      "webgl": {
+        "totalVramMB": 17.605,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.289,
+        "memoryMB": 42.67,
+        "cpuMs": 0.73,
+        "fps": 60.9,
+        "loadTimeMs": 3418
+      },
+      "rust": {
+        "totalVramMB": 1.963,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 0.994,
+        "memoryMB": 151.32,
+        "cpuMs": 0,
+        "fps": 60.3,
+        "loadTimeMs": 396
+      }
+    },
+    {
+      "id": "polygon",
+      "webgl": {
+        "totalVramMB": 19.167,
+        "textureVramMB": 16.679,
+        "vertexVramMB": 2.488,
+        "memoryMB": 45.39,
+        "cpuMs": 0.76,
+        "fps": 60.9,
+        "loadTimeMs": 3483
+      },
+      "rust": {
+        "totalVramMB": 8.148,
+        "textureVramMB": 3.251,
+        "vertexVramMB": 4.397,
+        "memoryMB": 154.1,
+        "cpuMs": 0.1,
+        "fps": 60.4,
+        "loadTimeMs": 2152
+      }
+    },
+    {
+      "id": "polygon-dev",
+      "webgl": {
+        "totalVramMB": 19.005,
+        "textureVramMB": 16.677,
+        "vertexVramMB": 2.328,
+        "memoryMB": 42.46,
+        "cpuMs": 0.77,
+        "fps": 61,
+        "loadTimeMs": 3388
+      },
+      "rust": {
+        "totalVramMB": 4.642,
+        "textureVramMB": 2.282,
+        "vertexVramMB": 1.86,
+        "memoryMB": 157.27,
+        "cpuMs": 0.2,
+        "fps": 60.3,
+        "loadTimeMs": 451
+      }
+    },
+    {
+      "id": "polygon-outline-dev",
+      "webgl": {
+        "totalVramMB": 17.616,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.3,
+        "memoryMB": 41.84,
+        "cpuMs": 0.85,
+        "fps": 60.1,
+        "loadTimeMs": 3439
+      },
+      "rust": {
+        "totalVramMB": 2.211,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.242,
+        "memoryMB": 157.73,
+        "cpuMs": 0.2,
+        "fps": 60.2,
+        "loadTimeMs": 331
+      }
+    },
+    {
+      "id": "polygon-texture-coordinates-dev",
+      "webgl": {
+        "totalVramMB": 20.339,
+        "textureVramMB": 18.038,
+        "vertexVramMB": 2.301,
+        "memoryMB": 43.67,
+        "cpuMs": 0.91,
+        "fps": 61,
+        "loadTimeMs": 3438
+      },
+      "rust": {
+        "totalVramMB": 3.811,
+        "textureVramMB": 2.282,
+        "vertexVramMB": 1.029,
+        "memoryMB": 161.99,
+        "cpuMs": 0.4,
+        "fps": 60.1,
+        "loadTimeMs": 398
+      }
+    },
+    {
+      "id": "polyline",
+      "webgl": {
+        "totalVramMB": 18.389,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 3.072,
+        "memoryMB": 45.52,
+        "cpuMs": 0.69,
+        "fps": 60.3,
+        "loadTimeMs": 3676
+      },
+      "rust": {
+        "totalVramMB": 3.11,
+        "textureVramMB": 1.344,
+        "vertexVramMB": 1.266,
+        "memoryMB": 162.82,
+        "cpuMs": 0.5,
+        "fps": 60.3,
+        "loadTimeMs": 329
+      }
+    },
+    {
+      "id": "polyline-color-dev",
+      "webgl": {
+        "totalVramMB": 17.666,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.35,
+        "memoryMB": 42.37,
+        "cpuMs": 0.64,
+        "fps": 60.4,
+        "loadTimeMs": 3426
+      },
+      "rust": {
+        "totalVramMB": 2.105,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.136,
+        "memoryMB": 163.27,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 329
+      }
+    },
+    {
+      "id": "polyline-dash",
+      "webgl": {
+        "totalVramMB": 17.724,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.407,
+        "memoryMB": 43.32,
+        "cpuMs": 0.69,
+        "fps": 60.4,
+        "loadTimeMs": 3426
+      },
+      "rust": {
+        "totalVramMB": 3.151,
+        "textureVramMB": 1.406,
+        "vertexVramMB": 1.245,
+        "memoryMB": 164.1,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 328
+      }
+    },
+    {
+      "id": "polyline-dev",
+      "webgl": {
+        "totalVramMB": 17.626,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.309,
+        "memoryMB": 51.42,
+        "cpuMs": 0.67,
+        "fps": 60.2,
+        "loadTimeMs": 3422
+      },
+      "rust": {
+        "totalVramMB": 2.016,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.047,
+        "memoryMB": 164.53,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 329
+      }
+    },
+    {
+      "id": "polyline-material-dev",
+      "webgl": {
+        "totalVramMB": 17.666,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.349,
+        "memoryMB": 43.33,
+        "cpuMs": 0.67,
+        "fps": 60.3,
+        "loadTimeMs": 3642
+      },
+      "rust": {
+        "totalVramMB": 2.117,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.149,
+        "memoryMB": 164.98,
+        "cpuMs": 0.5,
+        "fps": 60.3,
+        "loadTimeMs": 327
+      }
+    },
+    {
+      "id": "polyline-volume",
+      "webgl": {
+        "totalVramMB": 19.587,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 4.27,
+        "memoryMB": 43.33,
+        "cpuMs": 0.6,
+        "fps": 60.5,
+        "loadTimeMs": 3428
+      },
+      "rust": {
+        "totalVramMB": 4.674,
+        "textureVramMB": 1.969,
+        "vertexVramMB": 2.205,
+        "memoryMB": 167.52,
+        "cpuMs": 0.6,
+        "fps": 60.3,
+        "loadTimeMs": 1062
+      }
+    },
+    {
+      "id": "polyline-volume-dev",
+      "webgl": {
+        "totalVramMB": 19.641,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 4.324,
+        "memoryMB": 42.43,
+        "cpuMs": 0.61,
+        "fps": 60.5,
+        "loadTimeMs": 3445
+      },
+      "rust": {
+        "totalVramMB": 2.944,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.975,
+        "memoryMB": 168.18,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 330
+      }
+    },
+    {
+      "id": "polyline-volume-outline-dev",
+      "webgl": {
+        "totalVramMB": 17.61,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.293,
+        "memoryMB": 42.72,
+        "cpuMs": 0.61,
+        "fps": 61,
+        "loadTimeMs": 3620
+      },
+      "rust": {
+        "totalVramMB": 1.977,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.008,
+        "memoryMB": 168.63,
+        "cpuMs": 0,
+        "fps": 60.4,
+        "loadTimeMs": 344
+      }
+    },
+    {
+      "id": "polylines-dev",
+      "webgl": {
+        "totalVramMB": 17.66,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.343,
+        "memoryMB": 44.74,
+        "cpuMs": 0.64,
+        "fps": 60.6,
+        "loadTimeMs": 3480
+      },
+      "rust": {
+        "totalVramMB": 2.192,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.223,
+        "memoryMB": 169.15,
+        "cpuMs": 0.3,
+        "fps": 60.3,
+        "loadTimeMs": 334
+      }
+    },
+    {
+      "id": "polylines-on-3d-tiles",
+      "webgl": {
+        "totalVramMB": 17.608,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.292,
+        "memoryMB": 47.04,
+        "cpuMs": 0.61,
+        "fps": 60.6,
+        "loadTimeMs": 4447
+      },
+      "rust": {
+        "totalVramMB": 44.443,
+        "textureVramMB": 0.406,
+        "vertexVramMB": 43.536,
+        "memoryMB": 435.56,
+        "cpuMs": 1.2,
+        "fps": 60.1,
+        "loadTimeMs": 11563
+      }
+    },
+    {
+      "id": "polylines-on-terrain-dev",
+      "webgl": {
+        "totalVramMB": 17.619,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.303,
+        "memoryMB": 37.48,
+        "cpuMs": 0.72,
+        "fps": 60.5,
+        "loadTimeMs": 3461
+      },
+      "rust": {
+        "totalVramMB": 6.87,
+        "textureVramMB": 3.063,
+        "vertexVramMB": 3.308,
+        "memoryMB": 131.02,
+        "cpuMs": 0.7,
+        "fps": 60.4,
+        "loadTimeMs": 9349
+      }
+    },
+    {
+      "id": "post-processing",
+      "webgl": {
+        "totalVramMB": 29.527,
+        "textureVramMB": 27.037,
+        "vertexVramMB": 2.49,
+        "memoryMB": 61.59,
+        "cpuMs": 1.04,
+        "fps": 60.4,
+        "loadTimeMs": 3559
+      },
+      "rust": {
+        "totalVramMB": 16.71,
+        "textureVramMB": 10.292,
+        "vertexVramMB": 5.919,
+        "memoryMB": 145.36,
+        "cpuMs": 1,
+        "fps": 60.3,
+        "loadTimeMs": 8548
+      }
+    },
+    {
+      "id": "procedural-terrain",
+      "webgl": {
+        "totalVramMB": 16.413,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.342,
+        "memoryMB": 80.05,
+        "cpuMs": 0.53,
+        "fps": 60.7,
+        "loadTimeMs": 3448
+      },
+      "rust": {
+        "totalVramMB": 22.393,
+        "textureVramMB": 9.719,
+        "vertexVramMB": 12.174,
+        "memoryMB": 169.89,
+        "cpuMs": 0.1,
+        "fps": 60.3,
+        "loadTimeMs": 13731
+      }
+    },
+    {
+      "id": "projection",
+      "webgl": {
+        "totalVramMB": 31.344,
+        "textureVramMB": 31.191,
+        "vertexVramMB": 0.153,
+        "memoryMB": 63.96,
+        "cpuMs": 0.9,
+        "fps": 60.1,
+        "loadTimeMs": 3417
+      },
+      "rust": {
+        "totalVramMB": 3.948,
+        "textureVramMB": 2.979,
+        "vertexVramMB": 0.469,
+        "memoryMB": 117.26,
+        "cpuMs": 0.3,
+        "fps": 60.4,
+        "loadTimeMs": 1384
+      }
+    },
+    {
+      "id": "rectangle",
+      "webgl": {
+        "totalVramMB": 19.069,
+        "textureVramMB": 16.678,
+        "vertexVramMB": 2.391,
+        "memoryMB": 101.15,
+        "cpuMs": 1.5,
+        "fps": 60.5,
+        "loadTimeMs": 25125
+      },
+      "rust": {
+        "totalVramMB": 13.058,
+        "textureVramMB": 3.032,
+        "vertexVramMB": 9.526,
+        "memoryMB": 121.54,
+        "cpuMs": 0.5,
+        "fps": 60.1,
+        "loadTimeMs": 827
+      }
+    },
+    {
+      "id": "rectangle-dev",
+      "webgl": {
+        "totalVramMB": 17.643,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.326,
+        "memoryMB": 137.42,
+        "cpuMs": 0.68,
+        "fps": 60.2,
+        "loadTimeMs": 3240
+      },
+      "rust": {
+        "totalVramMB": 9.08,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 8.112,
+        "memoryMB": 122.05,
+        "cpuMs": 0.3,
+        "fps": 60.7,
+        "loadTimeMs": 512
+      }
+    },
+    {
+      "id": "rectangle-outline-dev",
+      "webgl": {
+        "totalVramMB": 17.607,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.291,
+        "memoryMB": 84.07,
+        "cpuMs": 0.75,
+        "fps": 60.7,
+        "loadTimeMs": 3248
+      },
+      "rust": {
+        "totalVramMB": 2.022,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.053,
+        "memoryMB": 122.47,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 330
+      }
+    },
+    {
+      "id": "relative-paths",
+      "webgl": {
+        "totalVramMB": 18.111,
+        "textureVramMB": 15.442,
+        "vertexVramMB": 2.67,
+        "memoryMB": 88.71,
+        "cpuMs": 4.55,
+        "fps": 60.9,
+        "loadTimeMs": 25183
+      },
+      "rust": {
+        "totalVramMB": 2.476,
+        "textureVramMB": 1.157,
+        "vertexVramMB": 0.819,
+        "memoryMB": 124.93,
+        "cpuMs": 0.2,
+        "fps": 60.4,
+        "loadTimeMs": 1388
+      }
+    },
+    {
+      "id": "resolution-scaling",
+      "webgl": {
+        "totalVramMB": 3.285,
+        "textureVramMB": 0.997,
+        "vertexVramMB": 2.289,
+        "memoryMB": 42.89,
+        "cpuMs": 0.53,
+        "fps": 60.3,
+        "loadTimeMs": 3422
+      },
+      "rust": {
+        "totalVramMB": 1.578,
+        "textureVramMB": 0.125,
+        "vertexVramMB": 0.953,
+        "memoryMB": 125.21,
+        "cpuMs": 0.3,
+        "fps": 60.4,
+        "loadTimeMs": 335
+      }
+    },
+    {
+      "id": "rotatable-2d-map",
+      "webgl": {
+        "totalVramMB": 14.962,
+        "textureVramMB": 14.941,
+        "vertexVramMB": 0.02,
+        "memoryMB": 42.53,
+        "cpuMs": 0.54,
+        "fps": 60.5,
+        "loadTimeMs": 3212
+      },
+      "rust": {
+        "totalVramMB": 0.634,
+        "textureVramMB": 0.125,
+        "vertexVramMB": 0.009,
+        "memoryMB": 125.66,
+        "cpuMs": 0.1,
+        "fps": 60.3,
+        "loadTimeMs": 579
+      }
+    },
+    {
+      "id": "sample-height-from-3d-tiles",
+      "webgl": {
+        "totalVramMB": 23.067,
+        "textureVramMB": 20.799,
+        "vertexVramMB": 2.268,
+        "memoryMB": 37.7,
+        "cpuMs": 0.11,
+        "fps": 61.6,
+        "loadTimeMs": 3214
+      },
+      "rust": {
+        "totalVramMB": 249.548,
+        "textureVramMB": 224.56,
+        "vertexVramMB": 24.488,
+        "memoryMB": 156.1,
+        "cpuMs": 0.6,
+        "fps": 60.3,
+        "loadTimeMs": 45401
+      }
+    },
+    {
+      "id": "scene-rendering-performance",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 39.61,
+        "cpuMs": 0.36,
+        "fps": 60.3,
+        "loadTimeMs": 3475
+      },
+      "rust": {
+        "totalVramMB": 2.279,
+        "textureVramMB": 1.01,
+        "vertexVramMB": 0.769,
+        "memoryMB": 167.5,
+        "cpuMs": 0.5,
+        "fps": 60.3,
+        "loadTimeMs": 5615
+      }
+    },
+    {
+      "id": "sentinel-2",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 39.25,
+        "cpuMs": 0.62,
+        "fps": 60.9,
+        "loadTimeMs": 3236
+      },
+      "rust": {
+        "totalVramMB": 2.236,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.267,
+        "memoryMB": 166.08,
+        "cpuMs": 0.3,
+        "fps": 60.3,
+        "loadTimeMs": 412
+      }
+    },
+    {
+      "id": "shadows",
+      "webgl": {
+        "totalVramMB": 90.061,
+        "textureVramMB": 87.567,
+        "vertexVramMB": 2.494,
+        "memoryMB": 57.52,
+        "cpuMs": 1.12,
+        "fps": 60.3,
+        "loadTimeMs": 3576
+      },
+      "rust": {
+        "totalVramMB": 36.966,
+        "textureVramMB": 34.531,
+        "vertexVramMB": 1.935,
+        "memoryMB": 182.19,
+        "cpuMs": 0.7,
+        "fps": 60.5,
+        "loadTimeMs": 16282
+      }
+    },
+    {
+      "id": "shadows-dev",
+      "webgl": {
+        "totalVramMB": 34.08,
+        "textureVramMB": 31.566,
+        "vertexVramMB": 2.514,
+        "memoryMB": 47.91,
+        "cpuMs": 0.95,
+        "fps": 60.2,
+        "loadTimeMs": 4470
+      },
+      "rust": {
+        "totalVramMB": 63.86,
+        "textureVramMB": 56.656,
+        "vertexVramMB": 6.703,
+        "memoryMB": 198.1,
+        "cpuMs": 0.4,
+        "fps": 60.4,
+        "loadTimeMs": 30313
+      }
+    },
+    {
+      "id": "shared-context",
+      "webgl": {
+        "totalVramMB": 20.011,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 4.694,
+        "memoryMB": 43.84,
+        "cpuMs": 1.26,
+        "fps": 61,
+        "loadTimeMs": 3416
+      },
+      "rust": {
+        "totalVramMB": 54.248,
+        "textureVramMB": 3.813,
+        "vertexVramMB": 49.936,
+        "memoryMB": 520.43,
+        "cpuMs": 1,
+        "fps": 60.4,
+        "loadTimeMs": 13064
+      }
+    },
+    {
+      "id": "show-or-hide-entities",
+      "webgl": {
+        "totalVramMB": 20.48,
+        "textureVramMB": 15.318,
+        "vertexVramMB": 5.161,
+        "memoryMB": 53.81,
+        "cpuMs": 0.88,
+        "fps": 60.6,
+        "loadTimeMs": 3358
+      },
+      "rust": {
+        "totalVramMB": 13.66,
+        "textureVramMB": 2.719,
+        "vertexVramMB": 10.441,
+        "memoryMB": 117.38,
+        "cpuMs": 0.4,
+        "fps": 60.2,
+        "loadTimeMs": 3796
+      }
+    },
+    {
+      "id": "simple-polyline-dev",
+      "webgl": {
+        "totalVramMB": 17.61,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.294,
+        "memoryMB": 45,
+        "cpuMs": 0.72,
+        "fps": 61,
+        "loadTimeMs": 3222
+      },
+      "rust": {
+        "totalVramMB": 2.078,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.109,
+        "memoryMB": 117.85,
+        "cpuMs": 0.4,
+        "fps": 60.2,
+        "loadTimeMs": 331
+      }
+    },
+    {
+      "id": "sphere-dev",
+      "webgl": {
+        "totalVramMB": 17.892,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.575,
+        "memoryMB": 45.47,
+        "cpuMs": 0.68,
+        "fps": 60.3,
+        "loadTimeMs": 3427
+      },
+      "rust": {
+        "totalVramMB": 2.839,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.87,
+        "memoryMB": 118.27,
+        "cpuMs": 0.3,
+        "fps": 60.3,
+        "loadTimeMs": 328
+      }
+    },
+    {
+      "id": "sphere-outline-dev",
+      "webgl": {
+        "totalVramMB": 17.755,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.439,
+        "memoryMB": 45.39,
+        "cpuMs": 0.73,
+        "fps": 60.5,
+        "loadTimeMs": 3430
+      },
+      "rust": {
+        "totalVramMB": 2.34,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.371,
+        "memoryMB": 118.69,
+        "cpuMs": 0.1,
+        "fps": 60.4,
+        "loadTimeMs": 330
+      }
+    },
+    {
+      "id": "spheres-and-ellipsoids",
+      "webgl": {
+        "totalVramMB": 18.739,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 3.422,
+        "memoryMB": 45.77,
+        "cpuMs": 0.87,
+        "fps": 60.2,
+        "loadTimeMs": 3225
+      },
+      "rust": {
+        "totalVramMB": 7.424,
+        "textureVramMB": 2.281,
+        "vertexVramMB": 4.643,
+        "memoryMB": 117.26,
+        "cpuMs": 0.8,
+        "fps": 60.3,
+        "loadTimeMs": 934
+      }
+    },
+    {
+      "id": "splitdirection",
+      "webgl": {
+        "totalVramMB": 17.606,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.289,
+        "memoryMB": 46.33,
+        "cpuMs": 0.96,
+        "fps": 60.6,
+        "loadTimeMs": 3263
+      },
+      "rust": {
+        "totalVramMB": 5.617,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 4.648,
+        "memoryMB": 116.33,
+        "cpuMs": 0.3,
+        "fps": 60.3,
+        "loadTimeMs": 411
+      }
+    },
+    {
+      "id": "star-burst",
+      "webgl": {
+        "totalVramMB": 17.614,
+        "textureVramMB": 15.32,
+        "vertexVramMB": 2.293,
+        "memoryMB": 48.24,
+        "cpuMs": 1.06,
+        "fps": 60.3,
+        "loadTimeMs": 3458
+      },
+      "rust": {
+        "totalVramMB": 3.281,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 2.313,
+        "memoryMB": 116.18,
+        "cpuMs": 0.1,
+        "fps": 60.4,
+        "loadTimeMs": 413
+      }
+    },
+    {
+      "id": "styled-gltf-lines-dev",
+      "webgl": {
+        "totalVramMB": 22.926,
+        "textureVramMB": 20.547,
+        "vertexVramMB": 2.38,
+        "memoryMB": 50.13,
+        "cpuMs": 1.04,
+        "fps": 60.6,
+        "loadTimeMs": 3626
+      },
+      "rust": {
+        "totalVramMB": 7.568,
+        "textureVramMB": 3.031,
+        "vertexVramMB": 4.037,
+        "memoryMB": 118.63,
+        "cpuMs": 0.5,
+        "fps": 60.4,
+        "loadTimeMs": 8018
+      }
+    },
+    {
+      "id": "styled-gltf-points-dev",
+      "webgl": {
+        "totalVramMB": 17.855,
+        "textureVramMB": 15.566,
+        "vertexVramMB": 2.289,
+        "memoryMB": 46.25,
+        "cpuMs": 0.85,
+        "fps": 60.8,
+        "loadTimeMs": 3449
+      },
+      "rust": {
+        "totalVramMB": 17.979,
+        "textureVramMB": 14.219,
+        "vertexVramMB": 3.26,
+        "memoryMB": 137.36,
+        "cpuMs": 0.2,
+        "fps": 25.9,
+        "loadTimeMs": 19042
+      }
+    },
+    {
+      "id": "terrain",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 44.14,
+        "cpuMs": 0.6,
+        "fps": 60.3,
+        "loadTimeMs": 3433
+      },
+      "rust": {
+        "totalVramMB": 22.922,
+        "textureVramMB": 10.063,
+        "vertexVramMB": 12.359,
+        "memoryMB": 129.1,
+        "cpuMs": 1.2,
+        "fps": 60.3,
+        "loadTimeMs": 14784
+      }
+    },
+    {
+      "id": "terrain-clipping-planes",
+      "webgl": {
+        "totalVramMB": 19.77,
+        "textureVramMB": 19.567,
+        "vertexVramMB": 0.203,
+        "memoryMB": 54.04,
+        "cpuMs": 1.21,
+        "fps": 61,
+        "loadTimeMs": 3569
+      },
+      "rust": {
+        "totalVramMB": 24.513,
+        "textureVramMB": 18.292,
+        "vertexVramMB": 5.721,
+        "memoryMB": 139.95,
+        "cpuMs": 0.8,
+        "fps": 60.4,
+        "loadTimeMs": 10664
+      }
+    },
+    {
+      "id": "terrain-entity-batching-dev",
+      "webgl": {
+        "totalVramMB": 20.537,
+        "textureVramMB": 18.064,
+        "vertexVramMB": 2.472,
+        "memoryMB": 74.44,
+        "cpuMs": 0.85,
+        "fps": 60.5,
+        "loadTimeMs": 3743
+      },
+      "rust": {
+        "totalVramMB": 4.591,
+        "textureVramMB": 3.219,
+        "vertexVramMB": 0.872,
+        "memoryMB": 153.73,
+        "cpuMs": 0.5,
+        "fps": 60.3,
+        "loadTimeMs": 7096
+      }
+    },
+    {
+      "id": "terrain-exaggeration",
+      "webgl": {
+        "totalVramMB": 17.876,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.559,
+        "memoryMB": 43.8,
+        "cpuMs": 0.81,
+        "fps": 42,
+        "loadTimeMs": 3436
+      },
+      "rust": {
+        "totalVramMB": 18.091,
+        "textureVramMB": 7.719,
+        "vertexVramMB": 9.872,
+        "memoryMB": 168.59,
+        "cpuMs": 0.9,
+        "fps": 60.2,
+        "loadTimeMs": 10876
+      }
+    },
+    {
+      "id": "terrain-performance-dev",
+      "webgl": {
+        "totalVramMB": 16.339,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.268,
+        "memoryMB": 39.46,
+        "cpuMs": 0.64,
+        "fps": 60.5,
+        "loadTimeMs": 3586
+      },
+      "rust": {
+        "totalVramMB": 1.962,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 0.994,
+        "memoryMB": 168.99,
+        "cpuMs": 0.4,
+        "fps": 60.3,
+        "loadTimeMs": 395
+      }
+    },
+    {
+      "id": "terrain-tweaks-dev",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 45.2,
+        "cpuMs": 0.76,
+        "fps": 60.4,
+        "loadTimeMs": 3443
+      },
+      "rust": {
+        "totalVramMB": 3.289,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 2.32,
+        "memoryMB": 169.53,
+        "cpuMs": 0.3,
+        "fps": 60.3,
+        "loadTimeMs": 395
+      }
+    },
+    {
+      "id": "time-dependent-path-graphics",
+      "webgl": {
+        "totalVramMB": 17.878,
+        "textureVramMB": 15.442,
+        "vertexVramMB": 2.435,
+        "memoryMB": 53.79,
+        "cpuMs": 2.47,
+        "fps": 60.8,
+        "loadTimeMs": 10067
+      },
+      "rust": {
+        "totalVramMB": 2.012,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.043,
+        "memoryMB": 162.3,
+        "cpuMs": 0.2,
+        "fps": 60.2,
+        "loadTimeMs": 396
+      }
+    },
+    {
+      "id": "time-dynamic-point-cloud",
+      "webgl": {
+        "totalVramMB": 17.762,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.446,
+        "memoryMB": 73.06,
+        "cpuMs": 1.43,
+        "fps": 60.4,
+        "loadTimeMs": 4095
+      },
+      "rust": {
+        "totalVramMB": 14.56,
+        "textureVramMB": 8.813,
+        "vertexVramMB": 5.248,
+        "memoryMB": 169.81,
+        "cpuMs": 1.6,
+        "fps": 60.3,
+        "loadTimeMs": 7116
+      }
+    },
+    {
+      "id": "time-dynamic-wheels",
+      "webgl": {
+        "totalVramMB": 106.068,
+        "textureVramMB": 102.988,
+        "vertexVramMB": 3.08,
+        "memoryMB": 72.61,
+        "cpuMs": 1.78,
+        "fps": 61,
+        "loadTimeMs": 3720
+      },
+      "rust": {
+        "totalVramMB": 29.637,
+        "textureVramMB": 22.405,
+        "vertexVramMB": 6.732,
+        "memoryMB": 179.16,
+        "cpuMs": 0.8,
+        "fps": 60.2,
+        "loadTimeMs": 10359
+      }
+    },
+    {
+      "id": "timeline",
+      "webgl": {
+        "totalVramMB": 0,
+        "textureVramMB": 0,
+        "vertexVramMB": 0,
+        "memoryMB": 34.34,
+        "cpuMs": 0.81,
+        "fps": 60.5,
+        "loadTimeMs": 3010
+      },
+      "rust": {
+        "totalVramMB": 1.962,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 0.994,
+        "memoryMB": 179.5,
+        "cpuMs": 0.2,
+        "fps": 60.3,
+        "loadTimeMs": 576
+      }
+    },
+    {
+      "id": "underground-color",
+      "webgl": {
+        "totalVramMB": 18.502,
+        "textureVramMB": 15.566,
+        "vertexVramMB": 2.936,
+        "memoryMB": 61.09,
+        "cpuMs": 0.71,
+        "fps": 60.8,
+        "loadTimeMs": 3650
+      },
+      "rust": {
+        "totalVramMB": 18.481,
+        "textureVramMB": 10.375,
+        "vertexVramMB": 7.606,
+        "memoryMB": 179.6,
+        "cpuMs": 0.6,
+        "fps": 60.5,
+        "loadTimeMs": 11413
+      }
+    },
+    {
+      "id": "vector-3d-tiles",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 41.49,
+        "cpuMs": 0.68,
+        "fps": 60.4,
+        "loadTimeMs": 3276
+      },
+      "rust": {
+        "totalVramMB": 22.549,
+        "textureVramMB": 2.281,
+        "vertexVramMB": 19.768,
+        "memoryMB": 249.26,
+        "cpuMs": 1.2,
+        "fps": 60.3,
+        "loadTimeMs": 49779
+      }
+    },
+    {
+      "id": "video",
+      "webgl": {
+        "totalVramMB": 18.788,
+        "textureVramMB": 16.195,
+        "vertexVramMB": 2.592,
+        "memoryMB": 40.66,
+        "cpuMs": 0.96,
+        "fps": 60.9,
+        "loadTimeMs": 4068
+      },
+      "rust": {
+        "totalVramMB": 5.27,
+        "textureVramMB": 2.406,
+        "vertexVramMB": 2.364,
+        "memoryMB": 258.8,
+        "cpuMs": 0.7,
+        "fps": 60.2,
+        "loadTimeMs": 3645
+      }
+    },
+    {
+      "id": "viewerless",
+      "webgl": {
+        "totalVramMB": 0,
+        "textureVramMB": 0,
+        "vertexVramMB": 0,
+        "memoryMB": 33.49,
+        "cpuMs": 0.14,
+        "fps": 61.6,
+        "loadTimeMs": 27128
+      },
+      "rust": {
+        "totalVramMB": 4.394,
+        "textureVramMB": 2.406,
+        "vertexVramMB": 1.488,
+        "memoryMB": 259.67,
+        "cpuMs": 0.4,
+        "fps": 60.2,
+        "loadTimeMs": 60
+      }
+    },
+    {
+      "id": "volumecloud",
+      "webgl": {
+        "totalVramMB": 17.606,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.289,
+        "memoryMB": 42.51,
+        "cpuMs": 0.8,
+        "fps": 60.2,
+        "loadTimeMs": 3590
+      },
+      "rust": {
+        "totalVramMB": 5.772,
+        "textureVramMB": 3.281,
+        "vertexVramMB": 1.991,
+        "memoryMB": 276.44,
+        "cpuMs": 0.9,
+        "fps": 60.2,
+        "loadTimeMs": 4463
+      }
+    },
+    {
+      "id": "volumes-dev",
+      "webgl": {
+        "totalVramMB": 17.605,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.289,
+        "memoryMB": 48.65,
+        "cpuMs": 0.89,
+        "fps": 60.4,
+        "loadTimeMs": 3325
+      },
+      "rust": {
+        "totalVramMB": 3.716,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 2.747,
+        "memoryMB": 276.95,
+        "cpuMs": 0.3,
+        "fps": 60.4,
+        "loadTimeMs": 460
+      }
+    },
+    {
+      "id": "voxel-picking",
+      "webgl": {
+        "totalVramMB": 27.003,
+        "textureVramMB": 24.663,
+        "vertexVramMB": 2.34,
+        "memoryMB": 44.29,
+        "cpuMs": 1.35,
+        "fps": 61,
+        "loadTimeMs": 3436
+      },
+      "rust": {
+        "totalVramMB": 3.426,
+        "textureVramMB": 0.25,
+        "vertexVramMB": 2.676,
+        "memoryMB": 277.66,
+        "cpuMs": 0.3,
+        "fps": 60.2,
+        "loadTimeMs": 394
+      }
+    },
+    {
+      "id": "voxels",
+      "webgl": {
+        "totalVramMB": 25.452,
+        "textureVramMB": 23.163,
+        "vertexVramMB": 2.289,
+        "memoryMB": 49.17,
+        "cpuMs": 1.03,
+        "fps": 60.8,
+        "loadTimeMs": 3433
+      },
+      "rust": {
+        "totalVramMB": 3.326,
+        "textureVramMB": 0.25,
+        "vertexVramMB": 2.576,
+        "memoryMB": 278.36,
+        "cpuMs": 0.4,
+        "fps": 60.2,
+        "loadTimeMs": 392
+      }
+    },
+    {
+      "id": "voxels-in-3d-tiles",
+      "webgl": {
+        "totalVramMB": 27.003,
+        "textureVramMB": 24.663,
+        "vertexVramMB": 2.34,
+        "memoryMB": 49.59,
+        "cpuMs": 0.86,
+        "fps": 60.1,
+        "loadTimeMs": 3291
+      },
+      "rust": {
+        "totalVramMB": 4.198,
+        "textureVramMB": 2.281,
+        "vertexVramMB": 1.417,
+        "memoryMB": 244.36,
+        "cpuMs": 0.1,
+        "fps": 60.2,
+        "loadTimeMs": 6142
+      }
+    },
+    {
+      "id": "wall",
+      "webgl": {
+        "totalVramMB": 17.62,
+        "textureVramMB": 15.317,
+        "vertexVramMB": 2.303,
+        "memoryMB": 48.19,
+        "cpuMs": 0.97,
+        "fps": 61,
+        "loadTimeMs": 3221
+      },
+      "rust": {
+        "totalVramMB": 4.539,
+        "textureVramMB": 2.281,
+        "vertexVramMB": 1.758,
+        "memoryMB": 251.09,
+        "cpuMs": 0,
+        "fps": 60.4,
+        "loadTimeMs": 2368
+      }
+    },
+    {
+      "id": "wall-dev",
+      "webgl": {
+        "totalVramMB": 17.614,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.297,
+        "memoryMB": 47,
+        "cpuMs": 0.8,
+        "fps": 60.5,
+        "loadTimeMs": 3229
+      },
+      "rust": {
+        "totalVramMB": 2.084,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.116,
+        "memoryMB": 251.98,
+        "cpuMs": 0.4,
+        "fps": 60.2,
+        "loadTimeMs": 934
+      }
+    },
+    {
+      "id": "wall-outline-dev",
+      "webgl": {
+        "totalVramMB": 17.607,
+        "textureVramMB": 15.316,
+        "vertexVramMB": 2.29,
+        "memoryMB": 46.86,
+        "cpuMs": 0.77,
+        "fps": 61,
+        "loadTimeMs": 3238
+      },
+      "rust": {
+        "totalVramMB": 2.077,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 1.109,
+        "memoryMB": 252.38,
+        "cpuMs": 0.3,
+        "fps": 60.3,
+        "loadTimeMs": 329
+      }
+    },
+    {
+      "id": "washington-dc-2017",
+      "webgl": {
+        "totalVramMB": 16.36,
+        "textureVramMB": 14.071,
+        "vertexVramMB": 2.289,
+        "memoryMB": 46.29,
+        "cpuMs": 0.71,
+        "fps": 60.7,
+        "loadTimeMs": 3233
+      },
+      "rust": {
+        "totalVramMB": 5.232,
+        "textureVramMB": 2.688,
+        "vertexVramMB": 2.045,
+        "memoryMB": 273.05,
+        "cpuMs": 0.8,
+        "fps": 60.4,
+        "loadTimeMs": 10664
+      }
+    },
+    {
+      "id": "web-map-service-wms",
+      "webgl": {
+        "totalVramMB": 23.534,
+        "textureVramMB": 21.066,
+        "vertexVramMB": 2.468,
+        "memoryMB": 44.18,
+        "cpuMs": 0.99,
+        "fps": 60.8,
+        "loadTimeMs": 10833
+      },
+      "rust": {
+        "totalVramMB": 5.59,
+        "textureVramMB": 1.969,
+        "vertexVramMB": 3.122,
+        "memoryMB": 247.6,
+        "cpuMs": 0.7,
+        "fps": 60.3,
+        "loadTimeMs": 2011
+      }
+    },
+    {
+      "id": "web-map-tile-service-picking",
+      "webgl": {
+        "totalVramMB": 24.881,
+        "textureVramMB": 22.317,
+        "vertexVramMB": 2.564,
+        "memoryMB": 53.42,
+        "cpuMs": 1.15,
+        "fps": 61,
+        "loadTimeMs": 8386
+      },
+      "rust": {
+        "totalVramMB": 6.891,
+        "textureVramMB": 3.375,
+        "vertexVramMB": 3.016,
+        "memoryMB": 273.04,
+        "cpuMs": 1.1,
+        "fps": 60.3,
+        "loadTimeMs": 12211
+      }
+    },
+    {
+      "id": "web-map-tile-service-with-time",
+      "webgl": {
+        "totalVramMB": 23.641,
+        "textureVramMB": 21.316,
+        "vertexVramMB": 2.325,
+        "memoryMB": 59.83,
+        "cpuMs": 1.4,
+        "fps": 60.9,
+        "loadTimeMs": 4866
+      },
+      "rust": {
+        "totalVramMB": 3.745,
+        "textureVramMB": 0.469,
+        "vertexVramMB": 2.776,
+        "memoryMB": 273.59,
+        "cpuMs": 0.3,
+        "fps": 60.3,
+        "loadTimeMs": 396
+      }
+    },
+    {
+      "id": "z-indexing-geometry",
+      "webgl": {
+        "totalVramMB": 21.08,
+        "textureVramMB": 18.039,
+        "vertexVramMB": 3.041,
+        "memoryMB": 53.28,
+        "cpuMs": 0.85,
+        "fps": 60.9,
+        "loadTimeMs": 3268
+      },
+      "rust": {
+        "totalVramMB": 7.105,
+        "textureVramMB": 2.969,
+        "vertexVramMB": 3.636,
+        "memoryMB": 251.68,
+        "cpuMs": 0.6,
+        "fps": 60.4,
+        "loadTimeMs": 597
+      }
+    }
+  ]
+}
