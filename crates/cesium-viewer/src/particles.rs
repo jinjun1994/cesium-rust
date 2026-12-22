@@ -381,5 +381,5 @@ fn build_soft_particle_image(size: u32) -> TextureImage {
         width: size,
         height: size,
         rgba,
-    }
+     compressed: None }
 }

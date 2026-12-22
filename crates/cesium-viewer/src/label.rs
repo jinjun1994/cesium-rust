@@ -128,7 +128,7 @@ pub fn raster(text: &str, px: f32) -> Result<Raster, String> {
                 width: w as u32,
                 height: h as u32,
                 rgba,
-            }),
+             compressed: None }),
             sampler: TextureSampler {
                 wrap_s: 33071,
                 wrap_t: 33071,

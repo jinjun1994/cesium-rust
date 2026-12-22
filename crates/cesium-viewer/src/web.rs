@@ -1382,6 +1382,33 @@ impl WebViewer {
             .map(|r| r.scene.stats())
             .unwrap_or_else(|| "destroyed".into())
     }
+    #[wasm_bindgen(getter, js_name=frameStats)]
+    pub fn frame_stats(&self) -> String {
+        let Some(r) = self.running.as_ref() else {
+            return "null".into();
+        };
+        let Some(summary) = r.renderer.stats_summary() else {
+            return "null".into();
+        };
+        let last = &summary.last_frame;
+        let vertex_bytes = last.resident_mesh_bytes;
+        let texture_bytes = last.resident_texture_bytes;
+        let uniform_bytes = last.uniform_buffer_bytes;
+        let total_vram_bytes = vertex_bytes + texture_bytes + uniform_bytes;
+        serde_json::json!({
+            "vertexVramBytes": vertex_bytes,
+            "textureVramBytes": texture_bytes,
+            "uniformVramBytes": uniform_bytes,
+            "totalVramBytes": total_vram_bytes,
+            "cpuFrameMs": last.total_cpu_ms(),
+            "cpuP50Ms": summary.cpu_p50_ms,
+            "cpuP95Ms": summary.cpu_p95_ms,
+            "drawCalls": last.draw_calls,
+            "triangles": last.triangles_drawn,
+            "objectCount": last.object_count,
+        })
+        .to_string()
+    }
     pub fn destroy(&mut self) {
         if let Some(r) = self.running.take() {
             r.renderer.device.destroy();

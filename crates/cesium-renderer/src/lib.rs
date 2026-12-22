@@ -931,7 +931,7 @@ pub use shader_cache::{
 };
 pub use shader_source::{ShaderContextInfo, ShaderSource, ShaderSourceOptions};
 use picking::{PendingPick, PickRange};
-use pipelines::{PipelineCache, PipelineKey};
+use pipelines::{PipelineCache, PipelineKey, QuantizedVertex};
 pub use screen_distance::ScreenDistance;
 pub use uniforms::{
     GlobalUniform, MaterialUniform, ObjectUniform, PagedObjectUniforms, DEFAULT_PAGE_CAPACITY,
@@ -1013,10 +1013,31 @@ pub async fn device(
     if !limits.check_limits(&adapter.limits()) {
         return Err(RenderError("adapter below baseline WebGPU limits".into()));
     }
+    let mut required_features = wgpu::Features::empty();
+    let has_bc = adapter.features().contains(wgpu::Features::TEXTURE_COMPRESSION_BC);
+    let has_etc2 = adapter.features().contains(wgpu::Features::TEXTURE_COMPRESSION_ETC2);
+    let has_astc = adapter.features().contains(wgpu::Features::TEXTURE_COMPRESSION_ASTC);
+    if has_bc {
+        required_features |= wgpu::Features::TEXTURE_COMPRESSION_BC;
+    }
+    if has_etc2 {
+        required_features |= wgpu::Features::TEXTURE_COMPRESSION_ETC2;
+    }
+    if has_astc {
+        required_features |= wgpu::Features::TEXTURE_COMPRESSION_ASTC;
+    }
+    cesium_math::set_ktx2_supported_formats(cesium_math::KTX2SupportedFormats {
+        bc7: has_bc,
+        s3tc: has_bc,
+        astc: has_astc,
+        etc: has_etc2,
+        etc1: has_etc2,
+        pvrtc: false,
+    });
     let (device, queue) = adapter
         .request_device(&wgpu::DeviceDescriptor {
             label: Some("cesium-rs baseline"),
-            required_features: wgpu::Features::empty(),
+            required_features,
             required_limits: limits,
             ..Default::default()
         })
@@ -1032,11 +1053,129 @@ pub struct BaseColorTexture<'a> {
     pub rgba: &'a [u8],
 }
 
+#[inline]
+fn rgb8_to_565(r: u8, g: u8, b: u8) -> u16 {
+    (((r as u16) >> 3) << 11) | (((g as u16) >> 2) << 5) | ((b as u16) >> 3)
+}
+
+fn encode_bc1_block(rgba: &[u8], w: usize, bx: usize, by: usize) -> [u8; 8] {
+    let mut min_rgb = [255u8; 3];
+    let mut max_rgb = [0u8; 3];
+    let mut lum_min = u32::MAX;
+    let mut lum_max = 0u32;
+    let mut px = [[0u8; 3]; 16];
+    for dy in 0..4 {
+        let row = (by * 4 + dy) * w + bx * 4;
+        for dx in 0..4 {
+            let off = (row + dx) * 4;
+            let (r, g, b) = (rgba[off], rgba[off + 1], rgba[off + 2]);
+            px[dy * 4 + dx] = [r, g, b];
+            let lum = r as u32 * 77 + g as u32 * 150 + b as u32 * 29;
+            if lum < lum_min {
+                lum_min = lum;
+                min_rgb = [r, g, b];
+            }
+            if lum > lum_max {
+                lum_max = lum;
+                max_rgb = [r, g, b];
+            }
+        }
+    }
+    let mut c0 = rgb8_to_565(max_rgb[0], max_rgb[1], max_rgb[2]);
+    let mut c1 = rgb8_to_565(min_rgb[0], min_rgb[1], min_rgb[2]);
+    if c0 < c1 {
+        std::mem::swap(&mut c0, &mut c1);
+        std::mem::swap(&mut max_rgb, &mut min_rgb);
+    }
+    let mut out = [0u8; 8];
+    out[0..2].copy_from_slice(&c0.to_le_bytes());
+    out[2..4].copy_from_slice(&c1.to_le_bytes());
+    if c0 == c1 {
+        return out;
+    }
+    let dr = max_rgb[0] as i32 - min_rgb[0] as i32;
+    let dg = max_rgb[1] as i32 - min_rgb[1] as i32;
+    let db = max_rgb[2] as i32 - min_rgb[2] as i32;
+    let denom = (dr * dr + dg * dg + db * db).max(1);
+    let mut indices = 0u32;
+    for (i, p) in px.iter().enumerate() {
+        let t = ((p[0] as i32 - min_rgb[0] as i32) * dr
+            + (p[1] as i32 - min_rgb[1] as i32) * dg
+            + (p[2] as i32 - min_rgb[2] as i32) * db) as f32
+            / denom as f32;
+        let code = if t >= 0.833 {
+            0u32
+        } else if t >= 0.5 {
+            2u32
+        } else if t >= 0.167 {
+            3u32
+        } else {
+            1u32
+        };
+        indices |= code << (i * 2);
+    }
+    out[4..8].copy_from_slice(&indices.to_le_bytes());
+    out
+}
+
+fn encode_bc3_block(rgba: &[u8], w: usize, bx: usize, by: usize) -> [u8; 16] {
+    let mut a_min = 255u8;
+    let mut a_max = 0u8;
+    let mut alphas = [255u8; 16];
+    for dy in 0..4 {
+        let row = (by * 4 + dy) * w + bx * 4;
+        for dx in 0..4 {
+            let a = rgba[(row + dx) * 4 + 3];
+            alphas[dy * 4 + dx] = a;
+            a_min = a_min.min(a);
+            a_max = a_max.max(a);
+        }
+    }
+    let mut out = [0u8; 16];
+    out[0] = a_max;
+    out[1] = a_min;
+    if a_max > a_min {
+        let span = (a_max - a_min) as f32;
+        let mut bits = 0u64;
+        for (i, &a) in alphas.iter().enumerate() {
+            let q = (((a_max - a) as f32 / span) * 7.0).round().clamp(0.0, 7.0) as u8;
+            let code = match q {
+                0 => 0u64,
+                7 => 1u64,
+                v => (v + 1) as u64,
+            };
+            bits |= code << (i * 3);
+        }
+        let b = bits.to_le_bytes();
+        out[2..8].copy_from_slice(&b[0..6]);
+    }
+    let bc1 = encode_bc1_block(rgba, w, bx, by);
+    out[8..16].copy_from_slice(&bc1);
+    out
+}
+
+fn compress_bc_rgba(rgba: &[u8], w: u32, h: u32, bc3: bool) -> Vec<u8> {
+    let bw = (w as usize) / 4;
+    let bh = (h as usize) / 4;
+    let block_bytes = if bc3 { 16 } else { 8 };
+    let mut out = Vec::with_capacity(bw * bh * block_bytes);
+    for by in 0..bh {
+        for bx in 0..bw {
+            if bc3 {
+                out.extend_from_slice(&encode_bc3_block(rgba, w as usize, bx, by));
+            } else {
+                out.extend_from_slice(&encode_bc1_block(rgba, w as usize, bx, by));
+            }
+        }
+    }
+    out
+}
+
 fn color_texture(
     device: &wgpu::Device,
     queue: &wgpu::Queue,
     data: &BaseColorTexture<'_>,
-) -> Result<wgpu::TextureView, RenderError> {
+) -> Result<(wgpu::TextureView, usize), RenderError> {
     let bytes = (data.width as usize)
         .checked_mul(data.height as usize)
         .and_then(|n| n.checked_mul(4))
@@ -1048,6 +1187,48 @@ fn color_texture(
         || data.rgba.len() != bytes
     {
         return Err(RenderError("invalid texture dimensions/bytes".into()));
+    }
+    let can_bc = device.features().contains(wgpu::Features::TEXTURE_COMPRESSION_BC)
+        && data.width >= 16
+        && data.height >= 16
+        && data.width % 4 == 0
+        && data.height % 4 == 0;
+    if can_bc {
+        let has_alpha = data.rgba.chunks_exact(4).any(|p| p[3] < 255);
+        let format = if has_alpha {
+            wgpu::TextureFormat::Bc3RgbaUnormSrgb
+        } else {
+            wgpu::TextureFormat::Bc1RgbaUnormSrgb
+        };
+        let encoded = compress_bc_rgba(data.rgba, data.width, data.height, has_alpha);
+        let block_bytes = if has_alpha { 16 } else { 8 };
+        let texture = attachment(
+            device,
+            data.width,
+            data.height,
+            format,
+            wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST,
+        );
+        queue.write_texture(
+            wgpu::TexelCopyTextureInfo {
+                texture: &texture,
+                mip_level: 0,
+                origin: wgpu::Origin3d::ZERO,
+                aspect: wgpu::TextureAspect::All,
+            },
+            &encoded,
+            wgpu::TexelCopyBufferLayout {
+                offset: 0,
+                bytes_per_row: Some((data.width / 4) * block_bytes),
+                rows_per_image: Some(data.height / 4),
+            },
+            wgpu::Extent3d {
+                width: data.width,
+                height: data.height,
+                depth_or_array_layers: 1,
+            },
+        );
+        return Ok((texture.create_view(&Default::default()), encoded.len()));
     }
     let texture = attachment(
         device,
@@ -1075,7 +1256,7 @@ fn color_texture(
             depth_or_array_layers: 1,
         },
     );
-    Ok(texture.create_view(&Default::default()))
+    Ok((texture.create_view(&Default::default()), bytes))
 }
 
 fn material_layout(device: &wgpu::Device) -> wgpu::BindGroupLayout {
@@ -1154,8 +1335,62 @@ fn pbr_texture(
     queue: &wgpu::Queue,
     image: &cesium_formats::TextureImage,
     srgb: bool,
-) -> Result<wgpu::TextureView, RenderError> {
+) -> Result<(wgpu::TextureView, usize), RenderError> {
     let (mut w, mut h) = (image.width, image.height);
+    if let Some((cfmt, cbytes)) = &image.compressed {
+        use cesium_formats::CompressedTextureFormat as C;
+        let feats = device.features();
+        let wgpu_fmt = match cfmt {
+            C::Bc1Rgba if feats.contains(wgpu::Features::TEXTURE_COMPRESSION_BC) => Some(if srgb { wgpu::TextureFormat::Bc1RgbaUnormSrgb } else { wgpu::TextureFormat::Bc1RgbaUnorm }),
+            C::Bc2Rgba if feats.contains(wgpu::Features::TEXTURE_COMPRESSION_BC) => Some(if srgb { wgpu::TextureFormat::Bc2RgbaUnormSrgb } else { wgpu::TextureFormat::Bc2RgbaUnorm }),
+            C::Bc3Rgba if feats.contains(wgpu::Features::TEXTURE_COMPRESSION_BC) => Some(if srgb { wgpu::TextureFormat::Bc3RgbaUnormSrgb } else { wgpu::TextureFormat::Bc3RgbaUnorm }),
+            C::Bc7Rgba if feats.contains(wgpu::Features::TEXTURE_COMPRESSION_BC) => Some(if srgb { wgpu::TextureFormat::Bc7RgbaUnormSrgb } else { wgpu::TextureFormat::Bc7RgbaUnorm }),
+            C::Etc2Rgb8 if feats.contains(wgpu::Features::TEXTURE_COMPRESSION_ETC2) => Some(if srgb { wgpu::TextureFormat::Etc2Rgb8UnormSrgb } else { wgpu::TextureFormat::Etc2Rgb8Unorm }),
+            C::Etc2Rgba8 if feats.contains(wgpu::Features::TEXTURE_COMPRESSION_ETC2) => Some(if srgb { wgpu::TextureFormat::Etc2Rgba8UnormSrgb } else { wgpu::TextureFormat::Etc2Rgba8Unorm }),
+            C::Astc4x4 if feats.contains(wgpu::Features::TEXTURE_COMPRESSION_ASTC) => Some(wgpu::TextureFormat::Astc {
+                block: wgpu::AstcBlock::B4x4,
+                channel: if srgb { wgpu::AstcChannel::UnormSrgb } else { wgpu::AstcChannel::Unorm },
+            }),
+            _ => None,
+        };
+        if let Some(format) = wgpu_fmt {
+            let (bw, bh) = cfmt.block_size();
+            let bbytes = cfmt.block_bytes();
+            let blocks_w = w.div_ceil(bw).max(1);
+            let blocks_h = h.div_ceil(bh).max(1);
+            let expected = (blocks_w * blocks_h * bbytes) as usize;
+            if w > 0 && h > 0 && cbytes.len() >= expected {
+                let aligned_w = blocks_w * bw;
+                let aligned_h = blocks_h * bh;
+                let tex = device.create_texture(&wgpu::TextureDescriptor {
+                    label: Some("compressed KTX2 texture"),
+                    size: wgpu::Extent3d { width: aligned_w, height: aligned_h, depth_or_array_layers: 1 },
+                    mip_level_count: 1,
+                    sample_count: 1,
+                    dimension: wgpu::TextureDimension::D2,
+                    format,
+                    usage: wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST,
+                    view_formats: &[],
+                });
+                queue.write_texture(
+                    wgpu::TexelCopyTextureInfo {
+                        texture: &tex,
+                        mip_level: 0,
+                        origin: wgpu::Origin3d::ZERO,
+                        aspect: wgpu::TextureAspect::All,
+                    },
+                    &cbytes[..expected],
+                    wgpu::TexelCopyBufferLayout {
+                        offset: 0,
+                        bytes_per_row: Some(blocks_w * bbytes),
+                        rows_per_image: Some(blocks_h),
+                    },
+                    wgpu::Extent3d { width: aligned_w, height: aligned_h, depth_or_array_layers: 1 },
+                );
+                return Ok((tex.create_view(&Default::default()), expected));
+            }
+        }
+    }
     if w == 0
         || h == 0
         || w > device.limits().max_texture_dimension_2d
@@ -1164,7 +1399,34 @@ fn pbr_texture(
     {
         return Err(RenderError("invalid PBR image".into()));
     }
-    let count = 32 - w.max(h).leading_zeros();
+    let can_bc = device.features().contains(wgpu::Features::TEXTURE_COMPRESSION_BC)
+        && w >= 16
+        && h >= 16
+        && w % 4 == 0
+        && h % 4 == 0;
+    let has_alpha = can_bc && image.rgba.chunks_exact(4).any(|p| p[3] < 255);
+    let max_mips = 32 - w.max(h).leading_zeros();
+    let count = if can_bc {
+        if w.is_power_of_two() && h.is_power_of_two() {
+            (w.min(h).trailing_zeros().saturating_sub(1)).max(1).min(max_mips)
+        } else {
+            1
+        }
+    } else {
+        max_mips
+    };
+    let format = if can_bc {
+        match (has_alpha, srgb) {
+            (false, true) => wgpu::TextureFormat::Bc1RgbaUnormSrgb,
+            (false, false) => wgpu::TextureFormat::Bc1RgbaUnorm,
+            (true, true) => wgpu::TextureFormat::Bc3RgbaUnormSrgb,
+            (true, false) => wgpu::TextureFormat::Bc3RgbaUnorm,
+        }
+    } else if srgb {
+        wgpu::TextureFormat::Rgba8UnormSrgb
+    } else {
+        wgpu::TextureFormat::Rgba8Unorm
+    };
     let tex = device.create_texture(&wgpu::TextureDescriptor {
         label: Some("glTF texture + mips"),
         size: wgpu::Extent3d {
@@ -1175,35 +1437,58 @@ fn pbr_texture(
         mip_level_count: count,
         sample_count: 1,
         dimension: wgpu::TextureDimension::D2,
-        format: if srgb {
-            wgpu::TextureFormat::Rgba8UnormSrgb
-        } else {
-            wgpu::TextureFormat::Rgba8Unorm
-        },
+        format,
         usage: wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST,
         view_formats: &[],
     });
     let mut data = image.rgba.clone();
+    let mut gpu_bytes = 0usize;
     for level in 0..count {
-        queue.write_texture(
-            wgpu::TexelCopyTextureInfo {
-                texture: &tex,
-                mip_level: level,
-                origin: wgpu::Origin3d::ZERO,
-                aspect: wgpu::TextureAspect::All,
-            },
-            &data,
-            wgpu::TexelCopyBufferLayout {
-                offset: 0,
-                bytes_per_row: Some(w * 4),
-                rows_per_image: Some(h),
-            },
-            wgpu::Extent3d {
-                width: w,
-                height: h,
-                depth_or_array_layers: 1,
-            },
-        );
+        if can_bc {
+            let encoded = compress_bc_rgba(&data, w, h, has_alpha);
+            let block_bytes = if has_alpha { 16 } else { 8 };
+            gpu_bytes += encoded.len();
+            queue.write_texture(
+                wgpu::TexelCopyTextureInfo {
+                    texture: &tex,
+                    mip_level: level,
+                    origin: wgpu::Origin3d::ZERO,
+                    aspect: wgpu::TextureAspect::All,
+                },
+                &encoded,
+                wgpu::TexelCopyBufferLayout {
+                    offset: 0,
+                    bytes_per_row: Some((w / 4) * block_bytes),
+                    rows_per_image: Some(h / 4),
+                },
+                wgpu::Extent3d {
+                    width: w,
+                    height: h,
+                    depth_or_array_layers: 1,
+                },
+            );
+        } else {
+            gpu_bytes += data.len();
+            queue.write_texture(
+                wgpu::TexelCopyTextureInfo {
+                    texture: &tex,
+                    mip_level: level,
+                    origin: wgpu::Origin3d::ZERO,
+                    aspect: wgpu::TextureAspect::All,
+                },
+                &data,
+                wgpu::TexelCopyBufferLayout {
+                    offset: 0,
+                    bytes_per_row: Some(w * 4),
+                    rows_per_image: Some(h),
+                },
+                wgpu::Extent3d {
+                    width: w,
+                    height: h,
+                    depth_or_array_layers: 1,
+                },
+            );
+        }
         if level + 1 == count {
             break;
         }
@@ -1244,7 +1529,7 @@ fn pbr_texture(
         w = nw;
         h = nh;
     }
-    Ok(tex.create_view(&Default::default()))
+    Ok((tex.create_view(&Default::default()), gpu_bytes))
 }
 
 #[derive(Clone, Copy)]
@@ -1303,9 +1588,13 @@ pub struct GpuMesh {
     pub id: u64,
     pub model: DMat4,
     pub bytes: usize,
+    pub vertex_bytes: usize,
+    pub texture_bytes: usize,
+    pub texture_refs: Vec<(u64, std::sync::Arc<wgpu::TextureView>, usize)>,
     pub pickable: bool,
     vertex: wgpu::Buffer,
     index: wgpu::Buffer,
+    index_format: wgpu::IndexFormat,
     count: u32,
     material: wgpu::BindGroup,
     variant: u8,
@@ -1327,6 +1616,7 @@ pub struct GpuMesh {
     pub z_index: i32,
     pub split_direction: i8,
     pub classification: bool,
+    pub quantized: bool,
 }
 
 impl GpuMesh {
@@ -1340,6 +1630,7 @@ struct PassOptions<'a> {
     pick: bool,
     scissor: Option<(u32, u32)>,
     overlays: &'a [bool],
+    camera: Option<&'a MathCamera>,
 }
 
 #[derive(Clone, Debug, PartialEq, serde::Deserialize, serde::Serialize)]
@@ -1555,12 +1846,13 @@ pub struct Renderer {
     paged_uniforms: PagedObjectUniforms,
     material_layout: wgpu::BindGroupLayout,
     white_texture: wgpu::TextureView,
+    texture_cache: std::collections::HashMap<(u64, u32, u32, bool), (std::sync::Weak<wgpu::TextureView>, usize)>,
     color_sampler: wgpu::Sampler,
     tile_sampler: wgpu::Sampler,
     tile_nearest_sampler: wgpu::Sampler,
     pipeline_cache: PipelineCache,
     pipeline_layout: wgpu::PipelineLayout,
-    custom_shaders: std::collections::HashMap<u64, wgpu::RenderPipeline>,
+    custom_shaders: std::collections::HashMap<u64, (wgpu::RenderPipeline, wgpu::RenderPipeline)>,
     active_custom_shader: Option<u64>,
     sky_pipeline: wgpu::RenderPipeline,
     pub post_process: PostProcessConfig,
@@ -1575,9 +1867,12 @@ pub struct Renderer {
     post_group: Option<wgpu::BindGroup>,
     class_back_pipeline: wgpu::RenderPipeline,
     class_front_pipeline: wgpu::RenderPipeline,
+    class_back_pipeline_q: wgpu::RenderPipeline,
+    class_front_pipeline_q: wgpu::RenderPipeline,
     class_composite_pipeline: wgpu::RenderPipeline,
     class_composite_layout: wgpu::BindGroupLayout,
     earth_depth_pipeline: wgpu::RenderPipeline,
+    earth_depth_pipeline_q: wgpu::RenderPipeline,
     class_tex: Option<(wgpu::TextureView, u32, u32)>,
     class_count_tex: Option<wgpu::TextureView>,
     class_group: Option<wgpu::BindGroup>,
@@ -1589,6 +1884,8 @@ pub struct Renderer {
     shadow_dummy_view: wgpu::TextureView,
     shadow_sampler: wgpu::Sampler,
     shadow_pipeline: wgpu::RenderPipeline,
+    shadow_pipeline_q: wgpu::RenderPipeline,
+    last_shadow_key: Option<u64>,
     pick_texture: wgpu::Texture,
     pick_view: wgpu::TextureView,
     pick_depth: wgpu::TextureView,
@@ -1757,7 +2054,7 @@ impl Renderer {
         let ol = uniform_layout(&device, 144, true);
         let ml = material_layout(&device);
 
-        let white_texture = color_texture(
+        let (white_texture, _) = color_texture(
             &device,
             &queue,
             &BaseColorTexture {
@@ -1794,7 +2091,7 @@ impl Renderer {
             ..Default::default()
         });
 
-        let drape_texture = color_texture(
+        let (drape_texture, _) = color_texture(
             &device,
             &queue,
             &BaseColorTexture {
@@ -1914,39 +2211,47 @@ impl Renderer {
             0 => Float32x3, 1 => Float32x3, 2 => Float32x2, 3 => Uint32,
             4 => Float32x2, 5 => Float32x4, 6 => Float32x4
         ];
-        let shadow_pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
-            label: Some("shadow depth pipeline"),
-            layout: Some(&shadow_layout),
-            vertex: wgpu::VertexState {
-                module: &shader,
-                entry_point: Some("shadow_vs"),
-                compilation_options: Default::default(),
-                buffers: &[Some(wgpu::VertexBufferLayout {
-                    array_stride: std::mem::size_of::<cesium_formats::Vertex>() as u64,
-                    step_mode: wgpu::VertexStepMode::Vertex,
-                    attributes: &shadow_attributes,
-                })],
-            },
-            fragment: None,
-            primitive: wgpu::PrimitiveState {
-                cull_mode: None,
-                ..Default::default()
-            },
-            depth_stencil: Some(wgpu::DepthStencilState {
-                format: wgpu::TextureFormat::Depth32Float,
-                depth_write_enabled: Some(true),
-                depth_compare: Some(wgpu::CompareFunction::LessEqual),
-                stencil: Default::default(),
-                bias: wgpu::DepthBiasState {
-                    constant: 2,
-                    slope_scale: 2.0,
-                    clamp: 0.0,
+        let shadow_attributes_q = wgpu::vertex_attr_array![
+            0 => Float32x3, 1 => Snorm8x4, 2 => Float16x2, 3 => Uint32,
+            4 => Float16x2, 5 => Unorm8x4, 6 => Snorm8x4
+        ];
+        let make_shadow_pipeline = |stride: u64, attrs: &[wgpu::VertexAttribute]| {
+            device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
+                label: Some("shadow depth pipeline"),
+                layout: Some(&shadow_layout),
+                vertex: wgpu::VertexState {
+                    module: &shader,
+                    entry_point: Some("shadow_vs"),
+                    compilation_options: Default::default(),
+                    buffers: &[Some(wgpu::VertexBufferLayout {
+                        array_stride: stride,
+                        step_mode: wgpu::VertexStepMode::Vertex,
+                        attributes: attrs,
+                    })],
                 },
-            }),
-            multisample: Default::default(),
-            multiview_mask: None,
-            cache: None,
-        });
+                fragment: None,
+                primitive: wgpu::PrimitiveState {
+                    cull_mode: None,
+                    ..Default::default()
+                },
+                depth_stencil: Some(wgpu::DepthStencilState {
+                    format: wgpu::TextureFormat::Depth32Float,
+                    depth_write_enabled: Some(true),
+                    depth_compare: Some(wgpu::CompareFunction::LessEqual),
+                    stencil: Default::default(),
+                    bias: wgpu::DepthBiasState {
+                        constant: 2,
+                        slope_scale: 2.0,
+                        clamp: 0.0,
+                    },
+                }),
+                multisample: Default::default(),
+                multiview_mask: None,
+                cache: None,
+            })
+        };
+        let shadow_pipeline = make_shadow_pipeline(std::mem::size_of::<cesium_formats::Vertex>() as u64, &shadow_attributes);
+        let shadow_pipeline_q = make_shadow_pipeline(std::mem::size_of::<QuantizedVertex>() as u64, &shadow_attributes_q);
         let edl_depth_pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
             label: Some("edl point depth pipeline"),
             layout: Some(&layout),
@@ -2112,7 +2417,11 @@ impl Renderer {
             0 => Float32x3, 1 => Float32x3, 2 => Float32x2, 3 => Uint32,
             4 => Float32x2, 5 => Float32x4, 6 => Float32x4
         ];
-        let make_class_pipeline = |label: &str, cull: wgpu::Face, cmp: wgpu::CompareFunction, op: wgpu::BlendOperation| {
+        let class_attrs_q = wgpu::vertex_attr_array![
+            0 => Float32x3, 1 => Snorm8x4, 2 => Float16x2, 3 => Uint32,
+            4 => Float16x2, 5 => Unorm8x4, 6 => Snorm8x4
+        ];
+        let make_class_pipeline = |label: &str, cull: wgpu::Face, cmp: wgpu::CompareFunction, op: wgpu::BlendOperation, stride: u64, attrs: &[wgpu::VertexAttribute]| {
             device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
                 label: Some(label),
                 layout: Some(&layout),
@@ -2121,9 +2430,9 @@ impl Renderer {
                     entry_point: Some("vs_main"),
                     compilation_options: Default::default(),
                     buffers: &[Some(wgpu::VertexBufferLayout {
-                        array_stride: std::mem::size_of::<cesium_formats::Vertex>() as u64,
+                        array_stride: stride,
                         step_mode: wgpu::VertexStepMode::Vertex,
-                        attributes: &class_attrs,
+                        attributes: attrs,
                     })],
                 },
                 fragment: Some(wgpu::FragmentState {
@@ -2181,48 +2490,78 @@ impl Renderer {
                 cache: None,
             })
         };
+        let v_stride = std::mem::size_of::<cesium_formats::Vertex>() as u64;
+        let q_stride = std::mem::size_of::<QuantizedVertex>() as u64;
         let class_back_pipeline = make_class_pipeline(
             "classification back pipeline",
             wgpu::Face::Front,
             wgpu::CompareFunction::LessEqual,
             wgpu::BlendOperation::Add,
+            v_stride,
+            &class_attrs,
         );
         let class_front_pipeline = make_class_pipeline(
             "classification front pipeline",
             wgpu::Face::Back,
             wgpu::CompareFunction::Less,
             wgpu::BlendOperation::ReverseSubtract,
+            v_stride,
+            &class_attrs,
+        );
+        let class_back_pipeline_q = make_class_pipeline(
+            "classification back pipeline quantized",
+            wgpu::Face::Front,
+            wgpu::CompareFunction::LessEqual,
+            wgpu::BlendOperation::Add,
+            q_stride,
+            &class_attrs_q,
+        );
+        let class_front_pipeline_q = make_class_pipeline(
+            "classification front pipeline quantized",
+            wgpu::Face::Back,
+            wgpu::CompareFunction::Less,
+            wgpu::BlendOperation::ReverseSubtract,
+            q_stride,
+            &class_attrs_q,
         );
         let earth_depth_attrs = wgpu::vertex_attr_array![
             0 => Float32x3, 1 => Float32x3, 2 => Float32x2, 3 => Uint32,
             4 => Float32x2, 5 => Float32x4, 6 => Float32x4
         ];
-        let earth_depth_pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
-            label: Some("earth classification depth pipeline"),
-            layout: Some(&layout),
-            vertex: wgpu::VertexState {
-                module: &shader,
-                entry_point: Some("vs_main"),
-                compilation_options: Default::default(),
-                buffers: &[Some(wgpu::VertexBufferLayout {
-                    array_stride: std::mem::size_of::<cesium_formats::Vertex>() as u64,
-                    step_mode: wgpu::VertexStepMode::Vertex,
-                    attributes: &earth_depth_attrs,
-                })],
-            },
-            fragment: None,
-            primitive: wgpu::PrimitiveState::default(),
-            depth_stencil: Some(wgpu::DepthStencilState {
-                format: wgpu::TextureFormat::Depth32Float,
-                depth_write_enabled: Some(true),
-                depth_compare: Some(wgpu::CompareFunction::GreaterEqual),
-                stencil: Default::default(),
-                bias: Default::default(),
-            }),
-            multisample: Default::default(),
-            multiview_mask: None,
-            cache: None,
-        });
+        let earth_depth_attrs_q = wgpu::vertex_attr_array![
+            0 => Float32x3, 1 => Snorm8x4, 2 => Float16x2, 3 => Uint32,
+            4 => Float16x2, 5 => Unorm8x4, 6 => Snorm8x4
+        ];
+        let make_earth_depth_pipeline = |stride: u64, attrs: &[wgpu::VertexAttribute]| {
+            device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
+                label: Some("earth classification depth pipeline"),
+                layout: Some(&layout),
+                vertex: wgpu::VertexState {
+                    module: &shader,
+                    entry_point: Some("vs_main"),
+                    compilation_options: Default::default(),
+                    buffers: &[Some(wgpu::VertexBufferLayout {
+                        array_stride: stride,
+                        step_mode: wgpu::VertexStepMode::Vertex,
+                        attributes: attrs,
+                    })],
+                },
+                fragment: None,
+                primitive: wgpu::PrimitiveState::default(),
+                depth_stencil: Some(wgpu::DepthStencilState {
+                    format: wgpu::TextureFormat::Depth32Float,
+                    depth_write_enabled: Some(true),
+                    depth_compare: Some(wgpu::CompareFunction::GreaterEqual),
+                    stencil: Default::default(),
+                    bias: Default::default(),
+                }),
+                multisample: Default::default(),
+                multiview_mask: None,
+                cache: None,
+            })
+        };
+        let earth_depth_pipeline = make_earth_depth_pipeline(v_stride, &earth_depth_attrs);
+        let earth_depth_pipeline_q = make_earth_depth_pipeline(q_stride, &earth_depth_attrs_q);
         let class_composite_layout =
             device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
                 label: Some("classification composite layout"),
@@ -2325,6 +2664,7 @@ impl Renderer {
             paged_uniforms,
             material_layout: ml,
             white_texture,
+            texture_cache: std::collections::HashMap::new(),
             color_sampler,
             tile_sampler,
             tile_nearest_sampler,
@@ -2345,9 +2685,12 @@ impl Renderer {
             post_group: None,
             class_back_pipeline,
             class_front_pipeline,
+            class_back_pipeline_q,
+            class_front_pipeline_q,
             class_composite_pipeline,
             class_composite_layout,
             earth_depth_pipeline,
+            earth_depth_pipeline_q,
             class_tex: None,
             class_count_tex: None,
             class_group: None,
@@ -2359,6 +2702,8 @@ impl Renderer {
             shadow_dummy_view,
             shadow_sampler,
             shadow_pipeline,
+            shadow_pipeline_q,
+            last_shadow_key: None,
             pick_texture: pt,
             pick_view: pv,
             pick_depth: pd,
@@ -2447,7 +2792,7 @@ impl Renderer {
                 height: height.max(1),
                 rgba,
             },
-        )?;
+        )?.0;
         self.drape_rect = rect_rad;
         self.rebuild_global_groups();
         Ok(())
@@ -2475,45 +2820,53 @@ impl Renderer {
                 0 => Float32x3, 1 => Float32x3, 2 => Float32x2, 3 => Uint32,
                 4 => Float32x2, 5 => Float32x4, 6 => Float32x4
             ];
-            let pipeline = self.device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
-                label: Some("custom glsl pipeline"),
-                layout: Some(&self.pipeline_layout),
-                vertex: wgpu::VertexState {
-                    module: &module,
-                    entry_point: Some("vs_main"),
-                    compilation_options: Default::default(),
-                    buffers: &[Some(wgpu::VertexBufferLayout {
-                        array_stride: std::mem::size_of::<cesium_formats::Vertex>() as u64,
-                        step_mode: wgpu::VertexStepMode::Vertex,
-                        attributes: &attrs,
-                    })],
-                },
-                fragment: Some(wgpu::FragmentState {
-                    module: &module,
-                    entry_point: Some("fs_custom"),
-                    compilation_options: Default::default(),
-                    targets: &[Some(wgpu::ColorTargetState {
-                        format: self.format,
-                        blend: Some(wgpu::BlendState::ALPHA_BLENDING),
-                        write_mask: wgpu::ColorWrites::ALL,
-                    })],
-                }),
-                primitive: wgpu::PrimitiveState {
-                    cull_mode: Some(wgpu::Face::Back),
-                    ..Default::default()
-                },
-                depth_stencil: Some(wgpu::DepthStencilState {
-                    format: wgpu::TextureFormat::Depth32Float,
-                    depth_write_enabled: Some(true),
-                    depth_compare: Some(wgpu::CompareFunction::GreaterEqual),
-                    stencil: Default::default(),
-                    bias: Default::default(),
-                }),
-                multisample: Default::default(),
-                multiview_mask: None,
-                cache: None,
-            });
-            self.custom_shaders.insert(key, pipeline);
+            let attrs_q = wgpu::vertex_attr_array![
+                0 => Float32x3, 1 => Snorm8x4, 2 => Float16x2, 3 => Uint32,
+                4 => Float16x2, 5 => Unorm8x4, 6 => Snorm8x4
+            ];
+            let make_custom = |stride: u64, a: &[wgpu::VertexAttribute]| {
+                self.device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
+                    label: Some("custom glsl pipeline"),
+                    layout: Some(&self.pipeline_layout),
+                    vertex: wgpu::VertexState {
+                        module: &module,
+                        entry_point: Some("vs_main"),
+                        compilation_options: Default::default(),
+                        buffers: &[Some(wgpu::VertexBufferLayout {
+                            array_stride: stride,
+                            step_mode: wgpu::VertexStepMode::Vertex,
+                            attributes: a,
+                        })],
+                    },
+                    fragment: Some(wgpu::FragmentState {
+                        module: &module,
+                        entry_point: Some("fs_custom"),
+                        compilation_options: Default::default(),
+                        targets: &[Some(wgpu::ColorTargetState {
+                            format: self.format,
+                            blend: Some(wgpu::BlendState::ALPHA_BLENDING),
+                            write_mask: wgpu::ColorWrites::ALL,
+                        })],
+                    }),
+                    primitive: wgpu::PrimitiveState {
+                        cull_mode: Some(wgpu::Face::Back),
+                        ..Default::default()
+                    },
+                    depth_stencil: Some(wgpu::DepthStencilState {
+                        format: wgpu::TextureFormat::Depth32Float,
+                        depth_write_enabled: Some(true),
+                        depth_compare: Some(wgpu::CompareFunction::GreaterEqual),
+                        stencil: Default::default(),
+                        bias: Default::default(),
+                    }),
+                    multisample: Default::default(),
+                    multiview_mask: None,
+                    cache: None,
+                })
+            };
+            let pipeline = make_custom(std::mem::size_of::<cesium_formats::Vertex>() as u64, &attrs);
+            let pipeline_q = make_custom(std::mem::size_of::<QuantizedVertex>() as u64, &attrs_q);
+            self.custom_shaders.insert(key, (pipeline, pipeline_q));
         }
         self.active_custom_shader = Some(key);
         self.render_dirty = true;
@@ -2844,8 +3197,81 @@ impl Renderer {
         if !model.is_finite() || model.determinant().abs() < 1e-20 {
             return Err(RenderError("singular model matrix".into()));
         }
-        let vb = bytemuck::cast_slice(&p.vertices);
-        let ib = bytemuck::cast_slice(&p.indices);
+        #[inline]
+        fn f32_to_f16(val: f32) -> u16 {
+            let bits = val.to_bits();
+            let sign = ((bits >> 16) & 0x8000) as u16;
+            let exp = ((bits >> 23) & 0xff) as i32;
+            let mant = bits & 0x7fffff;
+            if exp == 0xff {
+                return sign | 0x7c00 | if mant != 0 { 1 } else { 0 };
+            }
+            let new_exp = exp - 127 + 15;
+            if new_exp >= 31 {
+                return sign | 0x7c00;
+            }
+            if new_exp <= 0 {
+                if new_exp < -10 {
+                    return sign;
+                }
+                let m = (mant | 0x800000) >> (1 - new_exp + 13);
+                return sign | (m as u16);
+            }
+            sign | ((new_exp as u16) << 10) | ((mant >> 13) as u16)
+        }
+        #[inline]
+        fn q_snorm8(v: f32) -> i8 {
+            (v.clamp(-1.0, 1.0) * 127.0).round() as i8
+        }
+        #[inline]
+        fn q_unorm8(v: f32) -> u8 {
+            (v.clamp(0.0, 1.0) * 255.0).round() as u8
+        }
+        let can_quantize = !line
+            && !point
+            && !matches!(mode, UploadMode::WideLine | UploadMode::Screen)
+            && p.vertices.iter().all(|v| {
+                v.color.iter().all(|&c| c.is_finite() && (0.0..=1.0).contains(&c))
+                    && v.uv[0].is_finite() && v.uv[0].abs() <= 65504.0
+                    && v.uv[1].is_finite() && v.uv[1].abs() <= 65504.0
+                    && v.uv1[0].is_finite() && v.uv1[0].abs() <= 65504.0
+                    && v.uv1[1].is_finite() && v.uv1[1].abs() <= 65504.0
+                    && v.normal.iter().all(|&n| n.is_finite() && n.abs() <= 1.05)
+                    && v.tangent.iter().all(|&t| t.is_finite() && t.abs() <= 1.05)
+            });
+        let q_verts: Vec<QuantizedVertex> = if can_quantize {
+            p.vertices
+                .iter()
+                .map(|v| QuantizedVertex {
+                    position: v.position,
+                    normal: [q_snorm8(v.normal[0]), q_snorm8(v.normal[1]), q_snorm8(v.normal[2]), 0],
+                    uv: [f32_to_f16(v.uv[0]), f32_to_f16(v.uv[1])],
+                    feature_id: v.feature_id,
+                    uv1: [f32_to_f16(v.uv1[0]), f32_to_f16(v.uv1[1])],
+                    color: [q_unorm8(v.color[0]), q_unorm8(v.color[1]), q_unorm8(v.color[2]), q_unorm8(v.color[3])],
+                    tangent: [q_snorm8(v.tangent[0]), q_snorm8(v.tangent[1]), q_snorm8(v.tangent[2]), q_snorm8(v.tangent[3])],
+                })
+                .collect()
+        } else {
+            Vec::new()
+        };
+        let vb: &[u8] = if can_quantize {
+            bytemuck::cast_slice(&q_verts)
+        } else {
+            bytemuck::cast_slice(&p.vertices)
+        };
+        let use_u16 = p.vertices.len() <= 65536
+            && p.indices.iter().all(|&idx| idx <= u16::MAX as u32);
+        let u16_indices: Vec<u16> = if use_u16 {
+            p.indices.iter().map(|&idx| idx as u16).collect()
+        } else {
+            Vec::new()
+        };
+        let (ib, index_format): (&[u8], wgpu::IndexFormat) = if use_u16 {
+            (bytemuck::cast_slice(&u16_indices), wgpu::IndexFormat::Uint16)
+        } else {
+            (bytemuck::cast_slice(&p.indices), wgpu::IndexFormat::Uint32)
+        };
         if vb.len() as u64 > self.device.limits().max_buffer_size
             || ib.len() as u64 > self.device.limits().max_buffer_size
         {
@@ -2941,13 +3367,36 @@ impl Renderer {
                 contents: bytemuck::bytes_of(&m),
                 usage: wgpu::BufferUsages::UNIFORM,
             });
-        let mut views = Vec::new();
+        let mut views: Vec<Option<std::sync::Arc<wgpu::TextureView>>> = Vec::new();
         let mut samplers = Vec::new();
         let mut texture_bytes = 0;
+        let mut texture_refs = Vec::new();
+        let mut get_or_upload_tex = |rgba: &[u8], w: u32, h: u32, srgb: bool, make: &dyn Fn() -> Result<(wgpu::TextureView, usize), RenderError>| -> Result<(std::sync::Arc<wgpu::TextureView>, u64, usize), RenderError> {
+            use std::hash::{Hash, Hasher};
+            let mut hasher = std::collections::hash_map::DefaultHasher::new();
+            w.hash(&mut hasher);
+            h.hash(&mut hasher);
+            srgb.hash(&mut hasher);
+            rgba.hash(&mut hasher);
+            let h64 = hasher.finish();
+            let key = (h64, w, h, srgb);
+            if let Some((arc, gbytes)) = self.texture_cache.get(&key).and_then(|(wk, gb)| wk.upgrade().map(|a| (a, *gb))) {
+                return Ok((arc, h64, gbytes));
+            }
+            if self.texture_cache.len() > 2048 {
+                self.texture_cache.retain(|_, (wk, _)| wk.strong_count() > 0);
+            }
+            let (view, gbytes) = make()?;
+            let arc = std::sync::Arc::new(view);
+            self.texture_cache.insert(key, (std::sync::Arc::downgrade(&arc), gbytes));
+            Ok((arc, h64, gbytes))
+        };
         for slot in 0..5 {
             if let Some(data) = texture.filter(|_| slot == 0) {
-                views.push(Some(color_texture(&self.device, &self.queue, data)?));
-                texture_bytes += data.rgba.len();
+                let (arc, h64, gbytes) = get_or_upload_tex(&data.rgba, data.width, data.height, true, &|| color_texture(&self.device, &self.queue, data))?;
+                texture_refs.push((h64, arc.clone(), gbytes));
+                views.push(Some(arc));
+                texture_bytes += gbytes;
                 samplers.push(if tile_nearest {
                     self.tile_nearest_sampler.clone()
                 } else if tile {
@@ -2956,13 +3405,12 @@ impl Renderer {
                     self.color_sampler.clone()
                 });
             } else if let Some(t) = &p.material.textures[slot] {
-                views.push(Some(pbr_texture(
-                    &self.device,
-                    &self.queue,
-                    &t.image,
-                    slot == 0 || slot == 4,
-                )?));
-                texture_bytes += t.gpu_bytes();
+                let srgb = slot == 0 || slot == 4;
+                let key_bytes: &[u8] = if let Some((_, cb)) = &t.image.compressed { cb } else { &t.image.rgba };
+                let (arc, h64, gbytes) = get_or_upload_tex(key_bytes, t.image.width, t.image.height, srgb, &|| pbr_texture(&self.device, &self.queue, &t.image, srgb))?;
+                texture_refs.push((h64, arc.clone(), gbytes));
+                views.push(Some(arc));
+                texture_bytes += gbytes;
                 samplers.push(texture_sampler(&self.device, t.sampler));
             } else {
                 views.push(None);
@@ -2977,7 +3425,7 @@ impl Renderer {
             entries.push(wgpu::BindGroupEntry {
                 binding: 1 + slot as u32 * 2,
                 resource: wgpu::BindingResource::TextureView(
-                    views[slot].as_ref().unwrap_or(&self.white_texture),
+                    views[slot].as_deref().unwrap_or(&self.white_texture),
                 ),
             });
             entries.push(wgpu::BindGroupEntry {
@@ -3003,13 +3451,18 @@ impl Renderer {
             1
         };
         self.render_dirty = true;
+        let vertex_bytes = vb.len() + ib.len();
         Ok(GpuMesh {
             id,
             model,
-            bytes: vb.len() + ib.len() + 128 + texture_bytes,
+            bytes: vertex_bytes + 128 + texture_bytes,
+            vertex_bytes,
+            texture_bytes,
+            texture_refs,
             pickable,
             vertex,
             index,
+            index_format,
             count: p.indices.len() as u32,
             material,
             variant,
@@ -3023,6 +3476,7 @@ impl Renderer {
             depth_fail: p.material.depth_fail,
             screen_distance: ScreenDistance::default(),
             screen_offset: [0.; 2],
+            quantized: can_quantize,
             screen_rotation: 0.,
             center: if matches!(mode, UploadMode::Screen) {
                 DVec3::ZERO
@@ -3113,7 +3567,20 @@ impl Renderer {
                         };
                         depth(b).total_cmp(&depth(a))
                     } else {
-                        std::cmp::Ordering::Equal
+                        (
+                            a.quantized,
+                            a.line,
+                            a.point,
+                            a.variant,
+                            &a.material as *const wgpu::BindGroup as usize,
+                        )
+                            .cmp(&(
+                                b.quantized,
+                                b.line,
+                                b.point,
+                                b.variant,
+                                &b.material as *const wgpu::BindGroup as usize,
+                            ))
                     }
                 })
         });
@@ -3445,34 +3912,52 @@ impl Renderer {
                 label: Some("frame"),
             });
         if self.globe_render.shadows {
-            let mut sp = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
-                label: Some("shadow pass"),
-                color_attachments: &[],
-                depth_stencil_attachment: Some(wgpu::RenderPassDepthStencilAttachment {
-                    view: &self.shadow_view,
-                    depth_ops: Some(wgpu::Operations {
-                        load: wgpu::LoadOp::Clear(1.0),
-                        store: wgpu::StoreOp::Store,
-                    }),
-                    stencil_ops: None,
-                }),
-                timestamp_writes: None,
-                occlusion_query_set: None,
-                multiview_mask: None,
-            });
-            sp.set_pipeline(&self.shadow_pipeline);
-            sp.set_bind_group(0, &self.shadow_global_group, &[]);
-            for (i, mesh) in draws.iter().enumerate() {
-                if mesh.earth || mesh.screen || mesh.line || mesh.point || mesh.alpha_blend {
-                    continue;
-                }
-                let (page_idx, offset) = self.paged_uniforms.slot_location(i);
-                let page_bg = &self.paged_uniforms.pages[page_idx].bind_group;
-                sp.set_bind_group(1, page_bg, &[offset]);
-                sp.set_vertex_buffer(0, mesh.vertex.slice(..));
-                sp.set_index_buffer(mesh.index.slice(..), wgpu::IndexFormat::Uint32);
-                sp.draw_indexed(0..mesh.count, 0, 0..1);
+            use std::hash::{Hash, Hasher};
+            let mut sh = std::collections::hash_map::DefaultHasher::new();
+            for v in camera.eye.to_array() { v.to_bits().hash(&mut sh); }
+            for v in camera.camera_to_ecef.to_cols_array() { v.to_bits().hash(&mut sh); }
+            if let Some(ld) = self.globe_render.light_direction {
+                for v in ld { v.to_bits().hash(&mut sh); }
             }
+            draws.len().hash(&mut sh);
+            let shadow_key = sh.finish();
+            if self.render_dirty || self.last_shadow_key != Some(shadow_key) {
+                self.last_shadow_key = Some(shadow_key);
+                let mut sp = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+                    label: Some("shadow pass"),
+                    color_attachments: &[],
+                    depth_stencil_attachment: Some(wgpu::RenderPassDepthStencilAttachment {
+                        view: &self.shadow_view,
+                        depth_ops: Some(wgpu::Operations {
+                            load: wgpu::LoadOp::Clear(1.0),
+                            store: wgpu::StoreOp::Store,
+                        }),
+                        stencil_ops: None,
+                    }),
+                    timestamp_writes: None,
+                    occlusion_query_set: None,
+                    multiview_mask: None,
+                });
+                sp.set_bind_group(0, &self.shadow_global_group, &[]);
+                let mut last_q: Option<bool> = None;
+                for (i, mesh) in draws.iter().enumerate() {
+                    if mesh.earth || mesh.screen || mesh.line || mesh.point || mesh.alpha_blend {
+                        continue;
+                    }
+                    if last_q != Some(mesh.quantized) {
+                        sp.set_pipeline(if mesh.quantized { &self.shadow_pipeline_q } else { &self.shadow_pipeline });
+                        last_q = Some(mesh.quantized);
+                    }
+                    let (page_idx, offset) = self.paged_uniforms.slot_location(i);
+                    let page_bg = &self.paged_uniforms.pages[page_idx].bind_group;
+                    sp.set_bind_group(1, page_bg, &[offset]);
+                    sp.set_vertex_buffer(0, mesh.vertex.slice(..));
+                    sp.set_index_buffer(mesh.index.slice(..), mesh.index_format);
+                    sp.draw_indexed(0..mesh.count, 0, 0..1);
+                }
+            }
+        } else {
+            self.last_shadow_key = None;
         }
         if self.post_process.enabled() {
             let needs_alloc = self
@@ -3589,6 +4074,7 @@ impl Renderer {
                     pick: false,
                     scissor: None,
                     overlays: &overlays,
+                    camera: Some(&camera),
                 },
             );
             if draws.iter().any(|m| m.classification) {
@@ -3649,6 +4135,7 @@ impl Renderer {
                     pick: false,
                     scissor: None,
                     overlays: &overlays,
+                    camera: Some(&camera),
                 },
             );
             if draws.iter().any(|m| m.classification) {
@@ -3668,6 +4155,7 @@ impl Renderer {
                     pick: true,
                     scissor: Some((x, y)),
                     overlays: &overlays,
+                    camera: None,
                 },
             );
             let buffer = self.device.create_buffer(&wgpu::BufferDescriptor {
@@ -3736,7 +4224,9 @@ impl Renderer {
         let mut triangles_count = 0u64;
         let mut lines_count = 0u64;
         let mut draw_calls = 0u32;
-        let mut mesh_bytes = 0usize;
+        let mut vertex_bytes = 0usize;
+        let mut texture_bytes = 0usize;
+        let mut seen_textures = std::collections::HashSet::new();
         for m in draws {
             draw_calls += if m.two_pass && m.alpha_blend && !m.line && !m.point {
                 2
@@ -3748,7 +4238,12 @@ impl Renderer {
             } else if !m.point {
                 triangles_count += (m.count / 3) as u64;
             }
-            mesh_bytes += m.bytes;
+            vertex_bytes += m.vertex_bytes;
+            for (tex_id, _, tex_bytes) in &m.texture_refs {
+                if seen_textures.insert(*tex_id) {
+                    texture_bytes += *tex_bytes;
+                }
+            }
         }
 
         let stats = FrameStats {
@@ -3763,8 +4258,8 @@ impl Renderer {
             lines_drawn: lines_count,
             object_count: draws.len() as u32,
             uniform_pages: self.paged_uniforms.pages.len(),
-            resident_mesh_bytes: mesh_bytes,
-            resident_texture_bytes: 0,
+            resident_mesh_bytes: vertex_bytes,
+            resident_texture_bytes: texture_bytes,
             uniform_buffer_bytes: self.paged_uniforms.total_gpu_bytes(),
         };
         self.metrics_history.push(stats);
@@ -3841,18 +4336,18 @@ impl Renderer {
                 }),
                 ..Default::default()
             });
-            ep.set_pipeline(&self.earth_depth_pipeline);
             ep.set_bind_group(0, &self.global_group, &[]);
             for (i, m) in draws.iter().enumerate() {
                 if !m.earth {
                     continue;
                 }
+                ep.set_pipeline(if m.quantized { &self.earth_depth_pipeline_q } else { &self.earth_depth_pipeline });
                 let (page_idx, offset) = self.paged_uniforms.slot_location(i);
                 let page = &self.paged_uniforms.pages[page_idx];
                 ep.set_bind_group(1, &page.bind_group, &[offset]);
                 ep.set_bind_group(2, &m.material, &[]);
                 ep.set_vertex_buffer(0, m.vertex.slice(..));
-                ep.set_index_buffer(m.index.slice(..), wgpu::IndexFormat::Uint32);
+                ep.set_index_buffer(m.index.slice(..), m.index_format);
                 ep.draw_indexed(0..m.count, 0, 0..1);
             }
         }
@@ -3901,10 +4396,10 @@ impl Renderer {
                 cp.set_bind_group(1, &page.bind_group, &[offset]);
                 cp.set_bind_group(2, &m.material, &[]);
                 cp.set_vertex_buffer(0, m.vertex.slice(..));
-                cp.set_index_buffer(m.index.slice(..), wgpu::IndexFormat::Uint32);
-                cp.set_pipeline(&self.class_back_pipeline);
+                cp.set_index_buffer(m.index.slice(..), m.index_format);
+                cp.set_pipeline(if m.quantized { &self.class_back_pipeline_q } else { &self.class_back_pipeline });
                 cp.draw_indexed(0..m.count, 0, 0..1);
-                cp.set_pipeline(&self.class_front_pipeline);
+                cp.set_pipeline(if m.quantized { &self.class_front_pipeline_q } else { &self.class_front_pipeline });
                 cp.draw_indexed(0..m.count, 0, 0..1);
             }
         }
@@ -3939,7 +4434,19 @@ impl Renderer {
             pick,
             scissor,
             overlays,
+            camera,
         } = options;
+        let frustum = camera.and_then(|cam| {
+            if cam.fovy > 0.0 && cam.height > 0 {
+                let half_h = (cam.fovy * 0.5).tan();
+                let half_w = half_h * (cam.width as f64 / cam.height as f64);
+                let sec_x = (1.0 + half_w * half_w).sqrt();
+                let sec_y = (1.0 + half_h * half_h).sqrt();
+                Some((cam, half_w, half_h, sec_x, sec_y))
+            } else {
+                None
+            }
+        });
         let clear = if pick {
             wgpu::Color::TRANSPARENT
         } else {
@@ -3990,6 +4497,9 @@ impl Renderer {
         } else {
             (0..draws.len()).collect()
         };
+        let mut last_split: i8 = 127;
+        let mut last_pipeline: Option<*const wgpu::RenderPipeline> = None;
+        let mut last_material: Option<*const wgpu::BindGroup> = None;
         for i in order {
             let m = draws[i];
             if m.classification && !pick {
@@ -3998,20 +4508,38 @@ impl Renderer {
             if m.earth && !self.globe_render.show {
                 continue;
             }
+            if let Some((cam, half_w, half_h, sec_x, sec_y)) = frustum {
+                if !m.earth && !m.screen && !overlays[i] && m.radius > 0.0 && m.radius < 1_000_000.0 {
+                    let wc = m.model.transform_point3(m.center);
+                    let eye_pos = cam.camera_to_ecef.transpose() * (wc - cam.eye);
+                    let r = (m.radius as f64) * 1.15;
+                    let z_neg = -eye_pos.z;
+                    if z_neg + r < cam.near
+                        || eye_pos.x.abs() > z_neg.max(0.0) * half_w + r * sec_x
+                        || eye_pos.y.abs() > z_neg.max(0.0) * half_h + r * sec_y
+                    {
+                        continue;
+                    }
+                }
+            }
             if scissor.is_none() {
-                if m.split_direction < 0 {
-                    if split_x == 0 {
-                        continue;
+                let sd = if m.split_direction < 0 { -1 } else if m.split_direction > 0 { 1 } else { 0 };
+                if sd != last_split {
+                    if sd < 0 {
+                        if split_x == 0 {
+                            continue;
+                        }
+                        pass.set_scissor_rect(0, 0, split_x, self.height);
+                    } else if sd > 0 {
+                        let w = self.width.saturating_sub(split_x);
+                        if w == 0 {
+                            continue;
+                        }
+                        pass.set_scissor_rect(split_x, 0, w, self.height);
+                    } else {
+                        pass.set_scissor_rect(0, 0, self.width, self.height);
                     }
-                    pass.set_scissor_rect(0, 0, split_x, self.height);
-                } else if m.split_direction > 0 {
-                    let w = self.width.saturating_sub(split_x);
-                    if w == 0 {
-                        continue;
-                    }
-                    pass.set_scissor_rect(split_x, 0, w, self.height);
-                } else {
-                    pass.set_scissor_rect(0, 0, self.width, self.height);
+                    last_split = sd;
                 }
             }
             let blend = m.alpha_blend || (m.earth && self.globe_render.translucency_enabled);
@@ -4033,22 +4561,34 @@ impl Renderer {
                     && !overlays[i]
                     && !m.line
                     && !m.point,
+                quantized: m.quantized,
             };
-            if !pick && !m.earth && !m.line && !m.point && !m.screen {
-                if let Some(cp) = self.active_custom_shader.and_then(|k| self.custom_shaders.get(&k)) {
-                    pass.set_pipeline(cp);
-                } else if let Some(pipeline) = self.pipeline_cache.get(&key) {
-                    pass.set_pipeline(pipeline);
+            let chosen_pipeline = if !pick && !m.earth && !m.line && !m.point && !m.screen {
+                if let Some((cp, cp_q)) = self.active_custom_shader.and_then(|k| self.custom_shaders.get(&k)) {
+                    Some(if m.quantized { cp_q } else { cp })
+                } else {
+                    self.pipeline_cache.get(&key)
                 }
-            } else if let Some(pipeline) = self.pipeline_cache.get(&key) {
-                pass.set_pipeline(pipeline);
+            } else {
+                self.pipeline_cache.get(&key)
+            };
+            if let Some(pipeline) = chosen_pipeline {
+                let ptr: *const wgpu::RenderPipeline = pipeline;
+                if last_pipeline != Some(ptr) {
+                    pass.set_pipeline(pipeline);
+                    last_pipeline = Some(ptr);
+                }
             }
             let (page_idx, offset) = self.paged_uniforms.slot_location(i);
             let page = &self.paged_uniforms.pages[page_idx];
             pass.set_bind_group(1, &page.bind_group, &[offset]);
-            pass.set_bind_group(2, &m.material, &[]);
+            let mat_ptr: *const wgpu::BindGroup = &m.material;
+            if last_material != Some(mat_ptr) {
+                pass.set_bind_group(2, &m.material, &[]);
+                last_material = Some(mat_ptr);
+            }
             pass.set_vertex_buffer(0, m.vertex.slice(..));
-            pass.set_index_buffer(m.index.slice(..), wgpu::IndexFormat::Uint32);
+            pass.set_index_buffer(m.index.slice(..), m.index_format);
             if m.two_pass && m.alpha_blend && !m.line && !m.point {
                 let two_pass_key = PipelineKey {
                     pick,
@@ -4058,9 +4598,11 @@ impl Renderer {
                     variant: if m.variant == 2 { 4 } else { 3 },
                     overlay: overlays[i],
                     no_depth_write: false,
+                    quantized: m.quantized,
                 };
                 if let Some(p2) = self.pipeline_cache.get(&two_pass_key) {
                     pass.set_pipeline(p2);
+                    last_pipeline = Some(p2);
                 }
                 pass.draw_indexed(0..m.count, 0, 0..1);
                 let front_key = if key.variant == 0 {
@@ -4070,6 +4612,7 @@ impl Renderer {
                 };
                 if let Some(pipeline) = self.pipeline_cache.get(&front_key) {
                     pass.set_pipeline(pipeline);
+                    last_pipeline = Some(pipeline);
                 }
             }
             if m.point {
@@ -4899,7 +5442,7 @@ mod tests {
                     width: 1,
                     height: 1,
                     rgba: rgba.to_vec(),
-                })
+                 compressed: None })
             };
             let (green, hit) = render(&mut r, &p);
             assert!(hit && green[1] > green[0] && green[1] > green[2]);
@@ -4934,7 +5477,7 @@ mod tests {
                     rgba: vec![
                         255, 0, 0, 255, 0, 255, 0, 255, 255, 0, 0, 255, 255, 0, 0, 255,
                     ],
-                });
+                 compressed: None });
             let (uv1, _) = render(&mut r, &uv);
             assert!(uv1[1] > uv1[0]);
             uv.material.textures[0].as_mut().unwrap().tex_coord = 0;

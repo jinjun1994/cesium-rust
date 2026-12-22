@@ -206,7 +206,7 @@ pub fn raster(
                 width: width as u32,
                 height: height as u32,
                 rgba,
-            }),
+             compressed: None }),
             sampler: base.texture.sampler,
             tex_coord: 0,
         },

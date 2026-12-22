@@ -3,6 +3,18 @@
 use cesium_formats::Vertex;
 use std::collections::HashMap;
 
+#[repr(C)]
+#[derive(Clone, Copy, bytemuck::Pod, bytemuck::Zeroable)]
+pub struct QuantizedVertex {
+    pub position: [f32; 3],
+    pub normal: [i8; 4],
+    pub uv: [u16; 2],
+    pub feature_id: u32,
+    pub uv1: [u16; 2],
+    pub color: [u8; 4],
+    pub tangent: [i8; 4],
+}
+
 #[derive(Clone, Copy, Debug, Hash, PartialEq, Eq)]
 pub struct PipelineKey {
     pub pick: bool,
@@ -12,6 +24,7 @@ pub struct PipelineKey {
     pub variant: u8,
     pub overlay: bool,
     pub no_depth_write: bool,
+    pub quantized: bool,
 }
 
 pub struct PipelineCache {
@@ -41,6 +54,9 @@ impl PipelineCache {
                                     &[false]
                                 };
                             for &no_depth_write in depth_write_variants {
+                            let quant_variants: &[bool] =
+                                if !line && !point { &[false, true] } else { &[false] };
+                            for &quantized in quant_variants {
                             let key = PipelineKey {
                                 pick,
                                 variant,
@@ -49,13 +65,14 @@ impl PipelineCache {
                                 point,
                                 overlay,
                                 no_depth_write,
+                                quantized,
                             };
                             let target = if pick {
                                 wgpu::TextureFormat::R32Uint
                             } else {
                                 color_format
                             };
-                            let attributes = wgpu::vertex_attr_array![
+                            let full_attrs = wgpu::vertex_attr_array![
                                 0 => Float32x3,
                                 1 => Float32x3,
                                 2 => Float32x2,
@@ -64,6 +81,20 @@ impl PipelineCache {
                                 5 => Float32x4,
                                 6 => Float32x4
                             ];
+                            let quant_attrs = wgpu::vertex_attr_array![
+                                0 => Float32x3,
+                                1 => Snorm8x4,
+                                2 => Float16x2,
+                                3 => Uint32,
+                                4 => Float16x2,
+                                5 => Unorm8x4,
+                                6 => Snorm8x4
+                            ];
+                            let (stride, attributes) = if quantized {
+                                (std::mem::size_of::<QuantizedVertex>() as u64, &quant_attrs[..])
+                            } else {
+                                (std::mem::size_of::<Vertex>() as u64, &full_attrs[..])
+                            };
                             let pipeline =
                                 device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
                                     label: Some("cesium pipeline"),
@@ -77,13 +108,13 @@ impl PipelineCache {
                                         }),
                                         compilation_options: Default::default(),
                                         buffers: &[Some(wgpu::VertexBufferLayout {
-                                            array_stride: std::mem::size_of::<Vertex>() as u64,
+                                            array_stride: stride,
                                             step_mode: if point {
                                                 wgpu::VertexStepMode::Instance
                                             } else {
                                                 wgpu::VertexStepMode::Vertex
                                             },
-                                            attributes: &attributes,
+                                            attributes,
                                         })],
                                     },
                                     primitive: wgpu::PrimitiveState {
@@ -144,6 +175,7 @@ impl PipelineCache {
                                     cache: None,
                                 });
                             pipelines.insert(key, pipeline);
+                            }
                             }
                         }
                     }

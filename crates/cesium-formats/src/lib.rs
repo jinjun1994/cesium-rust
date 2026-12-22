@@ -634,11 +634,40 @@ pub struct Vertex {
     pub color: [f32; 4],
     pub tangent: [f32; 4],
 }
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum CompressedTextureFormat {
+    Bc1Rgba,
+    Bc2Rgba,
+    Bc3Rgba,
+    Bc7Rgba,
+    Etc2Rgb8,
+    Etc2Rgba8,
+    Astc4x4,
+    Pvrtc4bppRgb,
+}
+
+impl CompressedTextureFormat {
+    pub fn block_size(self) -> (u32, u32) {
+        match self {
+            Self::Pvrtc4bppRgb => (4, 4),
+            _ => (4, 4),
+        }
+    }
+
+    pub fn block_bytes(self) -> u32 {
+        match self {
+            Self::Bc1Rgba | Self::Etc2Rgb8 | Self::Pvrtc4bppRgb => 8,
+            Self::Bc2Rgba | Self::Bc3Rgba | Self::Bc7Rgba | Self::Etc2Rgba8 | Self::Astc4x4 => 16,
+        }
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct TextureImage {
     pub width: u32,
     pub height: u32,
     pub rgba: Vec<u8>,
+    pub compressed: Option<(CompressedTextureFormat, Vec<u8>)>,
 }
 #[derive(Clone, Copy, Debug)]
 pub struct TextureSampler {
@@ -693,6 +722,9 @@ impl Texture {
     }
 
     pub fn gpu_bytes(&self) -> usize {
+        if let Some((_, bytes)) = &self.image.compressed {
+            return bytes.len();
+        }
         let (mut w, mut h) = (self.image.width, self.image.height);
         let mut total = 0;
         while w > 0 && h > 0 {
@@ -868,6 +900,7 @@ fn decode_images(
                         width: 1,
                         height: 1,
                         rgba: vec![255, 255, 255, 255],
+                        compressed: None,
                     }));
                     total = total.saturating_add(4);
                     continue;
@@ -875,10 +908,17 @@ fn decode_images(
             }
         };
         if mime == "image/ktx2" {
+            if let Some(tex_img) = decode_ktx2_texture_image(bytes) {
+                let sz = tex_img.compressed.as_ref().map_or(tex_img.rgba.len(), |(_, b)| b.len());
+                total = total.saturating_add(sz);
+                images.push(Arc::new(tex_img));
+                continue;
+            }
             images.push(Arc::new(TextureImage {
                 width: 1,
                 height: 1,
                 rgba: vec![255, 255, 255, 255],
+                compressed: None,
             }));
             total = total.saturating_add(4);
             continue;
@@ -912,9 +952,90 @@ fn decode_images(
             width: rgba.width(),
             height: rgba.height(),
             rgba: rgba.into_raw(),
+            compressed: None,
         }));
     }
     Ok((images, total))
+}
+fn decode_ktx2_texture_image(bytes: &[u8]) -> Option<TextureImage> {
+    use cesium_math::{get_ktx2_supported_formats, KTX2SupportedFormats, KTX2Transcoder, PixelFormat};
+    if bytes.len() < 104 || bytes[0..12] != [0xAB, 0x4B, 0x54, 0x58, 0x20, 0x32, 0x30, 0xBB, 0x0D, 0x0A, 0x1A, 0x0A] {
+        return None;
+    }
+    let vk_format = u32::from_le_bytes([bytes[12], bytes[13], bytes[14], bytes[15]]);
+    let width = u32::from_le_bytes([bytes[20], bytes[21], bytes[22], bytes[23]]);
+    let height = u32::from_le_bytes([bytes[24], bytes[25], bytes[26], bytes[27]]);
+    let supercompression = u32::from_le_bytes([bytes[44], bytes[45], bytes[46], bytes[47]]);
+    if width == 0 || height == 0 {
+        return None;
+    }
+    // Pre-compressed KTX2 payload without supercompression (BC1/BC2/BC3/BC7/ETC2/ASTC)
+    let direct_fmt = match vk_format {
+        131..=134 => Some(CompressedTextureFormat::Bc1Rgba),
+        135..=136 => Some(CompressedTextureFormat::Bc2Rgba),
+        137..=138 => Some(CompressedTextureFormat::Bc3Rgba),
+        145..=146 => Some(CompressedTextureFormat::Bc7Rgba),
+        147..=148 => Some(CompressedTextureFormat::Etc2Rgb8),
+        151..=152 => Some(CompressedTextureFormat::Etc2Rgba8),
+        157..=158 => Some(CompressedTextureFormat::Astc4x4),
+        _ => None,
+    };
+    if supercompression == 0 || supercompression == 2 {
+        if let Some(fmt) = direct_fmt {
+            let level0_off = u64::from_le_bytes(bytes[80..88].try_into().ok()?) as usize;
+            let level0_len = u64::from_le_bytes(bytes[88..96].try_into().ok()?) as usize;
+            if level0_off > 0 && level0_off + level0_len <= bytes.len() && level0_len > 0 {
+                let slice = &bytes[level0_off..level0_off + level0_len];
+                if supercompression == 0 {
+                    return Some(TextureImage {
+                        width,
+                        height,
+                        rgba: Vec::new(),
+                        compressed: Some((fmt, slice.to_vec())),
+                    });
+                } else {
+                    use std::io::Read;
+                    let uncomp_len = u64::from_le_bytes(bytes[96..104].try_into().ok()?) as usize;
+                    let mut decoder = flate2::read::ZlibDecoder::new(slice);
+                    let mut out = Vec::with_capacity(uncomp_len.min(64 * 1024 * 1024));
+                    if decoder.read_to_end(&mut out).is_ok() && !out.is_empty() {
+                        return Some(TextureImage {
+                            width,
+                            height,
+                            rgba: Vec::new(),
+                            compressed: Some((fmt, out)),
+                        });
+                    }
+                }
+            }
+        }
+    }
+    // BasisU / UASTC / ETC1S transcoding path (desktop priority: BC7/S3TC, mobile: ASTC/ETC2)
+    let supported = get_ktx2_supported_formats().unwrap_or(KTX2SupportedFormats {
+        bc7: true,
+        s3tc: true,
+        etc: true,
+        astc: true,
+        ..Default::default()
+    });
+    let res = KTX2Transcoder::transcode(bytes, Some(supported)).ok()?;
+    let fmt = match res.internal_format {
+        PixelFormat::RGBA_BC7 => CompressedTextureFormat::Bc7Rgba,
+        PixelFormat::RGBA_DXT5 => CompressedTextureFormat::Bc3Rgba,
+        PixelFormat::RGBA_DXT3 => CompressedTextureFormat::Bc2Rgba,
+        PixelFormat::RGBA_DXT1 | PixelFormat::RGB_DXT1 => CompressedTextureFormat::Bc1Rgba,
+        PixelFormat::RGB8_ETC2 | PixelFormat::RGB_ETC1 => CompressedTextureFormat::Etc2Rgb8,
+        PixelFormat::RGBA8_ETC2_EAC => CompressedTextureFormat::Etc2Rgba8,
+        PixelFormat::RGBA_ASTC => CompressedTextureFormat::Astc4x4,
+        PixelFormat::RGB_PVRTC_4BPPV1 => CompressedTextureFormat::Pvrtc4bppRgb,
+        _ => return None,
+    };
+    Some(TextureImage {
+        width: res.width.max(1),
+        height: res.height.max(1),
+        rgba: Vec::new(),
+        compressed: Some((fmt, res.buffer_view)),
+    })
 }
 fn resolve_texture(
     texture: gltf::Texture<'_>,
@@ -945,6 +1066,7 @@ fn resolve_texture(
             width: 1,
             height: 1,
             rgba: vec![255, 255, 255, 255],
+            compressed: None,
         }));
     Ok(Texture {
         image,

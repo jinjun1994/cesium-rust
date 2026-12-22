@@ -56,18 +56,29 @@ fn eye_distance(px: vec2<i32>) -> f32 {
             let ang = ign * 6.2831853;
             let ca = cos(ang);
             let sa = sin(ang);
-            let step = min(coc, 1.0) * 7.5 * texel;
-            for (var x = -3; x <= 3; x = x + 1) {
-                for (var y = -3; y <= 3; y = y + 1) {
-                    let fx = f32(x);
-                    let fy = f32(y);
-                    let d2 = fx * fx + fy * fy;
-                    let w = exp(-d2 * 0.14);
-                    let rx = fx * ca - fy * sa;
-                    let ry = fx * sa + fy * ca;
-                    blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>(rx, ry) * step, 0.0).rgb * w;
-                    wsum += w;
-                }
+            let step = min(coc, 1.0) * 21.0 * texel;
+            var disc = array<vec2<f32>, 12>(
+                vec2<f32>( 0.000,  0.000),
+                vec2<f32>( 0.350,  0.100),
+                vec2<f32>(-0.260,  0.310),
+                vec2<f32>( 0.050, -0.450),
+                vec2<f32>( 0.620, -0.210),
+                vec2<f32>(-0.660, -0.280),
+                vec2<f32>( 0.280,  0.680),
+                vec2<f32>(-0.420,  0.640),
+                vec2<f32>( 0.880,  0.320),
+                vec2<f32>(-0.920,  0.150),
+                vec2<f32>( 0.480, -0.820),
+                vec2<f32>(-0.550, -0.790)
+            );
+            for (var i = 0u; i < 12u; i = i + 1u) {
+                let p = disc[i];
+                let d2 = dot(p, p);
+                let w = exp(-d2 * 1.4);
+                let rx = p.x * ca - p.y * sa;
+                let ry = p.x * sa + p.y * ca;
+                blur += textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>(rx, ry) * step, 0.0).rgb * w;
+                wsum += w;
             }
             col = mix(col, blur / max(wsum, 1e-4), clamp(coc, 0.0, 1.0));
         }
@@ -138,13 +149,13 @@ fn eye_distance(px: vec2<i32>) -> f32 {
     if (flag & 1u) != 0u {
         var glow_srgb = vec3<f32>(0.0);
         var wsum = 0.0;
-        let step = 7.5 * texel;
+        let step = 13.5 * texel;
         let lo = vec3<f32>(params.bloom_bw.y - 0.04);
         let hi = vec3<f32>(params.bloom_bw.y + 0.24);
-        for (var x = -2; x <= 2; x = x + 1) {
-            for (var y = -2; y <= 2; y = y + 1) {
+        for (var x = -1; x <= 1; x = x + 1) {
+            for (var y = -1; y <= 1; y = y + 1) {
                 let d2 = f32(x * x + y * y);
-                let w = exp(-d2 * 0.24);
+                let w = exp(-d2 * 0.55);
                 let s = textureSampleLevel(color_tex, post_sampler, v.uv + vec2<f32>(f32(x), f32(y)) * step, 0.0).rgb;
                 let s_srgb = pow(max(s, vec3<f32>(0.0)), vec3<f32>(1.0 / 2.2));
                 let hp = s_srgb * smoothstep(lo, hi, s_srgb);
@@ -190,14 +201,15 @@ fn eye_distance(px: vec2<i32>) -> f32 {
         let block = f32(max(params.flags.w, 1u));
         let block_uv = block * texel;
         let integral_pos = floor(v.uv / block_uv) * block_uv;
+        let sub = block_uv * 0.25;
         var avg = vec3<f32>(0.0);
-        for (var i = 0; i < 16; i = i + 1) {
-            for (var j = 0; j < 16; j = j + 1) {
-                let sample_uv = clamp(integral_pos + texel * vec2<f32>(f32(i), f32(j)), vec2<f32>(0.0), vec2<f32>(1.0));
+        for (var i = 0; i < 4; i = i + 1) {
+            for (var j = 0; j < 4; j = j + 1) {
+                let sample_uv = clamp(integral_pos + sub * vec2<f32>(f32(i) + 0.5, f32(j) + 0.5), vec2<f32>(0.0), vec2<f32>(1.0));
                 avg += textureSampleLevel(color_tex, post_sampler, sample_uv, 0.0).rgb;
             }
         }
-        col = avg / 256.0;
+        col = avg / 16.0;
     }
 
     if (flag & 512u) != 0u {

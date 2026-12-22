@@ -415,7 +415,7 @@ pub(crate) fn decode_image(uri: &str) -> Result<cesium_formats::Texture, String>
             width: image.width(),
             height: image.height(),
             rgba: image.into_raw(),
-        }),
+         compressed: None }),
         sampler: Default::default(),
         tex_coord: 0,
     })

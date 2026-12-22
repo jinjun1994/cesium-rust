@@ -1,25 +1,25 @@
 {
-  "generatedAt": "2026-12-08T06:43:22.691Z",
+  "generatedAt": "2026-12-09T02:32:05.515Z",
   "totalSelected": 1,
   "rustRendered": 1,
   "rustFailed": 0,
   "withReference": 1,
   "refMatchedWithin2Pct": 0,
   "refMatchedWithin10Pct": 0,
-  "avgDiffPixelRatio": 0.9726601080246914,
-  "avgRmse": 0.5120719076305016,
+  "avgDiffPixelRatio": 0.2852025462962963,
+  "avgRmse": 0.22162936809660053,
   "cases": [
     {
-      "id": "panorama",
+      "id": "aec-tileset-metadata-filtering",
       "format": "variants",
       "framing": "zoomToEntities",
       "rustStatus": "passed",
       "hasReference": true,
-      "visiblePixels": 518400,
-      "diffPixelRatio": 0.9726601080246914,
-      "mae": 0.45980417624873393,
-      "rmse": 0.5120719076305016,
-      "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/panorama.png",
+      "visiblePixels": 518361,
+      "diffPixelRatio": 0.2852025462962963,
+      "mae": 0.16574794995163197,
+      "rmse": 0.22162936809660053,
+      "diffImage": "/Users/jinjun/study/cesium-rust/cesium-rust/target/e2e-results/sandcastle-diff/aec-tileset-metadata-filtering.png",
       "error": null
     }
   ]

@@ -524,7 +524,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     uiWantsPointer:()=>typeof viewer.uiWantsPointer==='function'&&viewer.uiWantsPointer(),
   }));
   function stream() {
-    const budget = Math.max(0, 16 - active);
+    const budget = Math.max(0, 24 - active);
     if (!budget) return;
     for (const request of JSON.parse(viewer.takeRequests(budget))) {
       const generation=epoch; const signal=controller.signal; active++;tileRequested++;
@@ -1465,6 +1465,7 @@ export async function attachCanvas(canvas, {onPick = () => {}, onStatus = () => 
     resize,
     destroy() { if (destroyed) return; destroyed=true;preRenderCallbacks.clear();invalidate();cancelAnimationFrame(raf);for(const cleanup of cleanups) cleanup();viewer.destroy();viewer.free();viewer=null; },
     get diagnostics() {return {epoch,tileRequested,tileCompleted,tileFailed,tilePending:active,imageryPending:imageryActive,errors:tileErrors.map(e=>({...e})),terrainPending:terrainActive,terrainCompleted,terrainFailed,destroyed};},
+    get frameStats() {if(destroyed)return null;try{return JSON.parse(viewer.frameStats);}catch{return null;}},
     get stats() { return destroyed ? 'destroyed' : viewer.stats; },
   };
 }

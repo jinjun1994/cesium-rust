@@ -118,7 +118,7 @@ impl PanoramaManager {
                 width,
                 height,
                 rgba: img.into_raw(),
-            }),
+             compressed: None }),
             sampler: TextureSampler {
                 wrap_s: 10497, // Repeat
                 wrap_t: 33071, // ClampToEdge

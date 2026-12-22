@@ -60,6 +60,8 @@ jobs:
           node scripts/build-compare-data.mjs \
             --img-dir _site/bindings/web/diff-images \
             --out _site/bindings/web/sandcastle-compare-data.json
+          node scripts/build-perf-data.mjs \
+            --out _site/bindings/web/sandcastle-perf-data.json
           cat << 'EOF' > _site/index.html
           <!DOCTYPE html>
           <html lang="zh-CN">

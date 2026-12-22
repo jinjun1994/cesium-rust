@@ -1183,7 +1183,7 @@ impl Entity {
                                                 width,
                                                 height,
                                                 rgba: rgba.into_raw(),
-                                            });
+                                             compressed: None });
                                             for p in &mut content.primitives {
                                                 p.material.textures[0] = Some(cesium_formats::Texture {
                                                     image: tex_img.clone(),
